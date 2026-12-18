@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>4.41 Spearman Rank Correlation Test | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="Spearman’s \(\rho\) (rho) is the Pearson correlation of the ranks of two variables. It detects monotonic associations that need not be linear, and is robust to outliers and heavy tails. It i" name="description">
+<meta content="Non-parametric correlation test for monotonic association between two variables" name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="4.41 Spearman Rank Correlation Test | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/read-04-inferential-spearman-correlation-test.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="Spearman’s \(\rho\) (rho) is the Pearson correlation of the ranks of two variables. It detects monotonic associations that need not be linear, and is robust to outliers and heavy tails. It i" property="og:description">
+<meta content="Non-parametric correlation test for monotonic association between two variables" property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="4.41 Spearman Rank Correlation Test | Methods in R" name="twitter:title">
-<meta content="Spearman’s \(\rho\) (rho) is the Pearson correlation of the ranks of two variables. It detects monotonic associations that need not be linear, and is robust to outliers and heavy tails. It i" name="twitter:description">
+<meta content="Non-parametric correlation test for monotonic association between two variables" name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -131,7 +131,7 @@
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
 <!-- page-provenance:end -->
-<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-04-inferential-spearman-correlation-test" number="4.41">
+<div data-editorial-body="" class="article-reading"><p><em>Non-parametric correlation test for monotonic association between two variables</em></p><div class="section level2" id="sec-chapters-04-inferential-spearman-correlation-test" number="4.41">
 
 <div class="section level3" id="sec-chapters-04-inferential-spearman-correlation-test-introduction" number="4.41.1">
 <h3>
@@ -254,7 +254,7 @@ manuscript’s application of the method.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section class="further-study" data-exclude-editorial="true"><h2>The effect of rounding</h2><p>Create a strictly increasing sequence and apply an exponential transformation. The ranks are preserved even though the spacing between successive values changes dramatically. Round the transformed values until several observations share a value. Inspect their average ranks and calculate the correlation again. The loss of ordering reflects measurement resolution. Record how ties were handled and check the inferential method when a large fraction of the values lie on the same measurement boundary.</p></section></div></div>
+<section class="further-study" data-exclude-editorial="true"><h3>What survives a change of scale?</h3><p>For positive concentrations, taking logarithms preserves the ordering, so Spearman correlation with another variable is unchanged. Rounding the transformed concentrations can introduce ties and alter the result. Compare the number of unique readings before and after rounding, then calculate the ranks using the original precision. Keep rounding for the presentation table.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.test.html">Rank correlation in R</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>The effect of rounding</h2><p>Create a strictly increasing sequence and apply an exponential transformation. The ranks are preserved even though the spacing between successive values changes dramatically. Round the transformed values until several observations share a value. Inspect their average ranks and calculate the correlation again. The loss of ordering reflects measurement resolution. Record how ties were handled and check the inferential method when a large fraction of the values lie on the same measurement boundary.</p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {

@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>13.25 LIME Explanations | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="LIME (Ribeiro, Singh, Guestrin 2016) explains a single prediction by fitting a sparse linear model locally around the point of interest. Samples are perturbed near the observation, labelled " name="description">
+<meta content="Local Interpretable Model-Agnostic Explanations via surrogate linear models" name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="13.25 LIME Explanations | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/read-13-ml-lime-explanations.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="LIME (Ribeiro, Singh, Guestrin 2016) explains a single prediction by fitting a sparse linear model locally around the point of interest. Samples are perturbed near the observation, labelled " property="og:description">
+<meta content="Local Interpretable Model-Agnostic Explanations via surrogate linear models" property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="13.25 LIME Explanations | Methods in R" name="twitter:title">
-<meta content="LIME (Ribeiro, Singh, Guestrin 2016) explains a single prediction by fitting a sparse linear model locally around the point of interest. Samples are perturbed near the observation, labelled " name="twitter:description">
+<meta content="Local Interpretable Model-Agnostic Explanations via surrogate linear models" name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -131,7 +131,7 @@
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
 <!-- page-provenance:end -->
-<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-13-ml-lime-explanations" number="13.25">
+<div data-editorial-body="" class="article-reading"><p><em>Local Interpretable Model-Agnostic Explanations via surrogate linear models</em></p><div class="section level2" id="sec-chapters-13-ml-lime-explanations" number="13.25">
 
 <div class="section level3" id="sec-chapters-13-ml-lime-explanations-introduction" number="13.25.1">
 <h3>
@@ -243,7 +243,7 @@ manuscript’s application of the method.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A prediction system will be evaluated on next month's transactions. A customer can appear many times. The development archive includes outcomes updated after the transaction and several predictors that changed definition midway through the year. Mark the date on which each value became available. Set aside the most recent complete period and keep the customer identifier available for auditing dependence between records.</p><p>Generate local explanations for a single customer using two neighbourhood sizes. Check whether perturbed transactions respect the relationships between quantities, prices and totals. Assess how well the local approximation reproduces the model on plausible nearby records before interpreting a coefficient.</p><p><a href="read-13-ml-supervised-learning-overview.html#example-data">See the shared data and worked check</a></p></section></div></div>
+<section class="further-study" data-exclude-editorial="true"><h3>Check that the local explanation fits</h3><p>Two local surrogate fits assign opposite signs to distance from the city centre. Hold the prediction fixed, repeat the perturbations with different seeds and record the surrogate error near the case. Inspect generated addresses for impossible combinations of distance and postcode. A high local fit on unrealistic examples offers little guidance about what the original model does for plausible neighbouring cases.</p><p><a href="https://arxiv.org/abs/1602.04938">Ribeiro, Singh and Guestrin on LIME</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A prediction system will be evaluated on next month's transactions. A customer can appear many times. The development archive includes outcomes updated after the transaction and several predictors that changed definition midway through the year. Mark the date on which each value became available. Set aside the most recent complete period and keep the customer identifier available for auditing dependence between records.</p><p>Generate local explanations for a single customer using two neighbourhood sizes. Check whether perturbed transactions respect the relationships between quantities, prices and totals. Assess how well the local approximation reproduces the model on plausible nearby records before interpreting a coefficient.</p><p><a href="read-13-ml-supervised-learning-overview.html#example-data">See the shared data and worked check</a></p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {

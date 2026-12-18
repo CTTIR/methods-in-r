@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>5.16 Power for Crossover Trials | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="In a crossover trial, each subject receives multiple treatments in sequence with a washout period between. The paired comparison cancels between-subject variability, often requiring far fewe" name="description">
+<meta content="Sample size for 2x2 crossover designs, exploiting within-subject comparison" name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="5.16 Power for Crossover Trials | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/read-05-power-power-crossover.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="In a crossover trial, each subject receives multiple treatments in sequence with a washout period between. The paired comparison cancels between-subject variability, often requiring far fewe" property="og:description">
+<meta content="Sample size for 2x2 crossover designs, exploiting within-subject comparison" property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="5.16 Power for Crossover Trials | Methods in R" name="twitter:title">
-<meta content="In a crossover trial, each subject receives multiple treatments in sequence with a washout period between. The paired comparison cancels between-subject variability, often requiring far fewe" name="twitter:description">
+<meta content="Sample size for 2x2 crossover designs, exploiting within-subject comparison" name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -131,7 +131,7 @@
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
 <!-- page-provenance:end -->
-<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-05-power-power-crossover" number="5.16">
+<div data-editorial-body="" class="article-reading"><p><em>Sample size for 2x2 crossover designs, exploiting within-subject comparison</em></p><div class="section level2" id="sec-chapters-05-power-power-crossover" number="5.16">
 
 <div class="section level3" id="sec-chapters-05-power-power-crossover-introduction" number="5.16.1">
 <h3>
@@ -231,7 +231,7 @@ manuscript’s application of the method.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A team is planning a comparison of two ways to inspect a manufactured part. A pilot provides a rough measure of variability, but the team has yet to decide how small a difference is worth detecting. Specify the scientific question in the original measurement units before opening a sample size calculator. Draw up a table of plausible values for the uncertain inputs and keep the design assumptions in a separate column.</p><p>Assign half of the inspectors to use the first procedure earlier and half to use it later. Vary the correlation between repeated measures from the same inspector and calculate how the variance of a difference changes. Then ask whether learning the first procedure permanently changes performance on the second. A smaller standard error cannot repair that design problem.</p><p><a href="read-05-power-labs-lab-power-closed-form-and-simulation.html#example-data">See the shared data and worked check</a></p></section></div></div>
+<section class="further-study" data-exclude-editorial="true"><h3>Plan around the within-person difference</h3><p>If each period has a standard deviation of ten and the two measurements have correlation 0.8, the difference has variance 40. At correlation 0.2 it has variance 160. That fourfold change can dominate the sample size calculation. Estimate the correlation from comparable periods and examine whether carryover, a period effect or dropout after the first visit could invalidate a simple paired analysis.</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3345345/">Crossover design considerations</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A team is planning a comparison of two ways to inspect a manufactured part. A pilot provides a rough measure of variability, but the team has yet to decide how small a difference is worth detecting. Specify the scientific question in the original measurement units before opening a sample size calculator. Draw up a table of plausible values for the uncertain inputs and keep the design assumptions in a separate column.</p><p>Assign half of the inspectors to use the first procedure earlier and half to use it later. Vary the correlation between repeated measures from the same inspector and calculate how the variance of a difference changes. Then ask whether learning the first procedure permanently changes performance on the second. A smaller standard error cannot repair that design problem.</p><p><a href="read-05-power-labs-lab-power-closed-form-and-simulation.html#example-data">See the shared data and worked check</a></p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {

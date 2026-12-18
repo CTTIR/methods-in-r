@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>7.28 Multiple Linear Regression | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="Multiple linear regression extends simple regression to include two or more predictors. Each coefficient represents the partial effect of its predictor, holding all others constant. This all" name="description">
+<meta content="Linear regression with two or more predictors: coefficient interpretation, partial effects, and collinearity" name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="7.28 Multiple Linear Regression | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/read-07-regression-multiple-linear-regression.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="Multiple linear regression extends simple regression to include two or more predictors. Each coefficient represents the partial effect of its predictor, holding all others constant. This all" property="og:description">
+<meta content="Linear regression with two or more predictors: coefficient interpretation, partial effects, and collinearity" property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="7.28 Multiple Linear Regression | Methods in R" name="twitter:title">
-<meta content="Multiple linear regression extends simple regression to include two or more predictors. Each coefficient represents the partial effect of its predictor, holding all others constant. This all" name="twitter:description">
+<meta content="Linear regression with two or more predictors: coefficient interpretation, partial effects, and collinearity" name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -131,7 +131,7 @@
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
 <!-- page-provenance:end -->
-<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-07-regression-multiple-linear-regression" number="7.28">
+<div data-editorial-body="" class="article-reading"><p><em>Linear regression with two or more predictors: coefficient interpretation, partial effects, and collinearity</em></p><div class="section level2" id="sec-chapters-07-regression-multiple-linear-regression" number="7.28">
 
 <div class="section level3" id="sec-chapters-07-regression-multiple-linear-regression-introduction" number="7.28.1">
 <h3>
@@ -239,7 +239,7 @@ manuscript’s application of the method.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section class="further-study" data-exclude-editorial="true"><h2>What does holding a variable fixed mean?</h2><p>Plot the outcome against the predictor of interest. Next remove the fitted linear effects of the other predictors from both variables, using the same rows and an intercept. Regress the outcome residuals on the predictor residuals. The slope recovers the corresponding partial coefficient from ordinary least squares. Inspect the remaining spread of the predictor. When other columns explain most of its variation, very little independent information remains for estimating that slope.</p></section></div></div>
+<section class="further-study" data-exclude-editorial="true"><h3>Describe the comparison that a slope makes</h3><p>A pay model includes both age and years employed. The coefficient on years employed compares people of the same age who joined at different times. Plot age against tenure to locate the comparisons the data actually support. If everyone joined at the same age, one predictor becomes a linear function of the other. Inspect the model matrix and aliased coefficients before interpreting either slope.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html">Linear model fitting in R</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>What does holding a variable fixed mean?</h2><p>Plot the outcome against the predictor of interest. Next remove the fitted linear effects of the other predictors from both variables, using the same rows and an intercept. Regress the outcome residuals on the predictor residuals. The slope recovers the corresponding partial coefficient from ordinary least squares. Inspect the remaining spread of the predictor. When other columns explain most of its variation, very little independent information remains for estimating that slope.</p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {

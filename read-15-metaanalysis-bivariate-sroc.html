@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>15.3 Bivariate SROC Curves | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="The summary ROC (SROC) curve visualises the relationship between pooled sensitivity and specificity across a meta-analysis of diagnostic studies. Modern SROCs are derived from bivariate or H" name="description">
+<meta content="Hierarchical summary ROC modelling for diagnostic-accuracy meta-analysis" name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="15.3 Bivariate SROC Curves | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/read-15-metaanalysis-bivariate-sroc.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="The summary ROC (SROC) curve visualises the relationship between pooled sensitivity and specificity across a meta-analysis of diagnostic studies. Modern SROCs are derived from bivariate or H" property="og:description">
+<meta content="Hierarchical summary ROC modelling for diagnostic-accuracy meta-analysis" property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="15.3 Bivariate SROC Curves | Methods in R" name="twitter:title">
-<meta content="The summary ROC (SROC) curve visualises the relationship between pooled sensitivity and specificity across a meta-analysis of diagnostic studies. Modern SROCs are derived from bivariate or H" name="twitter:description">
+<meta content="Hierarchical summary ROC modelling for diagnostic-accuracy meta-analysis" name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -131,7 +131,7 @@
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
 <!-- page-provenance:end -->
-<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-15-metaanalysis-bivariate-sroc" number="15.3">
+<div data-editorial-body="" class="article-reading"><p><em>Hierarchical summary ROC modelling for diagnostic-accuracy meta-analysis</em></p><div class="section level2" id="sec-chapters-15-metaanalysis-bivariate-sroc" number="15.3">
 
 <div class="section level3" id="sec-chapters-15-metaanalysis-bivariate-sroc-introduction" number="15.3.1">
 <h3>
@@ -233,7 +233,7 @@ manuscript’s application of the method.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>Three studies address a similar question. Two share a comparison group, one reports results at several follow-up times and a fourth publication updates an earlier report. Make a table with separate columns for study, report, group, outcome and follow-up. Choose the primary comparison and time window before examining the estimates. Preserve every candidate result in the extraction record so a reviewer can trace why a row entered the synthesis.</p><p>Write down the threshold used by each study. A more permissive threshold can increase both the share of cases detected and the share of unaffected observations classified as positive. Plot the paired estimates and check whether a summary at one operating point describes the range of thresholds represented.</p><p><a href="read-15-metaanalysis-labs-lab-meta-analysis-basics.html#example-data">See the shared data and worked check</a></p></section></div></div>
+<section class="further-study" data-exclude-editorial="true"><h3>Keep each study’s two estimates together</h3><p>A stricter positive threshold can lower sensitivity while increasing specificity. Put the threshold beside each paired estimate in ROC space and check whether studies used comparable reference standards. Separate pooling can hide this trade-off. When drawing the fitted point, distinguish the region describing uncertainty in its location from the wider region predicting results in a new setting.</p><p><a href="https://cran.r-project.org/web/packages/mada/refman/mada.html">Bivariate diagnostic models in mada</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>Three studies address a similar question. Two share a comparison group, one reports results at several follow-up times and a fourth publication updates an earlier report. Make a table with separate columns for study, report, group, outcome and follow-up. Choose the primary comparison and time window before examining the estimates. Preserve every candidate result in the extraction record so a reviewer can trace why a row entered the synthesis.</p><p>Write down the threshold used by each study. A more permissive threshold can increase both the share of cases detected and the share of unaffected observations classified as positive. Plot the paired estimates and check whether a summary at one operating point describes the range of thresholds represented.</p><p><a href="read-15-metaanalysis-labs-lab-meta-analysis-basics.html#example-data">See the shared data and worked check</a></p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {

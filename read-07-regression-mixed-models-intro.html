@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>7.24 Mixed-Effects Models: Introduction | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="Mixed-effects models (also called multilevel or hierarchical models) handle data with a clustered or nested structure: patients within hospitals, repeated measures within subjects, plants wi" name="description">
+<meta content="Hierarchical / multilevel regression: fixed effects for population-level structure, random effects for cluster-level variability" name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="7.24 Mixed-Effects Models: Introduction | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/read-07-regression-mixed-models-intro.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="Mixed-effects models (also called multilevel or hierarchical models) handle data with a clustered or nested structure: patients within hospitals, repeated measures within subjects, plants wi" property="og:description">
+<meta content="Hierarchical / multilevel regression: fixed effects for population-level structure, random effects for cluster-level variability" property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="7.24 Mixed-Effects Models: Introduction | Methods in R" name="twitter:title">
-<meta content="Mixed-effects models (also called multilevel or hierarchical models) handle data with a clustered or nested structure: patients within hospitals, repeated measures within subjects, plants wi" name="twitter:description">
+<meta content="Hierarchical / multilevel regression: fixed effects for population-level structure, random effects for cluster-level variability" name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -131,7 +131,7 @@
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
 <!-- page-provenance:end -->
-<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-07-regression-mixed-models-intro" number="7.24">
+<div data-editorial-body="" class="article-reading"><p><em>Hierarchical / multilevel regression: fixed effects for population-level structure, random effects for cluster-level variability</em></p><div class="section level2" id="sec-chapters-07-regression-mixed-models-intro" number="7.24">
 
 <div class="section level3" id="sec-chapters-07-regression-mixed-models-intro-introduction" number="7.24.1">
 <h3>
@@ -248,7 +248,7 @@ manuscript’s application of the method.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section class="further-study" data-exclude-editorial="true"><h2>Separate within-person and between-person variation</h2><p>Take a predictor measured at several visits. Compute its average for each person and subtract that average from every visit value. Put the person average and the centred visit value into the model as separate predictors. One coefficient describes differences between people, the other describes deviations from the same person's usual value. Compare their signs. A single uncentred slope can combine two relationships that point in different directions.</p></section></div></div>
+<section class="further-study" data-exclude-editorial="true"><h3>Follow a small group through the fit</h3><p>A centre contributes two observations while its neighbours contribute 50 each. Compare its raw mean with its fitted centre mean in a random-intercept model. The gap depends on both the residual variance and the estimated between-centre variance. Refit after checking the centre identifier and inspect a near-zero variance estimate. It can leave too little information to support separate random slopes.</p><p><a href="https://www.stat.ethz.ch/CRAN/web/packages/lme4/refman/lme4.html">Random effects in lme4</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>Separate within-person and between-person variation</h2><p>Take a predictor measured at several visits. Compute its average for each person and subtract that average from every visit value. Put the person average and the centred visit value into the model as separate predictors. One coefficient describes differences between people, the other describes deviations from the same person's usual value. Compare their signs. A single uncentred slope can combine two relationships that point in different directions.</p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {

@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>13.5 The Bias-Variance Tradeoff | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="Every supervised-learning error decomposes into structural bias (the wrong model class cannot fit the truth), variance (sampling noise in the fit), and irreducible noise. The bias-variance t" name="description">
+<meta content="Decomposition of prediction error into structural and sampling components" name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="13.5 The Bias-Variance Tradeoff | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/read-13-ml-bias-variance-tradeoff.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="Every supervised-learning error decomposes into structural bias (the wrong model class cannot fit the truth), variance (sampling noise in the fit), and irreducible noise. The bias-variance t" property="og:description">
+<meta content="Decomposition of prediction error into structural and sampling components" property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="13.5 The Bias-Variance Tradeoff | Methods in R" name="twitter:title">
-<meta content="Every supervised-learning error decomposes into structural bias (the wrong model class cannot fit the truth), variance (sampling noise in the fit), and irreducible noise. The bias-variance t" name="twitter:description">
+<meta content="Decomposition of prediction error into structural and sampling components" name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -131,7 +131,7 @@
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
 <!-- page-provenance:end -->
-<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-13-ml-bias-variance-tradeoff" number="13.5">
+<div data-editorial-body="" class="article-reading"><p><em>Decomposition of prediction error into structural and sampling components</em></p><div class="section level2" id="sec-chapters-13-ml-bias-variance-tradeoff" number="13.5">
 
 <div class="section level3" id="sec-chapters-13-ml-bias-variance-tradeoff-introduction" number="13.5.1">
 <h3>
@@ -240,7 +240,7 @@ manuscript’s application of the method.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section class="further-study" data-exclude-editorial="true"><h2>Keep the evaluation points fixed</h2><p>Choose a known curve and a fixed grid of inputs. Draw fresh noisy training data many times, fit the model on each sample and store predictions at every grid point. At one point, compare the average prediction with the true curve and measure the spread across fits. The first difference estimates bias and the second calculation estimates variance. Repeat near an edge of the observed range. Averaging over the whole grid can obscure a large local error.</p></section></div></div>
+<section class="further-study" data-exclude-editorial="true"><h3>Repeat the entire training experiment</h3><p>Choose one fixed test input and fit the same procedure to many independent simulated training sets. Store its prediction at that input on every run. Compare the average prediction with the known regression function to estimate bias, and measure dispersion around that average to estimate variance. If fresh test noise is added on each run, keep it separate from variation due to the fitted procedure.</p><p><a href="https://scikit-learn.org/stable/auto_examples/ensemble/plot_bias_variance.html">A simulation of bias and variance</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>Keep the evaluation points fixed</h2><p>Choose a known curve and a fixed grid of inputs. Draw fresh noisy training data many times, fit the model on each sample and store predictions at every grid point. At one point, compare the average prediction with the true curve and measure the spread across fits. The first difference estimates bias and the second calculation estimates variance. Repeat near an edge of the observed range. Averaging over the whole grid can obscure a large local error.</p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {

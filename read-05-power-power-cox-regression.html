@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>5.15 Power for Cox Regression | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="In survival analysis, statistical power is driven by the number of events, not by the number of enrolled subjects. A Cox regression power calculation determines the required events and, from" name="description">
+<meta content="Events-driven sample size: the number of events, not subjects, drives power" name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="5.15 Power for Cox Regression | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/read-05-power-power-cox-regression.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="In survival analysis, statistical power is driven by the number of events, not by the number of enrolled subjects. A Cox regression power calculation determines the required events and, from" property="og:description">
+<meta content="Events-driven sample size: the number of events, not subjects, drives power" property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="5.15 Power for Cox Regression | Methods in R" name="twitter:title">
-<meta content="In survival analysis, statistical power is driven by the number of events, not by the number of enrolled subjects. A Cox regression power calculation determines the required events and, from" name="twitter:description">
+<meta content="Events-driven sample size: the number of events, not subjects, drives power" name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -131,7 +131,7 @@
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
 <!-- page-provenance:end -->
-<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-05-power-power-cox-regression" number="5.15">
+<div data-editorial-body="" class="article-reading"><p><em>Events-driven sample size: the number of events, not subjects, drives power</em></p><div class="section level2" id="sec-chapters-05-power-power-cox-regression" number="5.15">
 
 <div class="section level3" id="sec-chapters-05-power-power-cox-regression-introduction" number="5.15.1">
 <h3>
@@ -230,7 +230,7 @@ manuscript’s application of the method.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section class="further-study" data-exclude-editorial="true"><h2>Recruitment and the event target</h2><p>Sketch two studies with the same sample size and event rate per year. One enrols everyone at the start. The other enrols participants steadily until the administrative end date. Late entrants in the second study have less time to contribute events. Compute the anticipated number of observed events under each design before converting an event requirement to a recruitment target. Add independent loss to follow-up as a separate scenario and record the assumed timing.</p></section></div></div>
+<section class="further-study" data-exclude-editorial="true"><h3>Build the event budget first</h3><p>Suppose the design requires 120 events. If 40% of participants are expected to experience an observed event by the analysis date, a first approximation is 300 participants. At 30% the same requirement becomes 400. Recalculate the observation probability under the planned enrolment schedule and administrative cutoff. Someone enrolled in the final month contributes much less potential follow-up than someone enrolled on day one.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/6354290/">Schoenfeld’s event calculation</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>Recruitment and the event target</h2><p>Sketch two studies with the same sample size and event rate per year. One enrols everyone at the start. The other enrols participants steadily until the administrative end date. Late entrants in the second study have less time to contribute events. Compute the anticipated number of observed events under each design before converting an event requirement to a recruitment target. Add independent loss to follow-up as a separate scenario and record the assumed timing.</p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {

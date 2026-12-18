@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>14.12 Cutpoint Selection | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="Once a continuous diagnostic test’s discrimination is established, a clinical cutpoint must be chosen to turn continuous scores into binary decisions. The optimal cutpoint depends on the tra" name="description">
+<meta content="Youden's J, cost-based, and closest-to-(0,1) criteria for diagnostic thresholds" name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="14.12 Cutpoint Selection | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/read-14-clinical-cutpoint-selection.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="Once a continuous diagnostic test’s discrimination is established, a clinical cutpoint must be chosen to turn continuous scores into binary decisions. The optimal cutpoint depends on the tra" property="og:description">
+<meta content="Youden's J, cost-based, and closest-to-(0,1) criteria for diagnostic thresholds" property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="14.12 Cutpoint Selection | Methods in R" name="twitter:title">
-<meta content="Once a continuous diagnostic test’s discrimination is established, a clinical cutpoint must be chosen to turn continuous scores into binary decisions. The optimal cutpoint depends on the tra" name="twitter:description">
+<meta content="Youden's J, cost-based, and closest-to-(0,1) criteria for diagnostic thresholds" name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -131,7 +131,7 @@
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
 <!-- page-provenance:end -->
-<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-14-clinical-cutpoint-selection" number="14.12">
+<div data-editorial-body="" class="article-reading"><p><em>Youden's J, cost-based, and closest-to-(0,1) criteria for diagnostic thresholds</em></p><div class="section level2" id="sec-chapters-14-clinical-cutpoint-selection" number="14.12">
 
 <div class="section level3" id="sec-chapters-14-clinical-cutpoint-selection-introduction" number="14.12.1">
 <h3>
@@ -235,7 +235,7 @@ manuscript’s application of the method.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section class="further-study" data-exclude-editorial="true"><h2>A threshold chosen on chance</h2><p>Generate a continuous score independently of a binary outcome. Search a range of thresholds and keep the one with the largest apparent separation. Freeze that threshold and evaluate it on a fresh sample generated in the same way. Repeat the entire exercise, including selection. The best development result often looks persuasive even with an uninformative score. The evaluation sample measures how much of that apparent separation survives the search.</p></section></div></div>
+<section class="further-study" data-exclude-editorial="true"><h3>Validate the rule together with the threshold</h3><p>A classifier is tuned on 200 observations to maximise the sum of sensitivity and specificity. Reporting the best value on those same observations rewards random fluctuations. Repeat selection within each training fold and apply the resulting cutoff unchanged to its held-out fold. Summarise both the selected cutoffs and the resulting false-positive and false-negative counts.</p><p><a href="https://cran.r-project.org/web/packages/pROC/pROC.pdf#page=36">Threshold coordinates in pROC</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>A threshold chosen on chance</h2><p>Generate a continuous score independently of a binary outcome. Search a range of thresholds and keep the one with the largest apparent separation. Freeze that threshold and evaluate it on a fresh sample generated in the same way. Repeat the entire exercise, including selection. The best development result often looks persuasive even with an uninformative score. The evaluation sample measures how much of that apparent separation survives the search.</p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {

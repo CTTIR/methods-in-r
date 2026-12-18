@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>4.23 Mann-Whitney U Test | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="The Mann-Whitney U test (equivalent to the Wilcoxon rank-sum test) compares two independent groups using ranks rather than raw values. It is the non-parametric analogue of the two-sample t-t" name="description">
+<meta content="Non-parametric two-sample test based on ranks; alternative to the independent t-test" name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="4.23 Mann-Whitney U Test | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/read-04-inferential-mann-whitney-u.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="The Mann-Whitney U test (equivalent to the Wilcoxon rank-sum test) compares two independent groups using ranks rather than raw values. It is the non-parametric analogue of the two-sample t-t" property="og:description">
+<meta content="Non-parametric two-sample test based on ranks; alternative to the independent t-test" property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="4.23 Mann-Whitney U Test | Methods in R" name="twitter:title">
-<meta content="The Mann-Whitney U test (equivalent to the Wilcoxon rank-sum test) compares two independent groups using ranks rather than raw values. It is the non-parametric analogue of the two-sample t-t" name="twitter:description">
+<meta content="Non-parametric two-sample test based on ranks; alternative to the independent t-test" name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -131,7 +131,7 @@
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
 <!-- page-provenance:end -->
-<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-04-inferential-mann-whitney-u" number="4.23">
+<div data-editorial-body="" class="article-reading"><p><em>Non-parametric two-sample test based on ranks; alternative to the independent t-test</em></p><div class="section level2" id="sec-chapters-04-inferential-mann-whitney-u" number="4.23">
 
 <div class="section level3" id="sec-chapters-04-inferential-mann-whitney-u-introduction" number="4.23.1">
 <h3>
@@ -252,7 +252,7 @@ manuscript’s application of the method.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A workshop compares readings from instruments in several rooms. Each room contains several instruments, and each instrument is read twice by the same technician. The workshop cares about both the level of the reading and the chance that it falls outside a prespecified tolerance. Sketch the data as a table with a row identifier for the instrument and a separate identifier for the reading. Decide which observations can supply independent information for the proposed comparison.</p><p>Take one reading from each of two rooms and score which is larger, assigning half credit to a tie. Repeat over every possible cross-room pair. Compare the average score with the rank statistic after checking the direction used by the software. Describe the probability comparison in words and inspect distribution shapes before interpreting a difference of medians.</p><p><a href="read-04-inferential-labs-lab-two-sample-and-paired-t-tests.html#example-data">See the shared data and worked check</a></p></section></div></div>
+<section class="further-study" data-exclude-editorial="true"><h3>Translate a rank comparison into pairs</h3><p>Suppose A has readings 2 and 5, while B has 1 and 5. Across four cross-group pairs, A wins twice, ties once and loses once. Giving the tie half credit gives 2.5/4, or 0.625. Reversing the groups gives 0.375. State the direction of the comparison and retain tied observations when describing what the rank statistic measures.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/wilcox.test.html">Wilcoxon rank sum in R</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A workshop compares readings from instruments in several rooms. Each room contains several instruments, and each instrument is read twice by the same technician. The workshop cares about both the level of the reading and the chance that it falls outside a prespecified tolerance. Sketch the data as a table with a row identifier for the instrument and a separate identifier for the reading. Decide which observations can supply independent information for the proposed comparison.</p><p>Take one reading from each of two rooms and score which is larger, assigning half credit to a tie. Repeat over every possible cross-room pair. Compare the average score with the rank statistic after checking the direction used by the software. Describe the probability comparison in words and inspect distribution shapes before interpreting a difference of medians.</p><p><a href="read-04-inferential-labs-lab-two-sample-and-paired-t-tests.html#example-data">See the shared data and worked check</a></p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
