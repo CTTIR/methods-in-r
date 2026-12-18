@@ -136,7 +136,8 @@
         "A visitor may open several pages during one session. A table of device by page category built from clicks lets a frequent visitor contribute many rows. Rebuild the table with one prespecified page per visitor and compute an expected count as its row total times its column total divided by the grand total. Compare the resulting cell residuals with those from the click table. The two tables describe different units. Even a very large expected count cannot make repeated observations independent."
       ],
       "case": "calibration",
-      "question": "Collapse the repeated readings to a prespecified instrument-level outcome. Compare the smallest expected cell before and after collapsing. A different sample size can affect both the approximation and the population represented in the table."
+      "question": "Collapse the repeated readings to a prespecified instrument-level outcome. Compare the smallest expected cell before and after collapsing. A different sample size can affect both the approximation and the population represented in the table.",
+      "worked": "example-0"
     },
     "read-04-inferential-jackknife.html": {
       "heading": "Which deletion matters?",
@@ -216,7 +217,8 @@
         "Fit a saturating curve from several starting values and keep the fitted predictions on a common grid. If the observations cover only the steep early portion, different asymptotes can produce nearly identical curves there. Extend the grid beyond the observations and mark the boundary of the measured range. Record whether the curves separate beyond it. This exercise distinguishes numerical convergence from having enough information to estimate the plateau."
       ],
       "case": "delivery",
-      "question": "Give the model a physically plausible minimum travel time. Compare the predicted delays and residuals under two plausible values for that minimum. Check which trips actually provide information about the lower boundary."
+      "question": "Give the model a physically plausible minimum travel time. Compare the predicted delays and residuals under two plausible values for that minimum. Check which trips actually provide information about the lower boundary.",
+      "data_page": "read-07-regression-labs-lab-simple-linear-regression.html"
     },
     "read-07-regression-labs-lab-one-way-anova-and-contrasts-emmeans.html": {
       "heading": "Practice and interpretation",
@@ -224,7 +226,8 @@
         "Suppose one group receives the standard procedure and two groups receive variants. Compare the standard with the equally weighted average of the variants. Write the weights in the order of the fitted factor levels and verify that they sum to zero. Reverse the order of the levels and rebuild the weights by name. The estimate should be unchanged. Pooling raw observations across unequal groups would give a different weight to each variant."
       ],
       "case": "delivery",
-      "question": "Write one contrast comparing the carriers serving short routes with those serving long routes. Check whether each carrier operates across the same range of distances. A contrast can be estimated precisely and still reflect a mixture of route and carrier differences."
+      "question": "Write one contrast comparing the carriers serving short routes with those serving long routes. Check whether each carrier operates across the same range of distances. A contrast can be estimated precisely and still reflect a mixture of route and carrier differences.",
+      "data_page": "read-07-regression-labs-lab-simple-linear-regression.html"
     },
     "read-07-regression-labs-lab-poisson-and-negative-binomial-regression.html": {
       "heading": "Counts and time at risk",
@@ -256,7 +259,8 @@
         "Hold out all observations with one predictor level. Prepare the recipe on the analysis set, then apply it to the assessment set. Inspect the encoded columns for that unseen level. Decide in advance whether a novel category should be represented explicitly or trigger a review. Repeat inside each resample. Discovering the complete set of levels from the assessment data leaks information about the cases the pipeline is meant to encounter later."
       ],
       "case": "transactions",
-      "question": "Fit the entire recipe inside each analysis fold. Compare the centres and scales stored by two fitted recipes. If both are unexpectedly identical, trace whether preprocessing has accidentally been performed on the complete dataset before the split."
+      "question": "Fit the entire recipe inside each analysis fold. Compare the centres and scales stored by two fitted recipes. If both are unexpectedly identical, trace whether preprocessing has accidentally been performed on the complete dataset before the split.",
+      "worked": "example-3"
     },
     "read-13-ml-regularization-ridge-lasso-ml.html": {
       "heading": "Two nearly interchangeable predictors",
@@ -294,7 +298,8 @@
         "Sketch trials of one intervention against a reference and trials of a second intervention against that same reference. Align the direction of both effects before taking their difference on a log scale. Now suppose that one set of trials recruits exclusively at an earlier stage of illness. Ask whether stage could modify the relative effects. A connected network supplies a mathematical route between interventions. The study populations determine how convincing that route is."
       ],
       "case": "synthesis",
-      "question": "Give each intervention a consistent label and choose the direction in which a larger effect is favourable. Trace two routes between the same interventions and compare the implied contrasts. Check whether an updated report has entered one route twice."
+      "question": "Give each intervention a consistent label and choose the direction in which a larger effect is favourable. Trace two routes between the same interventions and compare the implied contrasts. Check whether an updated report has entered one route twice.",
+      "data_page": "read-15-metaanalysis-labs-lab-meta-analysis-basics.html"
     },
     "read-15-metaanalysis-labs-lab-systematic-reviews-and-prisma.html": {
       "heading": "Practice and interpretation",
@@ -302,7 +307,8 @@
         "A database search retrieves a conference abstract and a later journal article describing the same trial. Give each report its own identifier and connect both to one study identifier. Keep a note of which source supplies each outcome. Counting reports as independent studies would give the trial extra weight. Reconcile the flow diagram with the extraction table by following this pair of records from retrieval to the final synthesis."
       ],
       "case": "synthesis",
-      "question": "Follow one study with multiple publications through screening, eligibility and extraction. Write a decision rule for choosing the result at the target follow-up time. Retain the reasons for excluding alternative reports so that a later update can distinguish new studies from additional information about an existing study."
+      "question": "Follow one study with multiple publications through screening, eligibility and extraction. Write a decision rule for choosing the result at the target follow-up time. Retain the reasons for excluding alternative reports so that a later update can distinguish new studies from additional information about an existing study.",
+      "data_page": "read-15-metaanalysis-labs-lab-meta-analysis-basics.html"
     },
     "read-16-design-labs-lab-pre-registration-and-statistical-analysis-plans.html": {
       "heading": "Practice and interpretation",
@@ -310,7 +316,8 @@
         "Write a rule for a model that fails to converge. Name the warning or diagnostic that activates the rule, the permitted alternative and the quantity that the alternative estimates. Ask a second analyst to apply the rule to a small set of mock outputs without seeing the effect estimates. Disagreements reveal where the plan still leaves room for discretion. Record any later departures with their dates and reasons."
       ],
       "case": "schedules",
-      "question": "Write a rule for a worker who changes sites between assignment and measurement. Ask another reader to apply it to a worker who moves twice. Specify how the rule affects the analysis population and which time point determines site membership."
+      "question": "Write a rule for a worker who changes sites between assignment and measurement. Ask another reader to apply it to a worker who moves twice. Specify how the rule affects the analysis population and which time point determines site membership.",
+      "data_page": "read-16-design-labs-lab-linear-mixed-models-with-lme4.html"
     },
     "read-16-design-labs-lab-sir-and-seir-models-with-desolve.html": {
       "heading": "Practice and interpretation",
@@ -318,7 +325,8 @@
         "In a closed population, add the derivatives of all compartments before solving the system. Every transfer should appear once as a loss and once as a gain. Compute the total population at each returned time and inspect the largest deviation from its initial value. If the deviation persists after tightening the numerical tolerance, check the signs of the transfer terms. Adding an exposed compartment changes the timing of infection while preserving the same accounting identity."
       ],
       "case": "schedules",
-      "question": "Compare a closed population with one in which workers enter and leave. Write a balance equation for the total number present at each time. Keep movement between categories separate from movement across the boundary of the observed population."
+      "question": "Compare a closed population with one in which workers enter and leave. Write a balance equation for the total number present at each time. Keep movement between categories separate from movement across the boundary of the observed population.",
+      "data_page": "read-16-design-labs-lab-linear-mixed-models-with-lme4.html"
     },
     "read-01-foundations-labs-lab-import-joins-and-missingness-with-dplyr.html": {
       "heading": "Practice",
@@ -330,475 +338,554 @@
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "Calculate the coefficient for each station in minutes and then in seconds. Rescaling every duration changes both the mean and the standard deviation proportionally. Next subtract a common allowance from every trip. The spread stays fixed while the denominator can approach zero. Explain why a meaningful origin matters when comparing relative variability."
+      "question": "Calculate the coefficient for each station in minutes and then in seconds. Rescaling every duration changes both the mean and the standard deviation proportionally. Next subtract a common allowance from every trip. The spread stays fixed while the denominator can approach zero. Explain why a meaningful origin matters when comparing relative variability.",
+      "worked": "example-9"
     },
     "read-02-descriptives-contingency-tables.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "Choose two duration bands before inspecting station differences. Put station in rows and band in columns. Compute the margins by adding the cells and reconcile the grand total with the number of eligible trips. Give missing durations their own category and check whether the apparent station difference depends on how these trips enter the denominator."
+      "question": "Choose two duration bands before inspecting station differences. Put station in rows and band in columns. Compute the margins by adding the cells and reconcile the grand total with the number of eligible trips. Give missing durations their own category and check whether the apparent station difference depends on how these trips enter the denominator.",
+      "data_page": "read-02-descriptives-weighted-mean.html"
     },
     "read-02-descriptives-cross-tabulations.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "Calculate the percentage of long trips within each station and the percentage of trips from each station among long trips. Both tables use the same cell counts. Label the conditioning group in words above each column. A busy station can supply most long trips even when only a small fraction of its own trips are long."
+      "question": "Calculate the percentage of long trips within each station and the percentage of trips from each station among long trips. Both tables use the same cell counts. Label the conditioning group in words above each column. A busy station can supply most long trips even when only a small fraction of its own trips are long.",
+      "data_page": "read-02-descriptives-weighted-mean.html"
     },
     "read-02-descriptives-frequency-tables.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "Make one set of duration intervals closed on the left and another closed on the right. Put bookings exactly at each boundary into the test file. Reconcile the sum of the frequencies with the number of nonmissing bookings, including the lowest and highest values. Keep a frequency table of exact values beside the grouped display to show which observations moved."
+      "question": "Make one set of duration intervals closed on the left and another closed on the right. Put bookings exactly at each boundary into the test file. Reconcile the sum of the frequencies with the number of nonmissing bookings, including the lowest and highest values. Keep a frequency table of exact values beside the grouped display to show which observations moved.",
+      "data_page": "read-02-descriptives-weighted-mean.html"
     },
     "read-02-descriptives-geometric-mean.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "Compare the ratio of this month's duration to last month's duration for a small panel of riders. Doubling a duration and halving it give a product of one. Use the logarithms to verify why the geometric average of those two ratios equals one. Decide how an apparent zero duration arose before applying a logarithm. Adding one minute would change every ratio and the answer would depend on the unit chosen."
+      "question": "Compare the ratio of this month's duration to last month's duration for a small panel of riders. Doubling a duration and halving it give a product of one. Use the logarithms to verify why the geometric average of those two ratios equals one. Decide how an apparent zero duration arose before applying a logarithm. Adding one minute would change every ratio and the answer would depend on the unit chosen.",
+      "data_page": "read-02-descriptives-weighted-mean.html"
     },
     "read-02-descriptives-harmonic-mean.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "A cyclist travels the same distance at two speeds. Add the two travel times, then divide the total distance by that sum. Compare this answer with the harmonic mean of the speeds. Repeat for two rides lasting the same time. The distinction between fixed time and fixed distance explains which speeds have more influence on the average."
+      "question": "A cyclist travels the same distance at two speeds. Add the two travel times, then divide the total distance by that sum. Compare this answer with the harmonic mean of the speeds. Repeat for two rides lasting the same time. The distinction between fixed time and fixed distance explains which speeds have more influence on the average.",
+      "data_page": "read-02-descriptives-weighted-mean.html"
     },
     "read-02-descriptives-interquartile-range.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "Sort the trip durations and mark the observations used to locate both quartiles. Increase only the longest booking and check which quantities change. With few trips, different interpolation rules can place the quartiles at slightly different positions. Report the rule alongside the interval if someone needs to reproduce a small-group comparison."
+      "question": "Sort the trip durations and mark the observations used to locate both quartiles. Increase only the longest booking and check which quantities change. With few trips, different interpolation rules can place the quartiles at slightly different positions. Report the rule alongside the interval if someone needs to reproduce a small-group comparison.",
+      "worked": "example-15"
     },
     "read-02-descriptives-mean-absolute-deviation.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "Choose a centre and write down every signed deviation. Compare the average absolute distance around the mean with the average absolute distance around the median. Shift the centre across the ordered trip durations and trace the sum of absolute distances. Check separately what changes when the aggregation itself is a median."
+      "question": "Choose a centre and write down every signed deviation. Compare the average absolute distance around the mean with the average absolute distance around the median. Shift the centre across the ordered trip durations and trace the sum of absolute distances. Check separately what changes when the aggregation itself is a median.",
+      "worked": "example-9"
     },
     "read-02-descriptives-outlier-detection-rules.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "Apply the same fence rule to the pooled bookings and to each station separately. A long visitor trip can look unusual in the combined distribution yet fall squarely inside the visitor range. Inspect flagged records against their start and end times. Distinguish a valid long booking, an overnight rental and an impossible timestamp in the review log."
+      "question": "Apply the same fence rule to the pooled bookings and to each station separately. A long visitor trip can look unusual in the combined distribution yet fall squarely inside the visitor range. Inspect flagged records against their start and end times. Distinguish a valid long booking, an overnight rental and an impossible timestamp in the review log.",
+      "worked": "example-15"
     },
     "read-02-descriptives-percentile-rank.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "Pick a duration that occurs several times. Compute the share of trips strictly shorter, then the share no longer than that duration. The gap equals the fraction tied at the chosen value. A rank using the midpoint of the tied interval gives a third answer. Document which convention a rider sees in the published comparison."
+      "question": "Pick a duration that occurs several times. Compute the share of trips strictly shorter, then the share no longer than that duration. The gap equals the fraction tied at the chosen value. A rank using the midpoint of the tied interval gives a third answer. Document which convention a rider sees in the published comparison.",
+      "worked": "example-15"
     },
     "read-02-descriptives-quantiles-and-percentiles.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "Take a small sorted sample and locate the upper percentile used to set a service target. Check whether the estimated boundary is itself an observed trip duration. Interpolation may give a value between observations. Report how many bookings exceeded it and repeat after adding one long trip to illustrate the uncertainty of a tail estimate."
+      "question": "Take a small sorted sample and locate the upper percentile used to set a service target. Check whether the estimated boundary is itself an observed trip duration. Interpolation may give a value between observations. Report how many bookings exceeded it and repeat after adding one long trip to illustrate the uncertainty of a tail estimate.",
+      "worked": "example-15"
     },
     "read-02-descriptives-stem-and-leaf-plots.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "Use tens of minutes as stems and single minutes as leaves. Reconstruct the original sorted observations from the display. If a single stem contains most of the leaves, split it into two rows and write down the ranges. Preserve repeated leaves because they tell the reader how many trips shared a duration."
+      "question": "Use tens of minutes as stems and single minutes as leaves. Reconstruct the original sorted observations from the display. If a single stem contains most of the leaves, split it into two rows and write down the ranges. Preserve repeated leaves because they tell the reader how many trips shared a duration.",
+      "data_page": "read-02-descriptives-weighted-mean.html"
     },
     "read-02-descriptives-summary-by-group.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "Calculate a mean for each station on each day and then combine the results in two ways. Give each day equal influence first, then weight by the number of completed trips. Compare both summaries with the direct trip-level mean. Track days with all durations missing so that a station cannot quietly disappear from a comparison."
+      "question": "Calculate a mean for each station on each day and then combine the results in two ways. Give each day equal influence first, then weight by the number of completed trips. Compare both summaries with the direct trip-level mean. Track days with all durations missing so that a station cannot quietly disappear from a comparison.",
+      "worked": "example-9"
     },
     "read-02-descriptives-weighted-mean.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "bike-hire",
-      "question": "Let each station contribute its own mean and number of valid trips. Multiply the two values, add across stations and divide by the total number of valid trips. Check the result against the raw data. Replacing valid counts by all bookings can give more influence to the station that lost more return times."
+      "question": "Let each station contribute its own mean and number of valid trips. Multiply the two values, add across stations and divide by the total number of valid trips. Check the result against the raw data. Replacing valid counts by all bookings can give more influence to the station that lost more return times.",
+      "worked": "example-9"
     },
     "read-03-probability-bayes-theorem.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Start from the proportion of parcels taking each route and the chance of delay conditional on that route. Compute the expected delayed count for each route. Divide the count for the slower route by all delayed parcels. A relatively uncommon route can have a high delay probability and still account for few of the delayed deliveries."
+      "question": "Start from the proportion of parcels taking each route and the chance of delay conditional on that route. Compute the expected delayed count for each route. Divide the count for the slower route by all delayed parcels. A relatively uncommon route can have a high delay probability and still account for few of the delayed deliveries.",
+      "worked": "example-23"
     },
     "read-03-probability-bernoulli-distribution.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Give a late parcel the value one and an on-time parcel zero. Calculate the average and use the fact that squaring either value leaves it unchanged to derive the variance from the success probability. Then decide how to code a delivery recorded exactly at the deadline. A change to this convention can move the estimated probability when times are rounded."
+      "question": "Give a late parcel the value one and an on-time parcel zero. Calculate the average and use the fact that squaring either value leaves it unchanged to derive the variance from the success probability. Then decide how to code a delivery recorded exactly at the deadline. A change to this convention can move the estimated probability when times are rounded.",
+      "data_page": "read-03-probability-bayes-theorem.html"
     },
     "read-03-probability-beta-distribution.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Represent uncertainty about a route's delay probability with two positive shape parameters. Compare two choices with the same prior mean and different total concentration. Update both with the same small batch of deliveries. Check which posterior mean moves farther and which interval remains narrower. Keep the observed delay count visible beside both posterior summaries."
+      "question": "Represent uncertainty about a route's delay probability with two positive shape parameters. Compare two choices with the same prior mean and different total concentration. Update both with the same small batch of deliveries. Check which posterior mean moves farther and which interval remains narrower. Keep the observed delay count visible beside both posterior summaries.",
+      "data_page": "read-03-probability-bayes-theorem.html"
     },
     "read-03-probability-binomial-distribution.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Suppose the parcels on one route travel in the same van. A breakdown can delay every parcel together. Compute the expected number of late parcels using the individual probabilities and ask which step in a binomial variance calculation needs independence. Compare separate dispatches with a single shared delivery to see how dependence affects the chance of an extreme total."
+      "question": "Suppose the parcels on one route travel in the same van. A breakdown can delay every parcel together. Compute the expected number of late parcels using the individual probabilities and ask which step in a binomial variance calculation needs independence. Compare separate dispatches with a single shared delivery to see how dependence affects the chance of an extreme total.",
+      "worked": "example-23"
     },
     "read-03-probability-correlation-coefficient.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Within each route, draw a scatterplot of travel time against parcel weight. Then pool the routes and repeat the calculation. If one route carries heavier parcels over longer distances, the pooled association can be driven by route differences. Mark the route means on the combined plot to separate the two sources of variation."
+      "question": "Within each route, draw a scatterplot of travel time against parcel weight. Then pool the routes and repeat the calculation. If one route carries heavier parcels over longer distances, the pooled association can be driven by route differences. Mark the route means on the combined plot to separate the two sources of variation.",
+      "data_page": "read-03-probability-bayes-theorem.html"
     },
     "read-03-probability-cumulative-distribution-function.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Sort the arrival times and draw a step function that jumps at the observed hours. At a tied arrival time the height of the jump should equal the share of parcels arriving then. Read the probability of arriving by the deadline from the upper end of the jump. Read the probability of arriving strictly earlier from the left limit."
+      "question": "Sort the arrival times and draw a step function that jumps at the observed hours. At a tied arrival time the height of the jump should equal the share of parcels arriving then. Read the probability of arriving by the deadline from the upper end of the jump. Read the probability of arriving strictly earlier from the left limit.",
+      "worked": "example-28"
     },
     "read-03-probability-discrete-vs-continuous.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "A duration recorded as two hours could correspond to a range of actual travel times. Draw the interval that rounds to two under the chosen convention. For a continuous model calculate its probability using the difference between the cumulative probabilities at the two boundaries. Compare it with the probability attached to exactly two by the recorded distribution."
+      "question": "A duration recorded as two hours could correspond to a range of actual travel times. Draw the interval that rounds to two under the chosen convention. For a continuous model calculate its probability using the difference between the cumulative probabilities at the two boundaries. Compare it with the probability attached to exactly two by the recorded distribution.",
+      "worked": "example-28"
     },
     "read-03-probability-f-distribution.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "For two independent samples of normally distributed measurements with the same variance, form the ratio of the two sample variances in a fixed order. Record the two degrees of freedom. Exchange the numerator and denominator and invert the observed ratio. Check which tail now describes the same departure and why choosing the larger variance first changes the reference calculation."
+      "question": "For two independent samples of normally distributed measurements with the same variance, form the ratio of the two sample variances in a fixed order. Record the two degrees of freedom. Exchange the numerator and denominator and invert the observed ratio. Check which tail now describes the same departure and why choosing the larger variance first changes the reference calculation.",
+      "data_page": "read-03-probability-bayes-theorem.html"
     },
     "read-03-probability-kolmogorov-axioms.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Define the events of a parcel arriving late and of a parcel travelling on the northern route. Partition the sample by route and delay status. The four pieces are disjoint and their probabilities must add to one. Reconstruct the probability of either event by adding the relevant cells. Compare that with adding the two marginal probabilities and identify the double-counted cell."
+      "question": "Define the events of a parcel arriving late and of a parcel travelling on the northern route. Partition the sample by route and delay status. The four pieces are disjoint and their probabilities must add to one. Reconstruct the probability of either event by adding the relevant cells. Compare that with adding the two marginal probabilities and identify the double-counted cell.",
+      "worked": "example-23"
     },
     "read-03-probability-lognormal-distribution.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Model a positive journey duration as the product of several multiplicative factors. Take logarithms and inspect the resulting sum. Under a normal model on the log scale, exponentiating the centre gives the median on the original scale. Compare it with the arithmetic mean of simulated durations and explain why the long right tail matters for planning total driver hours."
+      "question": "Model a positive journey duration as the product of several multiplicative factors. Take logarithms and inspect the resulting sum. Under a normal model on the log scale, exponentiating the centre gives the median on the original scale. Compare it with the arithmetic mean of simulated durations and explain why the long right tail matters for planning total driver hours.",
+      "worked": "example-28"
     },
     "read-03-probability-marginal-distributions.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Construct two joint tables with identical route totals and identical delay totals. In the first allocate delays proportionally across routes. In the second concentrate them on one route while preserving both margins. Show how the marginal distributions remain unchanged even though knowing the route becomes more useful for predicting delay."
+      "question": "Construct two joint tables with identical route totals and identical delay totals. In the first allocate delays proportionally across routes. In the second concentrate them on one route while preserving both margins. Show how the marginal distributions remain unchanged even though knowing the route becomes more useful for predicting delay.",
+      "worked": "example-23"
     },
     "read-03-probability-multinomial-distribution.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Give every parcel exactly one final status such as early, on time or late. With a fixed dispatch size, increasing one category count leaves fewer parcels for the others. Compare the variance of a single category with the covariance of two categories. Reconcile the result with the fact that the sum of all counts is fixed."
+      "question": "Give every parcel exactly one final status such as early, on time or late. With a fixed dispatch size, increasing one category count leaves fewer parcels for the others. Compare the variance of a single category with the covariance of two categories. Reconcile the result with the fact that the sum of all counts is fixed.",
+      "worked": "example-23"
     },
     "read-03-probability-multivariate-normal.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Consider a joint normal model for two centred measurement errors recorded by the dispatch system. Draw contours for zero correlation and for a strong positive correlation. Compare the distribution of their difference in the two cases. Equal marginal variances can coexist with very different precision for the difference between two readings."
+      "question": "Consider a joint normal model for two centred measurement errors recorded by the dispatch system. Draw contours for zero correlation and for a strong positive correlation. Compare the distribution of their difference in the two cases. Equal marginal variances can coexist with very different precision for the difference between two readings.",
+      "data_page": "read-03-probability-bayes-theorem.html"
     },
     "read-03-probability-survival-function.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Choose an hour and count the parcels still in transit immediately after it. Compare that proportion with one minus the share already delivered by the same time. Keep parcels with no final scan separate. A missing arrival may reflect incomplete observation, and counting all such parcels as delivered or as permanently delayed changes the meaning of the curve."
+      "question": "Choose an hour and count the parcels still in transit immediately after it. Compare that proportion with one minus the share already delivered by the same time. Keep parcels with no final scan separate. A missing arrival may reflect incomplete observation, and counting all such parcels as delivered or as permanently delayed changes the meaning of the curve.",
+      "worked": "example-28"
     },
     "read-03-probability-t-distribution.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Estimate the mean of a small sample of approximately normal timing errors. Compare a standardised statistic computed with a known reference spread with one using the sample spread. In repeated small samples the estimated denominator can occasionally become very small. Trace how this contributes to heavier tails and wider uncertainty intervals."
+      "question": "Estimate the mean of a small sample of approximately normal timing errors. Compare a standardised statistic computed with a known reference spread with one using the sample spread. In repeated small samples the estimated denominator can occasionally become very small. Trace how this contributes to heavier tails and wider uncertainty intervals.",
+      "data_page": "read-03-probability-bayes-theorem.html"
     },
     "read-03-probability-variance-covariance-of-rv.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Break total delivery time into sorting and travel. Compute the variance of the total directly and compare it with the sum of the two component variances. The remaining term is twice their covariance. Explain how a late departure combined with faster driving could reduce variability in the total even when both components vary substantially."
+      "question": "Break total delivery time into sorting and travel. Compute the variance of the total directly and compare it with the sum of the two component variances. The remaining term is twice their covariance. Explain how a late departure combined with faster driving could reduce variability in the total even when both components vary substantially.",
+      "data_page": "read-03-probability-bayes-theorem.html"
     },
     "read-03-probability-weibull-distribution.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "parcels",
-      "question": "Sketch the rate of completion among parcels still in transit at successive hours. A constant rate corresponds to the exponential special case. Compare it with a model in which the rate rises as parcels approach a scheduled delivery window. Keep the time unit fixed and vary the shape separately from the scale to see their effects on the curve."
+      "question": "Sketch the rate of completion among parcels still in transit at successive hours. A constant rate corresponds to the exponential special case. Compare it with a model in which the rate rises as parcels approach a scheduled delivery window. Keep the time unit fixed and vary the shape separately from the scale to see their effects on the curve.",
+      "worked": "example-28"
     },
     "read-04-inferential-anderson-darling-test.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Create a normal sample and then replace two extreme readings with values farther into the tails. Inspect the probability plot before computing the statistic. Tail observations receive particular emphasis in this comparison. Verify whether the reference distribution accounts for estimating the mean and spread from the same data."
+      "question": "Create a normal sample and then replace two extreme readings with values farther into the tails. Inspect the probability plot before computing the statistic. Tail observations receive particular emphasis in this comparison. Verify whether the reference distribution accounts for estimating the mean and spread from the same data.",
+      "data_page": "read-04-inferential-labs-lab-two-sample-and-paired-t-tests.html"
     },
     "read-04-inferential-benjamini-hochberg-fdr.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Sort a small collection of probabilities from the room comparisons. Write the rank-dependent bound beside each one. Locate the largest rank that satisfies its bound and carry the decision back to all smaller ranks. Construct an example where a smaller rank fails its own bound. This distinguishes the step-up rule from a sequence of isolated tests."
+      "question": "Sort a small collection of probabilities from the room comparisons. Write the rank-dependent bound beside each one. Locate the largest rank that satisfies its bound and carry the decision back to all smaller ranks. Construct an example where a smaller rank fails its own bound. This distinguishes the step-up rule from a sequence of isolated tests.",
+      "worked": "example-41"
     },
     "read-04-inferential-benjamini-yekutieli.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Several comparisons share readings from the same reference instrument. Calculate the harmonic sum up to the number of tests and use it to scale the target rate. Compare the new cutoffs with the ordinary step-up procedure. Record the dependence structure that motivated the choice and the comparisons whose decisions changed."
+      "question": "Several comparisons share readings from the same reference instrument. Calculate the harmonic sum up to the number of tests and use it to scale the target rate. Compare the new cutoffs with the ordinary step-up procedure. Record the dependence structure that motivated the choice and the comparisons whose decisions changed.",
+      "worked": "example-41"
     },
     "read-04-inferential-bonferroni-correction.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Write down the family of comparisons before calculating individual probabilities. Include a second version that also contains the exploratory room contrasts. Divide the same family error budget across the two different family sizes. A change in the decisions now has a traceable source. No instrument reading has changed."
+      "question": "Write down the family of comparisons before calculating individual probabilities. Include a second version that also contains the exploratory room contrasts. Divide the same family error budget across the two different family sizes. A change in the decisions now has a traceable source. No instrument reading has changed.",
+      "worked": "example-41"
     },
     "read-04-inferential-bootstrap-confidence-intervals.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Suppose that one instrument gives an unusually high reading on both visits. Resample whole instruments so the paired visits travel together. For each resample, store the mean difference between visits and a measure of the upper tail. Compare the two bootstrap distributions. The tail summary may jump between a few values whenever the unusual instrument enters or leaves the resample. A smooth-looking interval for the mean can conceal a much less stable estimate of a tail quantity. Increase the number of resamples and inspect which features persist."
+      "question": "Suppose that one instrument gives an unusually high reading on both visits. Resample whole instruments so the paired visits travel together. For each resample, store the mean difference between visits and a measure of the upper tail. Compare the two bootstrap distributions. The tail summary may jump between a few values whenever the unusual instrument enters or leaves the resample. A smooth-looking interval for the mean can conceal a much less stable estimate of a tail quantity. Increase the number of resamples and inspect which features persist.",
+      "worked": "example-44"
     },
     "read-04-inferential-bootstrap-introduction.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Write each instrument identifier on a card and draw the original number of cards with replacement. Keep a record of how many different instruments appear. Repeated identifiers are an intended part of a resample. Check that the calculation includes the full multiplicity of each draw and retains both readings from the selected instrument."
+      "question": "Write each instrument identifier on a card and draw the original number of cards with replacement. Keep a record of how many different instruments appear. Repeated identifiers are an intended part of a resample. Check that the calculation includes the full multiplicity of each draw and retains both readings from the selected instrument.",
+      "worked": "example-44"
     },
     "read-04-inferential-chi-squared-goodness-of-fit.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Classify readings into ordered tolerance bands with probabilities specified by a calibration standard. Multiply each probability by the number of independent observations. Identify the largest contribution to the discrepancy and inspect its sign using a residual. If a parameter was estimated from these observations, revisit the degrees of freedom."
+      "question": "Classify readings into ordered tolerance bands with probabilities specified by a calibration standard. Multiply each probability by the number of independent observations. Identify the largest contribution to the discrepancy and inspect its sign using a residual. If a parameter was estimated from these observations, revisit the degrees of freedom.",
+      "data_page": "read-04-inferential-labs-lab-two-sample-and-paired-t-tests.html"
     },
     "read-04-inferential-cochran-mantel-haenszel.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Build one two-by-two table per room. Compare the association within rooms with the estimate obtained after pooling all the observations. Inspect the stratum-specific odds ratios before interpreting a common estimate. Strongly opposing directions call for a description of the individual rooms."
+      "question": "Build one two-by-two table per room. Compare the association within rooms with the estimate obtained after pooling all the observations. Inspect the stratum-specific odds ratios before interpreting a common estimate. Strongly opposing directions call for a description of the individual rooms.",
+      "worked": "example-0"
     },
     "read-04-inferential-effect-sizes-overview.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Present the same room contrast in the original instrument units and in standard deviations. Now imagine that the instruments become less precise while the difference between room means stays fixed. The standardised contrast shrinks. Specify which scale is most relevant to the workshop's tolerance decision."
+      "question": "Present the same room contrast in the original instrument units and in standard deviations. Now imagine that the instruments become less precise while the difference between room means stays fixed. The standardised contrast shrinks. Specify which scale is most relevant to the workshop's tolerance decision.",
+      "data_page": "read-04-inferential-labs-lab-two-sample-and-paired-t-tests.html"
     },
     "read-04-inferential-equivalence-tost.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Set an acceptable difference in measurement units before seeing the readings. Plot both equivalence bounds and the interval corresponding to the two one-sided tests. Show what happens when the interval contains zero and also extends beyond a bound. The data can remain too imprecise to establish equivalence."
+      "question": "Set an acceptable difference in measurement units before seeing the readings. Plot both equivalence bounds and the interval corresponding to the two one-sided tests. Show what happens when the interval contains zero and also extends beyond a bound. The data can remain too imprecise to establish equivalence.",
+      "worked": "example-44"
     },
     "read-04-inferential-fisher-exact-test.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Fix the counts of instruments in each room and the total number outside tolerance. Enumerate the possible allocations of those failures between the rooms. Find the probability of the observed allocation under independence and compare it with the tail probability for the prespecified alternative. State how the software defines a two-sided result."
+      "question": "Fix the counts of instruments in each room and the total number outside tolerance. Enumerate the possible allocations of those failures between the rooms. Find the probability of the observed allocation under independence and compare it with the tail probability for the prespecified alternative. State how the software defines a two-sided result.",
+      "worked": "example-0"
     },
     "read-04-inferential-holm-correction.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Order the probabilities and write down how many hypotheses remain at each step. After the first failed comparison, mark the remaining decisions on paper. Restore the original order of the room names before reporting the results. This last step catches a common error when attaching sorted adjusted probabilities to unsorted labels."
+      "question": "Order the probabilities and write down how many hypotheses remain at each step. After the first failed comparison, mark the remaining decisions on paper. Restore the original order of the room names before reporting the results. This last step catches a common error when attaching sorted adjusted probabilities to unsorted labels.",
+      "worked": "example-41"
     },
     "read-04-inferential-labs-lab-maximum-likelihood-estimation.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Assume independent pass or fail outcomes for the instruments. Sketch the log likelihood over a grid of possible failure probabilities. Double the sample by imagining a second independent batch with identical proportions. The maximum remains in the same place while the peak becomes sharper. Compare with a batch containing no failures and inspect the boundary."
+      "question": "Assume independent pass or fail outcomes for the instruments. Sketch the log likelihood over a grid of possible failure probabilities. Double the sample by imagining a second independent batch with identical proportions. The maximum remains in the same place while the peak becomes sharper. Compare with a batch containing no failures and inspect the boundary.",
+      "worked": "example-0"
     },
     "read-04-inferential-labs-lab-two-sample-and-paired-t-tests.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Calculate the change within each instrument and compare its mean with the difference of the two visit means. Remove the second reading for one instrument. Check which records each analysis now includes. A disagreement can be caused by the change in the analysis set as well as by the treatment of pairing."
+      "question": "Calculate the change within each instrument and compare its mean with the difference of the two visit means. Remove the second reading for one instrument. Check which records each analysis now includes. A disagreement can be caused by the change in the analysis set as well as by the treatment of pairing.",
+      "worked": "example-44"
     },
     "read-04-inferential-mann-whitney-u.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Take one reading from each of two rooms and score which is larger, assigning half credit to a tie. Repeat over every possible cross-room pair. Compare the average score with the rank statistic after checking the direction used by the software. Describe the probability comparison in words and inspect distribution shapes before interpreting a difference of medians."
+      "question": "Take one reading from each of two rooms and score which is larger, assigning half credit to a tie. Repeat over every possible cross-room pair. Compare the average score with the rank statistic after checking the direction used by the software. Describe the probability comparison in words and inspect distribution shapes before interpreting a difference of medians.",
+      "data_page": "read-04-inferential-labs-lab-two-sample-and-paired-t-tests.html"
     },
     "read-04-inferential-mixed-anova.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Place visit on the horizontal axis and draw separate mean profiles for the rooms. The difference between the changes is the interaction of room and visit. Compare it with the overall difference between room averages. Record which factor varies within an instrument and which remains fixed throughout its measurements."
+      "question": "Place visit on the horizontal axis and draw separate mean profiles for the rooms. The difference between the changes is the interaction of room and visit. Compare it with the overall difference between room averages. Record which factor varies within an instrument and which remains fixed throughout its measurements.",
+      "worked": "example-44"
     },
     "read-04-inferential-multiple-comparisons-overview.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "List the decisions the workshop will make if any difference is found, if one named room differs from a reference, or if many exploratory comparisons look promising. Match each decision to its family of tests. Describe the cost of one false alarm and the cost of a high proportion of false discoveries before choosing a rule."
+      "question": "List the decisions the workshop will make if any difference is found, if one named room differs from a reference, or if many exploratory comparisons look promising. Match each decision to its family of tests. Describe the cost of one false alarm and the cost of a high proportion of false discoveries before choosing a rule.",
+      "worked": "example-41"
     },
     "read-04-inferential-one-proportion-test.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Choose a target failure probability and a batch size small enough to enumerate all possible counts. Compute the rejection region using the binomial probabilities. Compare the achieved false alarm probability with the nominal level. The discreteness of the count can prevent an exact match."
+      "question": "Choose a target failure probability and a batch size small enough to enumerate all possible counts. Compute the rejection region using the binomial probabilities. Compare the achieved false alarm probability with the nominal level. The discreteness of the count can prevent an exact match.",
+      "worked": "example-0"
     },
     "read-04-inferential-one-sample-z-test.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "A reference certificate supplies the process standard deviation from a separate calibration exercise. Compute the standard error using that value. Then replace it with a standard deviation estimated from the current small batch. Explain how uncertainty in the denominator changes the choice of reference distribution."
+      "question": "A reference certificate supplies the process standard deviation from a separate calibration exercise. Compute the standard error using that value. Then replace it with a standard deviation estimated from the current small batch. Explain how uncertainty in the denominator changes the choice of reference distribution.",
+      "data_page": "read-04-inferential-labs-lab-two-sample-and-paired-t-tests.html"
     },
     "read-04-inferential-one-way-anova.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Start with three room averages and slide one of them away from the others while keeping the spread within each room fixed. Track the contributions to the between-room sum of squares. Repeating the exercise with unequal room sizes shows why a change in a large room can have more influence. Identify the specific contrast you would want to estimate after the overall comparison."
+      "question": "Start with three room averages and slide one of them away from the others while keeping the spread within each room fixed. Track the contributions to the between-room sum of squares. Repeating the exercise with unequal room sizes shows why a change in a large room can have more influence. Identify the specific contrast you would want to estimate after the overall comparison.",
+      "data_page": "read-04-inferential-labs-lab-two-sample-and-paired-t-tests.html"
     },
     "read-04-inferential-p-values-explained.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Translate the observed statistic into a statement about repeated samples under the reference model. Then imagine that the same difference in measurement units is estimated with much greater precision. The tail probability can change substantially while the practical importance of the difference stays constant."
+      "question": "Translate the observed statistic into a statement about repeated samples under the reference model. Then imagine that the same difference in measurement units is estimated with much greater precision. The tail probability can change substantially while the practical importance of the difference stays constant.",
+      "data_page": "read-04-inferential-labs-lab-two-sample-and-paired-t-tests.html"
     },
     "read-04-inferential-permutation-tests.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Decide which labels could have been exchanged under the original assignment. If readings were paired by instrument, preserve those pairs when constructing rearrangements. Compare the resulting reference distribution with one obtained by unrestricted shuffling and identify the experimental structure lost by the second calculation."
+      "question": "Decide which labels could have been exchanged under the original assignment. If readings were paired by instrument, preserve those pairs when constructing rearrangements. Compare the resulting reference distribution with one obtained by unrestricted shuffling and identify the experimental structure lost by the second calculation.",
+      "worked": "example-44"
     },
     "read-04-inferential-post-hoc-tests-tukey.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Construct simultaneous intervals for every pair of room means. Reverse one of the comparisons and verify that both endpoints change sign and exchange positions. Check the treatment of unequal group sizes. Interpret the intervals as a family and give the direction and magnitude for each contrast that matters to the workshop."
+      "question": "Construct simultaneous intervals for every pair of room means. Reverse one of the comparisons and verify that both endpoints change sign and exchange positions. Check the treatment of unequal group sizes. Interpret the intervals as a family and give the direction and magnitude for each contrast that matters to the workshop.",
+      "worked": "example-41"
     },
     "read-04-inferential-repeated-measures-anova.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Add a third visit and calculate the variability of each pairwise difference. Unequal difference variances raise a question about sphericity. Compare the uncorrected analysis with a degrees-of-freedom correction and document which conclusion depends on the covariance assumption."
+      "question": "Add a third visit and calculate the variability of each pairwise difference. Unequal difference variances raise a question about sphericity. Compare the uncorrected analysis with a degrees-of-freedom correction and document which conclusion depends on the covariance assumption.",
+      "worked": "example-44"
     },
     "read-04-inferential-sign-test.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Subtract the reference reading from each instrument reading. Count positive, negative and exactly zero differences separately. Under a continuous symmetric reference example, the positive and negative signs are equally likely. Check how the test handles zeros. Repeat after rounding the readings and show how the effective number of informative signs changes."
+      "question": "Subtract the reference reading from each instrument reading. Count positive, negative and exactly zero differences separately. Under a continuous symmetric reference example, the positive and negative signs are equally likely. Check how the test handles zeros. Repeat after rounding the readings and show how the effective number of informative signs changes.",
+      "worked": "example-44"
     },
     "read-04-inferential-two-proportion-test.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Compare the fractions outside tolerance in two independent batches. Calculate the pooled proportion under a common-rate assumption and the separate proportions used to describe the estimated difference. Track which standard error enters the particular test and interval you report."
+      "question": "Compare the fractions outside tolerance in two independent batches. Calculate the pooled proportion under a common-rate assumption and the separate proportions used to describe the estimated difference. Track which standard error enters the particular test and interval you report.",
+      "worked": "example-0"
     },
     "read-04-inferential-two-way-anova.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Draw a table of room by instrument model and calculate the room difference separately for each model. Subtract the two differences. This interaction can be large even when the average room difference is close to zero. Repeat with a deliberately unbalanced allocation of instruments to rooms and state the weights behind each marginal mean. Mark an empty cell and identify which comparison now requires an extrapolation."
+      "question": "Draw a table of room by instrument model and calculate the room difference separately for each model. Subtract the two differences. This interaction can be large even when the average room difference is close to zero. Repeat with a deliberately unbalanced allocation of instruments to rooms and state the weights behind each marginal mean. Mark an empty cell and identify which comparison now requires an extrapolation.",
+      "data_page": "read-04-inferential-labs-lab-two-sample-and-paired-t-tests.html"
     },
     "read-04-inferential-type-i-type-ii-errors.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Write down a specific acceptable process and a specific unacceptable process. Simulate batches from each and apply the same decision rule. Count false alarms in the first simulation and missed problems in the second. Change only the sample size to study how the error rates respond."
+      "question": "Write down a specific acceptable process and a specific unacceptable process. Simulate batches from each and apply the same decision rule. Count false alarms in the first simulation and missed problems in the second. Change only the sample size to study how the error rates respond.",
+      "data_page": "read-04-inferential-labs-lab-two-sample-and-paired-t-tests.html"
     },
     "read-04-inferential-welch-t-test.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "calibration",
-      "question": "Pair the smaller room sample with the larger variance and compute the contribution of each sample to the standard error. Exchange the sample sizes while retaining the two variances. Examine how the estimated degrees of freedom move and compare the two intervals for a fixed difference in means."
+      "question": "Pair the smaller room sample with the larger variance and compute the contribution of each sample to the standard error. Exchange the sample sizes while retaining the two variances. Examine how the estimated degrees of freedom move and compare the two intervals for a fixed difference in means.",
+      "data_page": "read-04-inferential-labs-lab-two-sample-and-paired-t-tests.html"
     },
     "read-05-power-effect-size-cohens-d.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "inspection",
-      "question": "Consider two workshops that would both value a reduction of five minutes per inspection. In the first workshop the standard deviation is ten minutes. In the second it is twenty minutes. Express the improvement on the standardised scale in each setting. A planning calculation that copies the first standardised effect into the second setting implicitly asks for a much larger improvement. Compare the implied change in minutes with the original target. Repeat for a paired comparison and explain why the spread of the differences depends on the correlation between measurements on the same part."
+      "question": "Consider two workshops that would both value a reduction of five minutes per inspection. In the first workshop the standard deviation is ten minutes. In the second it is twenty minutes. Express the improvement on the standardised scale in each setting. A planning calculation that copies the first standardised effect into the second setting implicitly asks for a much larger improvement. Compare the implied change in minutes with the original target. Repeat for a paired comparison and explain why the spread of the differences depends on the correlation between measurements on the same part.",
+      "worked": "example-69"
     },
     "read-05-power-labs-lab-power-closed-form-and-simulation.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "inspection",
-      "question": "Simulate independent normal readings under the assumptions of the analytic calculation. Estimate the fraction of significant results and its Monte Carlo standard error. Then introduce a shared day effect. The first exercise tests the implementation, while the second asks how departures from the design assumptions affect the plan."
+      "question": "Simulate independent normal readings under the assumptions of the analytic calculation. Estimate the fraction of significant results and its Monte Carlo standard error. Then introduce a shared day effect. The first exercise tests the implementation, while the second asks how departures from the design assumptions affect the plan.",
+      "worked": "example-69"
     },
     "read-05-power-post-hoc-power-controversy.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "inspection",
-      "question": "Suppose the completed comparison estimates a very small difference with a wide interval. Feed that observed difference into a power calculation for the completed study. Then repeat using the improvement the workshop defined as worthwhile before collecting any readings. The first calculation inherits the sampling noise of the observed result. The second describes the sensitivity of the design to a specified target. Plot the interval alongside the practical threshold and identify which improvements the data can still accommodate. Use plausible external values when planning the next study."
+      "question": "Suppose the completed comparison estimates a very small difference with a wide interval. Feed that observed difference into a power calculation for the completed study. Then repeat using the improvement the workshop defined as worthwhile before collecting any readings. The first calculation inherits the sampling noise of the observed result. The second describes the sensitivity of the design to a specified target. Plot the interval alongside the practical threshold and identify which improvements the data can still accommodate. Use plausible external values when planning the next study.",
+      "worked": "example-69"
     },
     "read-05-power-power-analysis-introduction.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "inspection",
-      "question": "Compare a design for detecting a difference in mean inspection time with one for estimating that difference to a chosen precision. Write down what success would look like in each case. Plot the expected interval width against the number of parts and mark the sample size suggested by the hypothesis test. Explain why the two designs can require different numbers of parts."
+      "question": "Compare a design for detecting a difference in mean inspection time with one for estimating that difference to a chosen precision. Write down what success would look like in each case. Plot the expected interval width against the number of parts and mark the sample size suggested by the hypothesis test. Explain why the two designs can require different numbers of parts.",
+      "worked": "example-69"
     },
     "read-05-power-power-crossover.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "inspection",
-      "question": "Assign half of the inspectors to use the first procedure earlier and half to use it later. Vary the correlation between repeated measures from the same inspector and calculate how the variance of a difference changes. Then ask whether learning the first procedure permanently changes performance on the second. A smaller standard error cannot repair that design problem."
+      "question": "Assign half of the inspectors to use the first procedure earlier and half to use it later. Vary the correlation between repeated measures from the same inspector and calculate how the variance of a difference changes. Then ask whether learning the first procedure permanently changes performance on the second. A smaller standard error cannot repair that design problem.",
+      "data_page": "read-05-power-labs-lab-power-closed-form-and-simulation.html"
     },
     "read-05-power-power-diagnostic-accuracy.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "inspection",
-      "question": "Plan the number of parts needed to estimate the chance of identifying a genuine defect. First calculate the number of defective parts required for the chosen precision. Then translate that number into a total inspection count for several plausible defect rates. Repeat for the chance of correctly clearing an intact part and identify which target determines recruitment."
+      "question": "Plan the number of parts needed to estimate the chance of identifying a genuine defect. First calculate the number of defective parts required for the chosen precision. Then translate that number into a total inspection count for several plausible defect rates. Repeat for the chance of correctly clearing an intact part and identify which target determines recruitment.",
+      "data_page": "read-05-power-labs-lab-power-closed-form-and-simulation.html"
     },
     "read-05-power-power-stepped-wedge.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "inspection",
-      "question": "Draw a grid of workshops by month. Mark when each workshop switches procedures. Count how many months contain both procedures at the same time and compare the result under two rollout schedules. Add a general increase in efficiency over time. Identify which comparisons can distinguish that trend from the effect of the new procedure."
+      "question": "Draw a grid of workshops by month. Mark when each workshop switches procedures. Count how many months contain both procedures at the same time and compare the result under two rollout schedules. Add a general increase in efficiency over time. Identify which comparisons can distinguish that trend from the effect of the new procedure.",
+      "data_page": "read-05-power-labs-lab-power-closed-form-and-simulation.html"
     },
     "read-07-regression-labs-lab-ancova-in-rcts-baseline-adjustment.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "delivery",
-      "question": "Suppose routes are randomly allocated to a new dispatch policy. Compare arrival delays after the change with adjustment for delays measured on those routes before allocation. Include a version that uses the change score. State the constraint each analysis places on the relationship between baseline and follow-up."
+      "question": "Suppose routes are randomly allocated to a new dispatch policy. Compare arrival delays after the change with adjustment for delays measured on those routes before allocation. Include a version that uses the change score. State the constraint each analysis places on the relationship between baseline and follow-up.",
+      "data_page": "read-07-regression-labs-lab-simple-linear-regression.html"
     },
     "read-07-regression-labs-lab-calibration-discrimination-roc-auc-brier-score.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "delivery",
-      "question": "Keep the ordering of predicted delays but push the predicted probabilities toward the extremes with a strictly increasing transformation. Compute the ranking statistic again. Compare the mean squared probability error and a plot of observed against predicted rates. Which measure can detect the increasing overconfidence?"
+      "question": "Keep the ordering of predicted delays but push the predicted probabilities toward the extremes with a strictly increasing transformation. Compute the ranking statistic again. Compare the mean squared probability error and a plot of observed against predicted rates. Which measure can detect the increasing overconfidence?",
+      "worked": "example-77"
     },
     "read-07-regression-labs-lab-decision-curves-nri-idi.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "delivery",
-      "question": "Suppose that a high predicted chance of delay triggers an extra dispatch. Specify how many unnecessary dispatches the team would accept to prevent one missed delay. Translate that trade-off into a threshold and calculate the net benefit of acting on every delivery, on none and on the model prediction. Inspect deliveries close to the threshold. A change in the predicted probability can improve a numerical score without changing the action. Conversely a small shift across the boundary can incur a real operational cost."
+      "question": "Suppose that a high predicted chance of delay triggers an extra dispatch. Specify how many unnecessary dispatches the team would accept to prevent one missed delay. Translate that trade-off into a threshold and calculate the net benefit of acting on every delivery, on none and on the model prediction. Inspect deliveries close to the threshold. A change in the predicted probability can improve a numerical score without changing the action. Conversely a small shift across the boundary can incur a real operational cost.",
+      "worked": "example-77"
     },
     "read-07-regression-labs-lab-diagnostics-residuals-qq-leverage-cook-s-distance-vif.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "delivery",
-      "question": "Add an unusually long route whose travel time follows the fitted line closely. Next retain its distance but change its time. Compare leverage, residual and influence in the two fits. Explain why an unusual predictor value creates potential for influence even before the outcome is known."
+      "question": "Add an unusually long route whose travel time follows the fitted line closely. Next retain its distance but change its time. Compare leverage, residual and influence in the two fits. Explain why an unusual predictor value creates potential for influence even before the outcome is known.",
+      "worked": "example-79"
     },
     "read-07-regression-labs-lab-gams-with-mgcv.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "delivery",
-      "question": "Estimate the smooth relationship between departure hour and delay. Compare the uncertainty near a busy period with the uncertainty during the night. If times wrap around midnight, examine both ends of the fitted curve and decide whether the boundary conditions reflect the clock. Plot observations behind the smooth."
+      "question": "Estimate the smooth relationship between departure hour and delay. Compare the uncertainty near a busy period with the uncertainty during the night. If times wrap around midnight, examine both ends of the fitted curve and decide whether the boundary conditions reflect the clock. Plot observations behind the smooth.",
+      "data_page": "read-07-regression-labs-lab-simple-linear-regression.html"
     },
     "read-07-regression-labs-lab-logistic-regression-binomial-glm.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "delivery",
-      "question": "Fit a model for arrival within the promised window. Hold every predictor except distance fixed and calculate two predicted probabilities at short and long distances. Repeat the same distance increment at another baseline risk. Compare the probability differences with the common odds ratio and explain which quantity a dispatcher can use directly."
+      "question": "Fit a model for arrival within the promised window. Hold every predictor except distance fixed and calculate two predicted probabilities at short and long distances. Repeat the same distance increment at another baseline risk. Compare the probability differences with the common odds ratio and explain which quantity a dispatcher can use directly.",
+      "worked": "example-77"
     },
     "read-07-regression-labs-lab-multiple-regression-confounding-interaction-centring.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "delivery",
-      "question": "Fit a distance by carrier interaction and identify the distance at which the uncentred carrier coefficient compares the two groups. Centre distance at a route both carriers actually serve. Verify that fitted values are unchanged and describe the new meaning of the coefficient."
+      "question": "Fit a distance by carrier interaction and identify the distance at which the uncentred carrier coefficient compares the two groups. Centre distance at a route both carriers actually serve. Verify that fitted values are unchanged and describe the new meaning of the coefficient.",
+      "worked": "example-79"
     },
     "read-07-regression-labs-lab-ordinal-and-multinomial-regression.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "delivery",
-      "question": "Use the ordered categories early, on time and late. Compare the two cumulative splits implied by an ordinal model. A policy may reduce extreme delays without changing the fraction of early arrivals. Check whether a common slope across the two splits is plausible and describe what a less constrained comparison costs in parameters."
+      "question": "Use the ordered categories early, on time and late. Compare the two cumulative splits implied by an ordinal model. A policy may reduce extreme delays without changing the fraction of early arrivals. Check whether a common slope across the two splits is plausible and describe what a less constrained comparison costs in parameters.",
+      "data_page": "read-07-regression-labs-lab-simple-linear-regression.html"
     },
     "read-07-regression-labs-lab-rcbd-and-repeated-measures-mixed-models.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "delivery",
-      "question": "Arrange a small comparison in which each driver tries all dispatch policies in a balanced order. Record which effects can be estimated within drivers and which require comparisons between drivers. Remove one trip and inspect how the imbalance affects the available contrasts."
+      "question": "Arrange a small comparison in which each driver tries all dispatch policies in a balanced order. Record which effects can be estimated within drivers and which require comparisons between drivers. Remove one trip and inspect how the imbalance affects the available contrasts.",
+      "data_page": "read-07-regression-labs-lab-simple-linear-regression.html"
     },
     "read-07-regression-labs-lab-robust-regression-weighted-ls-hc-sandwich-standard-errors.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "delivery",
-      "question": "Let the spread of travel times increase with distance. Compare changing the observation weights with retaining the fitted line and changing only its estimated uncertainty. Finally introduce one large recording error and inspect a robust fit. Report which operation changes the estimated slope and why."
+      "question": "Let the spread of travel times increase with distance. Compare changing the observation weights with retaining the fitted line and changing only its estimated uncertainty. Finally introduce one large recording error and inspect a robust fit. Report which operation changes the estimated slope and why.",
+      "worked": "example-79"
     },
     "read-07-regression-labs-lab-simple-linear-regression.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "delivery",
-      "question": "Use distance to predict travel time on routes between two and ten kilometres. Plot the observations and add a prediction for a route twice as long as any in the sample. Explain which part of the extrapolation depends on the assumed straight line. Compare a confidence interval for the mean with a prediction interval for a single delivery."
+      "question": "Use distance to predict travel time on routes between two and ten kilometres. Plot the observations and add a prediction for a route twice as long as any in the sample. Explain which part of the extrapolation depends on the assumed straight line. Compare a confidence interval for the mean with a prediction interval for a single delivery.",
+      "worked": "example-79"
     },
     "read-07-regression-labs-lab-two-way-factorial-anova-with-interaction.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "delivery",
-      "question": "Construct four cell means for two carriers working morning and evening shifts. Give one carrier an advantage in the morning and the other an advantage in the evening. Draw the interaction plot and compute the difference of the two carrier contrasts. Now vary the proportion of deliveries assigned to the morning shift. Check which overall comparison changes with that proportion and which within-shift contrasts remain fixed."
+      "question": "Construct four cell means for two carriers working morning and evening shifts. Give one carrier an advantage in the morning and the other an advantage in the evening. Draw the interaction plot and compute the difference of the two carrier contrasts. Now vary the proportion of deliveries assigned to the morning shift. Check which overall comparison changes with that proportion and which within-shift contrasts remain fixed.",
+      "data_page": "read-07-regression-labs-lab-simple-linear-regression.html"
     },
     "read-08-multivariate-labs-lab-clustering-k-means-hierarchical-model-based.html": {
       "heading": "Practice",
@@ -810,7 +897,8 @@
       "heading": "Practice",
       "paragraphs": [],
       "case": "travel",
-      "question": "Pick a respondent near a gap in the display and identify the nearest people by their original measurements. Repeat the embedding with several seeds and compare the identifiers near the selected point. A gap that moves while local membership stays stable gives different evidence from a gap that separates different groups on every run."
+      "question": "Pick a respondent near a gap in the display and identify the nearest people by their original measurements. Repeat the embedding with several seeds and compare the identifiers near the selected point. A gap that moves while local membership stays stable gives different evidence from a gap that separates different groups on every run.",
+      "data_page": "read-08-multivariate-labs-lab-clustering-k-means-hierarchical-model-based.html"
     },
     "read-09-timeseries-labs-lab-time-series-basics.html": {
       "heading": "Practice",
@@ -828,13 +916,15 @@
       "heading": "Practice",
       "paragraphs": [],
       "case": "registry",
-      "question": "Trace the records that remain capable of entering the state of interest after each transition. Compare the cumulative chance of the event with a calculation that treats competing events as censoring. Name the hypothetical change in the process required for the second quantity to answer the first question."
+      "question": "Trace the records that remain capable of entering the state of interest after each transition. Compare the cumulative chance of the event with a calculation that treats competing events as censoring. Name the hypothetical change in the process required for the second quantity to answer the first question.",
+      "data_page": "read-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph.html"
     },
     "read-11-survival-labs-lab-survival-ml-random-survival-forest-deepsurv.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "registry",
-      "question": "Train a simple reference model and a flexible prediction model on the same historical period. Fix a time horizon with adequate follow-up in the evaluation sample. Compare predictions for several named records before calculating an average score. Examine whether a model that ranks records well also predicts the event frequency accurately. Keep all tuning decisions inside the training period."
+      "question": "Train a simple reference model and a flexible prediction model on the same historical period. Fix a time horizon with adequate follow-up in the evaluation sample. Compare predictions for several named records before calculating an average score. Examine whether a model that ranks records well also predicts the event frequency accurately. Keep all tuning decisions inside the training period.",
+      "data_page": "read-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph.html"
     },
     "read-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph.html": {
       "heading": "Practice",
@@ -846,13 +936,15 @@
       "heading": "Practice",
       "paragraphs": [],
       "case": "registry",
-      "question": "At a prespecified horizon, distinguish a known event, a known event-free observation and a record censored before its status became known. Identify how the last record enters the weighting procedure. Compare both models using the same reference population and the same horizon."
+      "question": "At a prespecified horizon, distinguish a known event, a known event-free observation and a record censored before its status became known. Identify how the last record enters the weighting procedure. Compare both models using the same reference population and the same horizon.",
+      "data_page": "read-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph.html"
     },
     "read-11-survival-labs-lab-time-varying-covariates-and-immortal-time-bias.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "registry",
-      "question": "Suppose exposure can begin only after a participant has remained under observation for a month. Colour the person-time before and after the actual start separately. Move all time for eventual recipients into the exposed group and identify the interval in which the recorded event could not have occurred for that group."
+      "question": "Suppose exposure can begin only after a participant has remained under observation for a month. Colour the person-time before and after the actual start separately. Move all time for eventual recipients into the exposed group and identify the interval in which the recorded event could not have occurred for that group.",
+      "data_page": "read-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph.html"
     },
     "read-12-bioinformatics-annotation-variant-vep.html": {
       "heading": "Practice",
@@ -864,301 +956,351 @@
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "A summary in one release reports a broad interval while the other divides it into neighbouring intervals. Compare the number of intervals with the total span covered by their union. Document overlap and boundary conventions before describing an apparent rise in the number of reported regions."
+      "question": "A summary in one release reports a broad interval while the other divides it into neighbouring intervals. Compare the number of intervals with the total span covered by their union. Document overlap and boundary conventions before describing an apparent rise in the number of reported regions.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-gsea-preranked.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "Give several entries exactly the same rank statistic. Read the reported enrichment summaries under two documented tie orders and compare the entries contributing most to the difference. Separate uncertainty due to ties from differences caused by excluding records that lack a mapping."
+      "question": "Give several entries exactly the same rank statistic. Read the reported enrichment summaries under two documented tie orders and compare the entries contributing most to the difference. Separate uncertainty due to ties from differences caused by excluding records that lack a mapping.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-labs-lab-enrichment-analysis-gsea-ora.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "One report uses the entire published ranking and another uses only entries above a threshold. Identify the background set in each report. Move one tied entry across the threshold and describe which summary can change discontinuously. State the question each comparison was designed to answer."
+      "question": "One report uses the entire published ranking and another uses only entries above a threshold. Identify the background set in each report. Move one tied entry across the threshold and describe which summary can change discontinuously. State the question each comparison was designed to answer.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-labs-lab-rna-seq-with-deseq2-edger.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "An exported table has an estimated change, its uncertainty and a flag for rows omitted by a filter. Summarise the omitted rows separately before comparing the two lists of reported effects. Distinguish an unavailable estimate from a measured change close to zero."
+      "question": "An exported table has an estimated change, its uncertainty and a flag for rows omitted by a filter. Summarise the omitted rows separately before comparing the two lists of reported effects. Distinguish an unavailable estimate from a measured change close to zero.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-labs-lab-scrna-seq-with-seurat.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "Compare the number of sampled individuals with the number of observations attributed to each person. Recalculate a reported group proportion by giving each person equal weight. Explain how one person with many observations could dominate a pooled summary without providing independent replication."
+      "question": "Compare the number of sampled individuals with the number of observations attributed to each person. Recalculate a reported group proportion by giving each person equal weight. Explain how one person with many observations could dominate a pooled summary without providing independent replication.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-metagenomic-profiling.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "Read the denominator printed beside each percentage. One table retains an unclassified category while the other removes it before rescaling. Reconstruct the examples on the same denominator and identify how much of the apparent difference results from that choice."
+      "question": "Read the denominator printed beside each percentage. One table retains an unclassified category while the other removes it before rescaling. Reconstruct the examples on the same denominator and identify how much of the apparent difference results from that choice.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-microbiome-diversity.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "Two rows have the same number of represented categories but very different balances among them. Calculate one summary based only on presence and another that gives substantial influence to common categories. Describe the type of difference each summary can detect and the effect of rounding a small fraction to zero."
+      "question": "Two rows have the same number of represented categories but very different balances among them. Calculate one summary based only on presence and another that gives substantial influence to common categories. Describe the type of difference each summary can detect and the effect of rounding a small fraction to zero.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-msa-biostrings.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "Compare two published alignment summaries with different conventions for counting gaps. Reconstruct the denominator for percentage agreement from a small table of matching, mismatching and missing positions. Report both conventions so the reader can distinguish incomplete coverage from disagreement."
+      "question": "Compare two published alignment summaries with different conventions for counting gaps. Reconstruct the denominator for percentage agreement from a small table of matching, mismatching and missing positions. Report both conventions so the reader can distinguish incomplete coverage from disagreement.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-multiomics-integration.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "Three tables cover overlapping sets of participants. Draw their intersections and tabulate the reasons a participant lacks one of the measurements. Compare the target population with the complete-case subset. Identify which comparison might be biased if availability depends on the outcome."
+      "question": "Three tables cover overlapping sets of participants. Draw their intersections and tabulate the reasons a participant lacks one of the measurements. Compare the target population with the complete-case subset. Identify which comparison might be biased if availability depends on the outcome.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-phylogenetic-trees-ape.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "Two published trees display the same labelled tips in a different order. Compare the sets of tips on each side of an internal branch. Rotate a branch in a drawing and repeat the comparison. Explain why neighbouring labels on the page alone provide weak evidence of disagreement between trees."
+      "question": "Two published trees display the same labelled tips in a different order. Compare the sets of tips on each side of an internal branch. Rotate a branch in a drawing and repeat the comparison. Explain why neighbouring labels on the page alone provide weak evidence of disagreement between trees.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-population-genetics-basics.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "For two subgroups of different size, compare the ordinary average of the reported frequencies with the value weighted by the number of observations supplying each estimate. Show which population each calculation represents and how missing records change the relevant weights."
+      "question": "For two subgroups of different size, compare the ordinary average of the reported frequencies with the value weighted by the number of observations supplying each estimate. Show which population each calculation represents and how missing records change the relevant weights.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-protein-structure-prediction.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "A published benchmark gives a high average confidence score but leaves part of each record unevaluated. Compare the fraction covered with the score on the covered portion. Recalculate the summary over the overlap of the two releases and identify what remains unknown outside it."
+      "question": "A published benchmark gives a high average confidence score but leaves part of each record unevaluated. Compare the fraction covered with the score on the covered portion. Recalculate the summary over the overlap of the two releases and identify what remains unknown outside it.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-proteomics-msstats.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "An export contains technical replicates as well as independent samples. Give the repeated rows a common sample key and compare row-level and sample-level summaries. Show how an uncertainty estimate changes when a repeatedly measured sample is allowed to supply several nominally independent observations."
+      "question": "An export contains technical replicates as well as independent samples. Give the repeated rows a common sample key and compare row-level and sample-level summaries. Show how an uncertainty estimate changes when a repeatedly measured sample is allowed to supply several nominally independent observations.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-scrna-integration-harmony.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "A report shows better mixing of data sources in a new visualisation. Check whether labelled groups that were distinct in the reference table also remain distinguishable. Construct a contingency table by source and label to identify groups that occur in only one source and therefore cannot support a direct comparison."
+      "question": "A report shows better mixing of data sources in a new visualisation. Check whether labelled groups that were distinct in the reference table also remain distinguishable. Construct a contingency table by source and label to identify groups that occur in only one source and therefore cannot support a direct comparison.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-spatial-transcriptomics.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "Two summaries describe regions of unequal area. Compare the average of their reported densities with a combined count divided by total area. Inspect neighbouring regions separately because spatial dependence can make a large number of adjacent observations less informative than their count suggests."
+      "question": "Two summaries describe regions of unequal area. Compare the average of their reported densities with a combined count divided by total area. Inspect neighbouring regions separately because spatial dependence can make a large number of adjacent observations less informative than their count suggests.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-structural-variant-detection.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "One release gives an approximate interval for an event while the other supplies a single reference position. Specify a matching rule before looking at agreement. Report the ambiguous matches separately and examine how the agreement rate changes when the tolerance is varied."
+      "question": "One release gives an approximate interval for an event while the other supplies a single reference position. Specify a matching rule before looking at agreement. Report the ambiguous matches separately and examine how the agreement rate changes when the tolerance is varied.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-surrogate-variable-analysis-sva.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "Make a table of study group by data source. If an entire group comes from one source, explain why a difference attributed to group cannot be separated from a difference attributed to source without further information. Distinguish this lack of overlap from ordinary sampling uncertainty."
+      "question": "Make a table of study group by data source. If an entire group comes from one source, explain why a difference attributed to group cannot be separated from a difference attributed to source without further information. Distinguish this lack of overlap from ordinary sampling uncertainty.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-12-bioinformatics-variant-calling-gatk.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "benchmark",
-      "question": "Compare two released lists of classifications with a third category for records absent from a file. Calculate agreement among shared records and the proportion of records shared. A high conditional agreement can coexist with poor coverage of the original set."
+      "question": "Compare two released lists of classifications with a third category for records absent from a file. Calculate agreement among shared records and the proportion of records shared. A high conditional agreement can coexist with poor coverage of the original set.",
+      "data_page": "read-12-bioinformatics-annotation-variant-vep.html"
     },
     "read-13-ml-anomaly-detection.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Take the highest-scoring flagged records and separate first-time customers from returning ones. Inspect the distribution of scores in both groups. A new pattern of data collection can create unusual records even when the underlying behaviour is routine. Estimate how many records staff would have to review at each candidate cutoff."
+      "question": "Take the highest-scoring flagged records and separate first-time customers from returning ones. Inspect the distribution of scores in both groups. A new pattern of data collection can create unusual records even when the underlying behaviour is routine. Estimate how many records staff would have to review at each candidate cutoff.",
+      "worked": "example-116"
     },
     "read-13-ml-calibration-plots.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Group transactions by predicted probability and plot the observed frequency with the number of records in each group. Vary the bin boundaries and check whether an apparent departure depends on a few extreme predictions. Repeat by month to distinguish a persistent pattern from a temporary change."
+      "question": "Group transactions by predicted probability and plot the observed frequency with the number of records in each group. Vary the bin boundaries and check whether an apparent departure depends on a few extreme predictions. Repeat by month to distinguish a persistent pattern from a temporary change.",
+      "worked": "example-116"
     },
     "read-13-ml-catboost.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Introduce a merchant category that first appears late in the development period. Reconstruct which labelled observations were available when each category summary could have been formed. Compare the treatment of a rare category with that of a genuinely unseen category and audit the date ordering used during evaluation."
+      "question": "Introduce a merchant category that first appears late in the development period. Reconstruct which labelled observations were available when each category summary could have been formed. Compare the treatment of a rare category with that of a genuinely unseen category and audit the date ordering used during evaluation.",
+      "worked": "example-3"
     },
     "read-13-ml-cnn-introduction.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Suppose each transaction includes an image of a receipt. Crop the merchant logo from a test copy and compare the predictions for otherwise identical receipts. Group repeated scans of a receipt in the same partition. A large change after cropping suggests that the model may be using a shortcut that will fail for new merchants."
+      "question": "Suppose each transaction includes an image of a receipt. Crop the merchant logo from a test copy and compare the predictions for otherwise identical receipts. Group repeated scans of a receipt in the same partition. A large change after cropping suggests that the model may be using a shortcut that will fail for new merchants.",
+      "data_page": "read-13-ml-supervised-learning-overview.html"
     },
     "read-13-ml-dropout-early-stopping.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Track training and validation loss after each pass through the development data. Save the epoch chosen by a rule written in advance and repeat the fit with another seed. Compare the variability of the chosen epoch with the variability of the resulting predictions. Preserve the final test period for one assessment."
+      "question": "Track training and validation loss after each pass through the development data. Save the epoch chosen by a rule written in advance and repeat the fit with another seed. Compare the variability of the chosen epoch with the variability of the resulting predictions. Preserve the final test period for one assessment.",
+      "data_page": "read-13-ml-supervised-learning-overview.html"
     },
     "read-13-ml-feature-engineering.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Calculate the customer's average purchase size over the previous month for a single transaction. Include a later refund in a second calculation. Trace which input row changes the value and write a test that appending future records leaves every earlier feature unchanged."
+      "question": "Calculate the customer's average purchase size over the previous month for a single transaction. Include a later refund in a second calculation. Trace which input row changes the value and write a test that appending future records leaves every earlier feature unchanged.",
+      "worked": "example-3"
     },
     "read-13-ml-labs-lab-fdr-knockoffs-replication-crisis.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Divide the input columns into groups of strongly related measurements. Compare the set selected in an early period with the set recovered later. A different choice within one group can represent the same underlying signal. Report replication at the level you specified before selection and examine whether the assumed dependence model remains plausible."
+      "question": "Divide the input columns into groups of strongly related measurements. Compare the set selected in an early period with the set recovered later. A different choice within one group can represent the same underlying signal. Report replication at the level you specified before selection and examine whether the assumed dependence model remains plausible.",
+      "data_page": "read-13-ml-supervised-learning-overview.html"
     },
     "read-13-ml-labs-lab-interpretability-and-shap.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Choose a transaction with two nearly interchangeable predictors. Compare the explanation when one is removed and the model is refitted. Keep the predicted score beside the explanation. If the score changes little while the assigned contributions change substantially, explain the limits of ranking individual variables."
+      "question": "Choose a transaction with two nearly interchangeable predictors. Compare the explanation when one is removed and the model is refitted. Keep the predicted score beside the explanation. If the score changes little while the assigned contributions change substantially, explain the limits of ranking individual variables.",
+      "data_page": "read-13-ml-supervised-learning-overview.html"
     },
     "read-13-ml-labs-lab-tabular-neural-networks-with-torch.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Identify which predictors are continuous, categorical or identifiers. Record how missing and unseen categories are represented at prediction time. Compare the network with a simple reference fit on the same split. Check how variable the difference is across random initialisations before interpreting a small gain."
+      "question": "Identify which predictors are continuous, categorical or identifiers. Record how missing and unseen categories are represented at prediction time. Compare the network with a simple reference fit on the same split. Check how variable the difference is across random initialisations before interpreting a small gain.",
+      "data_page": "read-13-ml-supervised-learning-overview.html"
     },
     "read-13-ml-labs-lab-trees-random-forests-gradient-boosting.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Fit a shallow tree and trace the path taken by one transaction. Perturb a predictor across its first split and compare the resulting change with that of a forest and a boosted model. Use the same assessment cases for all three and inspect where their predictions disagree."
+      "question": "Fit a shallow tree and trace the path taken by one transaction. Perturb a predictor across its first split and compare the resulting change with that of a forest and a boosted model. Use the same assessment cases for all three and inspect where their predictions disagree.",
+      "data_page": "read-13-ml-supervised-learning-overview.html"
     },
     "read-13-ml-lime-explanations.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Generate local explanations for a single customer using two neighbourhood sizes. Check whether perturbed transactions respect the relationships between quantities, prices and totals. Assess how well the local approximation reproduces the model on plausible nearby records before interpreting a coefficient."
+      "question": "Generate local explanations for a single customer using two neighbourhood sizes. Check whether perturbed transactions respect the relationships between quantities, prices and totals. Assess how well the local approximation reproduces the model on plausible nearby records before interpreting a coefficient.",
+      "data_page": "read-13-ml-supervised-learning-overview.html"
     },
     "read-13-ml-rnn-lstm-intro.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Reverse the order of the transactions in one customer's history while retaining the same individual amounts. Compare the prediction with that for the original sequence. Verify that padding and missing values receive the intended mask and that no observation after the prediction time enters the sequence."
+      "question": "Reverse the order of the transactions in one customer's history while retaining the same individual amounts. Compare the prediction with that for the original sequence. Verify that padding and missing values receive the intended mask and that no observation after the prediction time enters the sequence.",
+      "worked": "example-3"
     },
     "read-13-ml-shap-values.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Choose a reference set of all past transactions and a second set of returning customers alone. Explain the same record relative to each. Check that the baseline and contributions add to the model output on the scale being explained. Describe which part of the change comes from the different starting point."
+      "question": "Choose a reference set of all past transactions and a second set of returning customers alone. Explain the same record relative to each. Check that the baseline and contributions add to the model output on the scale being explained. Describe which part of the change comes from the different starting point.",
+      "data_page": "read-13-ml-supervised-learning-overview.html"
     },
     "read-13-ml-smote-imbalanced.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Record the identifiers contributing to each synthetic example and check their membership in the training fold. Evaluate the original and resampled models on the same untouched period. Inspect probability calibration under the natural class frequency before assigning operational meaning to an improved classification score."
+      "question": "Record the identifiers contributing to each synthetic example and check their membership in the training fold. Evaluate the original and resampled models on the same untouched period. Inspect probability calibration under the natural class frequency before assigning operational meaning to an improved classification score.",
+      "worked": "example-116"
     },
     "read-13-ml-supervised-learning-overview.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Write down the target as it would have been known at a fixed follow-up date. Compare the model with a rule that uses the historical event rate alone. Identify which predicted cases would change an actual decision and what evidence would be needed to justify that change."
+      "question": "Write down the target as it would have been known at a fixed follow-up date. Compare the model with a rule that uses the historical event rate alone. Identify which predicted cases would change an actual decision and what evidence would be needed to justify that change.",
+      "worked": "example-116"
     },
     "read-13-ml-transformer-overview.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "transactions",
-      "question": "Mask all transactions occurring after the prediction date and compare the score with one computed from a truncated history. They should agree when masking and position handling are consistent. Inspect how the result changes when an old observation is removed and avoid interpreting attention weights alone as evidence of causal influence."
+      "question": "Mask all transactions occurring after the prediction date and compare the score with one computed from a truncated history. They should agree when masking and position handling are consistent. Inspect how the result changes when an old observation is removed and avoid interpreting attention weights alone as evidence of causal influence.",
+      "worked": "example-3"
     },
     "read-14-clinical-adaptive-design.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "Sketch two possible interim results and write the permitted action for each before discussing the final analysis. Specify which people can see the interim data. A simulation of operating characteristics should repeat the entire decision process, including any selection or early stopping."
+      "question": "Sketch two possible interim results and write the permitted action for each before discussing the final analysis. Specify which people can see the interim data. A simulation of operating characteristics should repeat the entire decision process, including any selection or early stopping.",
+      "data_page": "read-14-clinical-missing-data-rct.html"
     },
     "read-14-clinical-baseline-adjustment-ancova.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "Plot follow-up against baseline for each assigned group. Compare the range of baseline values represented in both groups with the range used for the adjusted contrast. Inspect the common-slope assumption and state the baseline distribution over which any group-specific predictions are averaged."
+      "question": "Plot follow-up against baseline for each assigned group. Compare the range of baseline values represented in both groups with the range used for the adjusted contrast. Inspect the common-slope assumption and state the baseline distribution over which any group-specific predictions are averaged.",
+      "data_page": "read-14-clinical-missing-data-rct.html"
     },
     "read-14-clinical-bland-altman-analysis.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "Imagine two instruments record the same outcome at the visit. Plot their difference against their average. Add a constant to all values from one instrument and inspect how the bias changes. Then increase the discrepancy in proportion to the measurement and consider whether a single pair of limits is useful across the range."
+      "question": "Imagine two instruments record the same outcome at the visit. Plot their difference against their average. Add a constant to all values from one instrument and inspect how the bias changes. Then increase the discrepancy in proportion to the measurement and consider whether a single pair of limits is useful across the range.",
+      "data_page": "read-14-clinical-missing-data-rct.html"
     },
     "read-14-clinical-blinding-procedures.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "Map the information available to the participant, the person delivering the procedure, the outcome assessor and the analyst. Suppose a visible reaction reveals the likely assignment to a participant. Trace two ways this information could affect a reported outcome or the chance of returning for a visit. Distinguish concealment of the upcoming allocation from masking after assignment. Document the safeguards that remain possible at each stage."
+      "question": "Map the information available to the participant, the person delivering the procedure, the outcome assessor and the analyst. Suppose a visible reaction reveals the likely assignment to a participant. Trace two ways this information could affect a reported outcome or the chance of returning for a visit. Distinguish concealment of the upcoming allocation from masking after assignment. Document the safeguards that remain possible at each stage.",
+      "data_page": "read-14-clinical-missing-data-rct.html"
     },
     "read-14-clinical-factorial-trial.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "Introduce a second independently assigned procedure and write down the four possible group means. Calculate the effect of the first procedure within each level of the second. Explain when averaging these contrasts would obscure a practically important difference in direction or magnitude."
+      "question": "Introduce a second independently assigned procedure and write down the four possible group means. Calculate the effect of the first procedure within each level of the second. Explain when averaging these contrasts would obscure a practically important difference in direction or magnitude.",
+      "data_page": "read-14-clinical-missing-data-rct.html"
     },
     "read-14-clinical-icc-continuous-agreement.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "Keep the differences between repeated readings fixed while extending the range of baseline values across participants. Examine how the estimated fraction of between-person variation changes. A coefficient can rise simply because the participants are more heterogeneous. Report an absolute measure of disagreement alongside the relative measure."
+      "question": "Keep the differences between repeated readings fixed while extending the range of baseline values across participants. Examine how the estimated fraction of between-person variation changes. A coefficient can rise simply because the participants are more heterogeneous. Report an absolute measure of disagreement alongside the relative measure.",
+      "data_page": "read-14-clinical-missing-data-rct.html"
     },
     "read-14-clinical-interim-analysis-group-sequential.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "Write the planned number of reviews and information fractions on a timeline. Imagine that an additional unplanned review is requested after an encouraging result. Explain why computing the original final probability alone would ignore part of the decision process. Record the full sequence used by the monitoring rule."
+      "question": "Write the planned number of reviews and information fractions on a timeline. Imagine that an additional unplanned review is requested after an encouraging result. Explain why computing the original final probability alone would ignore part of the decision process. Record the full sequence used by the monitoring rule.",
+      "data_page": "read-14-clinical-missing-data-rct.html"
     },
     "read-14-clinical-itt-vs-pp-analysis.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "Construct a table crossing assigned procedure with procedure received. Mark the participants who would disappear from an analysis restricted to adherence. Compare their baseline measurements and reasons for switching. Describe the added assumptions required to attribute a difference among adherent participants to the procedure itself."
+      "question": "Construct a table crossing assigned procedure with procedure received. Mark the participants who would disappear from an analysis restricted to adherence. Compare their baseline measurements and reasons for switching. Describe the added assumptions required to attribute a difference among adherent participants to the procedure itself.",
+      "worked": "example-139"
     },
     "read-14-clinical-labs-lab-kappa-icc-bland-altman.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "For a categorical rating, compare how often the two assessors agree in each category. For a continuous measurement, compare subject rankings with absolute differences. Choose a method by specifying the kind of disagreement that would change the intended use of the measurement."
+      "question": "For a categorical rating, compare how often the two assessors agree in each category. For a continuous measurement, compare subject rankings with absolute differences. Choose a method by specifying the kind of disagreement that would change the intended use of the measurement.",
+      "data_page": "read-14-clinical-missing-data-rct.html"
     },
     "read-14-clinical-missing-data-rct.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "Draw a separate missingness summary for each assigned group. Sort reasons by whether they were recorded before or after a change of procedure. Compare a scenario in which absent participants resemble observed participants with similar baseline values and a scenario in which their outcomes differ systematically. State how large a difference would alter the practical interpretation."
+      "question": "Draw a separate missingness summary for each assigned group. Sort reasons by whether they were recorded before or after a change of procedure. Compare a scenario in which absent participants resemble observed participants with similar baseline values and a scenario in which their outcomes differ systematically. State how large a difference would alter the practical interpretation.",
+      "worked": "example-139"
     },
     "read-14-clinical-multiple-imputation.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "Keep the fitted coefficient and its estimated variance from every completed dataset. Compare variation within the analyses with variation between the estimates. A single completed table cannot show the second source of uncertainty. Check that variables used to define the final comparison are handled consistently in each imputation."
+      "question": "Keep the fitted coefficient and its estimated variance from every completed dataset. Compare variation within the analyses with variation between the estimates. A single completed table cannot show the second source of uncertainty. Check that variables used to define the final comparison are handled consistently in each imputation.",
+      "worked": "example-139"
     },
     "read-14-clinical-randomization-methods.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "Generate a short sequence using unrestricted allocation and compare it with a sequence balanced within blocks. Examine balance halfway through recruitment. Consider how knowledge of the block size could affect predictability when earlier assignments are visible. Document who controls access to the sequence."
+      "question": "Generate a short sequence using unrestricted allocation and compare it with a sequence balanced within blocks. Examine balance halfway through recruitment. Consider how knowledge of the block size could affect predictability when earlier assignments are visible. Document who controls access to the sequence.",
+      "data_page": "read-14-clinical-missing-data-rct.html"
     },
     "read-14-clinical-rct-design-parallel.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "Sketch recruitment, assignment, follow-up and analysis as separate stages. For each stage write the number eligible, the number proceeding and the reasons for any difference. Distinguish a participant who discontinued the procedure from one whose outcome is unavailable and check both against the analysis population."
+      "question": "Sketch recruitment, assignment, follow-up and analysis as separate stages. For each stage write the number eligible, the number proceeding and the reasons for any difference. Distinguish a participant who discontinued the procedure from one whose outcome is unavailable and check both against the analysis population.",
+      "data_page": "read-14-clinical-missing-data-rct.html"
     },
     "read-14-clinical-sensitivity-analysis-clinical.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "follow-up",
-      "question": "Choose a single uncertain assumption and vary it over a scale with a clear practical interpretation. Keep the original estimate visible and mark the value at which the conclusion changes. Explain whether that value is compatible with the observed follow-up patterns. A wide range is informative only when the scenarios can be understood."
+      "question": "Choose a single uncertain assumption and vary it over a scale with a clear practical interpretation. Keep the original estimate visible and mark the value at which the conclusion changes. Explain whether that value is compatible with the observed follow-up patterns. A wide range is informative only when the scenarios can be understood.",
+      "worked": "example-139"
     },
     "read-15-metaanalysis-bivariate-sroc.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "synthesis",
-      "question": "Write down the threshold used by each study. A more permissive threshold can increase both the share of cases detected and the share of unaffected observations classified as positive. Plot the paired estimates and check whether a summary at one operating point describes the range of thresholds represented."
+      "question": "Write down the threshold used by each study. A more permissive threshold can increase both the share of cases detected and the share of unaffected observations classified as positive. Plot the paired estimates and check whether a summary at one operating point describes the range of thresholds represented.",
+      "data_page": "read-15-metaanalysis-labs-lab-meta-analysis-basics.html"
     },
     "read-15-metaanalysis-ipd-meta-analysis.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "synthesis",
-      "question": "Compare the association of a participant characteristic with the effect within each study to the relationship between study-level means and effects. Centre the characteristic within study to distinguish these questions. Inspect which studies contain enough variation to inform the within-study comparison."
+      "question": "Compare the association of a participant characteristic with the effect within each study to the relationship between study-level means and effects. Centre the characteristic within study to distinguish these questions. Inspect which studies contain enough variation to inform the within-study comparison.",
+      "data_page": "read-15-metaanalysis-labs-lab-meta-analysis-basics.html"
     },
     "read-15-metaanalysis-labs-lab-meta-analysis-basics.html": {
       "heading": "Practice",
@@ -1170,31 +1312,36 @@
       "heading": "Practice",
       "paragraphs": [],
       "case": "synthesis",
-      "question": "Draw one node for each intervention and one edge for each direct comparison. Remove a study connecting two otherwise disjoint groups. Identify the comparisons that can no longer be estimated from the remaining evidence. Explain what an additional direct comparison would contribute."
+      "question": "Draw one node for each intervention and one edge for each direct comparison. Remove a study connecting two otherwise disjoint groups. Identify the comparisons that can no longer be estimated from the remaining evidence. Explain what an additional direct comparison would contribute.",
+      "data_page": "read-15-metaanalysis-labs-lab-meta-analysis-basics.html"
     },
     "read-15-metaanalysis-tau-squared-estimation.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "synthesis",
-      "question": "Hold the within-study standard errors fixed and move the estimate of one study away from the others. Compare the resulting estimates of between-study variance under two estimators. With few studies a zero estimate can reflect poor precision. Inspect the uncertainty around the estimate before claiming the effects are homogeneous."
+      "question": "Hold the within-study standard errors fixed and move the estimate of one study away from the others. Compare the resulting estimates of between-study variance under two estimators. With few studies a zero estimate can reflect poor precision. Inspect the uncertainty around the estimate before claiming the effects are homogeneous.",
+      "data_page": "read-15-metaanalysis-labs-lab-meta-analysis-basics.html"
     },
     "read-16-design-labs-lab-dags-with-dagitty-and-ggdag.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "schedules",
-      "question": "Draw workload before adoption, the choice of adoption date, later workload and the outcome. Mark which variables could be influenced by the scheduling change. Compare adjustment sets for the total effect and for a question that holds later workload fixed. State the assumed directions of the arrows."
+      "question": "Draw workload before adoption, the choice of adoption date, later workload and the outcome. Mark which variables could be influenced by the scheduling change. Compare adjustment sets for the total effect and for a question that holds later workload fixed. State the assumed directions of the arrows.",
+      "data_page": "read-16-design-labs-lab-linear-mixed-models-with-lme4.html"
     },
     "read-16-design-labs-lab-g-methods-iv-did-rdd-heterogeneity-of-treatment-effect.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "schedules",
-      "question": "Compare early and late adopters over several periods before the change. Describe a site-specific event that could make their later trends diverge even without adoption. Explain why a method relying on an external source of assignment variation would require a different argument from a comparison of changes over time."
+      "question": "Compare early and late adopters over several periods before the change. Describe a site-specific event that could make their later trends diverge even without adoption. Explain why a method relying on an external source of assignment variation would require a different argument from a comparison of changes over time.",
+      "data_page": "read-16-design-labs-lab-linear-mixed-models-with-lme4.html"
     },
     "read-16-design-labs-lab-glmms-and-gee.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "schedules",
-      "question": "Distinguish a comparison for workers in a site with a given underlying propensity from an average comparison across sites. With a binary outcome the corresponding odds ratios can differ. Present model-based probabilities for the same worker profiles and specify how sites are weighted."
+      "question": "Distinguish a comparison for workers in a site with a given underlying propensity from an average comparison across sites. With a binary outcome the corresponding odds ratios can differ. Present model-based probabilities for the same worker profiles and specify how sites are weighted.",
+      "data_page": "read-16-design-labs-lab-linear-mixed-models-with-lme4.html"
     },
     "read-16-design-labs-lab-linear-mixed-models-with-lme4.html": {
       "heading": "Practice",
@@ -1206,31 +1353,36 @@
       "heading": "Practice",
       "paragraphs": [],
       "case": "schedules",
-      "question": "Describe one mechanism driven by a random administrative failure, one depending on an observed workload record and one depending on the unrecorded outcome itself. Compare the observed missingness patterns that might result. Identify which distinction requires information beyond the observed table."
+      "question": "Describe one mechanism driven by a random administrative failure, one depending on an observed workload record and one depending on the unrecorded outcome itself. Compare the observed missingness patterns that might result. Identify which distinction requires information beyond the observed table.",
+      "data_page": "read-16-design-labs-lab-linear-mixed-models-with-lme4.html"
     },
     "read-16-design-labs-lab-multiple-imputation-with-mice.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "schedules",
-      "question": "Include a predictor of absence that is available for all workers. Compare the distribution of observed and imputed outcomes within levels of that predictor. Preserve the site structure and time order when choosing the imputation model. Examine how much the resulting effect varies among completed datasets."
+      "question": "Include a predictor of absence that is available for all workers. Compare the distribution of observed and imputed outcomes within levels of that predictor. Preserve the site structure and time order when choosing the imputation model. Examine how much the resulting effect varies among completed datasets.",
+      "data_page": "read-16-design-labs-lab-linear-mixed-models-with-lme4.html"
     },
     "read-16-design-labs-lab-propensity-scores-and-iptw.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "schedules",
-      "question": "Plot the estimated probability of adoption separately for exposed and unexposed sites. Look at workers who receive the largest weights and inspect their influence on the estimated contrast. After weighting, examine balance on the actual covariates and state which population the chosen weights represent."
+      "question": "Plot the estimated probability of adoption separately for exposed and unexposed sites. Look at workers who receive the largest weights and inspect their influence on the estimated contrast. After weighting, examine balance on the actual covariates and state which population the chosen weights represent.",
+      "data_page": "read-16-design-labs-lab-linear-mixed-models-with-lme4.html"
     },
     "read-16-design-optimal-design-d-a-i.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "machines",
-      "question": "Mark the region of settings in which future predictions will be used. Compare the design that gives the smallest average prediction variance there with one chosen for joint precision of the fitted coefficients. Show which settings become more attractive when future use concentrates near one end of the range."
+      "question": "Mark the region of settings in which future predictions will be used. Compare the design that gives the smallest average prediction variance there with one chosen for joint precision of the fitted coefficients. Show which settings become more attractive when future use concentrates near one end of the range.",
+      "data_page": "read-16-design-robust-parameter-design.html"
     },
     "read-16-design-randomization-in-design.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "machines",
-      "question": "Arrange the settings in a fixed increasing order and draw a plausible warming trend on the same time axis. Identify which apparent effect would be confounded with time. Now randomise the order within each day and preserve the schedule. Explain which aspect of the design handles day differences and which handles drift within a day."
+      "question": "Arrange the settings in a fixed increasing order and draw a plausible warming trend on the same time axis. Identify which apparent effect would be confounded with time. Now randomise the order within each day and preserve the schedule. Explain which aspect of the design handles day differences and which handles drift within a day.",
+      "data_page": "read-16-design-robust-parameter-design.html"
     },
     "read-16-design-robust-parameter-design.html": {
       "heading": "Practice",
@@ -1242,13 +1394,134 @@
       "heading": "Practice",
       "paragraphs": [],
       "case": "machines",
-      "question": "Construct two runs with identical mean response and different variability. Then move the more stable response away from the target without changing its spread. Compute the selected signal-to-noise criterion in both examples. State whether the criterion rewards a large response, a small response or closeness to the specified target. Compare the preferred setting with a direct calculation of average squared distance from target and explain any disagreement."
+      "question": "Construct two runs with identical mean response and different variability. Then move the more stable response away from the target without changing its spread. Compute the selected signal-to-noise criterion in both examples. State whether the criterion rewards a large response, a small response or closeness to the specified target. Compare the preferred setting with a direct calculation of average squared distance from target and explain any disagreement.",
+      "data_page": "read-16-design-robust-parameter-design.html"
     },
     "read-16-design-taguchi-methods.html": {
       "heading": "Practice",
       "paragraphs": [],
       "case": "machines",
-      "question": "Choose two control factors and one noise factor. Label the columns of a proposed array and list the interactions that cannot be distinguished from the assigned effects. Test the preferred setting under a combination of conditions left out of the original runs. A discrepancy at confirmation may reveal an interaction that the array could not resolve."
+      "question": "Choose two control factors and one noise factor. Label the columns of a proposed array and list the interactions that cannot be distinguished from the assigned effects. Test the preferred setting under a combination of conditions left out of the original runs. A discrepancy at confirmation may reveal an interaction that the array could not resolve.",
+      "data_page": "read-16-design-robust-parameter-design.html"
+    }
+  },
+  "examples": {
+    "example-9": {
+      "title": "Which trip gets a vote?",
+      "text": [
+        "A station manager wants to know what a visitor taking a trip should budget for time. A second manager needs to staff two identical rental desks. One report gives the mean as 17.33 minutes and another gives 20.5. Both can be reconstructed from the same twelve bookings. Select a trip at random and the chance of picking the commuter station is eight in twelve. Select a station first and the chance is one half. These two sampling instructions produce the two different answers.",
+        "The following calculation attaches the weight to each booking. In the first design the weights are all one twelfth. In the second the four visitor bookings each receive twice as much weight as a commuter booking. Summing the weights within each station gives a quick check on the intended sampling design. This check also works when some bookings are excluded, provided the group sizes are recomputed after filtering.",
+        "To locate the effect of the long booking, replace 60 with 30 for a sensitivity calculation and keep an unchanged copy of the observations. The first mean falls by 30 divided by 12, or 2.5 minutes. The second falls by 30 divided by 8, or 3.75 minutes. The greater sensitivity comes from the weight assigned to that observation. Convert both reports to seconds and check that the difference scales with the units while the weight ratio stays fixed."
+      ],
+      "code": "minutes <- c(rep(c(8,10,12,14), each=2), 15,20,25,60)\nstation <- rep(c(\"C\",\"V\"), c(8,4))\nw <- 1 / (2 * ave(minutes, station, FUN=length))\nprint(tapply(w, station, sum))\nreport <- function(x) c(trip=mean(x), desk=sum(w*x))\nshort <- replace(minutes, 12, 30)\nprint(report(minutes))\nstopifnot(isTRUE(all.equal(\n  unname(report(minutes)-report(short)), c(2.5,3.75))))"
+    },
+    "example-15": {
+      "title": "What a cutoff does to tied trips",
+      "text": [
+        "A desk marks the slowest quarter of journeys for a check. It uses a strict greater-than test on the reported upper quartile. Count the journeys that will be marked before running the code. The ordered sample has a gap between 15 and 20 minutes. With the default interpolation in R the upper quartile falls one quarter of the way along this gap, at 16.25. Three trips exceed it. An empirical inverse distribution gives a cutoff of 15. With the same strict rule it flags the same three trips.",
+        "The distinction becomes visible when a display uses a rounded cutoff or the rule includes equality. With an inclusive rule on the empirical quartile, the 15 minute trip becomes a fourth flagged booking. Now replace the 20 minute booking by 15. There are two trips tied at the empirical threshold. A strict rule leaves two flagged bookings and an inclusive one gives four. Neither rule selects exactly three. The two customers with identical durations ought to receive the same treatment unless there is a separate reason to break a tie.",
+        "A useful handover for the desk includes the quantile convention, the comparison operator and the resulting count. If resources permit exactly three inspections, agree how to sample among the tied cases before opening the records. That decision is separate from the estimate of the quartile."
+      ],
+      "code": "x <- c(rep(c(8,10,12,14), each=2), 15,20,25,60)\nflags <- function(x) {\n  q <- quantile(x, .75, type=1, names=FALSE)\n  c(over=sum(x > q), at_least=sum(x >= q))\n}\nprint(quantile(x, .75))\nprint(flags(x))\ny <- replace(x, 10, 15)\nstopifnot(quantile(x,.75)==16.25, all(flags(x)==c(3,4)),\n          all(flags(y)==c(2,4)))"
+    },
+    "example-23": {
+      "title": "Changing the route mix",
+      "text": [
+        "Use the ten dispatches as a finite population. Draw a parcel with replacement, record its route and note whether it was late. Each outcome is a pair. Three pairs are north and late, three north and on time, one south and late, and three south and on time. Summing the late column gives the unconditional chance of delay. Dividing a cell by its row total answers the question for a customer who has already been assigned a route.",
+        "The dispatch manager now changes the schedule so that only one parcel in five travels north. Suppose the conditional delay probabilities remain one half and one quarter. Write the new joint table using shares rather than counts. The northern contribution to the probability of delay is one tenth and the southern contribution is two tenths. The total is three tenths. Among delayed parcels the northern route now accounts for one third. This reversal in the composition of the delayed group requires no change in either route's performance.",
+        "Read the rows of the two tables in parallel. Each row in the new table has been multiplied by a constant relative to its old value. This preserves the conditional distribution within the route. The columns have changed by different amounts. If the vans become crowded as more parcels move south, the calculation needs new conditional probabilities. To check that assumption, collect route totals alongside the late counts on the new schedule."
+      ],
+      "code": "counts <- matrix(c(3,3,1,3), 2, byrow=TRUE,\n                 dimnames=list(c(\"N\",\"S\"), c(\"late\",\"ok\")))\ngiven_route <- prop.table(counts, 1)\njoint <- sweep(given_route, 1, c(.2,.8), \"*\")\nprint(joint)\nstopifnot(abs(sum(joint[,\"late\"]) - .3) < 1e-10,\n          abs(prop.table(joint,2)[\"N\",\"late\"] - 1/3) < 1e-10)"
+    },
+    "example-28": {
+      "title": "The jump at three hours",
+      "text": [
+        "A customer calls just after the three hour mark. Which trips are still under way? Start with the records at face value. One journey took one hour, two took two hours and three took exactly three hours. Six parcels have arrived by the boundary. The probability assigned to a duration strictly above three is four tenths. At least three hours would include all three observations on the boundary and give seven tenths. Draw both numbers on a sketch of the empirical distribution.",
+        "Now consider what the station clock actually stores. A duration rounded to the nearest hour can be listed as three when the unrounded journey took three hours and twenty minutes. Every recorded three is ambiguous for the original question. With no information inside the rounding intervals the possible number of delays runs from four through seven. A continuous model can allocate probability within an interval, but the apparent precision then comes from a modelling assumption. Fitting a smooth curve alone does not establish how the timestamps were recorded.",
+        "Retain two indicators when you audit the dispatch records. One identifies trips that must be late under the rounding convention and the other identifies trips that could be late. Their totals give bounds that can be compared with the observed delay count from a separate log. A contradiction is a reason to check units, the time origin and whether both files describe the same set of trips."
+      ],
+      "code": "hours <- c(2,3,3,4,5,7, 1,2,3,6)\nFhat <- ecdf(hours)\nmust <- hours - .5 > 3\ncould <- hours + .5 > 3\nprint(c(by_three=Fhat(3), after_three=1-Fhat(3)))\nstopifnot(sum(must)==4, sum(could)==7, sum(hours==3)==3)"
+    },
+    "example-41": {
+      "title": "A small family of calibration tests",
+      "text": [
+        "The workshop compares four sensors with a reference. For this separate calculation take four illustrative p-values in sensor order, 0.021, 0.008, 0.21 and 0.015. Sort them while keeping the sensor labels attached. A single-step familywise rule at five percent compares every value to 0.0125. Only sensor B clears that bar. The ordered Holm procedure begins with the same comparison and then moves to 0.05 divided by three for the next sensor. Sensor D also passes, followed by A at the third comparison. Sensor C remains above the last cutoff.",
+        "Trace the adjusted values by hand. The first three products in sorted order are 0.032, 0.045 and 0.042. The third product is smaller than the second. A successive procedure cannot reach the third comparison without passing the second, so the adjusted value at the third step is the running maximum, 0.045. The output below returns those numbers to the original sensor order. Sorting the probabilities without retaining their names would attach the results to the wrong instruments.",
+        "For comparison, inspect the last two columns. They concern the expected fraction of false discoveries among rejections, with a value of zero assigned when there are no rejections. The dependence conditions matter when several sensors use the same reference. Record the error criterion and the planned family before choosing a column. If the forwarded file contains only the smallest two probabilities, reconstructing the original family generally needs more information than those two rows provide."
+      ],
+      "code": "p <- c(A=.021, B=.008, C=.21, D=.015)\ntab <- sapply(c(\"bonferroni\",\"holm\",\"BH\",\"BY\"),\n              function(m) p.adjust(p, method=m))\nprint(tab)\nstopifnot(isTRUE(all.equal(unname(tab[,\"holm\"]),\n                            c(.045,.032,.21,.045))))"
+    },
+    "example-44": {
+      "title": "Preserving a pair when resampling",
+      "text": [
+        "Take the second reading minus the first for each of the eight instruments. Six changes are one unit and two are zero, so the observed mean change is three quarters of a unit. The raw readings vary widely across instruments. Subtraction removes a stable instrument offset from both visits. To see the consequence, add one hundred to both readings of the last instrument and repeat the calculation. Every paired difference is identical to its earlier value.",
+        "A bootstrap draw from these eight instruments can be represented by eight indices. Use each index twice, once in each visit column. For a fixed draw, subtracting the two resampled means gives the same answer as averaging the resampled differences. The equality holds for every possible draw, including one in which an instrument occurs several times. Independently sampling the two columns breaks that equality and allows a large offset to enter only one arm of the calculation.",
+        "The code uses a deliberately chosen index vector to make an implementation error reproducible. It gives the same weight to each instrument in the original sample. If the sampling design instead fixes the number of instruments in each room, draw within rooms. If the rooms themselves are sampled units, resampling individual instruments alone will leave out that component of variation. Two observed rooms give very little information about variation across rooms. Treat the exercise as a check of the calculation and state the sampling assumptions separately."
+      ],
+      "code": "x <- c(8,10,11,13,9,10,12,15)\ny <- c(9,10,12,14,9,11,13,16)\ni <- c(1,1,2,4,5,6,8,8)\noffset <- c(rep(0,7),100)\npaired <- function(x,y) mean(y[i])-mean(x[i])\nstopifnot(mean(y-x)==.75, paired(x,y)==mean((y-x)[i]),\n          paired(x+offset,y+offset)==paired(x,y))\nprint(table(y-x))"
+    },
+    "example-0": {
+      "title": "Find the instrument that crossed the limit",
+      "text": [
+        "Begin with one row per instrument and retain each pair of measurements. At the second visit just one instrument in the first room and two in the second exceed the tolerance. Comparing the second-visit counts across rooms gives a difference of one quarter when the first room is the reference. Comparing visits within the second room also gives one quarter. Those numbers happen to agree. They describe two different comparisons.",
+        "Cross the two visits for the same instruments. Five stay within tolerance, two stay outside and one changes from inside to outside. There is only one discordant pair. A procedure that conditions on the discordant total would have very little information about the direction of change. Pooling visits as if they were independent observations would instead create sixteen rows and discard the identity of the instrument responsible for each transition.",
+        "To test how much can be reconstructed from marginal counts, interchange the second readings of instruments one and four in the first room. All room-specific visit totals remain fixed. One instrument now improves and another worsens, so the number of discordant pairs rises to three. A table containing only the two visit totals cannot distinguish the two files. Save the original paired table along with any summary sent to a reviewer. When the intended comparison is between rooms at a single visit, preserve the room label and the specified visit in that summary too."
+      ],
+      "code": "x <- c(8,10,11,13,9,10,12,15) > 12\ny <- c(9,10,12,14,9,11,13,16) > 12\nroom <- rep(1:2, each=4)\nz <- y\nz[c(1,4)] <- z[c(4,1)]\nprint(table(x,y))\nprint(table(x,z))\nstopifnot(sum(x!=y)==1, sum(x!=z)==3,\n          identical(table(room,y),table(room,y=z)))"
+    },
+    "example-69": {
+      "title": "How often would the design detect five minutes?",
+      "text": [
+        "Under the independent normal model with known spread, a two-sided test at the five percent level uses a critical value close to 1.96. In a group of fifty per procedure the difference has a standard error of two minutes. The rejection region therefore begins about 3.92 minutes from zero in either direction. A true improvement of five minutes is only 1.08 minutes beyond the positive boundary. An estimate can easily fall short of that boundary.",
+        "Imagine repeating the entire experiment many times. Standardise the positive and negative boundaries using the distribution centred on five minutes. The upper tail contributes almost all of the probability of detection. Both tails are included in the calculation below. A useful check is to centre the distribution at zero. The same two tails then sum to the specified false positive rate.",
+        "The last line changes the planning assumption to three minutes while retaining fifty observations in each arm. The difference between the two powers measures sensitivity to the assumed improvement. It does not tell us the probability that a particular published result is correct. If the spread must be estimated from the sample, replace the known-variance calculation with one that includes that source of uncertainty."
+      ],
+      "code": "power_known <- function(n, delta, sigma=10) {\n  shift <- delta / (sigma * sqrt(2/n))\n  z <- qnorm(.975)\n  pnorm(-z-shift) + pnorm(z-shift, lower.tail=FALSE)\n}\nstopifnot(abs(power_known(50,0)-.05)<1e-10,\n          abs(power_known(50,5)-.7054)<.001)\nprint(power_known(50,c(5,3)))"
+    },
+    "example-79": {
+      "title": "A route that controls the slope",
+      "text": [
+        "Set aside the promised times and take four routes of 2, 4, 6 and 8 kilometres. Their travel times are 10, 12, 14 and 16 minutes. Add a fifth route of 30 kilometres with a duration of 38 minutes. It falls exactly on the line fitted to the four short routes. The slope remains one minute per kilometre. Nevertheless the last observation is very far from the centre of the distance distribution. The diagonal of the projection matrix shows how strongly each fitted value responds to its own recorded outcome.",
+        "Now suppose the long trip included a ten minute stop. Edit only the last duration and fit the line again. Its fitted value moves by nearly the entire ten minutes. The resulting residual for the long trip is small because the line itself turned towards the observation. Removing the trip changes the predicted duration at 30 kilometres much more than the residual suggests. The two fits make almost the same prediction at five kilometres.",
+        "The code checks this relationship without using a diagnostic plot. Try replacing the long route with a fifth journey at five kilometres and repeat the edit. The discrepancy at that distance now produces a large residual and leaves the slope unchanged. Whether a long route belongs in the model depends on the population of journeys to be predicted. Report the range of distances supporting each fit and identify any estimate made outside that range."
+      ],
+      "code": "d <- data.frame(km=c(2,4,6,8,30), time=c(10,12,14,16,38))\nbase <- lm(time~km, d)\nd$time[5] <- 48\nrevised <- lm(time~km,d)\nmovement <- fitted(revised)[5]-fitted(base)[5]\nprint(c(movement=movement, residual=resid(revised)[5]))\nstopifnot(abs(movement-10*hatvalues(base)[5])<1e-9,\n          movement>9, abs(resid(revised)[5])<1)"
+    },
+    "example-77": {
+      "title": "How a dispatch threshold changes the queue",
+      "text": [
+        "Take the six journeys in driver order. Assign predicted probabilities of delay of 0.1, 0.4, 0.8, 0.6, 0.2 and 0.45 before looking at arrival times. A dispatcher contacts the driver when the prediction reaches one half. Two contacts result, both on trips that arrive late. One late delivery is missed. Lowering the threshold to 0.4 adds two contacts. One finds the remaining late delivery and one reaches a driver who arrives exactly on time.",
+        "Squaring each probability leaves the ordering of the journeys unchanged. It changes what a fixed numerical threshold selects. At one half only the journey with original probability 0.8 is now flagged. To recover the old selection, square the cutoff as well. A ranking comparison would miss the difference between the two queues at the original threshold.",
+        "Suppose each contact costs two minutes of staff time. Lowering the original threshold now costs four extra minutes to identify one additional late delivery in the example. There is no evidence in these six observations that calling a driver changes the arrival time. Estimating the effect of taking action would require information about the consequences of calls, including any effects on other trips. Keep those assumptions separate from the observed counts."
+      ],
+      "code": "p <- c(.1,.4,.8,.6,.2,.45)\nlate <- c(-2,0,9,4,-3,3)>0\nqueue <- function(score, t) {\n  flag <- score >= t\n  c(calls=sum(flag), found=sum(flag & late))\n}\nprint(rbind(queue(p,.5),queue(p,.4),queue(p^2,.5)))\nstopifnot(all(queue(p,.5)==c(2,2)),all(queue(p,.4)==c(4,3)),\n          identical(p>=.5,p^2>=.25),sum(p^2>=.5)==1)"
+    },
+    "example-3": {
+      "title": "Replay the information available at checkout",
+      "text": [
+        "Follow one customer through purchases of 12, 30 and 18 units at times one, four and six. At the second checkout the earlier mean is 12. At the third it is 21. A summary computed once from the entire account gives 20 on every row and lets later purchases affect a prediction made earlier. Sorting the completed table by date after the join leaves that error in place.",
+        "Now let another customer buy an item for 500 units at time two. Add a second purchase for the first customer at time four with an amount of 60. The two simultaneous transactions share the same history under a strictly earlier rule. The mean available at time six becomes 34. An implementation based solely on the preceding row would make the timestamp ties depend on input order. When the register has a reliable sequence within each timestamp, document how it was established and decide whether the earlier sale would already be available to the scoring service.",
+        "The short calculation below deliberately compares each row with the entire file. It is a slow reference for a faster rolling calculation. Test the latter against this reference on small shuffled files. As a second check, change the last amount by a factor of a hundred. Every earlier feature must remain unchanged. If a transaction is reported late, apply the rule to its availability time as well as the time of sale."
+      ],
+      "code": "id <- c(\"A\",\"A\",\"A\",\"B\",\"A\")\ntime <- c(1,4,6,2,4)\nhistory <- function(amount) sapply(seq_along(id), function(i) {\n  prior <- id==id[i] & time<time[i]\n  if (any(prior)) mean(amount[prior]) else NA_real_\n})\nx <- c(12,30,18,500,60)\nh <- history(x)\nprint(h)\nstopifnot(identical(h,c(NA,12,34,NA,12)),\n          identical(h,history(replace(x,3,1800))))"
+    },
+    "example-116": {
+      "title": "What a change in prevalence does to review load",
+      "text": [
+        "Take the transaction file as a working model for a larger population. The observed sensitivity is eight tenths. The false alarm rate is eight ninetieths, since ninety transactions lack the outcome. Suppose a second period has 900 transactions and a prevalence of five percent. For the calculation assume both conditional rates remain constant. This assumption permits a projection from the old table to the new one.",
+        "Of the 45 events, 36 would be flagged on average. Among the 855 remaining transactions, 76 would be flagged. That gives 112 reviews, of which about 32 percent involve an event. In the first file the corresponding share was 50 percent. A team looking only at the fraction of successful reviews might conclude that the rule had deteriorated. The example changes only the mix of transactions.",
+        "In a real comparison, obtain outcomes on a sample of transactions that were never flagged. If only reviewed transactions receive labels, the denominator needed to estimate sensitivity is partly missing. Retain the sampling probabilities for any follow-up audit so the observed mix can be related back to the full population. Compare the projected workload with actual review counts by period before interpreting discrepancies in individual scores."
+      ],
+      "code": "workload <- function(n, prevalence) {\n  caught <- n*prevalence*.8\n  alarms <- n*(1-prevalence)*8/90\n  c(reviews=caught+alarms, share=caught/(caught+alarms))\n}\nprint(workload(900,.05))\nstopifnot(isTRUE(all.equal(unname(workload(100,.1)),c(16,.5))),\n          abs(workload(900,.05)[1]-112)<1e-9)"
+    },
+    "example-139": {
+      "title": "Every completion of the missing outcomes",
+      "text": [
+        "Two outcomes are missing from the first group and five from the second. There are three possible event totals in the first group and six in the second. A grid of their combinations gives eighteen scenarios. Each cell represents a pair of totals. Many different assignments of outcomes to individuals can lead to the same cell, so counting grid cells does not produce probabilities.",
+        "Take the second group's event fraction minus the first group's. The smallest possible contrast is minus ten percentage points. The largest is plus twenty-five. Along the diagonal where equal numbers of missing participants in the two groups have events, the contrast is zero. Above that line the second group has more events. To see the limitation of a complete-case comparison, locate every cell with a difference of ten percentage points. Several different stories about missing observations reproduce that one number.",
+        "Suppose a follow-up check resolves two of the five missing outcomes in the second group, one in each category. The second group now has at least ten events and at most thirteen. Repeat the calculation with these limits. The range contracts to minus five through plus twenty percentage points. The gain comes from two additional observations without choosing a model for the other missing outcomes. Keep this range distinct from an interval that describes sampling variation."
+      ],
+      "code": "bounds <- function(a,b) {\n  grid <- expand.grid(first=a, second=b)\n  range((grid$second-grid$first)/20)\n}\nprint(bounds(9:11,9:14))\nstopifnot(all(bounds(9:11,9:14)==c(-.10,.25)),\n          all(bounds(9:11,10:13)==c(-.05,.20)))"
     }
   }
 }

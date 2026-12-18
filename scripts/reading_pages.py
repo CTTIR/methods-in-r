@@ -173,9 +173,20 @@ def make_readings(root, site, plan, supplements):
                     case = supplements['cases'][note['case']]
                     etree.SubElement(aside,'p').text = case['description']
                     etree.SubElement(aside,'p').text = note['question']
-                    etree.SubElement(aside,'h3').text = 'Check the example data'
-                    for text in case['check']:
-                        etree.SubElement(aside,'p').text = text
+                    if 'data_page' in note:
+                        line = etree.SubElement(aside, 'p')
+                        line.append(link(note['data_page']+'#example-data', 'See the shared data and worked check'))
+                    else:
+                        etree.SubElement(aside,'h3',id='example-data').text = 'Check the example data'
+                        for text in case['check']:
+                            etree.SubElement(aside,'p').text = text
+                    if 'worked' in note:
+                        example = supplements['examples'][note['worked']]
+                        etree.SubElement(aside,'h3').text = example['title']
+                        for text in example['text']:
+                            etree.SubElement(aside,'p').text = text
+                        pre = etree.SubElement(aside,'pre')
+                        etree.SubElement(pre,'code',{'class':'language-r'}).text = example['code']
                 for target, label in note.get('links',[]):
                     line=etree.SubElement(aside,'p')
                     line.append(link(target,label))
