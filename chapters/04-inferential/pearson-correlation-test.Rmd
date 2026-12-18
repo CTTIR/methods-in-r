@@ -14,7 +14,7 @@ Given iid pairs $(X_i, Y_i)$ from a bivariate distribution with marginal SDs $\s
 
 $$r = \frac{\sum (X_i - \bar{X})(Y_i - \bar{Y})}{\sqrt{\sum (X_i - \bar{X})^2 \sum (Y_i - \bar{Y})^2}}.$$
 
-Under $H_0: \rho = 0$, the statistic
+For independent pairs from a bivariate normal population under $H_0: \rho = 0$, the statistic
 
 $$t = r \sqrt{\frac{n - 2}{1 - r^2}} \sim t_{n - 2}.$$
 
@@ -61,14 +61,14 @@ tanh(ci_z)
 # A tibble: 1 x 8
   estimate statistic p.value parameter conf.low conf.high method    alternative
      <dbl>     <dbl>   <dbl>     <dbl>    <dbl>     <dbl> <chr>     <chr>
-1    0.43     4.19   <0.001        78   0.234     0.598  Pearson   two.sided
+1    0.302    2.80    0.00646      78   0.0883    0.489  Pearson   two.sided
 ```
 
-Sample $r = 0.43$ (95 % CI 0.23 to 0.60), $t(78) = 4.19$, $p < 0.001$. Strong evidence of a positive correlation.
+The 80 simulated pairs give $r = 0.302$ (95% CI 0.088 to 0.489), $t(78) = 2.799$ and a two-sided $p = 0.00646$. The interval includes the population correlation of 0.4 used to draw the sample.
 
 ### Interpretation {#sec-chapters-04-inferential-pearson-correlation-test-interpretation}
 
-"There was a significant positive correlation between $x$ and $y$ ($r = 0.43$, 95 % CI 0.23 to 0.60; $t(78) = 4.19$, $p < 0.001$). The two variables shared 18.5 % of their variance linearly."
+The fitted straight line with an intercept accounts for about 9.1% of the sample variation in $y$. This follows by squaring the sample correlation. A positive association can still leave considerable uncertainty about the value of $y$ for a new observation.
 
 ### Practical Tips {#sec-chapters-04-inferential-pearson-correlation-test-practical-tips}
 

@@ -1,6 +1,7 @@
 """Publish linked readings in the native book theme and preserve every chapter anchor."""
 from copy import deepcopy
 from pathlib import Path
+from datetime import date
 import json
 import re
 from lxml import etree, html
@@ -188,6 +189,14 @@ def make_readings(root, site, plan, supplements):
                 first[0].drop_tree()
             if rel in comparisons:
                 comparison = comparisons.pop(rel)
+                revised = date.fromisoformat(comparison['revised'])
+                provenance, = page.find_class('page-provenance')
+                stamp, = provenance.xpath('.//em[contains(text(), "Last changed:")]')
+                stamp.text = re.sub(
+                    r'Last changed: ([0-9]{4}-[0-9]{2}-[0-9]{2})',
+                    lambda m: 'Last changed: ' + max(date.fromisoformat(m[1]), revised).isoformat(),
+                    stamp.text,
+                )
                 if comparison.get('summary'):
                     # The original Quarto description belongs with this reading.
                     lead = html.Element('p')
