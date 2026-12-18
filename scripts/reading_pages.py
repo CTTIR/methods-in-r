@@ -162,12 +162,21 @@ def make_readings(root, site, plan, supplements):
             first = reading.xpath('./*/h2')
             if first and words(first[0]) == entry['title']:
                 first[0].drop_tree()
-            if rel in supplements:
+            notes = supplements.get('articles', {})
+            if rel in notes:
+                note = notes[rel]
                 aside=html.Element('section',attrib={'class':'further-study','data-exclude-editorial':'true'})
-                etree.SubElement(aside,'h2').text = supplements[rel]['heading']
-                for text in supplements[rel]['paragraphs']:
+                etree.SubElement(aside,'h2').text = note['heading']
+                for text in note['paragraphs']:
                     etree.SubElement(aside,'p').text = text
-                for target, label in supplements[rel].get('links',[]):
+                if 'case' in note:
+                    case = supplements['cases'][note['case']]
+                    etree.SubElement(aside,'p').text = case['description']
+                    etree.SubElement(aside,'p').text = note['question']
+                    etree.SubElement(aside,'h3').text = 'Check the example data'
+                    for text in case['check']:
+                        etree.SubElement(aside,'p').text = text
+                for target, label in note.get('links',[]):
                     line=etree.SubElement(aside,'p')
                     line.append(link(target,label))
                 reading.append(aside)
