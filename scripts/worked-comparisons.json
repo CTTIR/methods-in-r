@@ -1,0 +1,690 @@
+{
+  "read-02-descriptives-contingency-tables.html": {
+    "heading": "Where does the discrepancy sit?",
+    "paragraphs": [
+      "Suppose 12 of 20 people in group A and 18 of 80 in group B choose the same option. Independence predicts 20 × 30 / 100 = 6 choices in A. The observed excess of six must reappear as a deficit elsewhere because the margins are fixed. Inspect the signs in the residual table before interpreting the overall test. The four cells tell one connected story."
+    ],
+    "label": "Pearson residuals in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/chisq.test.html",
+    "summary": "r × c tables of counts, their expected values under independence, and standardised residuals"
+  },
+  "read-02-descriptives-cross-tabulations.html": {
+    "heading": "Which denominator answers the question?",
+    "paragraphs": [
+      "A clinic sees 12 referrals among 40 visits, another sees 18 among 90. The second clinic contributes 60% of the referrals but refers only 20% of its visits. The first refers 30%. Put the counts beside both sets of percentages. When adding a third variable such as age group, check that each stratum has observations from both clinics before comparing rates."
+    ],
+    "label": "Cross-tabulation in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/xtabs.html",
+    "summary": "Two-way and higher-dimensional tables for joint distributions of categorical variables"
+  },
+  "read-02-descriptives-skewness.html": {
+    "heading": "When length of stay has a long tail",
+    "paragraphs": [
+      "Five stays last 1, 2, 2, 3 and 22 days. The median of two days describes the middle admission, while the mean of six days is useful for estimating occupied bed days. Removing the last stay would change the resource question. Check that record against the discharge date, then show the result on the original scale even if a log scale makes the shorter stays easier to distinguish."
+    ],
+    "label": "NIST guide to skewness",
+    "reference": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm",
+    "summary": "Measuring the asymmetry of a distribution: sample estimators, interpretation, and typical values in applied data"
+  },
+  "read-02-descriptives-stem-and-leaf-plots.html": {
+    "heading": "Make the key explicit",
+    "paragraphs": [
+      "With the key 12 and leaf 4 meaning 12.4, the leaves 0, 4, 4, 9 represent four observations between 12.0 and 12.9. A repeated leaf preserves a tie at the displayed precision. If the instrument measured hundredths, two distinct readings can acquire the same leaf. Retrieve the original values before using that apparent tie in a rank calculation."
+    ],
+    "label": "Stem-and-leaf plots in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/stem.html",
+    "summary": "A text-based compact display of small samples that preserves every data value"
+  },
+  "read-02-descriptives-summary-by-group.html": {
+    "heading": "Count the observations behind a mean",
+    "paragraphs": [
+      "A site submits 20 samples, eight of which lack a measurement. A second site measures all 12 of its samples. Both means use 12 observations. Report the numbers submitted and measured separately, especially when a formula interface removes incomplete rows before the summary function runs. Compare the retained row identifiers with the original sample register to locate the losses."
+    ],
+    "label": "Grouped summaries in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/aggregate.html",
+    "summary": "Split-apply-combine pattern for computing summaries within subgroups of the data"
+  },
+  "read-03-probability-bernoulli-distribution.html": {
+    "heading": "Define the trial first",
+    "paragraphs": [
+      "For a machine that sometimes fails on startup, record one if the first attempt fails and zero otherwise. A restart is a new event conditional on an earlier failure. Entering both attempts as independent trials changes the question from failure on first use to failure per attempt. Build the first-use indicator from a machine identifier and a time stamp before estimating its probability."
+    ],
+    "label": "Binomial trials in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html",
+    "summary": "The distribution of a single binary trial with success probability p"
+  },
+  "read-03-probability-beta-distribution.html": {
+    "heading": "What does a zero count tell us?",
+    "paragraphs": [
+      "Start with a uniform Beta(1, 1) prior for an unknown event probability. Observing zero events in eight independent trials gives Beta(1, 9). Its mean is 0.10, and the posterior probability that the rate exceeds 0.20 is 0.8 raised to the ninth power, about 0.134. That tail area answers a different question from the probability of an event on the next trial."
+    ],
+    "label": "Beta probabilities in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html",
+    "summary": "Distribution over [0, 1] for proportions and probabilities; conjugate prior for the binomial"
+  },
+  "read-03-probability-binomial-distribution.html": {
+    "heading": "At least one failed part",
+    "paragraphs": [
+      "A consignment contains 20 independently manufactured parts, each with a failure probability of 0.02. The chance of at least one failure is 1 − 0.98²⁰, about 0.332. A shared production fault can invalidate independence. Check failure counts across many consignments before using this calculation to set a sampling plan. The same average defect rate can hide substantial clustering."
+    ],
+    "label": "Binomial tail probabilities",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html",
+    "summary": "The count of successes in n independent Bernoulli trials with common probability p"
+  },
+  "read-03-probability-exponential-distribution.html": {
+    "heading": "Start the clock twice",
+    "paragraphs": [
+      "With a constant rate of two arrivals per hour, the probability of waiting more than another 15 minutes is exp(−0.5), about 0.607. It stays the same after an hour without an arrival. Compare that prediction with intervals observed during a shift change. If the arrival rate varies with the time of day, the elapsed wait can reveal which rate regime is most plausible."
+    ],
+    "label": "Exponential waiting times",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Exponential.html",
+    "summary": "Waiting time between events in a Poisson process, with the memoryless property"
+  },
+  "read-03-probability-f-distribution.html": {
+    "heading": "Why the order of the samples matters",
+    "paragraphs": [
+      "Variances of 16 and 4 give a ratio of four in one direction and one quarter in the other. If they came from samples of 10 and 25 independent normal observations, the first ratio uses 9 numerator and 24 denominator degrees of freedom under equal variances. Inverting the ratio also swaps those degrees of freedom and reverses the tail. Check all three changes when reconciling two analyses."
+    ],
+    "label": "The F distribution in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html",
+    "summary": "Ratio of two independent scaled chi-squared random variables; foundation of ANOVA and variance tests"
+  },
+  "read-03-probability-poisson-distribution.html": {
+    "heading": "Compare counts at equal exposure",
+    "paragraphs": [
+      "Three events in 100 hours and six in 400 hours correspond to 0.030 and 0.015 events per hour. At the first rate, the second period would have an expected count of 12. Use that expectation when asking how unusual six events would be. For repeated windows check whether downtime, bursts or a changing population make a constant rate implausible."
+    ],
+    "label": "Poisson counts in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html",
+    "summary": "Counts of rare events per unit time or space with rate λ"
+  },
+  "read-03-probability-probability-mass-function.html": {
+    "heading": "Read a jump in the cumulative curve",
+    "paragraphs": [
+      "A random variable takes values 0, 1 and 2 with masses 0.2, 0.5 and 0.3. Its cumulative probability at 1 is 0.7. Subtracting the cumulative probability just below 1 gives the jump of 0.5. For integer counts, the probability of two or more events is one minus the cumulative probability at one. Subtracting the value at two silently drops exactly two events."
+    ],
+    "label": "Mass and cumulative probabilities",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html",
+    "summary": "The function that assigns probability to each value of a discrete random variable"
+  },
+  "read-03-probability-t-distribution.html": {
+    "heading": "How much uncertainty comes from estimating scale?",
+    "paragraphs": [
+      "Six independent normal measurements have a mean of 10 and a sample standard deviation of 2. The standard error is about 0.816. With five degrees of freedom the two-sided 95% multiplier is about 2.571, so the interval extends roughly 2.10 units on either side of the mean. Replacing that multiplier by 1.96 would hide some of the uncertainty in a scale estimated from only six measurements."
+    ],
+    "label": "Student quantiles in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html",
+    "summary": "Heavier-tailed relative of the normal, used for small-sample inference on means"
+  },
+  "read-03-probability-uniform-distribution.html": {
+    "heading": "An interval and its endpoints",
+    "paragraphs": [
+      "A delay sampled uniformly from zero to ten minutes falls between two and five with probability 0.3. An exact endpoint has probability zero under this continuous model. If the device stores whole minutes by rounding to the nearest minute, a displayed five covers half a minute on either side. A rule based on the displayed value can therefore select a different fraction of observations."
+    ],
+    "label": "Uniform probabilities in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Uniform.html",
+    "summary": "Equal probability over an interval (continuous) or a set (discrete)"
+  },
+  "read-03-probability-variance-covariance-of-rv.html": {
+    "heading": "Which rows contribute to each covariance?",
+    "paragraphs": [
+      "A sensor records temperature throughout a run, pressure only early and humidity only late. Pairwise deletion can estimate two covariances from disjoint periods while leaving the third undefined. Print a matrix of joint observation counts alongside the covariance matrix. Even when every pair has a value, a matrix assembled from different row sets need not be positive semidefinite."
+    ],
+    "label": "Missing values in covariance estimates",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html",
+    "summary": "Second moments of one and two random variables: dispersion and joint variation"
+  },
+  "read-03-probability-weibull-distribution.html": {
+    "heading": "Separate the time scale from the shape",
+    "paragraphs": [
+      "For a Weibull lifetime with scale 100 hours, survival at 100 hours equals exp(−1) for every positive shape. At 50 hours the answer changes. With shape one it is about 0.607 and with shape two it is about 0.779. A single observed survival fraction near the scale tells you little about how the hazard changes. Inspect failures on both sides of that time."
+    ],
+    "label": "Weibull parameterisation in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Weibull.html",
+    "summary": "Flexible positive-valued distribution with monotone hazard; reliability and survival analysis"
+  },
+  "read-04-inferential-anderson-darling-test.html": {
+    "heading": "What happens at the ends of the sample?",
+    "paragraphs": [
+      "Two fitted distributions can agree around the median yet predict very different numbers of long waits. Compare their fitted cumulative probabilities at the smallest and largest observations. The logarithmic terms in the Anderson–Darling statistic give these extremes considerable influence. Use critical values calibrated for the chosen family and the way its parameters were estimated."
+    ],
+    "label": "NIST guide to Anderson–Darling",
+    "reference": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35e.htm",
+    "summary": "A distribution goodness-of-fit test with emphasis on the tails"
+  },
+  "read-04-inferential-bartlett-test.html": {
+    "heading": "Check the measurement process",
+    "paragraphs": [
+      "Two instruments measure the same stable reference material. One occasionally reports a value ten times as large when a decimal point is lost. A variance test will respond to that error, yet recalibrating the instrument may achieve nothing. Plot the raw readings in time order, inspect the suspect records and document any correction before testing the dispersion of the retained values."
+    ],
+    "label": "Bartlett test in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/bartlett.test.html"
+  },
+  "read-04-inferential-bootstrap-confidence-intervals.html": {
+    "heading": "Resample the unit that was recruited",
+    "paragraphs": [
+      "A study recruits 30 people and records both hands. Drawing 60 hands independently breaks their pairing. Draw 30 person identifiers with replacement and carry both measurements along each time an identifier appears. Give repeated draws distinct replicate identifiers if the estimator groups by person. Otherwise the grouping step can collapse duplicate draws and undo part of the bootstrap."
+    ],
+    "label": "Bootstrap interval methods",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/boot/html/boot.ci.html",
+    "summary": "Percentile, basic, BCa, and studentised bootstrap CIs"
+  },
+  "read-04-inferential-chi-squared-independence.html": {
+    "heading": "Check a sparse table before relying on the approximation",
+    "paragraphs": [
+      "A two-by-two table contains row totals 8 and 92 and column totals 10 and 90. Independence gives an expected count of only 0.8 in the first cell despite a total sample size of 100. Inspect the complete expected table. When a fixed-margin simulation matches the sampling question, report its replicate count and seed with the result."
+    ],
+    "label": "Expected counts and simulation in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/chisq.test.html",
+    "summary": "Testing association between two categorical variables via observed vs. expected counts under independence"
+  },
+  "read-04-inferential-fisher-exact-test.html": {
+    "heading": "What remains random after fixing the margins?",
+    "paragraphs": [
+      "Two groups contain five people each and three events occur overall. Under equal odds, the probability that all three fall in the first group is 10 divided by 120. The mirror table is equally unlikely. Summing probabilities of tables no more likely than the observed one gives 1/6 for this two-sided test. With unequal margins, doubling a one-sided tail need not give the same answer."
+    ],
+    "label": "Fisher test in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/fisher.test.html",
+    "summary": "Exact test for 2x2 (and r x c) contingency tables, based on the hypergeometric distribution"
+  },
+  "read-04-inferential-holm-correction.html": {
+    "heading": "The first failed comparison matters",
+    "paragraphs": [
+      "For three ordered p-values of 0.012, 0.026 and 0.031, compare the first with 0.05/3 and the second with 0.05/2. The first passes and the second fails, so testing stops. The adjusted values are 0.036, 0.052 and 0.052. The last value inherits the earlier constraint. Preserve the mapping to the original hypotheses when returning the results to a table."
+    ],
+    "label": "Holm adjustment in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html",
+    "summary": "Sequential Bonferroni with uniformly greater power; controls FWER"
+  },
+  "read-04-inferential-jackknife.html": {
+    "heading": "A leave-one-out check with a known answer",
+    "paragraphs": [
+      "For 2, 4 and 9 the sample mean is five. Omitting each observation in turn gives means of 6.5, 5.5 and 3. Their average returns five, as expected for this linear statistic. The last observation moves the estimate most. Repeat the exercise with the maximum. Only one omission changes it, illustrating why smoothness matters for jackknife uncertainty estimates."
+    ],
+    "label": "Empirical influence values",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/boot/html/empinf.html"
+  },
+  "read-04-inferential-kendall-tau.html": {
+    "heading": "Count pairs before interpreting tau",
+    "paragraphs": [
+      "Three items ranked A, B, C by one judge and A, C, B by another produce two concordant pairs and one discordant pair. Tau is one third. Tying B and C removes a comparison and changes the normalisation. Record which judge introduced the tie and whether it arose through rounding. This helps explain why the same ordering can produce different coefficients at different recording precisions."
+    ],
+    "label": "Kendall correlation and ties",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.test.html"
+  },
+  "read-04-inferential-kruskal-wallis.html": {
+    "heading": "Look beyond the omnibus statistic",
+    "paragraphs": [
+      "Three groups may have the same median and quite different spreads. Draw their empirical distributions and compare the pooled ranks before calling a difference a location shift. If one group contains both the smallest and largest observations, its ranks can balance around the middle. An unremarkable rank sum can coexist with substantial differences in variability."
+    ],
+    "label": "Kruskal–Wallis test in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/kruskal.test.html",
+    "summary": "Non-parametric one-way ANOVA based on ranks across three or more groups"
+  },
+  "read-04-inferential-mann-whitney-u.html": {
+    "heading": "Translate a rank comparison into pairs",
+    "paragraphs": [
+      "Suppose A has readings 2 and 5, while B has 1 and 5. Across four cross-group pairs, A wins twice, ties once and loses once. Giving the tie half credit gives 2.5/4, or 0.625. Reversing the groups gives 0.375. State the direction of the comparison and retain tied observations when describing what the rank statistic measures."
+    ],
+    "label": "Wilcoxon rank sum in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/wilcox.test.html",
+    "summary": "Non-parametric two-sample test based on ranks; alternative to the independent t-test"
+  },
+  "read-04-inferential-mcnemar-test.html": {
+    "heading": "Audit the discordant cells",
+    "paragraphs": [
+      "In a paired survey, 12 respondents change from no to yes and three from yes to no. A further 85 keep their answer. The net increase is nine percentage points, but the directional test depends on the 15 changes. Under symmetry each change is equally likely to point either way. Check that every row represents one matched respondent before forming the table."
+    ],
+    "label": "McNemar test in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/mcnemar.test.html",
+    "summary": "Paired / matched binary data: comparing two measurements on the same units, using discordant pairs only"
+  },
+  "read-04-inferential-one-proportion-test.html": {
+    "heading": "Why zero observations still give an upper bound",
+    "paragraphs": [
+      "With zero events in 30 independent trials, solve (1 − p)³⁰ = 0.05 for p. The result is about 0.095, the exact one-sided 95% upper limit. For a central two-sided 95% interval the upper tail instead uses 0.025 and the upper limit increases. State the intended coverage and direction before comparing a result with an acceptance threshold."
+    ],
+    "label": "Exact binomial limits",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/binom.test.html",
+    "summary": "Testing whether an observed proportion differs from a pre-specified reference; exact and score-based methods"
+  },
+  "read-04-inferential-one-sample-t-test.html": {
+    "heading": "Test the offset in the original units",
+    "paragraphs": [
+      "Five calibration readings differ from a reference by −1, 0, 1, 2 and 3 units. Their mean difference is one and its standard error is about 0.707. The test statistic is about 1.41 with four degrees of freedom. If all five readings came from one instrument on one morning, the interval describes short-term repeatability. A claim about long-term drift needs observations across days."
+    ],
+    "label": "One-sample t-test in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html",
+    "summary": "Testing whether a sample mean equals a pre-specified reference value"
+  },
+  "read-04-inferential-one-sample-z-test.html": {
+    "heading": "Identify the source of the standard deviation",
+    "paragraphs": [
+      "A stable reference process has a known standard deviation of four units. With 16 independent observations, a sample mean two units above target is two standard errors away. Now suppose four is estimated from these same 16 observations. The arithmetic for the statistic is unchanged, but its reference distribution changes. Record the calibration evidence that justifies treating the scale as known."
+    ],
+    "label": "Normal distribution in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html",
+    "summary": "Comparing a sample mean to a reference when the population variance is known -- rare in practice but pedagogically useful"
+  },
+  "read-04-inferential-one-way-anova.html": {
+    "heading": "Specify the follow-up comparison",
+    "paragraphs": [
+      "Suppose a control and two treatments have means of 8, 10 and 10. The contrast between the control and the average of both treatments is two units. The contrast between treatments is zero. An omnibus result cannot tell the reader which comparison was the objective. Set out the planned contrasts and their uncertainty alongside the group means and sample sizes."
+    ],
+    "label": "One-way tests in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/oneway.test.html",
+    "summary": "Comparing means across three or more independent groups via the F-test"
+  },
+  "read-04-inferential-paired-t-test.html": {
+    "heading": "Recover the pairing before subtraction",
+    "paragraphs": [
+      "A participant improves from 40 to 44, another from 60 to 58. Their changes are +4 and −2, with a mean of +1. Swapping the two follow-up identifiers preserves that mean but turns the differences into +18 and −16. The estimated uncertainty changes dramatically. Join on participant identifiers, check for duplicates and verify a few matched rows by hand."
+    ],
+    "label": "Paired comparisons in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html",
+    "summary": "Comparing two dependent measurements by applying a one-sample t-test to their differences"
+  },
+  "read-04-inferential-pearson-correlation-test.html": {
+    "heading": "A curved relation can have zero correlation",
+    "paragraphs": [
+      "Take five x values from −2 to 2 at unit intervals and set y equal to x squared. Each positive x has a negative partner with the same y, so the centred cross-products cancel. Pearson correlation is zero even though x determines y exactly. Plot the pairs and check for curvature before interpreting a small coefficient as evidence that prediction is difficult."
+    ],
+    "label": "Pearson correlation in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.test.html",
+    "summary": "Testing whether the Pearson correlation between two continuous variables is non-zero"
+  },
+  "read-04-inferential-sign-test.html": {
+    "heading": "Keep a record of unchanged pairs",
+    "paragraphs": [
+      "Of 24 matched observations, 12 increase, four decrease and eight stay unchanged. A conventional conditional sign test uses 16 nonzero pairs and compares 12 increases with a binomial model having probability one half. The fraction increasing among all pairs is 12/24, while the fraction increasing among changed pairs is 12/16. Name the denominator when reporting either fraction."
+    ],
+    "label": "Conditional binomial test",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/binom.test.html",
+    "summary": "Testing a median or paired difference using only the direction of each observation"
+  },
+  "read-04-inferential-spearman-correlation-test.html": {
+    "heading": "What survives a change of scale?",
+    "paragraphs": [
+      "For positive concentrations, taking logarithms preserves the ordering, so Spearman correlation with another variable is unchanged. Rounding the transformed concentrations can introduce ties and alter the result. Compare the number of unique readings before and after rounding, then calculate the ranks using the original precision. Keep rounding for the presentation table."
+    ],
+    "label": "Rank correlation in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.test.html",
+    "summary": "Non-parametric correlation test for monotonic association between two variables"
+  },
+  "read-04-inferential-welch-t-test.html": {
+    "heading": "Which group sets the precision?",
+    "paragraphs": [
+      "A group of nine has standard deviation six, while a group of 36 has standard deviation three. Their contributions to the variance of the difference in means are 4 and 0.25. Doubling the size of the larger group reduces the latter to 0.125. Doubling the smaller group instead reduces the former to two. The Welch calculation makes this imbalance visible."
+    ],
+    "label": "Welch test in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html",
+    "summary": "Two-sample t-test that does not assume equal variances; R's default"
+  },
+  "read-05-power-effect-size-cohens-d.html": {
+    "heading": "Keep the change in its original units",
+    "paragraphs": [
+      "An improvement of four points corresponds to a standardised difference of 0.8 when the reference standard deviation is five and 0.4 when it is ten. The raw improvement is identical. For a paired analysis, specify whether the denominator describes baseline scores or within-person changes. Convert the planning effect back to points before discussing its practical importance."
+    ],
+    "label": "Power for mean differences in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html",
+    "summary": "Standardised mean difference: definition, variants, interpretation"
+  },
+  "read-05-power-power-cluster-rct.html": {
+    "heading": "More sites or more people per site?",
+    "paragraphs": [
+      "For equal groups of 21 people and an intracluster correlation of 0.05, the simple design effect is 1 + 20 × 0.05 = 2. A total of 420 observations then gives roughly the precision of 210 independent observations for a simple mean. Rearranging the same 420 people into 42 clusters of ten lowers the factor to 1.45. Compare recruitment costs and check the number of clusters available for inference before fixing the design."
+    ],
+    "label": "Sample size in cluster trials",
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4521133/",
+    "summary": "Sample size for cluster-randomised trials: design effect from ICC and cluster size"
+  },
+  "read-05-power-power-cox-regression.html": {
+    "heading": "Build the event budget first",
+    "paragraphs": [
+      "Suppose the design requires 120 events. If 40% of participants are expected to experience an observed event by the analysis date, a first approximation is 300 participants. At 30% the same requirement becomes 400. Recalculate the observation probability under the planned enrolment schedule and administrative cutoff. Someone enrolled in the final month contributes much less potential follow-up than someone enrolled on day one."
+    ],
+    "label": "Schoenfeld’s event calculation",
+    "reference": "https://pubmed.ncbi.nlm.nih.gov/6354290/",
+    "summary": "Events-driven sample size: the number of events, not subjects, drives power"
+  },
+  "read-05-power-power-crossover.html": {
+    "heading": "Plan around the within-person difference",
+    "paragraphs": [
+      "If each period has a standard deviation of ten and the two measurements have correlation 0.8, the difference has variance 40. At correlation 0.2 it has variance 160. That fourfold change can dominate the sample size calculation. Estimate the correlation from comparable periods and examine whether carryover, a period effect or dropout after the first visit could invalidate a simple paired analysis."
+    ],
+    "label": "Crossover design considerations",
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3345345/",
+    "summary": "Sample size for 2x2 crossover designs, exploiting within-subject comparison"
+  },
+  "read-05-power-power-diagnostic-accuracy.html": {
+    "heading": "How many reference-positive cases will be available?",
+    "paragraphs": [
+      "A study needs 100 people with the target condition to estimate sensitivity with its chosen precision. At 10% prevalence, screening 1,000 people yields 100 such cases in expectation. The realised count can fall below 100. Calculate the probability of reaching the target, then repeat the calculation for reference-negative cases and specificity. Allow separately for missing reference assessments."
+    ],
+    "label": "Sample size for diagnostic accuracy",
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272015/",
+    "summary": "Sample size for estimating sensitivity and specificity with adequate precision"
+  },
+  "read-05-power-power-logistic-regression.html": {
+    "heading": "Count the coefficients before counting events",
+    "paragraphs": [
+      "A model starts with age, hospital and a biomarker. Representing hospital by six categories costs five coefficients, age by a three-parameter curve costs three, and a linear biomarker term costs one. The candidate model therefore has nine slope parameters before interactions. Base development planning on the candidate model, anticipated fit, outcome frequency and acceptable overfitting. A smaller final model chosen after seeing the data cannot justify the initial sample size."
+    ],
+    "label": "Riley and colleagues on prediction model size",
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10012398/",
+    "summary": "Sample size for logistic regression: events per variable, odds-ratio detection, and simulation"
+  },
+  "read-05-power-power-non-inferiority.html": {
+    "heading": "Write the sign of the margin on the plot",
+    "paragraphs": [
+      "Suppose a higher response rate is better and the effect is new treatment minus reference. With a prespecified margin of five percentage points, the boundary is −5. An interval from −4 to +2 clears that boundary but still includes zero. An interval from −7 to +1 does not clear it. Show the planned confidence level and the evidence supporting the margin alongside the analysis population."
+    ],
+    "label": "Non-inferiority trial guidance",
+    "reference": "https://database.ich.org/sites/default/files/E9_Guideline.pdf#page=15"
+  },
+  "read-07-regression-mixed-models-intro.html": {
+    "heading": "Follow a small group through the fit",
+    "paragraphs": [
+      "A centre contributes two observations while its neighbours contribute 50 each. Compare its raw mean with its fitted centre mean in a random-intercept model. The gap depends on both the residual variance and the estimated between-centre variance. Refit after checking the centre identifier and inspect a near-zero variance estimate. It can leave too little information to support separate random slopes."
+    ],
+    "label": "Random effects in lme4",
+    "reference": "https://www.stat.ethz.ch/CRAN/web/packages/lme4/refman/lme4.html",
+    "summary": "Hierarchical / multilevel regression: fixed effects for population-level structure, random effects for cluster-level variability"
+  },
+  "read-07-regression-multiple-linear-regression.html": {
+    "heading": "Describe the comparison that a slope makes",
+    "paragraphs": [
+      "A pay model includes both age and years employed. The coefficient on years employed compares people of the same age who joined at different times. Plot age against tenure to locate the comparisons the data actually support. If everyone joined at the same age, one predictor becomes a linear function of the other. Inspect the model matrix and aliased coefficients before interpreting either slope."
+    ],
+    "label": "Linear model fitting in R",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html",
+    "summary": "Linear regression with two or more predictors: coefficient interpretation, partial effects, and collinearity"
+  },
+  "read-12-bioinformatics-annotation-variant-vep.html": {
+    "heading": "Keep the transcript in the result key",
+    "paragraphs": [
+      "One alternative allele can fall in a coding exon of one transcript and an intron of another. Retain the assembly, reference and alternate alleles, transcript identifier and release before choosing a summary consequence. Inspect a position with several transcript records. If a join doubles the number of variants, first check whether it has expanded the table to one row per allele and transcript."
+    ],
+    "label": "Ensembl consequence annotation",
+    "reference": "https://www.ensembl.org/info/docs/tools/vep/index.html",
+    "summary": "Predicting functional consequences of variants using Ensembl VEP"
+  },
+  "read-12-bioinformatics-gsea-preranked.html": {
+    "heading": "Test how a tied ranking affects the leading edge",
+    "paragraphs": [
+      "A rounded score gives 40 genes the same rank statistic at the top of a list. A deterministic alphabetical tie break makes the result repeatable but adds no biological information. Recover the unrounded scores if possible. Otherwise change the order within ties, keep the gene sets fixed and compare which genes enter the leading edge. Save the identifier mapping and the number of duplicated identifiers removed."
+    ],
+    "label": "GSEA guidance on preranked analyses",
+    "reference": "https://docs.gsea-msigdb.org/GSEA/GSEA_User_Guide/",
+    "summary": "Enrichment of gene sets in a ranked list without a significance cutoff"
+  },
+  "read-12-bioinformatics-population-genetics-basics.html": {
+    "heading": "How pooling changes expected heterozygosity",
+    "paragraphs": [
+      "Consider equal-sized groups with allele frequencies 0.2 and 0.8. Each group in equilibrium has an expected heterozygote fraction of 0.32. Pooling yields an allele frequency of 0.5 and a single-population expectation of 0.50. The resulting deficit can arise from population structure alone. Compare within-group counts and genotype quality before attributing the difference to a genotyping problem."
+    ],
+    "label": "Hardy–Weinberg equilibrium in R",
+    "reference": "https://cran.r-project.org/web/packages/HardyWeinberg/vignettes/HardyWeinberg.pdf#page=5",
+    "summary": "Allele frequencies, Hardy-Weinberg equilibrium, and F-statistics"
+  },
+  "read-13-ml-anomaly-detection.html": {
+    "heading": "What was in the training set?",
+    "paragraphs": [
+      "A detector fitted on a month of routine operations is used to score a new day. That is a novelty-detection setting. Searching the original month for a possible fault asks a different question because the fault may already influence the fitted boundary. Keep an untouched time window to estimate the review workload at a chosen threshold and inspect a sample of low-scoring events as well."
+    ],
+    "label": "Novelty and outlier detection",
+    "reference": "https://scikit-learn.org/stable/modules/outlier_detection.html",
+    "summary": "Unsupervised methods for flagging rare, unusual observations"
+  },
+  "read-13-ml-bias-variance-tradeoff.html": {
+    "heading": "Repeat the entire training experiment",
+    "paragraphs": [
+      "Choose one fixed test input and fit the same procedure to many independent simulated training sets. Store its prediction at that input on every run. Compare the average prediction with the known regression function to estimate bias, and measure dispersion around that average to estimate variance. If fresh test noise is added on each run, keep it separate from variation due to the fitted procedure."
+    ],
+    "label": "A simulation of bias and variance",
+    "reference": "https://scikit-learn.org/stable/auto_examples/ensemble/plot_bias_variance.html",
+    "summary": "Decomposition of prediction error into structural and sampling components"
+  },
+  "read-13-ml-feature-engineering.html": {
+    "heading": "A timestamp can reveal a hidden leak",
+    "paragraphs": [
+      "A cancellation model uses the total number of previous bookings. A count computed from the final customer table can include bookings made after the prediction date. Reconstruct the feature for one historical customer with a strict cutoff and compare it with the stored value. Perform the same check in each validation window. A training-only scaling step cannot repair information that entered the table earlier."
+    ],
+    "label": "Preventing data leakage",
+    "reference": "https://scikit-learn.org/stable/common_pitfalls.html",
+    "summary": "Transformations, interactions, and encodings to expose signal to models"
+  },
+  "read-13-ml-lime-explanations.html": {
+    "heading": "Check that the local explanation fits",
+    "paragraphs": [
+      "Two local surrogate fits assign opposite signs to distance from the city centre. Hold the prediction fixed, repeat the perturbations with different seeds and record the surrogate error near the case. Inspect generated addresses for impossible combinations of distance and postcode. A high local fit on unrealistic examples offers little guidance about what the original model does for plausible neighbouring cases."
+    ],
+    "label": "Ribeiro, Singh and Guestrin on LIME",
+    "reference": "https://arxiv.org/abs/1602.04938",
+    "summary": "Local Interpretable Model-Agnostic Explanations via surrogate linear models"
+  },
+  "read-13-ml-regularization-ridge-lasso-ml.html": {
+    "heading": "What happens when predictors are nearly interchangeable?",
+    "paragraphs": [
+      "Create a second predictor by adding a small measurement error to the first. Refit across several training samples and track both coefficients as well as predictions. A lasso fit may move most weight from one predictor to the other with little change in test error. Compare that pattern with ridge shrinkage, using identical validation folds and standardising within each training fold."
+    ],
+    "label": "Regularisation paths in glmnet",
+    "reference": "https://glmnet.stanford.edu/articles/glmnet.html",
+    "summary": "L2 ridge, L1 lasso, and elastic net for controlling model complexity"
+  },
+  "read-13-ml-rnn-lstm-intro.html": {
+    "heading": "Follow one sequence across a batch boundary",
+    "paragraphs": [
+      "Suppose a batch contains records from three unrelated machines. A hidden state from the last machine in one batch should not become the initial state for a different machine in the next. Attach sequence identifiers, reset state at real boundaries and check the order of the batch and time dimensions. For a forecast, verify that the final input time precedes the target time in every window."
+    ],
+    "label": "LSTM inputs and states in torch",
+    "reference": "https://torch.mlverse.org/docs/reference/nn_lstm",
+    "summary": "Recurrent networks for sequence modelling with gated memory"
+  },
+  "read-13-ml-shap-values.html": {
+    "heading": "Reconcile contributions on the correct scale",
+    "paragraphs": [
+      "Suppose an explanation starts at a log-odds baseline of −2 and adds contributions of 0.9 and 0.5. The final score is −0.6, corresponding to a probability near 0.354. Applying the logistic transform to each contribution separately and adding the results would give a meaningless total. Record the model output scale, background sample and treatment of dependent features with the explanation."
+    ],
+    "label": "SHAP output scales and background data",
+    "reference": "https://shap.readthedocs.io/en/stable/generated/shap.TreeExplainer.html",
+    "summary": "Game-theoretic local feature attributions via Shapley values"
+  },
+  "read-13-ml-smote-imbalanced.html": {
+    "heading": "Preserve the test prevalence",
+    "paragraphs": [
+      "A data set contains 30 positive cases among 1,000 observations. Split the real observations first. Fit the neighbour search and generate synthetic examples inside each training fold. Leave validation observations at their original prevalence. If a synthetic point was created using a future validation case, the fold is already contaminated even when that synthetic row is subsequently used for training only."
+    ],
+    "label": "Resampling inside validation folds",
+    "reference": "https://imbalanced-learn.org/stable/common_pitfalls.html",
+    "summary": "Synthetic Minority Oversampling Technique for class-imbalanced classification"
+  },
+  "read-13-ml-supervised-learning-overview.html": {
+    "heading": "Decide what a new observation means",
+    "paragraphs": [
+      "A classifier receives 20 photographs per object. With a random image split it can recognise a familiar scratch or background on the same object. Assign every image of one object to the same fold and compare that result with the image-level split. For deployment at a new site, hold out whole sites as well. Each split estimates performance for a different kind of prediction."
+    ],
+    "label": "Grouped cross-validation",
+    "reference": "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "summary": "Framework, loss functions, generalisation, and the bias-variance decomposition"
+  },
+  "read-14-clinical-alpha-spending.html": {
+    "heading": "An interim date can arrive before the information does",
+    "paragraphs": [
+      "An event-driven trial plans an interim analysis at half of 200 events. On the scheduled date only 80 qualifying events are available. If information is proportional to the event count, the current fraction is 0.40. Evaluate the prespecified spending rule at that fraction and account for earlier looks. A cumulative amount spent is different from the nominal p-value boundary at a particular look."
+    ],
+    "label": "Spending functions in gsDesign",
+    "reference": "https://cran.r-project.org/web/packages/gsDesign/refman/gsDesign.html",
+    "summary": "Flexible interim alpha allocation via Lan-DeMets spending functions"
+  },
+  "read-14-clinical-baseline-adjustment-ancova.html": {
+    "heading": "Compare like baseline values",
+    "paragraphs": [
+      "A follow-up model includes treatment and a centred baseline score. With a common baseline slope, the treatment coefficient compares groups at the same starting score. If a treatment-by-baseline interaction is included, the main treatment coefficient describes the effect at the centring value. Specify how to average predicted contrasts over the target baseline distribution when the objective is a population average."
+    ],
+    "label": "Covariate adjustment in randomised trials",
+    "reference": "https://database.ich.org/sites/default/files/E9_Guideline.pdf#page=30",
+    "summary": "Adjusting for baseline covariates to improve precision and address regression to the mean"
+  },
+  "read-14-clinical-bland-altman-analysis.html": {
+    "heading": "Separate bias from the spread of differences",
+    "paragraphs": [
+      "Suppose instrument A minus B averages 1.2 units with a standard deviation of 2.0. Under a roughly normal, stable distribution of independent differences, the estimated limits run from −2.72 to 5.12. A prespecified tolerance of ±3 is exceeded on the upper side. Examine the difference against the pair mean and quantify uncertainty in both limits before judging interchangeability."
+    ],
+    "label": "Understanding Bland–Altman analysis",
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4470095/",
+    "summary": "Graphical comparison of two measurement methods on the same subjects"
+  },
+  "read-14-clinical-blinding-procedures.html": {
+    "heading": "Trace one possible disclosure",
+    "paragraphs": [
+      "An assessor receives a report with the allocation field hidden, but a treatment-specific visit schedule remains visible. Ask a colleague who knows the protocol to inspect a dummy report for clues. Record who could see the original schedule, which outcomes were assessed afterwards and when any emergency unmasking occurred. Distinguish concealment during enrolment from masking during follow-up."
+    ],
+    "label": "ICH E9 on trial conduct",
+    "reference": "https://database.ich.org/sites/default/files/E9_Guideline.pdf",
+    "summary": "Masking participants, investigators, assessors, and analysts"
+  },
+  "read-14-clinical-cutpoint-selection.html": {
+    "heading": "Validate the rule together with the threshold",
+    "paragraphs": [
+      "A classifier is tuned on 200 observations to maximise the sum of sensitivity and specificity. Reporting the best value on those same observations rewards random fluctuations. Repeat selection within each training fold and apply the resulting cutoff unchanged to its held-out fold. Summarise both the selected cutoffs and the resulting false-positive and false-negative counts."
+    ],
+    "label": "Threshold coordinates in pROC",
+    "reference": "https://cran.r-project.org/web/packages/pROC/pROC.pdf#page=36",
+    "summary": "Youden's J, cost-based, and closest-to-(0,1) criteria for diagnostic thresholds"
+  },
+  "read-14-clinical-factorial-trial.html": {
+    "heading": "Inspect the four cells first",
+    "paragraphs": [
+      "Mean outcomes for neither treatment, A alone, B alone and both are 10, 14, 12 and 13. Adding A changes the mean by four without B and by one with B. The interaction on this additive scale is −3. A balanced marginal comparison for A averages those two changes to 2.5. Report which effect was prespecified and show uncertainty around the interaction before interpreting a subgroup pattern."
+    ],
+    "label": "ICH E9 on factorial designs",
+    "reference": "https://database.ich.org/sites/default/files/E9_Guideline.pdf",
+    "summary": "Simultaneously evaluating multiple interventions via a factorial design"
+  },
+  "read-14-clinical-icc-continuous-agreement.html": {
+    "heading": "Agreement when the ordering is perfect",
+    "paragraphs": [
+      "One assessor records 10, 20 and 30 while another records 15, 25 and 35. Ranking is identical, but the second assessor is consistently five units higher. A consistency analysis can overlook that offset. Choose the coefficient according to whether the intended measurement comes from one assessor or the mean of several, and whether the same assessors will be used in practice. Report the model and confidence interval."
+    ],
+    "label": "Choosing and reporting an ICC",
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4913118/",
+    "summary": "Absolute agreement and consistency for continuous inter-rater reliability"
+  },
+  "read-14-clinical-missing-data-rct.html": {
+    "heading": "Make the missing-outcome assumption visible",
+    "paragraphs": [
+      "Imagine ten missing outcomes among 50 people in one arm. Lowering each of those ten imputed outcomes by five points reduces the completed arm mean by one point. This arithmetic isolates the sensitivity of an unadjusted mean. Repeat the planned analysis across plausible shifts, preserving uncertainty across imputations. Explain why the shifts correspond to the observed reasons for missingness."
+    ],
+    "label": "Missing data in clinical trials",
+    "reference": "https://database.ich.org/sites/default/files/E9_Guideline.pdf#page=28",
+    "summary": "MCAR, MAR, MNAR and their implications for primary analysis"
+  },
+  "read-14-clinical-predictive-values-prevalence.html": {
+    "heading": "Translate rates into a referral queue",
+    "paragraphs": [
+      "At 1% prevalence, 10,000 people include about 100 with the condition. Sensitivity of 90% finds 90. Specificity of 95% leaves about 495 positive results among the other 9,900. The positive predictive value is therefore about 15.4%. Rebuild the table for the intended setting and consider whether the spectrum of participants also changes the operating characteristics."
+    ],
+    "label": "Diagnostic testing and predictive values",
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975285/",
+    "summary": "How disease prevalence determines PPV and NPV via Bayes' theorem"
+  },
+  "read-14-clinical-weighted-kappa.html": {
+    "heading": "What does a two-category disagreement cost?",
+    "paragraphs": [
+      "For an ordered four-level scale, a disagreement between levels one and three spans two steps. Linear disagreement weights assign it two thirds of the maximum cost. Quadratic weights assign it four ninths. Both schemes assign maximum cost to levels one versus four. Display the original table and specify the weights before comparing agreement across studies."
+    ],
+    "label": "Linear and quadratic kappa weights",
+    "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html",
+    "summary": "Ordinal inter-rater agreement with linear or quadratic weights"
+  },
+  "read-15-metaanalysis-bivariate-sroc.html": {
+    "heading": "Keep each study’s two estimates together",
+    "paragraphs": [
+      "A stricter positive threshold can lower sensitivity while increasing specificity. Put the threshold beside each paired estimate in ROC space and check whether studies used comparable reference standards. Separate pooling can hide this trade-off. When drawing the fitted point, distinguish the region describing uncertainty in its location from the wider region predicting results in a new setting."
+    ],
+    "label": "Bivariate diagnostic models in mada",
+    "reference": "https://cran.r-project.org/web/packages/mada/refman/mada.html",
+    "summary": "Hierarchical summary ROC modelling for diagnostic-accuracy meta-analysis"
+  },
+  "read-15-metaanalysis-ipd-meta-analysis.html": {
+    "heading": "Separate a participant interaction from a study difference",
+    "paragraphs": [
+      "A trial recruiting older participants can differ in treatment protocol from one recruiting younger participants. Regressing the trial effects on mean age mixes those differences. Estimate a treatment-by-age interaction within each trial or centre age around each trial mean in a suitable one-stage model. Compare the within-trial estimate with the between-trial association and report their distinct interpretations."
+    ],
+    "label": "Cochrane handbook on participant data",
+    "reference": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-26",
+    "summary": "Two-stage vs one-stage analysis of raw data pooled across studies"
+  },
+  "read-15-metaanalysis-labs-lab-network-meta-analysis.html": {
+    "heading": "Check the direction of every contrast",
+    "paragraphs": [
+      "For a three-treatment exercise, write each pairwise estimate as a signed difference in a fixed order. Suppose B minus A is two and C minus B is three. The implied C minus A is five. Reverse one input deliberately and confirm the mismatch in the contrast table. Restore the original order before ranking and verify whether a higher outcome is favourable."
+    ],
+    "label": "Network contrasts in netmeta",
+    "reference": "https://cran.r-project.org/web/packages/netmeta/refman/netmeta.html"
+  },
+  "read-15-metaanalysis-network-meta-analysis-intro.html": {
+    "heading": "Can the indirect comparison travel?",
+    "paragraphs": [
+      "Trials of B against A recruit newly diagnosed participants, while trials of C against A recruit participants after several treatment failures. If prior exposure changes relative effects, the common comparator alone cannot justify comparing B with C. Tabulate prior treatment by comparison and examine overlap before pooling. In a network without a closed loop, an inconsistency test cannot resolve the question."
+    ],
+    "label": "Cochrane handbook on network comparisons",
+    "reference": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-11",
+    "summary": "Combining direct and indirect comparisons across multiple treatments"
+  },
+  "read-15-metaanalysis-tau-squared-estimation.html": {
+    "heading": "Put the variance back on the effect scale",
+    "paragraphs": [
+      "For log risk ratios, an estimated between-study variance of 0.04 corresponds to a standard deviation of 0.20. One standard deviation above a mean log effect of zero gives a risk ratio around 1.22. That calculation describes spread under the model. A prediction interval also needs the uncertainty in the estimated mean, which can be substantial with few studies. Show how the heterogeneity estimate changes across defensible estimators."
+    ],
+    "label": "Uncertainty in heterogeneity estimates",
+    "reference": "https://metafor-project.org/doku.php/analyses%3Aviechtbauer2007a",
+    "summary": "Estimators of between-study variance: DL, REML, PM, SJ, EB"
+  },
+  "read-16-design-optimal-design-d-a-i.html": {
+    "heading": "A precise design for which prediction?",
+    "paragraphs": [
+      "A process runs near the centre of its feasible region but occasionally approaches a safety boundary. Compare candidate designs by plotting prediction variance over the region, including that boundary. A large determinant is useful for joint coefficient estimation. An integrated variance criterion depends on how locations are weighted. Save the candidate set, constraints and assumed model so a later design can be compared on the same basis."
+    ],
+    "label": "NIST guide to D-optimal designs",
+    "reference": "https://www.itl.nist.gov/div898/handbook/pri/section5/pri521.htm",
+    "summary": "D-, A-, I-, and G-optimality criteria for computer-generated designs"
+  },
+  "read-16-design-randomization-in-design.html": {
+    "heading": "Randomise within the real constraint",
+    "paragraphs": [
+      "Four treatments must be run on each of three days. Generate three independent permutations, one per day, and retain both planned and actual run order. If a shutdown interrupts day two, flag the unfinished block and record how the run was resumed. Using the same order every day would confound a warm-up trend with the treatment assigned to each position."
+    ],
+    "label": "NIST guide to randomised blocks",
+    "reference": "https://itl.nist.gov/div898/handbook/pri/section3/pri332.htm",
+    "summary": "Purpose, procedures, and role of randomisation in experimental design"
+  },
+  "read-16-design-robust-parameter-design.html": {
+    "heading": "Challenge a promising setting twice",
+    "paragraphs": [
+      "Setting A gives responses of 98 and 102 under two noise conditions. Setting B gives 100 and 100. Both means meet a target of 100. Before selecting B, repeat the runs in a new block and add a third plausible noise condition. Two coincident measurements provide little evidence about performance outside the conditions that happened to be tested."
+    ],
+    "label": "NIST guide to robust designs",
+    "reference": "https://itl.nist.gov/div898/handbook/pri/section5/pri56.htm",
+    "summary": "Choosing controllable factor levels to minimise response variance across noise factors"
+  },
+  "read-16-design-signal-to-noise-ratio.html": {
+    "heading": "Why a single large error matters",
+    "paragraphs": [
+      "For a smaller-is-better response, compare errors of 1 and 3 with errors of 2 and 2. Both have mean two. Their mean squares are five and four, giving signal-to-noise ratios of about −6.99 and −6.02 dB. The larger score favours the second setting. Report the original errors beside the score so the decision can be checked against the actual tolerance."
+    ],
+    "label": "Signal-to-noise definitions",
+    "reference": "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/doe/supporting-topics/taguchi-designs/what-is-the-signal-to-noise-ratio/",
+    "summary": "Taguchi's SNR metrics combining mean and variance"
+  },
+  "read-16-design-taguchi-methods.html": {
+    "heading": "Reserve a confirmation run",
+    "paragraphs": [
+      "An orthogonal array suggests combining the best estimated level of each factor. That exact combination may never have been run. Calculate its predicted response under the fitted model and test it alongside the current setting in a fresh block. If the gain disappears, inspect the interactions that were confounded with the estimated main effects and consider a targeted follow-up design."
+    ],
+    "label": "NIST guide to Taguchi designs",
+    "reference": "https://itl.nist.gov/div898/handbook/pri/section5/pri56.htm",
+    "summary": "Orthogonal-array designs and signal-to-noise optimisation for quality engineering"
+  }
+}

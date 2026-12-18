@@ -1,6 +1,7 @@
 """Publish linked readings in the native book theme and preserve every chapter anchor."""
 from copy import deepcopy
 from pathlib import Path
+import json
 import re
 from lxml import etree, html
 
@@ -101,6 +102,7 @@ def method_sources():
 
 def make_readings(root, site, plan, supplements):
     sources = method_sources()
+    comparisons = json.loads(Path(__file__).with_name('worked-comparisons.json').read_text(encoding='utf-8'))
     new = []
     for path, group in plan.items():
         chapter = root / path
@@ -184,6 +186,20 @@ def make_readings(root, site, plan, supplements):
             first = reading.xpath('./*/h2')
             if first and words(first[0]) == entry['title']:
                 first[0].drop_tree()
+            if rel in comparisons:
+                comparison = comparisons.pop(rel)
+                if comparison.get('summary'):
+                    # The original Quarto description belongs with this reading.
+                    lead = html.Element('p')
+                    etree.SubElement(lead, 'em').text = comparison['summary']
+                    reading.insert(0, lead)
+                extra = etree.SubElement(reading, 'section', {
+                    'class': 'further-study', 'data-exclude-editorial': 'true'
+                })
+                etree.SubElement(extra, 'h3').text = comparison['heading']
+                for paragraph in comparison['paragraphs']:
+                    etree.SubElement(extra, 'p').text = paragraph
+                etree.SubElement(extra, 'p').append(link(comparison['reference'], comparison['label']))
             notes = supplements.get('articles', {})
             if rel in notes:
                 note = notes[rel]
@@ -228,4 +244,6 @@ def make_readings(root, site, plan, supplements):
             metadata(page,entry['title'],site+rel,description[:190])
             dest.write_bytes(output(page))
             new.append({'path':rel,'chapter':path,'title':entry['title']})
+    if comparisons:
+        raise ValueError('Unmatched worked comparison')
     return new
