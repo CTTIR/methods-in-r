@@ -334,7 +334,7 @@ transformation.</li>
 <!-- END see-also -->
 </div>
 </div>
-</div></div>
+<section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>Two tables share a participant identifier. One holds a row per person and the other holds a row per appointment. A patient can attend more than once. Start with a small example in which one person has no appointment, one has two appointments and one appointment has no matching participant. Write down the expected rows for an inner join, a left join and an anti-join before using the software.</p><p>Keep a match indicator from the appointment table before joining. A missing appointment date can mean that the joined row was absent or that a matched appointment has no recorded date. Compare the counts of these two cases. Deliberately duplicate a participant identifier and require the analysis to stop when the expected relationship between the keys changes.</p><h3>Check the example data</h3><p>Use participant keys A, B and C, and appointment keys A, A, B and D. With participants on the left, the inner join yields three rows and the left join yields four. C is the sole participant absent from the appointment list. Running the anti-join in the opposite direction identifies D. If the appointment for B has a missing date, the left join has two rows with missing dates but only one unmatched participant. Return both exception lists with the joined table so that the reason for a missing field remains visible.</p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
