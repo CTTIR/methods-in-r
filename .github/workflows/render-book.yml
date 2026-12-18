@@ -77,6 +77,19 @@ jobs:
 
       - name: Render HTML (bs4_book)
         run: Rscript -e 'bookdown::render_book("index.Rmd", output_format = "bookdown::bs4_book")'
+      - name: Use the bundled icon font on all book pages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for page in Path('docs').rglob('*.html'):
+              source = page.read_text(encoding='utf-8')
+              if 'style/font-awesome.min.css' not in source:
+                  continue
+              cleaned = re.sub(r"""<script\b[^>]*\bsrc=["']https://kit\.fontawesome\.com/[^"']+["'][^>]*>\s*</script>""", '', source, flags=re.I)
+              if cleaned != source:
+                  page.write_text(cleaned, encoding='utf-8')
+          PY
 
       - name: Render EPUB
         id: epub
