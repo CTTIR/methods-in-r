@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 9 Time-Series Analysis | Methods in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Stationarity, ARIMA, exponential smoothing, state-space models, spectral analysis, and forecasting evaluation. Examples use biomedical..." name="description"/>
-<meta content="bookdown 0.48 with bs4_book()" name="generator"/>
-<meta content="Chapter 9 Time-Series Analysis | Methods in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://cttir.github.io/methods-in-r/sec-ch-09-timeseries.html" property="og:url"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Stationarity, ARIMA, exponential smoothing, state-space models, spectral analysis, and forecasting evaluation. Examples use biomedical..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 9 Time-Series Analysis | Methods in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Stationarity, ARIMA, exponential smoothing, state-space models, spectral analysis, and forecasting evaluation. Examples use biomedical..." name="twitter:description"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="cttir.github.io/methods-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Stationarity, ARIMA, exponential smoothing, state-space models, spectral analysis, and forecasting evaluation. Examples use biomedical..." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="Chapter 9 Time-Series Analysis | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/sec-ch-09-timeseries.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Stationarity, ARIMA, exponential smoothing, state-space models, spectral analysis, and forecasting evaluation. Examples use biomedical..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 9 Time-Series Analysis | Methods in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Stationarity, ARIMA, exponential smoothing, state-space models, spectral analysis, and forecasting evaluation. Examples use biomedical..." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,11 +77,11 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
 <li><a class="" href="sec-00-impressum.html">Impressum</a></li>
 <li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="sec-00-notation.html">Notation</a></li>
@@ -129,7 +128,7 @@
 <h1>
 <span class="header-section-number">9</span> Time-Series Analysis<a aria-label="anchor" class="anchor" href="#sec-ch-09-timeseries"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-09-timeseries.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-09-timeseries.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (31)</summary><ol><li><a href="read-09-timeseries-acf-pacf-interpretation.html">9.3 Interpreting ACF and PACF</a></li><li><a href="read-09-timeseries-adf-test.html">9.4 Augmented Dickey-Fuller Test</a></li><li><a href="read-09-timeseries-arima-models.html">9.5 ARIMA Models</a></li><li><a href="read-09-timeseries-bcp-bayesian-changepoint.html">9.6 Bayesian Changepoint Detection</a></li><li><a href="read-09-timeseries-changepoint-detection.html">9.7 Changepoint Detection</a></li><li><a href="read-09-timeseries-diebold-mariano.html">9.8 Diebold-Mariano Test</a></li><li><a href="read-09-timeseries-differencing.html">9.9 Differencing a Time Series</a></li><li><a href="read-09-timeseries-ets-models.html">9.10 ETS Models</a></li><li><a href="read-09-timeseries-exponential-smoothing.html">9.11 Exponential Smoothing</a></li><li><a href="read-09-timeseries-forecast-accuracy-metrics.html">9.12 Forecast Accuracy Metrics</a></li><li><a href="read-09-timeseries-garch-volatility.html">9.13 GARCH Models</a></li><li><a href="read-09-timeseries-granger-causality.html">9.14 Granger Causality</a></li><li><a href="read-09-timeseries-holt-winters.html">9.15 Holt-Winters Method</a></li><li><a href="read-09-timeseries-kalman-filter.html">9.16 The Kalman Filter</a></li><li><a href="read-09-timeseries-kpss-test.html">9.17 KPSS Test</a></li><li><a href="read-09-timeseries-ljung-box.html">9.18 The Ljung-Box Test</a></li><li><a href="read-09-timeseries-moving-averages.html">9.19 Moving Averages</a></li><li><a href="read-09-timeseries-multivariate-var.html">9.20 Vector Autoregression (VAR)</a></li><li><a href="read-09-timeseries-phillips-perron.html">9.21 Phillips-Perron Test</a></li><li><a href="read-09-timeseries-rolling-origin-cv.html">9.22 Rolling-Origin Cross-Validation</a></li><li><a href="read-09-timeseries-seasonal-arima.html">9.23 Seasonal ARIMA (SARIMA)</a></li><li><a href="read-09-timeseries-seasonal-decomposition-stl.html">9.24 Seasonal Decomposition (STL)</a></li><li><a href="read-09-timeseries-spectral-analysis.html">9.25 Spectral Analysis</a></li><li><a href="read-09-timeseries-state-space-models.html">9.26 State-Space Models</a></li><li><a href="read-09-timeseries-stationarity-tests.html">9.27 Stationarity Tests</a></li><li><a href="read-09-timeseries-time-series-introduction.html">9.28 Time Series: Introduction</a></li><li><a href="read-09-timeseries-vecm-cointegration.html">9.29 VECM and Cointegration</a></li><li><a href="read-09-timeseries-wavelet-analysis.html">9.30 Wavelet Analysis</a></li><li><a href="read-09-timeseries-white-noise-tests.html">9.31 White Noise Tests</a></li><li><a href="read-09-timeseries-x13-decomposition.html">9.32 X-13ARIMA-SEATS Decomposition</a></li><li><a href="read-09-timeseries-labs-lab-time-series-basics.html">9.33 Week 2, Session 5 — Time series basics</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
@@ -142,8 +141,8 @@
 </h2>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
-<col width="50%"/>
-<col width="50%"/>
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr class="header">
 <th>Method</th>
@@ -278,7 +277,7 @@
 <span class="header-section-number">9.2</span> Labs<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-index-labs"><i class="fas fa-link"></i></a>
 </h2>
 <div class="inline-table"><table class="table table-sm">
-<colgroup><col width="100%"/></colgroup>
+<colgroup><col width="100%"></colgroup>
 <thead><tr class="header">
 <th>Lab</th>
 </tr></thead>
@@ -291,7 +290,7 @@
 <h2>
 <span class="header-section-number">9.3</span> Interpreting ACF and PACF<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-acf-pacf-interpretation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-acf-pacf-interpretation-introduction" number="9.3.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-acf-pacf-interpretation.html#sec-chapters-09-timeseries-acf-pacf-interpretation">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-acf-pacf-interpretation-introduction" number="9.3.1">
 <h3>
 <span class="header-section-number">9.3.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-acf-pacf-interpretation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -421,7 +420,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.4</span> Augmented Dickey-Fuller Test<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-adf-test"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-adf-test-introduction" number="9.4.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-adf-test.html#sec-chapters-09-timeseries-adf-test">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-adf-test-introduction" number="9.4.1">
 <h3>
 <span class="header-section-number">9.4.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-adf-test-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -521,7 +520,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.5</span> ARIMA Models<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-arima-models"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-arima-models-introduction" number="9.5.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-arima-models.html#sec-chapters-09-timeseries-arima-models">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-arima-models-introduction" number="9.5.1">
 <h3>
 <span class="header-section-number">9.5.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-arima-models-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -635,7 +634,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.6</span> Bayesian Changepoint Detection<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-bcp-bayesian-changepoint"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-bcp-bayesian-changepoint-introduction" number="9.6.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-bcp-bayesian-changepoint.html#sec-chapters-09-timeseries-bcp-bayesian-changepoint">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-bcp-bayesian-changepoint-introduction" number="9.6.1">
 <h3>
 <span class="header-section-number">9.6.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-bcp-bayesian-changepoint-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -732,7 +731,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.7</span> Changepoint Detection<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-changepoint-detection"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-changepoint-detection-introduction" number="9.7.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-changepoint-detection.html#sec-chapters-09-timeseries-changepoint-detection">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-changepoint-detection-introduction" number="9.7.1">
 <h3>
 <span class="header-section-number">9.7.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-changepoint-detection-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -842,7 +841,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.8</span> Diebold-Mariano Test<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-diebold-mariano"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-diebold-mariano-introduction" number="9.8.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-diebold-mariano.html#sec-chapters-09-timeseries-diebold-mariano">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-diebold-mariano-introduction" number="9.8.1">
 <h3>
 <span class="header-section-number">9.8.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-diebold-mariano-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -940,7 +939,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.9</span> Differencing a Time Series<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-differencing"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-differencing-introduction" number="9.9.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-differencing.html#sec-chapters-09-timeseries-differencing">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-differencing-introduction" number="9.9.1">
 <h3>
 <span class="header-section-number">9.9.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-differencing-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1057,7 +1056,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.10</span> ETS Models<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-ets-models"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-ets-models-introduction" number="9.10.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-ets-models.html#sec-chapters-09-timeseries-ets-models">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-ets-models-introduction" number="9.10.1">
 <h3>
 <span class="header-section-number">9.10.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-ets-models-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1169,7 +1168,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.11</span> Exponential Smoothing<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-exponential-smoothing"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-exponential-smoothing-introduction" number="9.11.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-exponential-smoothing.html#sec-chapters-09-timeseries-exponential-smoothing">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-exponential-smoothing-introduction" number="9.11.1">
 <h3>
 <span class="header-section-number">9.11.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-exponential-smoothing-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1275,7 +1274,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.12</span> Forecast Accuracy Metrics<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-forecast-accuracy-metrics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-forecast-accuracy-metrics-introduction" number="9.12.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-forecast-accuracy-metrics.html#sec-chapters-09-timeseries-forecast-accuracy-metrics">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-forecast-accuracy-metrics-introduction" number="9.12.1">
 <h3>
 <span class="header-section-number">9.12.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-forecast-accuracy-metrics-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1383,7 +1382,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.13</span> GARCH Models<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-garch-volatility"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-garch-volatility-introduction" number="9.13.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-garch-volatility.html#sec-chapters-09-timeseries-garch-volatility">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-garch-volatility-introduction" number="9.13.1">
 <h3>
 <span class="header-section-number">9.13.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-garch-volatility-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1495,7 +1494,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.14</span> Granger Causality<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-granger-causality"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-granger-causality-introduction" number="9.14.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-granger-causality.html#sec-chapters-09-timeseries-granger-causality">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-granger-causality-introduction" number="9.14.1">
 <h3>
 <span class="header-section-number">9.14.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-granger-causality-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1596,7 +1595,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.15</span> Holt-Winters Method<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-holt-winters"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-holt-winters-introduction" number="9.15.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-holt-winters.html#sec-chapters-09-timeseries-holt-winters">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-holt-winters-introduction" number="9.15.1">
 <h3>
 <span class="header-section-number">9.15.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-holt-winters-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1702,7 +1701,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.16</span> The Kalman Filter<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-kalman-filter"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-kalman-filter-introduction" number="9.16.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-kalman-filter.html#sec-chapters-09-timeseries-kalman-filter">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-kalman-filter-introduction" number="9.16.1">
 <h3>
 <span class="header-section-number">9.16.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-kalman-filter-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1808,7 +1807,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.17</span> KPSS Test<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-kpss-test"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-kpss-test-introduction" number="9.17.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-kpss-test.html#sec-chapters-09-timeseries-kpss-test">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-kpss-test-introduction" number="9.17.1">
 <h3>
 <span class="header-section-number">9.17.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-kpss-test-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1911,7 +1910,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.18</span> The Ljung-Box Test<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-ljung-box"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-ljung-box-introduction" number="9.18.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-ljung-box.html#sec-chapters-09-timeseries-ljung-box">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-ljung-box-introduction" number="9.18.1">
 <h3>
 <span class="header-section-number">9.18.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-ljung-box-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2012,7 +2011,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.19</span> Moving Averages<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-moving-averages"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-moving-averages-introduction" number="9.19.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-moving-averages.html#sec-chapters-09-timeseries-moving-averages">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-moving-averages-introduction" number="9.19.1">
 <h3>
 <span class="header-section-number">9.19.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-moving-averages-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2123,7 +2122,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.20</span> Vector Autoregression (VAR)<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-multivariate-var"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-multivariate-var-introduction" number="9.20.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-multivariate-var.html#sec-chapters-09-timeseries-multivariate-var">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-multivariate-var-introduction" number="9.20.1">
 <h3>
 <span class="header-section-number">9.20.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-multivariate-var-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2225,7 +2224,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.21</span> Phillips-Perron Test<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-phillips-perron"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-phillips-perron-introduction" number="9.21.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-phillips-perron.html#sec-chapters-09-timeseries-phillips-perron">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-phillips-perron-introduction" number="9.21.1">
 <h3>
 <span class="header-section-number">9.21.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-phillips-perron-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2324,7 +2323,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.22</span> Rolling-Origin Cross-Validation<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-rolling-origin-cv"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-rolling-origin-cv-introduction" number="9.22.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-rolling-origin-cv.html#sec-chapters-09-timeseries-rolling-origin-cv">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-rolling-origin-cv-introduction" number="9.22.1">
 <h3>
 <span class="header-section-number">9.22.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-rolling-origin-cv-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2436,7 +2435,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.23</span> Seasonal ARIMA (SARIMA)<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-seasonal-arima"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-seasonal-arima-introduction" number="9.23.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-seasonal-arima.html#sec-chapters-09-timeseries-seasonal-arima">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-seasonal-arima-introduction" number="9.23.1">
 <h3>
 <span class="header-section-number">9.23.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-seasonal-arima-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2538,7 +2537,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.24</span> Seasonal Decomposition (STL)<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-seasonal-decomposition-stl"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-seasonal-decomposition-stl-introduction" number="9.24.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-seasonal-decomposition-stl.html#sec-chapters-09-timeseries-seasonal-decomposition-stl">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-seasonal-decomposition-stl-introduction" number="9.24.1">
 <h3>
 <span class="header-section-number">9.24.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-seasonal-decomposition-stl-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2650,7 +2649,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.25</span> Spectral Analysis<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-spectral-analysis"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-spectral-analysis-introduction" number="9.25.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-spectral-analysis.html#sec-chapters-09-timeseries-spectral-analysis">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-spectral-analysis-introduction" number="9.25.1">
 <h3>
 <span class="header-section-number">9.25.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-spectral-analysis-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2755,7 +2754,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.26</span> State-Space Models<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-state-space-models"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-state-space-models-introduction" number="9.26.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-state-space-models.html#sec-chapters-09-timeseries-state-space-models">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-state-space-models-introduction" number="9.26.1">
 <h3>
 <span class="header-section-number">9.26.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-state-space-models-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2864,7 +2863,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.27</span> Stationarity Tests<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-stationarity-tests"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-stationarity-tests-introduction" number="9.27.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-stationarity-tests.html#sec-chapters-09-timeseries-stationarity-tests">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-stationarity-tests-introduction" number="9.27.1">
 <h3>
 <span class="header-section-number">9.27.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-stationarity-tests-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2978,7 +2977,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.28</span> Time Series: Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-time-series-introduction"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-time-series-introduction-introduction" number="9.28.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-time-series-introduction.html#sec-chapters-09-timeseries-time-series-introduction">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-time-series-introduction-introduction" number="9.28.1">
 <h3>
 <span class="header-section-number">9.28.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-time-series-introduction-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3081,7 +3080,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.29</span> VECM and Cointegration<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-vecm-cointegration"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-vecm-cointegration-introduction" number="9.29.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-vecm-cointegration.html#sec-chapters-09-timeseries-vecm-cointegration">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-vecm-cointegration-introduction" number="9.29.1">
 <h3>
 <span class="header-section-number">9.29.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-vecm-cointegration-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3187,7 +3186,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.30</span> Wavelet Analysis<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-wavelet-analysis"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-wavelet-analysis-introduction" number="9.30.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-wavelet-analysis.html#sec-chapters-09-timeseries-wavelet-analysis">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-wavelet-analysis-introduction" number="9.30.1">
 <h3>
 <span class="header-section-number">9.30.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-wavelet-analysis-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3291,7 +3290,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.31</span> White Noise Tests<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-white-noise-tests"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-white-noise-tests-introduction" number="9.31.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-white-noise-tests.html#sec-chapters-09-timeseries-white-noise-tests">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-white-noise-tests-introduction" number="9.31.1">
 <h3>
 <span class="header-section-number">9.31.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-white-noise-tests-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3400,7 +3399,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.32</span> X-13ARIMA-SEATS Decomposition<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-x13-decomposition"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-09-timeseries-x13-decomposition-introduction" number="9.32.1">
+<nav aria-label="Article view"><a href="read-09-timeseries-x13-decomposition.html#sec-chapters-09-timeseries-x13-decomposition">Open as an article</a></nav><div class="section level3" id="sec-chapters-09-timeseries-x13-decomposition-introduction" number="9.32.1">
 <h3>
 <span class="header-section-number">9.32.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-x13-decomposition-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3504,7 +3503,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">9.33</span> Week 2, Session 5 — Time series basics<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-labs-lab-time-series-basics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-09-timeseries-labs-lab-time-series-basics.html#sec-chapters-09-timeseries-labs-lab-time-series-basics">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference lab</strong> using the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -3854,7 +3853,7 @@ Control</em>.</li>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sec-ch-09-timeseries"><span class="header-section-number">9</span> Time-Series Analysis</a></li>

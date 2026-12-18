@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 12 Bioinformatics | Methods in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  RNA-seq differential expression, pathway and GO enrichment, and single-cell RNA-seq. The chapter assumes basic familiarity with..." name="description"/>
-<meta content="bookdown 0.48 with bs4_book()" name="generator"/>
-<meta content="Chapter 12 Bioinformatics | Methods in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://cttir.github.io/methods-in-r/sec-ch-12-bioinformatics.html" property="og:url"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  RNA-seq differential expression, pathway and GO enrichment, and single-cell RNA-seq. The chapter assumes basic familiarity with..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 12 Bioinformatics | Methods in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  RNA-seq differential expression, pathway and GO enrichment, and single-cell RNA-seq. The chapter assumes basic familiarity with..." name="twitter:description"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="cttir.github.io/methods-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  RNA-seq differential expression, pathway and GO enrichment, and single-cell RNA-seq. The chapter assumes basic familiarity with..." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="Chapter 12 Bioinformatics | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/sec-ch-12-bioinformatics.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  RNA-seq differential expression, pathway and GO enrichment, and single-cell RNA-seq. The chapter assumes basic familiarity with..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 12 Bioinformatics | Methods in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  RNA-seq differential expression, pathway and GO enrichment, and single-cell RNA-seq. The chapter assumes basic familiarity with..." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,11 +77,11 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
 <li><a class="" href="sec-00-impressum.html">Impressum</a></li>
 <li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="sec-00-notation.html">Notation</a></li>
@@ -129,7 +128,7 @@
 <h1>
 <span class="header-section-number">12</span> Bioinformatics<a aria-label="anchor" class="anchor" href="#sec-ch-12-bioinformatics"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-12-bioinformatics.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-12-bioinformatics.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (53)</summary><ol><li><a href="read-12-bioinformatics-annotation-variant-vep.html">12.3 Variant Annotation with VEP</a></li><li><a href="read-12-bioinformatics-atac-seq-analysis.html">12.4 ATAC-Seq Analysis</a></li><li><a href="read-12-bioinformatics-batch-correction-combat.html">12.5 Batch Correction with ComBat</a></li><li><a href="read-12-bioinformatics-biomart-annotation.html">12.6 Gene Annotation with biomaRt</a></li><li><a href="read-12-bioinformatics-bulk-rnaseq-differential-expression.html">12.7 Bulk RNA-seq Differential Expression with DESeq2</a></li><li><a href="read-12-bioinformatics-bwa-bowtie-alignment.html">12.8 Alignment with BWA and Bowtie</a></li><li><a href="read-12-bioinformatics-chip-seq-analysis.html">12.9 ChIP-Seq Analysis</a></li><li><a href="read-12-bioinformatics-cnv-analysis.html">12.10 Copy Number Variation Analysis</a></li><li><a href="read-12-bioinformatics-counting-reads-feature-counts.html">12.11 Counting Reads with featureCounts</a></li><li><a href="read-12-bioinformatics-drug-target-interaction.html">12.12 Drug-Target Interaction Mining</a></li><li><a href="read-12-bioinformatics-edger-differential-expression.html">12.13 Differential Expression with edgeR</a></li><li><a href="read-12-bioinformatics-fastq-quality-control.html">12.14 FASTQ Quality Control</a></li><li><a href="read-12-bioinformatics-gene-ontology-enrichment.html">12.15 Gene Ontology Enrichment</a></li><li><a href="read-12-bioinformatics-gsea-preranked.html">12.16 GSEA Preranked Analysis</a></li><li><a href="read-12-bioinformatics-gsva-single-sample.html">12.17 GSVA Single-Sample Enrichment</a></li><li><a href="read-12-bioinformatics-heatmaps-rnaseq.html">12.18 Heatmaps for RNA-seq</a></li><li><a href="read-12-bioinformatics-limma-voom.html">12.19 Differential Expression with limma-voom</a></li><li><a href="read-12-bioinformatics-ma-plots.html">12.20 MA Plots</a></li><li><a href="read-12-bioinformatics-metagenomic-profiling.html">12.21 Metagenomic Profiling</a></li><li><a href="read-12-bioinformatics-methylation-analysis.html">12.22 DNA Methylation Analysis</a></li><li><a href="read-12-bioinformatics-microbiome-dada2.html">12.23 Microbiome Analysis with DADA2</a></li><li><a href="read-12-bioinformatics-microbiome-diversity.html">12.24 Microbiome Diversity Metrics</a></li><li><a href="read-12-bioinformatics-msa-biostrings.html">12.25 Multiple Sequence Alignment</a></li><li><a href="read-12-bioinformatics-multiomics-integration.html">12.26 Multi-Omics Integration</a></li><li><a href="read-12-bioinformatics-pathway-enrichment-kegg.html">12.27 KEGG Pathway Enrichment</a></li><li><a href="read-12-bioinformatics-pca-of-rnaseq.html">12.28 PCA of RNA-seq Samples</a></li><li><a href="read-12-bioinformatics-phylogenetic-trees-ape.html">12.29 Phylogenetic Trees with ape</a></li><li><a href="read-12-bioinformatics-population-genetics-basics.html">12.30 Population Genetics Basics</a></li><li><a href="read-12-bioinformatics-protein-structure-prediction.html">12.31 Protein Structure Prediction</a></li><li><a href="read-12-bioinformatics-proteomics-msstats.html">12.32 Proteomics with MSstats</a></li><li><a href="read-12-bioinformatics-read-trimming-adapters.html">12.33 Read Trimming and Adapter Removal</a></li><li><a href="read-12-bioinformatics-rnaseq-normalization.html">12.34 RNA-seq Normalisation</a></li><li><a href="read-12-bioinformatics-salmon-kallisto-pseudoalignment.html">12.35 Pseudoalignment with Salmon and Kallisto</a></li><li><a href="read-12-bioinformatics-scrna-cell-type-annotation.html">12.36 Cell-Type Annotation</a></li><li><a href="read-12-bioinformatics-scrna-clustering.html">12.37 scRNA Clustering</a></li><li><a href="read-12-bioinformatics-scrna-integration-harmony.html">12.38 Integration with Harmony</a></li><li><a href="read-12-bioinformatics-scrna-marker-genes.html">12.39 Finding Marker Genes</a></li><li><a href="read-12-bioinformatics-scrna-normalization.html">12.40 scRNA Normalisation</a></li><li><a href="read-12-bioinformatics-scrna-qc-filtering.html">12.41 scRNA QC and Filtering</a></li><li><a href="read-12-bioinformatics-scrna-trajectory-analysis.html">12.42 Trajectory Analysis</a></li><li><a href="read-12-bioinformatics-sequence-alignment-overview.html">12.43 Sequence Alignment: Overview</a></li><li><a href="read-12-bioinformatics-single-cell-seurat-intro.html">12.44 Single-Cell with Seurat</a></li><li><a href="read-12-bioinformatics-spatial-transcriptomics.html">12.45 Spatial Transcriptomics</a></li><li><a href="read-12-bioinformatics-star-spliced-alignment.html">12.46 STAR: Spliced Alignment</a></li><li><a href="read-12-bioinformatics-structural-variant-detection.html">12.47 Structural Variant Detection</a></li><li><a href="read-12-bioinformatics-surrogate-variable-analysis-sva.html">12.48 Surrogate Variable Analysis (SVA)</a></li><li><a href="read-12-bioinformatics-tx-to-gene-summarization.html">12.49 Transcript-to-Gene Summarisation</a></li><li><a href="read-12-bioinformatics-variant-calling-gatk.html">12.50 Variant Calling with GATK</a></li><li><a href="read-12-bioinformatics-vcf-manipulation.html">12.51 VCF Manipulation</a></li><li><a href="read-12-bioinformatics-volcano-plots.html">12.52 Volcano Plots</a></li><li><a href="read-12-bioinformatics-labs-lab-enrichment-analysis-gsea-ora.html">12.53 Week 4, Session 2 — Enrichment analysis (GSEA / ORA)</a></li><li><a href="read-12-bioinformatics-labs-lab-rna-seq-with-deseq2-edger.html">12.54 Week 4, Session 1 — RNA-seq with DESeq2 / edgeR</a></li><li><a href="read-12-bioinformatics-labs-lab-scrna-seq-with-seurat.html">12.55 Week 4, Session 3 — scRNA-seq with Seurat</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
@@ -142,8 +141,8 @@
 </h2>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
-<col width="50%"/>
-<col width="50%"/>
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr class="header">
 <th>Method</th>
@@ -358,7 +357,7 @@
 <span class="header-section-number">12.2</span> Labs<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-index-labs"><i class="fas fa-link"></i></a>
 </h2>
 <div class="inline-table"><table class="table table-sm">
-<colgroup><col width="100%"/></colgroup>
+<colgroup><col width="100%"></colgroup>
 <thead><tr class="header">
 <th>Lab</th>
 </tr></thead>
@@ -379,7 +378,7 @@
 <h2>
 <span class="header-section-number">12.3</span> Variant Annotation with VEP<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-annotation-variant-vep"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-annotation-variant-vep-introduction" number="12.3.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-annotation-variant-vep.html#sec-chapters-12-bioinformatics-annotation-variant-vep">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-annotation-variant-vep-introduction" number="12.3.1">
 <h3>
 <span class="header-section-number">12.3.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-annotation-variant-vep-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -480,7 +479,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.4</span> ATAC-Seq Analysis<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-atac-seq-analysis"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-atac-seq-analysis-introduction" number="12.4.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-atac-seq-analysis.html#sec-chapters-12-bioinformatics-atac-seq-analysis">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-atac-seq-analysis-introduction" number="12.4.1">
 <h3>
 <span class="header-section-number">12.4.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-atac-seq-analysis-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -603,7 +602,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.5</span> Batch Correction with ComBat<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-batch-correction-combat"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-batch-correction-combat-introduction" number="12.5.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-batch-correction-combat.html#sec-chapters-12-bioinformatics-batch-correction-combat">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-batch-correction-combat-introduction" number="12.5.1">
 <h3>
 <span class="header-section-number">12.5.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-batch-correction-combat-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -712,7 +711,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.6</span> Gene Annotation with biomaRt<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-biomart-annotation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-biomart-annotation-introduction" number="12.6.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-biomart-annotation.html#sec-chapters-12-bioinformatics-biomart-annotation">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-biomart-annotation-introduction" number="12.6.1">
 <h3>
 <span class="header-section-number">12.6.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-biomart-annotation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -841,7 +840,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.7</span> Bulk RNA-seq Differential Expression with DESeq2<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-bulk-rnaseq-differential-expression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-bulk-rnaseq-differential-expression-introduction" number="12.7.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-bulk-rnaseq-differential-expression.html#sec-chapters-12-bioinformatics-bulk-rnaseq-differential-expression">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-bulk-rnaseq-differential-expression-introduction" number="12.7.1">
 <h3>
 <span class="header-section-number">12.7.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-bulk-rnaseq-differential-expression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -971,7 +970,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.8</span> Alignment with BWA and Bowtie<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-bwa-bowtie-alignment"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-bwa-bowtie-alignment-introduction" number="12.8.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-bwa-bowtie-alignment.html#sec-chapters-12-bioinformatics-bwa-bowtie-alignment">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-bwa-bowtie-alignment-introduction" number="12.8.1">
 <h3>
 <span class="header-section-number">12.8.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-bwa-bowtie-alignment-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1078,7 +1077,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.9</span> ChIP-Seq Analysis<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-chip-seq-analysis"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-chip-seq-analysis-introduction" number="12.9.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-chip-seq-analysis.html#sec-chapters-12-bioinformatics-chip-seq-analysis">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-chip-seq-analysis-introduction" number="12.9.1">
 <h3>
 <span class="header-section-number">12.9.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-chip-seq-analysis-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1204,7 +1203,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.10</span> Copy Number Variation Analysis<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-cnv-analysis"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-cnv-analysis-introduction" number="12.10.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-cnv-analysis.html#sec-chapters-12-bioinformatics-cnv-analysis">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-cnv-analysis-introduction" number="12.10.1">
 <h3>
 <span class="header-section-number">12.10.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-cnv-analysis-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1307,7 +1306,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.11</span> Counting Reads with featureCounts<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-counting-reads-feature-counts"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-counting-reads-feature-counts-introduction" number="12.11.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-counting-reads-feature-counts.html#sec-chapters-12-bioinformatics-counting-reads-feature-counts">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-counting-reads-feature-counts-introduction" number="12.11.1">
 <h3>
 <span class="header-section-number">12.11.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-counting-reads-feature-counts-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1420,7 +1419,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.12</span> Drug-Target Interaction Mining<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-drug-target-interaction"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-drug-target-interaction-introduction" number="12.12.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-drug-target-interaction.html#sec-chapters-12-bioinformatics-drug-target-interaction">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-drug-target-interaction-introduction" number="12.12.1">
 <h3>
 <span class="header-section-number">12.12.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-drug-target-interaction-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1543,7 +1542,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.13</span> Differential Expression with edgeR<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-edger-differential-expression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-edger-differential-expression-introduction" number="12.13.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-edger-differential-expression.html#sec-chapters-12-bioinformatics-edger-differential-expression">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-edger-differential-expression-introduction" number="12.13.1">
 <h3>
 <span class="header-section-number">12.13.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-edger-differential-expression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1661,7 +1660,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.14</span> FASTQ Quality Control<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-fastq-quality-control"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-fastq-quality-control-introduction" number="12.14.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-fastq-quality-control.html#sec-chapters-12-bioinformatics-fastq-quality-control">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-fastq-quality-control-introduction" number="12.14.1">
 <h3>
 <span class="header-section-number">12.14.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-fastq-quality-control-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1778,7 +1777,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.15</span> Gene Ontology Enrichment<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-gene-ontology-enrichment"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-gene-ontology-enrichment-introduction" number="12.15.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-gene-ontology-enrichment.html#sec-chapters-12-bioinformatics-gene-ontology-enrichment">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-gene-ontology-enrichment-introduction" number="12.15.1">
 <h3>
 <span class="header-section-number">12.15.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-gene-ontology-enrichment-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1908,7 +1907,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.16</span> GSEA Preranked Analysis<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-gsea-preranked"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-gsea-preranked-introduction" number="12.16.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-gsea-preranked.html#sec-chapters-12-bioinformatics-gsea-preranked">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-gsea-preranked-introduction" number="12.16.1">
 <h3>
 <span class="header-section-number">12.16.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-gsea-preranked-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2010,7 +2009,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.17</span> GSVA Single-Sample Enrichment<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-gsva-single-sample"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-gsva-single-sample-introduction" number="12.17.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-gsva-single-sample.html#sec-chapters-12-bioinformatics-gsva-single-sample">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-gsva-single-sample-introduction" number="12.17.1">
 <h3>
 <span class="header-section-number">12.17.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-gsva-single-sample-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2118,7 +2117,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.18</span> Heatmaps for RNA-seq<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-heatmaps-rnaseq"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-heatmaps-rnaseq-introduction" number="12.18.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-heatmaps-rnaseq.html#sec-chapters-12-bioinformatics-heatmaps-rnaseq">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-heatmaps-rnaseq-introduction" number="12.18.1">
 <h3>
 <span class="header-section-number">12.18.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-heatmaps-rnaseq-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2238,7 +2237,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.19</span> Differential Expression with limma-voom<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-limma-voom"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-limma-voom-introduction" number="12.19.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-limma-voom.html#sec-chapters-12-bioinformatics-limma-voom">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-limma-voom-introduction" number="12.19.1">
 <h3>
 <span class="header-section-number">12.19.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-limma-voom-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2345,7 +2344,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.20</span> MA Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-ma-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-ma-plots-introduction" number="12.20.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-ma-plots.html#sec-chapters-12-bioinformatics-ma-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-ma-plots-introduction" number="12.20.1">
 <h3>
 <span class="header-section-number">12.20.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-ma-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2452,7 +2451,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.21</span> Metagenomic Profiling<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-metagenomic-profiling"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-metagenomic-profiling-introduction" number="12.21.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-metagenomic-profiling.html#sec-chapters-12-bioinformatics-metagenomic-profiling">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-metagenomic-profiling-introduction" number="12.21.1">
 <h3>
 <span class="header-section-number">12.21.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-metagenomic-profiling-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2562,7 +2561,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.22</span> DNA Methylation Analysis<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-methylation-analysis"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-methylation-analysis-introduction" number="12.22.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-methylation-analysis.html#sec-chapters-12-bioinformatics-methylation-analysis">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-methylation-analysis-introduction" number="12.22.1">
 <h3>
 <span class="header-section-number">12.22.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-methylation-analysis-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2685,7 +2684,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.23</span> Microbiome Analysis with DADA2<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-microbiome-dada2"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-microbiome-dada2-introduction" number="12.23.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-microbiome-dada2.html#sec-chapters-12-bioinformatics-microbiome-dada2">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-microbiome-dada2-introduction" number="12.23.1">
 <h3>
 <span class="header-section-number">12.23.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-microbiome-dada2-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2808,7 +2807,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.24</span> Microbiome Diversity Metrics<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-microbiome-diversity"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-microbiome-diversity-introduction" number="12.24.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-microbiome-diversity.html#sec-chapters-12-bioinformatics-microbiome-diversity">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-microbiome-diversity-introduction" number="12.24.1">
 <h3>
 <span class="header-section-number">12.24.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-microbiome-diversity-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2921,7 +2920,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.25</span> Multiple Sequence Alignment<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-msa-biostrings"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-msa-biostrings-introduction" number="12.25.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-msa-biostrings.html#sec-chapters-12-bioinformatics-msa-biostrings">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-msa-biostrings-introduction" number="12.25.1">
 <h3>
 <span class="header-section-number">12.25.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-msa-biostrings-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3023,7 +3022,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.26</span> Multi-Omics Integration<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-multiomics-integration"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-multiomics-integration-introduction" number="12.26.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-multiomics-integration.html#sec-chapters-12-bioinformatics-multiomics-integration">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-multiomics-integration-introduction" number="12.26.1">
 <h3>
 <span class="header-section-number">12.26.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-multiomics-integration-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3135,7 +3134,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.27</span> KEGG Pathway Enrichment<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-pathway-enrichment-kegg"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-pathway-enrichment-kegg-introduction" number="12.27.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-pathway-enrichment-kegg.html#sec-chapters-12-bioinformatics-pathway-enrichment-kegg">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-pathway-enrichment-kegg-introduction" number="12.27.1">
 <h3>
 <span class="header-section-number">12.27.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-pathway-enrichment-kegg-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3243,7 +3242,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.28</span> PCA of RNA-seq Samples<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-pca-of-rnaseq"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-pca-of-rnaseq-introduction" number="12.28.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-pca-of-rnaseq.html#sec-chapters-12-bioinformatics-pca-of-rnaseq">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-pca-of-rnaseq-introduction" number="12.28.1">
 <h3>
 <span class="header-section-number">12.28.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-pca-of-rnaseq-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3346,7 +3345,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.29</span> Phylogenetic Trees with ape<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-phylogenetic-trees-ape"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-phylogenetic-trees-ape-introduction" number="12.29.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-phylogenetic-trees-ape.html#sec-chapters-12-bioinformatics-phylogenetic-trees-ape">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-phylogenetic-trees-ape-introduction" number="12.29.1">
 <h3>
 <span class="header-section-number">12.29.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-phylogenetic-trees-ape-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3452,7 +3451,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.30</span> Population Genetics Basics<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-population-genetics-basics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-population-genetics-basics-introduction" number="12.30.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-population-genetics-basics.html#sec-chapters-12-bioinformatics-population-genetics-basics">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-population-genetics-basics-introduction" number="12.30.1">
 <h3>
 <span class="header-section-number">12.30.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-population-genetics-basics-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3562,7 +3561,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.31</span> Protein Structure Prediction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-protein-structure-prediction"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-protein-structure-prediction-introduction" number="12.31.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-protein-structure-prediction.html#sec-chapters-12-bioinformatics-protein-structure-prediction">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-protein-structure-prediction-introduction" number="12.31.1">
 <h3>
 <span class="header-section-number">12.31.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-protein-structure-prediction-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3666,7 +3665,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.32</span> Proteomics with MSstats<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-proteomics-msstats"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-proteomics-msstats-introduction" number="12.32.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-proteomics-msstats.html#sec-chapters-12-bioinformatics-proteomics-msstats">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-proteomics-msstats-introduction" number="12.32.1">
 <h3>
 <span class="header-section-number">12.32.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-proteomics-msstats-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3790,7 +3789,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.33</span> Read Trimming and Adapter Removal<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-read-trimming-adapters"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-read-trimming-adapters-introduction" number="12.33.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-read-trimming-adapters.html#sec-chapters-12-bioinformatics-read-trimming-adapters">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-read-trimming-adapters-introduction" number="12.33.1">
 <h3>
 <span class="header-section-number">12.33.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-read-trimming-adapters-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3901,7 +3900,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.34</span> RNA-seq Normalisation<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-rnaseq-normalization"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-rnaseq-normalization-introduction" number="12.34.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-rnaseq-normalization.html#sec-chapters-12-bioinformatics-rnaseq-normalization">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-rnaseq-normalization-introduction" number="12.34.1">
 <h3>
 <span class="header-section-number">12.34.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-rnaseq-normalization-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4017,7 +4016,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.35</span> Pseudoalignment with Salmon and Kallisto<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-salmon-kallisto-pseudoalignment"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-salmon-kallisto-pseudoalignment-introduction" number="12.35.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-salmon-kallisto-pseudoalignment.html#sec-chapters-12-bioinformatics-salmon-kallisto-pseudoalignment">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-salmon-kallisto-pseudoalignment-introduction" number="12.35.1">
 <h3>
 <span class="header-section-number">12.35.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-salmon-kallisto-pseudoalignment-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4120,7 +4119,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.36</span> Cell-Type Annotation<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-cell-type-annotation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-scrna-cell-type-annotation-introduction" number="12.36.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-scrna-cell-type-annotation.html#sec-chapters-12-bioinformatics-scrna-cell-type-annotation">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-scrna-cell-type-annotation-introduction" number="12.36.1">
 <h3>
 <span class="header-section-number">12.36.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-cell-type-annotation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4229,7 +4228,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.37</span> scRNA Clustering<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-clustering"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-scrna-clustering-introduction" number="12.37.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-scrna-clustering.html#sec-chapters-12-bioinformatics-scrna-clustering">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-scrna-clustering-introduction" number="12.37.1">
 <h3>
 <span class="header-section-number">12.37.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-clustering-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4349,7 +4348,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.38</span> Integration with Harmony<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-integration-harmony"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-scrna-integration-harmony-introduction" number="12.38.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-scrna-integration-harmony.html#sec-chapters-12-bioinformatics-scrna-integration-harmony">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-scrna-integration-harmony-introduction" number="12.38.1">
 <h3>
 <span class="header-section-number">12.38.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-integration-harmony-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4459,7 +4458,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.39</span> Finding Marker Genes<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-marker-genes"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-scrna-marker-genes-introduction" number="12.39.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-scrna-marker-genes.html#sec-chapters-12-bioinformatics-scrna-marker-genes">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-scrna-marker-genes-introduction" number="12.39.1">
 <h3>
 <span class="header-section-number">12.39.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-marker-genes-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4581,7 +4580,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.40</span> scRNA Normalisation<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-normalization"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-scrna-normalization-introduction" number="12.40.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-scrna-normalization.html#sec-chapters-12-bioinformatics-scrna-normalization">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-scrna-normalization-introduction" number="12.40.1">
 <h3>
 <span class="header-section-number">12.40.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-normalization-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4693,7 +4692,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.41</span> scRNA QC and Filtering<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-qc-filtering"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-scrna-qc-filtering-introduction" number="12.41.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-scrna-qc-filtering.html#sec-chapters-12-bioinformatics-scrna-qc-filtering">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-scrna-qc-filtering-introduction" number="12.41.1">
 <h3>
 <span class="header-section-number">12.41.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-qc-filtering-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4813,7 +4812,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.42</span> Trajectory Analysis<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-trajectory-analysis"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-scrna-trajectory-analysis-introduction" number="12.42.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-scrna-trajectory-analysis.html#sec-chapters-12-bioinformatics-scrna-trajectory-analysis">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-scrna-trajectory-analysis-introduction" number="12.42.1">
 <h3>
 <span class="header-section-number">12.42.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-scrna-trajectory-analysis-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4927,7 +4926,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.43</span> Sequence Alignment: Overview<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-sequence-alignment-overview"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-sequence-alignment-overview-introduction" number="12.43.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-sequence-alignment-overview.html#sec-chapters-12-bioinformatics-sequence-alignment-overview">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-sequence-alignment-overview-introduction" number="12.43.1">
 <h3>
 <span class="header-section-number">12.43.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-sequence-alignment-overview-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5048,7 +5047,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.44</span> Single-Cell with Seurat<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-single-cell-seurat-intro"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-single-cell-seurat-intro-introduction" number="12.44.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-single-cell-seurat-intro.html#sec-chapters-12-bioinformatics-single-cell-seurat-intro">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-single-cell-seurat-intro-introduction" number="12.44.1">
 <h3>
 <span class="header-section-number">12.44.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-single-cell-seurat-intro-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5173,7 +5172,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.45</span> Spatial Transcriptomics<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-spatial-transcriptomics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-spatial-transcriptomics-introduction" number="12.45.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-spatial-transcriptomics.html#sec-chapters-12-bioinformatics-spatial-transcriptomics">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-spatial-transcriptomics-introduction" number="12.45.1">
 <h3>
 <span class="header-section-number">12.45.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-spatial-transcriptomics-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5284,7 +5283,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.46</span> STAR: Spliced Alignment<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-star-spliced-alignment"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-star-spliced-alignment-introduction" number="12.46.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-star-spliced-alignment.html#sec-chapters-12-bioinformatics-star-spliced-alignment">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-star-spliced-alignment-introduction" number="12.46.1">
 <h3>
 <span class="header-section-number">12.46.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-star-spliced-alignment-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5386,7 +5385,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.47</span> Structural Variant Detection<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-structural-variant-detection"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-structural-variant-detection-introduction" number="12.47.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-structural-variant-detection.html#sec-chapters-12-bioinformatics-structural-variant-detection">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-structural-variant-detection-introduction" number="12.47.1">
 <h3>
 <span class="header-section-number">12.47.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-structural-variant-detection-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5489,7 +5488,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.48</span> Surrogate Variable Analysis (SVA)<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-surrogate-variable-analysis-sva"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-surrogate-variable-analysis-sva-introduction" number="12.48.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-surrogate-variable-analysis-sva.html#sec-chapters-12-bioinformatics-surrogate-variable-analysis-sva">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-surrogate-variable-analysis-sva-introduction" number="12.48.1">
 <h3>
 <span class="header-section-number">12.48.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-surrogate-variable-analysis-sva-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5593,7 +5592,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.49</span> Transcript-to-Gene Summarisation<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-tx-to-gene-summarization"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-tx-to-gene-summarization-introduction" number="12.49.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-tx-to-gene-summarization.html#sec-chapters-12-bioinformatics-tx-to-gene-summarization">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-tx-to-gene-summarization-introduction" number="12.49.1">
 <h3>
 <span class="header-section-number">12.49.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-tx-to-gene-summarization-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5701,7 +5700,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.50</span> Variant Calling with GATK<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-variant-calling-gatk"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-variant-calling-gatk-introduction" number="12.50.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-variant-calling-gatk.html#sec-chapters-12-bioinformatics-variant-calling-gatk">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-variant-calling-gatk-introduction" number="12.50.1">
 <h3>
 <span class="header-section-number">12.50.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-variant-calling-gatk-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5800,7 +5799,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.51</span> VCF Manipulation<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-vcf-manipulation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-vcf-manipulation-introduction" number="12.51.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-vcf-manipulation.html#sec-chapters-12-bioinformatics-vcf-manipulation">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-vcf-manipulation-introduction" number="12.51.1">
 <h3>
 <span class="header-section-number">12.51.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-vcf-manipulation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5923,7 +5922,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.52</span> Volcano Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-volcano-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-12-bioinformatics-volcano-plots-introduction" number="12.52.1">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-volcano-plots.html#sec-chapters-12-bioinformatics-volcano-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-12-bioinformatics-volcano-plots-introduction" number="12.52.1">
 <h3>
 <span class="header-section-number">12.52.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-volcano-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -6036,7 +6035,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">12.53</span> Week 4, Session 2 — Enrichment analysis (GSEA / ORA)<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-labs-lab-enrichment-analysis-gsea-ora"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-labs-lab-enrichment-analysis-gsea-ora.html#sec-chapters-12-bioinformatics-labs-lab-enrichment-analysis-gsea-ora">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -6223,7 +6222,7 @@ gene lists</em>.</li>
 <h2>
 <span class="header-section-number">12.54</span> Week 4, Session 1 — RNA-seq with DESeq2 / edgeR<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-labs-lab-rna-seq-with-deseq2-edger"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-labs-lab-rna-seq-with-deseq2-edger.html#sec-chapters-12-bioinformatics-labs-lab-rna-seq-with-deseq2-edger">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -6426,7 +6425,7 @@ analysis tools for RNA-seq read counts</em>.</li>
 <h2>
 <span class="header-section-number">12.55</span> Week 4, Session 3 — scRNA-seq with Seurat<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-labs-lab-scrna-seq-with-seurat"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-12-bioinformatics-labs-lab-scrna-seq-with-seurat.html#sec-chapters-12-bioinformatics-labs-lab-scrna-seq-with-seurat">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -6787,7 +6786,7 @@ RNA-seq analysis: a tutorial</em>.</li>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sec-ch-12-bioinformatics"><span class="header-section-number">12</span> Bioinformatics</a></li>

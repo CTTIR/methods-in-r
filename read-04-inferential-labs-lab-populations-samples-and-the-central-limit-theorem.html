@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<title>4.54 Week 3, Session 1 — Populations, samples, and the central limit theorem | Methods in R</title>
+<meta content="R. Heller" name="author">
+<meta content="Inference labs use the five-step template: Hypothesis → Visualise → Assumptions → Conduct → Conclude." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="4.54 Week 3, Session 1 — Populations, samples, and the central limit theorem | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/read-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="Inference labs use the five-step template: Hypothesis → Visualise → Assumptions → Conduct → Conclude." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="4.54 Week 3, Session 1 — Populations, samples, and the central limit theorem | Methods in R" name="twitter:title">
+<meta content="Inference labs use the five-step template: Hypothesis → Visualise → Assumptions → Conduct → Conclude." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link href="style/style.css" rel="stylesheet">
+<style id="unified-book-download-style">
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}
+</style><link rel="canonical" href="https://cttir.github.io/methods-in-r/read-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem.html"></head>
+<body data-spy="scroll" data-target="#toc">
+<div class="container-fluid">
+<div class="row">
+<header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<div class="d-flex align-items-start justify-content-between">
+<h1>
+<a href="index.html" title="A topic reference for biomedical research and peer review">Methods in R</a>:
+        <small class="text-muted">A topic reference for biomedical research and peer review</small>
+</h1>
+<button aria-controls="main-nav" aria-expanded="true" class="btn btn-outline-primary d-lg-none ml-2 mt-1" data-target="#main-nav" data-toggle="collapse" type="button"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+</div>
+<div class="collapse-lg" id="main-nav">
+<form role="search">
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
+</form>
+<nav aria-label="Table of contents"><h2>Table of contents</h2>
+<ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
+<li><a class="" href="sec-00-impressum.html">Impressum</a></li>
+<li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
+<li><a class="" href="sec-00-notation.html">Notation</a></li>
+<li><a class="" href="sec-00-about-the-author.html">About the author</a></li>
+<li><a class="" href="sec-how-to-use.html">How to use this book</a></li>
+<li><a class="" href="sec-find-your-method.html">Find your method</a></li>
+<li><a class="" href="sec-ch-01-foundations.html"><span class="header-section-number">1</span> Statistical Foundations</a></li>
+<li><a class="" href="sec-ch-02-descriptives.html"><span class="header-section-number">2</span> Descriptive Statistics</a></li>
+<li><a class="" href="sec-ch-03-probability.html"><span class="header-section-number">3</span> Probability Theory</a></li>
+<li><a class="active" href="sec-ch-04-inferential.html"><span class="header-section-number">4</span> Inferential Statistics</a></li>
+<li><a class="" href="sec-ch-05-power.html"><span class="header-section-number">5</span> Sample Size &amp; Power</a></li>
+<li><a class="" href="sec-ch-06-visualisation.html"><span class="header-section-number">6</span> Data Visualisation</a></li>
+<li><a class="" href="sec-ch-07-regression.html"><span class="header-section-number">7</span> Regression &amp; Modelling</a></li>
+<li><a class="" href="sec-ch-08-multivariate.html"><span class="header-section-number">8</span> Multivariate Methods</a></li>
+<li><a class="" href="sec-ch-09-timeseries.html"><span class="header-section-number">9</span> Time-Series Analysis</a></li>
+<li><a class="" href="sec-ch-10-bayesian.html"><span class="header-section-number">10</span> Bayesian Statistics</a></li>
+<li><a class="" href="sec-ch-11-survival.html"><span class="header-section-number">11</span> Survival Analysis</a></li>
+<li><a class="" href="sec-ch-12-bioinformatics.html"><span class="header-section-number">12</span> Bioinformatics</a></li>
+<li><a class="" href="sec-ch-13-ml.html"><span class="header-section-number">13</span> Machine Learning</a></li>
+<li><a class="" href="sec-ch-14-clinical.html"><span class="header-section-number">14</span> Clinical Biostatistics</a></li>
+<li><a class="" href="sec-ch-15-metaanalysis.html"><span class="header-section-number">15</span> Meta-Analysis</a></li>
+<li><a class="" href="sec-ch-16-design.html"><span class="header-section-number">16</span> Experimental Design</a></li>
+<li><a class="" href="sec-reporting-index.html"><span class="header-section-number">17</span> Reporting Templates</a></li>
+<li><a class="" href="sec-reporting-strobe.html"><span class="header-section-number">18</span> STROBE — observational studies</a></li>
+<li><a class="" href="sec-reporting-consort.html"><span class="header-section-number">19</span> CONSORT — randomised trials</a></li>
+<li><a class="" href="sec-reporting-tripod-ai.html"><span class="header-section-number">20</span> TRIPOD-AI — prediction models</a></li>
+<li><a class="" href="sec-reporting-prisma.html"><span class="header-section-number">21</span> PRISMA — systematic reviews &amp; meta-analyses</a></li>
+<li><a class="" href="sec-reporting-arrive.html"><span class="header-section-number">22</span> ARRIVE — animal research</a></li>
+<li><a class="" href="sec-appendices-a-research-workflow.html"><span class="header-section-number">23</span> The research workflow</a></li>
+<li><a class="" href="sec-appendices-b-glossary.html"><span class="header-section-number">24</span> Glossary</a></li>
+<li><a class="" href="sec-appendices-c-common-errors.html"><span class="header-section-number">25</span> Common errors</a></li>
+<li><a class="" href="sec-appendices-d-writing-a-report.html"><span class="header-section-number">26</span> Writing a report</a></li>
+<li><a class="" href="sec-appendices-e-cheatsheets.html"><span class="header-section-number">27</span> Cheatsheets</a></li>
+<li><a class="" href="sec-95-colophon.html">Colophon</a></li>
+<li><a class="" href="sec-98-citing-this-guide.html">Citing this Guide</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+<div class="book-extra">
+<p><a href="https://github.com/CTTIR/methods-in-r" id="book-repo">View book source <i class="fab fa-github"></i></a></p>
+</div>
+</nav>
+</div>
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/1669d82f957d43acabd3df09199725f5" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="sec-ch-04-inferential" number="4">
+<h1>4.54 Week 3, Session 1 — Populations, samples, and the central limit theorem</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-04-inferential.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-04-inferential.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
+<nav aria-label="Article navigation"><a href="sec-ch-04-inferential.html">4 Inferential Statistics</a> · <a href="read-04-inferential-labs-lab-pearson-and-spearman-correlation.html">Previous article</a> · <a href="read-04-inferential-labs-lab-two-proportions-chi-square-risk-and-odds.html">Next article</a></nav><!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+</div>
+<!-- page-provenance:end -->
+<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem" number="4.54">
+
+<div class="callout callout-note">
+<p><strong>Inference labs</strong> use the five-step template:
+Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
+</div>
+<div class="section level3" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-learning-objectives" number="4.54.1">
+<h3>
+<span class="header-section-number">4.54.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-learning-objectives"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li>Distinguish population parameters from sample estimates and their
+sampling distributions.</li>
+<li>Decompose expected error into bias squared, variance, and
+irreducible noise.</li>
+<li>Demonstrate the central limit theorem by simulation on a strongly
+skewed population.</li>
+</ul>
+</div>
+<div class="section level3" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-prerequisites" number="4.54.2">
+<h3>
+<span class="header-section-number">4.54.2</span> Prerequisites<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-prerequisites"><i class="fas fa-link"></i></a>
+</h3>
+<p>Weeks 1 and 2.</p>
+</div>
+<div class="section level3" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-background" number="4.54.3">
+<h3>
+<span class="header-section-number">4.54.3</span> Background<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-background"><i class="fas fa-link"></i></a>
+</h3>
+<p>A population is the set of units we wish to learn about. A sample is
+the set of units we actually measure. The population has a fixed
+parameter — mean μ, proportion π, whatever — and the sample has an
+estimate — x̄, p̂ — which is a random variable because the sample was
+drawn at random. Every estimate has a <em>sampling distribution</em>: the
+distribution of its value across hypothetical repetitions of the
+sampling process. Standard errors, confidence intervals, and
+<em>p</em>-values are all properties of sampling distributions.</p>
+<p>Error decomposes into bias and variance. The bias of an estimator is
+the systematic offset of its sampling distribution’s mean from the
+parameter. The variance is the spread of the sampling distribution.
+Mean squared error — bias squared plus variance — is the natural
+scalar summary of how wrong an estimator is on average. A good
+estimator is not one with zero bias; it is one with low MSE.</p>
+<p>The central limit theorem is the reason the normal distribution is
+ubiquitous. No matter how skewed the population (within mild
+conditions on variance), the sampling distribution of the mean
+approaches normal as <em>n</em> grows. The lab makes that convergence
+visible.</p>
+</div>
+<div class="section level3" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-setup" number="4.54.4">
+<h3>
+<span class="header-section-number">4.54.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-setup"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb380"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-1-hypothesis" number="4.54.5">
+<h3>
+<span class="header-section-number">4.54.5</span> 1. Hypothesis<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-1-hypothesis"><i class="fas fa-link"></i></a>
+</h3>
+<p>Claim: the sampling distribution of the sample mean from an
+exponential (strongly right-skewed) population approaches a normal
+distribution as <em>n</em> increases, with shrinking standard error.</p>
+</div>
+<div class="section level3" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-2-visualise" number="4.54.6">
+<h3>
+<span class="header-section-number">4.54.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-2-visualise"><i class="fas fa-link"></i></a>
+</h3>
+<p>Draw from an exponential population and show the distribution of
+individual observations.</p>
+<div class="sourceCode" id="cb381"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">rate</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
+<span><span class="va">pop_mean</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">rate</span></span>
+<span><span class="va">pop_sd</span>   <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">rate</span></span>
+<span></span>
+<span><span class="va">pop_sample</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html">rexp</a></span><span class="op">(</span><span class="fl">2000</span>, rate <span class="op">=</span> <span class="va">rate</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb382"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">pop_sample</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">40</span>, fill <span class="op">=</span> <span class="st">"grey60"</span>, colour <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">pop_mean</span>, linetype <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"x"</span>, y <span class="op">=</span> <span class="st">"Count"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-3-assumptions" number="4.54.7">
+<h3>
+<span class="header-section-number">4.54.7</span> 3. Assumptions<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-3-assumptions"><i class="fas fa-link"></i></a>
+</h3>
+<p>CLT assumes iid sampling and finite variance. Exponential qualifies.
+The speed of convergence is set by how skewed the parent is — the
+more skewed, the larger the <em>n</em> needed for normality.</p>
+<div class="sourceCode" id="cb383"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Bias-variance sanity check on the sample mean as an estimator of the</span></span>
+<span><span class="co"># population mean, across sample sizes.</span></span>
+<span><span class="va">summarise_means</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">n</span>, <span class="va">B</span> <span class="op">=</span> <span class="fl">2000</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">xbars</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span><span class="va">B</span>, <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html">rexp</a></span><span class="op">(</span><span class="va">n</span>, rate <span class="op">=</span> <span class="va">rate</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu">tibble</span><span class="op">(</span>n <span class="op">=</span> <span class="va">n</span>,</span>
+<span>         bias <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">xbars</span><span class="op">)</span> <span class="op">-</span> <span class="va">pop_mean</span>,</span>
+<span>         variance <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">var</a></span><span class="op">(</span><span class="va">xbars</span><span class="op">)</span>,</span>
+<span>         mse <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">xbars</span> <span class="op">-</span> <span class="va">pop_mean</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span>,</span>
+<span>         se <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">xbars</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">bv</span> <span class="op">&lt;-</span> <span class="fu">map_dfr</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span>, <span class="fl">30</span>, <span class="fl">100</span>, <span class="fl">500</span><span class="op">)</span>, <span class="va">summarise_means</span><span class="op">)</span></span>
+<span><span class="va">bv</span></span></code></pre></div>
+</div>
+<div class="section level3" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-4-conduct" number="4.54.8">
+<h3>
+<span class="header-section-number">4.54.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-4-conduct"><i class="fas fa-link"></i></a>
+</h3>
+<p>Plot the sampling distribution of the mean across growing <em>n</em>.</p>
+<div class="sourceCode" id="cb384"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sim_means</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">n</span>, <span class="va">B</span> <span class="op">=</span> <span class="fl">4000</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span><span class="va">B</span>, <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html">rexp</a></span><span class="op">(</span><span class="va">n</span>, rate <span class="op">=</span> <span class="va">rate</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">means_df</span> <span class="op">&lt;-</span> <span class="fu">bind_rows</span><span class="op">(</span></span>
+<span>  <span class="fu">tibble</span><span class="op">(</span>n <span class="op">=</span> <span class="st">"n = 2"</span>,   mean <span class="op">=</span> <span class="fu">sim_means</span><span class="op">(</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">tibble</span><span class="op">(</span>n <span class="op">=</span> <span class="st">"n = 5"</span>,   mean <span class="op">=</span> <span class="fu">sim_means</span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">tibble</span><span class="op">(</span>n <span class="op">=</span> <span class="st">"n = 30"</span>,  mean <span class="op">=</span> <span class="fu">sim_means</span><span class="op">(</span><span class="fl">30</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">tibble</span><span class="op">(</span>n <span class="op">=</span> <span class="st">"n = 100"</span>, mean <span class="op">=</span> <span class="fu">sim_means</span><span class="op">(</span><span class="fl">100</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">n</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"n = 2"</span>, <span class="st">"n = 5"</span>, <span class="st">"n = 30"</span>, <span class="st">"n = 100"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb385"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">means_df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">mean</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">40</span>, fill <span class="op">=</span> <span class="st">"grey60"</span>, colour <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span> <span class="va">n</span>, scales <span class="op">=</span> <span class="st">"free"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">pop_mean</span>, linetype <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Sample mean"</span>, y <span class="op">=</span> <span class="st">"Count"</span><span class="op">)</span></span></code></pre></div>
+<p>The histograms widen (more spread with small <em>n</em>) and are strongly
+right-skewed at <em>n</em> = 2. By <em>n</em> = 30 they are close to symmetric.</p>
+<div class="sourceCode" id="cb386"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Check SE shrinking like pop_sd / sqrt(n).</span></span>
+<span><span class="va">bv</span> <span class="op">|&gt;</span> <span class="fu">mutate</span><span class="op">(</span>expected_se <span class="op">=</span> <span class="va">pop_sd</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>,</span>
+<span>             ratio <span class="op">=</span> <span class="va">se</span> <span class="op">/</span> <span class="va">expected_se</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-5-concluding-statement" number="4.54.9">
+<h3>
+<span class="header-section-number">4.54.9</span> 5. Concluding statement<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-5-concluding-statement"><i class="fas fa-link"></i></a>
+</h3>
+<blockquote>
+<p>Sampling from an exponential population with mean 1 and SD 1, the
+sample mean was unbiased across every <em>n</em> simulated (|bias| &lt; 0.02
+in all cases). Its standard error shrank as 1/√<em>n</em> — ratio of
+observed to expected SE near 1 throughout — and its sampling
+distribution was visibly skewed at <em>n</em> = 2 but approximately normal
+by <em>n</em> = 30. The central limit theorem is fully operational by
+modest sample sizes even for a strongly skewed parent.</p>
+</blockquote>
+<p>“<em>n</em> ≥ 30” is a rule of thumb, not a theorem. For very skewed
+parents, a larger <em>n</em> is needed; for symmetric parents, a smaller
+<em>n</em> may suffice. Always check by simulation when in doubt.</p>
+</div>
+<div class="section level3" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-common-pitfalls" number="4.54.10">
+<h3>
+<span class="header-section-number">4.54.10</span> Common pitfalls<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-common-pitfalls"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li>Believing the CLT applies to the <em>data</em>, not to the <em>mean of the
+data</em>. Individual observations stay whatever they were.</li>
+<li>Invoking the CLT to justify normality of a small skewed sample. The
+CLT is about sampling distributions.</li>
+<li>Confusing standard error (a property of the sampling distribution)
+with standard deviation (a property of the data).</li>
+</ul>
+</div>
+<div class="section level3" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-further-reading" number="4.54.11">
+<h3>
+<span class="header-section-number">4.54.11</span> Further reading<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-further-reading"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li>Efron B, Hastie T. <em>Computer Age Statistical Inference</em>, chapter 1.</li>
+<li>Wasserman L. <em>All of Statistics</em>, section on limit theorems.</li>
+</ul>
+</div>
+<div class="section level3" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-session-info" number="4.54.12">
+<h3>
+<span class="header-section-number">4.54.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-session-info"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb387"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<!-- BEGIN see-also (auto-injected) -->
+</div>
+<div class="section level3" id="sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-see-also-chapter-index" number="4.54.13">
+<h3>
+<span class="header-section-number">4.54.13</span> See also — chapter index<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-see-also-chapter-index"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li><a href="sec-ch-04-inferential.html#sec-ch-04-inferential">Methods in this chapter</a></li>
+<li><a href="sec-find-your-method.html#sec-find-your-method">Find your method (Chapter 0)</a></li>
+</ul>
+<!-- END see-also -->
+</div>
+</div>
+</div></div>
+<button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
+<style>
+.cttir-mode-button,.cttir-mode-panel button {
+  font: 500 16px/1.35 system-ui,sans-serif !important;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-indent: 0;
+  white-space: nowrap;
+}
+.cttir-mode-button {flex-shrink: 0;vertical-align: middle;align-self: center;}
+.cttir-mode-button svg,.cttir-mode-panel svg {
+  display:block;position:static; flex:0 0 20px;width:20px;height:20px;
+  max-width:none;margin:0;color:inherit;
+}
+.cttir-mode-button::after {
+  content: "";border: 4px solid transparent;border-top-color: currentColor;
+  margin-top: 5px;
+}
+.cttir-mode-panel,.cttir-mode-float {
+  font-size: 16px;
+  border:1px solid #8797a8;
+  color:#212121;
+  background:#fafafa;
+  position:fixed;
+  margin:0;
+  z-index:10001;
+  border-radius:8px;
+  box-shadow:0 4px 16px #0e233221;
+}
+.cttir-mode-panel {width:164px;max-width:95vw;max-height:92vh;overflow:auto;padding:4px;}
+.cttir-mode-panel[hidden] {display:none!important;}
+.cttir-mode-float {right:14px;bottom:18px;}
+.cttir-mode-panel[data-scheme=dark],.cttir-mode-float[data-scheme=dark] {
+  background:#212121;color:#fafafa;
+}
+.cttir-mode-panel button {
+  width:100%;justify-content:flex-start;column-gap:10px;padding:8px 12px;
+}
+.cttir-mode-panel button:hover,.cttir-mode-button:hover {box-shadow:inset 0 0 0 2px #7896b3;}
+.cttir-mode-panel button[aria-pressed=true] {color:white;background:#155eab;}
+.cttir-mode-panel button[aria-pressed=true]::after {content:"✓";margin-left:auto;}
+.cttir-mode-button:focus-visible,.cttir-mode-panel button:focus-visible {outline:2px solid currentColor;outline-offset:-3px;}
+.cttir-mode-ready .quarto-color-scheme-toggle,.cttir-mode-ready #dark-mode-toggle {display:none!important;}
+@media print {.cttir-mode-panel,.cttir-mode-button {display:none!important;}}
+</style>
+<script>
+(() => {
+  function prepare() {
+    if (document.querySelector('.cttir-mode-button')) return;
+    const quarto = document.querySelector('.quarto-color-scheme-toggle');
+    const original = quarto || document.querySelector('#mode-switch,#dark-mode-toggle,#lightswitch');
+    if (!original) return;
+    const os = window.matchMedia('(prefers-color-scheme: dark)');
+    const label = {light:'Light', dark:'Dark', auto:'Auto'};
+    const glyphs = {
+      light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+      dark:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
+      auto:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>'
+    };
+    const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[key]+'</svg>';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'cttir-mode-button';
+    toggle.id = 'dropdown-lightswitch';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','cttir-mode-panel');
+    const panel = document.createElement('div');
+    panel.className = panel.id = 'cttir-mode-panel';
+    panel.hidden = true;
+    panel.setAttribute('role','group');
+    panel.setAttribute('aria-label','Colour mode');
+    const fixed = !original.closest('.navbar') && original.id !== 'lightswitch';
+    if (fixed) {
+      toggle.classList.add('cttir-mode-float');
+      document.body.append(toggle);
+    } else original.before(toggle);
+    original.hidden = true;
+    document.body.append(panel);
+    document.documentElement.classList.add('cttir-mode-ready');
+    let mode = 'auto';
+    try {
+      const value = localStorage.getItem('theme');
+      if (Object.hasOwn(label,value)) mode = value;
+    } catch (_) {}
+    function apply() {
+      const scheme = mode === 'auto' ? (os.matches ? 'dark' : 'light') : mode;
+      if (quarto) {
+        const dark = document.body.classList.contains('quarto-dark');
+        if ((scheme === 'dark') !== dark && window.quartoToggleColorScheme) {
+          try { window.quartoToggleColorScheme(); } catch (_) {}
+        }
+      } else if (original.id === 'dark-mode-toggle') {
+        document.body.classList.remove('colorscheme-auto','colorscheme-dark','colorscheme-light');
+        document.body.classList.add('colorscheme-'+scheme);
+      } else document.documentElement.dataset.theme = scheme;
+      toggle.title = 'Colour mode, '+label[mode];
+      toggle.setAttribute('aria-label',toggle.title);
+      toggle.innerHTML = icon(mode);
+      panel.dataset.scheme = toggle.dataset.scheme = scheme;
+      for (const option of panel.children) {
+        const on = option.dataset.bsThemeValue === mode;
+        option.setAttribute('aria-pressed',String(on));
+        option.classList.toggle('active',on);
+      }
+    }
+    function close(focus) {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+      if (focus) toggle.focus({preventScroll:true});
+    }
+    for (const key of Object.keys(label)) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.dataset.bsThemeValue = key;
+      item.innerHTML = icon(key)+label[key];
+      item.onclick = () => {
+        mode = key;
+        try { localStorage.setItem('theme',key); } catch (_) {}
+        close(true);
+        apply();
+      };
+      panel.append(item);
+    }
+    function place() {
+      if (panel.hidden) return;
+      const r = toggle.getBoundingClientRect();
+      panel.style.left = Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,r.right-panel.offsetWidth))+'px';
+      panel.style.top = Math.max(6,r.bottom+panel.offsetHeight+12 > innerHeight ?
+        r.top-panel.offsetHeight-4 : r.bottom+4)+'px';
+    }
+    toggle.onclick = e => {
+      e.stopPropagation();
+      if (!panel.hidden) return close(true);
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      place();
+      panel.querySelector('.active').focus({preventScroll:true});
+    };
+    panel.onkeydown = e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      if (e.key === 'Tab') close(true);
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const i = Array.from(panel.children).indexOf(document.activeElement);
+        panel.children[(i+(e.key==='ArrowDown'?1:2))%3].focus();
+      }
+    };
+    document.addEventListener('pointerdown', e => {
+      if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close(false);
+    });
+    window.addEventListener('resize',place);
+    document.addEventListener('scroll',place,true);
+    os.addEventListener('change',()=> { if(mode==='auto') apply(); });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',prepare);
+  else prepare();
+})();
+</script><!-- Offer only downloads produced and inventoried by this build. --><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+<div class="chapter-nav">
+<div class="prev"><a href="sec-ch-03-probability.html"><span class="header-section-number">3</span> Probability Theory</a></div>
+<div class="next"><a href="sec-ch-05-power.html"><span class="header-section-number">5</span> Sample Size &amp; Power</a></div>
+</div>
+<!-- verified-downloads:start -->
+
+<!-- verified-downloads:end -->
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
+
+<div class="book-extra">
+<ul class="list-unstyled">
+<li><a href="https://github.com/CTTIR/methods-in-r/blob/main/chapters/04-inferential/index.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
+<li><a href="https://github.com/CTTIR/methods-in-r/edit/main/chapters/04-inferential/index.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
+</ul>
+</div>
+<ul class="nav navbar-nav"><li><a href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-learning-objectives" class="nav-link" data-scroll-target="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-learning-objectives">4.54.1 Learning objectives</a></li><li><a href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-prerequisites" class="nav-link" data-scroll-target="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-prerequisites">4.54.2 Prerequisites</a></li><li><a href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-background" class="nav-link" data-scroll-target="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-background">4.54.3 Background</a></li><li><a href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-setup" class="nav-link" data-scroll-target="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-setup">4.54.4 Setup</a></li><li><a href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-1-hypothesis" class="nav-link" data-scroll-target="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-1-hypothesis">4.54.5 1. Hypothesis</a></li><li><a href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-2-visualise" class="nav-link" data-scroll-target="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-2-visualise">4.54.6 2. Visualise</a></li><li><a href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-3-assumptions" class="nav-link" data-scroll-target="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-3-assumptions">4.54.7 3. Assumptions</a></li><li><a href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-4-conduct" class="nav-link" data-scroll-target="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-4-conduct">4.54.8 4. Conduct</a></li><li><a href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-5-concluding-statement" class="nav-link" data-scroll-target="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-5-concluding-statement">4.54.9 5. Concluding statement</a></li><li><a href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-common-pitfalls" class="nav-link" data-scroll-target="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-common-pitfalls">4.54.10 Common pitfalls</a></li><li><a href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-further-reading" class="nav-link" data-scroll-target="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-further-reading">4.54.11 Further reading</a></li><li><a href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-session-info" class="nav-link" data-scroll-target="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-session-info">4.54.12 Session info</a></li><li><a href="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-see-also-chapter-index" class="nav-link" data-scroll-target="#sec-chapters-04-inferential-labs-lab-populations-samples-and-the-central-limit-theorem-see-also-chapter-index">4.54.13 See also — chapter index</a></li></ul></nav>
+</div>
+</div>
+</div> <!-- .container -->
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+<div class="col-12 col-md-6 mt-3">
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+</div>
+<div class="col-12 col-md-6 mt-3">
+<p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+</div>
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

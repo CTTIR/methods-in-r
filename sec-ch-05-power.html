@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 5 Sample Size &amp; Power | Methods in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Sample-size and power calculations for the designs covered in the rest of the book — t-tests, ANOVA, regression, survival, diagnostic..." name="description"/>
-<meta content="bookdown 0.48 with bs4_book()" name="generator"/>
-<meta content="Chapter 5 Sample Size &amp; Power | Methods in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://cttir.github.io/methods-in-r/sec-ch-05-power.html" property="og:url"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Sample-size and power calculations for the designs covered in the rest of the book — t-tests, ANOVA, regression, survival, diagnostic..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 5 Sample Size &amp; Power | Methods in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Sample-size and power calculations for the designs covered in the rest of the book — t-tests, ANOVA, regression, survival, diagnostic..." name="twitter:description"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="cttir.github.io/methods-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Sample-size and power calculations for the designs covered in the rest of the book — t-tests, ANOVA, regression, survival, diagnostic..." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="Chapter 5 Sample Size &amp; Power | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/sec-ch-05-power.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Sample-size and power calculations for the designs covered in the rest of the book — t-tests, ANOVA, regression, survival, diagnostic..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 5 Sample Size &amp; Power | Methods in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Sample-size and power calculations for the designs covered in the rest of the book — t-tests, ANOVA, regression, survival, diagnostic..." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,11 +77,11 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
 <li><a class="" href="sec-00-impressum.html">Impressum</a></li>
 <li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="sec-00-notation.html">Notation</a></li>
@@ -129,7 +128,7 @@
 <h1>
 <span class="header-section-number">5</span> Sample Size &amp; Power<a aria-label="anchor" class="anchor" href="#sec-ch-05-power"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-05-power.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-05-power.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (32)</summary><ol><li><a href="read-05-power-effect-size-cohens-d.html">5.3 Effect Size: Cohen’s d</a></li><li><a href="read-05-power-effect-size-cohens-h.html">5.4 Effect Size: Cohen’s h</a></li><li><a href="read-05-power-effect-size-eta-squared.html">5.5 Effect Size: Eta-Squared</a></li><li><a href="read-05-power-minimum-detectable-effect.html">5.6 Minimum Detectable Effect</a></li><li><a href="read-05-power-post-hoc-power-controversy.html">5.7 Post-Hoc Power: A Controversy</a></li><li><a href="read-05-power-power-agreement-kappa.html">5.8 Power for Agreement (Kappa)</a></li><li><a href="read-05-power-power-analysis-introduction.html">5.9 Power Analysis: Introduction</a></li><li><a href="read-05-power-power-anova.html">5.10 Power for One-Way ANOVA</a></li><li><a href="read-05-power-power-bland-altman.html">5.11 Power for Bland-Altman Studies</a></li><li><a href="read-05-power-power-chi-squared.html">5.12 Power for Chi-Squared Tests</a></li><li><a href="read-05-power-power-cluster-rct.html">5.13 Power for Cluster-RCT</a></li><li><a href="read-05-power-power-correlation.html">5.14 Power for Correlation Tests</a></li><li><a href="read-05-power-power-cox-regression.html">5.15 Power for Cox Regression</a></li><li><a href="read-05-power-power-crossover.html">5.16 Power for Crossover Trials</a></li><li><a href="read-05-power-power-diagnostic-accuracy.html">5.17 Power for Diagnostic Accuracy</a></li><li><a href="read-05-power-power-equivalence-tost.html">5.18 Power for Equivalence (TOST)</a></li><li><a href="read-05-power-power-icc.html">5.19 Power for ICC</a></li><li><a href="read-05-power-power-linear-regression.html">5.20 Power for Linear Regression</a></li><li><a href="read-05-power-power-logistic-regression.html">5.21 Power for Logistic Regression</a></li><li><a href="read-05-power-power-logrank-test.html">5.22 Power for the Log-Rank Test</a></li><li><a href="read-05-power-power-mcnemar.html">5.23 Power for McNemar’s Test</a></li><li><a href="read-05-power-power-non-inferiority.html">5.24 Power for Non-Inferiority Trials</a></li><li><a href="read-05-power-power-one-proportion.html">5.25 Power for One-Proportion Test</a></li><li><a href="read-05-power-power-one-sample-t.html">5.26 Power for One-Sample t-Test</a></li><li><a href="read-05-power-power-paired-t.html">5.27 Power for Paired t-Test</a></li><li><a href="read-05-power-power-repeated-measures.html">5.28 Power for Repeated-Measures ANOVA</a></li><li><a href="read-05-power-power-stepped-wedge.html">5.29 Power for Stepped-Wedge Trials</a></li><li><a href="read-05-power-power-two-proportions.html">5.30 Power for Two-Proportion Test</a></li><li><a href="read-05-power-power-two-sample-t.html">5.31 Sample Size for a Two-Sample t-Test</a></li><li><a href="read-05-power-sensitivity-analysis-sample-size.html">5.32 Sample Size Sensitivity Analysis</a></li><li><a href="read-05-power-labs-lab-power-closed-form-and-simulation.html">5.33 Week 1, Session 5 — Power: closed-form and simulation</a></li><li><a href="read-05-power-labs-lab-sample-size-power-and-quarto-reporting.html">5.34 Week 4, Session 5 — Sample size, power, and Quarto reporting</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
@@ -142,8 +141,8 @@
 </h2>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
-<col width="50%"/>
-<col width="50%"/>
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr class="header">
 <th>Method</th>
@@ -278,7 +277,7 @@
 <span class="header-section-number">5.2</span> Labs<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-index-labs"><i class="fas fa-link"></i></a>
 </h2>
 <div class="inline-table"><table class="table table-sm">
-<colgroup><col width="100%"/></colgroup>
+<colgroup><col width="100%"></colgroup>
 <thead><tr class="header">
 <th>Lab</th>
 </tr></thead>
@@ -296,7 +295,7 @@
 <h2>
 <span class="header-section-number">5.3</span> Effect Size: Cohen’s d<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-effect-size-cohens-d"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-effect-size-cohens-d-introduction" number="5.3.1">
+<nav aria-label="Article view"><a href="read-05-power-effect-size-cohens-d.html#sec-chapters-05-power-effect-size-cohens-d">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-effect-size-cohens-d-introduction" number="5.3.1">
 <h3>
 <span class="header-section-number">5.3.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-effect-size-cohens-d-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -414,7 +413,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.4</span> Effect Size: Cohen’s h<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-effect-size-cohens-h"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-effect-size-cohens-h-introduction" number="5.4.1">
+<nav aria-label="Article view"><a href="read-05-power-effect-size-cohens-h.html#sec-chapters-05-power-effect-size-cohens-h">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-effect-size-cohens-h-introduction" number="5.4.1">
 <h3>
 <span class="header-section-number">5.4.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-effect-size-cohens-h-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -513,7 +512,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.5</span> Effect Size: Eta-Squared<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-effect-size-eta-squared"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-effect-size-eta-squared-introduction" number="5.5.1">
+<nav aria-label="Article view"><a href="read-05-power-effect-size-eta-squared.html#sec-chapters-05-power-effect-size-eta-squared">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-effect-size-eta-squared-introduction" number="5.5.1">
 <h3>
 <span class="header-section-number">5.5.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-effect-size-eta-squared-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -625,7 +624,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.6</span> Minimum Detectable Effect<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-minimum-detectable-effect"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-minimum-detectable-effect-introduction" number="5.6.1">
+<nav aria-label="Article view"><a href="read-05-power-minimum-detectable-effect.html#sec-chapters-05-power-minimum-detectable-effect">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-minimum-detectable-effect-introduction" number="5.6.1">
 <h3>
 <span class="header-section-number">5.6.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-minimum-detectable-effect-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -728,7 +727,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.7</span> Post-Hoc Power: A Controversy<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-post-hoc-power-controversy"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-post-hoc-power-controversy-introduction" number="5.7.1">
+<nav aria-label="Article view"><a href="read-05-power-post-hoc-power-controversy.html#sec-chapters-05-power-post-hoc-power-controversy">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-post-hoc-power-controversy-introduction" number="5.7.1">
 <h3>
 <span class="header-section-number">5.7.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-post-hoc-power-controversy-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -846,7 +845,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.8</span> Power for Agreement (Kappa)<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-agreement-kappa"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-agreement-kappa-introduction" number="5.8.1">
+<nav aria-label="Article view"><a href="read-05-power-power-agreement-kappa.html#sec-chapters-05-power-power-agreement-kappa">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-agreement-kappa-introduction" number="5.8.1">
 <h3>
 <span class="header-section-number">5.8.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-agreement-kappa-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -948,7 +947,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.9</span> Power Analysis: Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-analysis-introduction"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-analysis-introduction-introduction" number="5.9.1">
+<nav aria-label="Article view"><a href="read-05-power-power-analysis-introduction.html#sec-chapters-05-power-power-analysis-introduction">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-analysis-introduction-introduction" number="5.9.1">
 <h3>
 <span class="header-section-number">5.9.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-analysis-introduction-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1084,7 +1083,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.10</span> Power for One-Way ANOVA<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-anova"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-anova-introduction" number="5.10.1">
+<nav aria-label="Article view"><a href="read-05-power-power-anova.html#sec-chapters-05-power-power-anova">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-anova-introduction" number="5.10.1">
 <h3>
 <span class="header-section-number">5.10.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-anova-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1188,7 +1187,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.11</span> Power for Bland-Altman Studies<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-bland-altman"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-bland-altman-introduction" number="5.11.1">
+<nav aria-label="Article view"><a href="read-05-power-power-bland-altman.html#sec-chapters-05-power-power-bland-altman">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-bland-altman-introduction" number="5.11.1">
 <h3>
 <span class="header-section-number">5.11.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-bland-altman-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1295,7 +1294,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.12</span> Power for Chi-Squared Tests<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-chi-squared"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-chi-squared-introduction" number="5.12.1">
+<nav aria-label="Article view"><a href="read-05-power-power-chi-squared.html#sec-chapters-05-power-power-chi-squared">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-chi-squared-introduction" number="5.12.1">
 <h3>
 <span class="header-section-number">5.12.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-chi-squared-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1397,7 +1396,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.13</span> Power for Cluster-RCT<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-cluster-rct"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-cluster-rct-introduction" number="5.13.1">
+<nav aria-label="Article view"><a href="read-05-power-power-cluster-rct.html#sec-chapters-05-power-power-cluster-rct">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-cluster-rct-introduction" number="5.13.1">
 <h3>
 <span class="header-section-number">5.13.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-cluster-rct-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1505,7 +1504,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.14</span> Power for Correlation Tests<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-correlation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-correlation-introduction" number="5.14.1">
+<nav aria-label="Article view"><a href="read-05-power-power-correlation.html#sec-chapters-05-power-power-correlation">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-correlation-introduction" number="5.14.1">
 <h3>
 <span class="header-section-number">5.14.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-correlation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1607,7 +1606,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.15</span> Power for Cox Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-cox-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-cox-regression-introduction" number="5.15.1">
+<nav aria-label="Article view"><a href="read-05-power-power-cox-regression.html#sec-chapters-05-power-power-cox-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-cox-regression-introduction" number="5.15.1">
 <h3>
 <span class="header-section-number">5.15.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-cox-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1708,7 +1707,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.16</span> Power for Crossover Trials<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-crossover"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-crossover-introduction" number="5.16.1">
+<nav aria-label="Article view"><a href="read-05-power-power-crossover.html#sec-chapters-05-power-power-crossover">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-crossover-introduction" number="5.16.1">
 <h3>
 <span class="header-section-number">5.16.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-crossover-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1810,7 +1809,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.17</span> Power for Diagnostic Accuracy<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-diagnostic-accuracy"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-diagnostic-accuracy-introduction" number="5.17.1">
+<nav aria-label="Article view"><a href="read-05-power-power-diagnostic-accuracy.html#sec-chapters-05-power-power-diagnostic-accuracy">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-diagnostic-accuracy-introduction" number="5.17.1">
 <h3>
 <span class="header-section-number">5.17.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-diagnostic-accuracy-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1912,7 +1911,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.18</span> Power for Equivalence (TOST)<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-equivalence-tost"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-equivalence-tost-introduction" number="5.18.1">
+<nav aria-label="Article view"><a href="read-05-power-power-equivalence-tost.html#sec-chapters-05-power-power-equivalence-tost">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-equivalence-tost-introduction" number="5.18.1">
 <h3>
 <span class="header-section-number">5.18.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-equivalence-tost-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2011,7 +2010,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.19</span> Power for ICC<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-icc"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-icc-introduction" number="5.19.1">
+<nav aria-label="Article view"><a href="read-05-power-power-icc.html#sec-chapters-05-power-power-icc">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-icc-introduction" number="5.19.1">
 <h3>
 <span class="header-section-number">5.19.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-icc-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2110,7 +2109,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.20</span> Power for Linear Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-linear-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-linear-regression-introduction" number="5.20.1">
+<nav aria-label="Article view"><a href="read-05-power-power-linear-regression.html#sec-chapters-05-power-power-linear-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-linear-regression-introduction" number="5.20.1">
 <h3>
 <span class="header-section-number">5.20.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-linear-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2208,7 +2207,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.21</span> Power for Logistic Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-logistic-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-logistic-regression-introduction" number="5.21.1">
+<nav aria-label="Article view"><a href="read-05-power-power-logistic-regression.html#sec-chapters-05-power-power-logistic-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-logistic-regression-introduction" number="5.21.1">
 <h3>
 <span class="header-section-number">5.21.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-logistic-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2314,7 +2313,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.22</span> Power for the Log-Rank Test<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-logrank-test"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-logrank-test-introduction" number="5.22.1">
+<nav aria-label="Article view"><a href="read-05-power-power-logrank-test.html#sec-chapters-05-power-power-logrank-test">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-logrank-test-introduction" number="5.22.1">
 <h3>
 <span class="header-section-number">5.22.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-logrank-test-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2416,7 +2415,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.23</span> Power for McNemar’s Test<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-mcnemar"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-mcnemar-introduction" number="5.23.1">
+<nav aria-label="Article view"><a href="read-05-power-power-mcnemar.html#sec-chapters-05-power-power-mcnemar">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-mcnemar-introduction" number="5.23.1">
 <h3>
 <span class="header-section-number">5.23.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-mcnemar-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2522,7 +2521,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.24</span> Power for Non-Inferiority Trials<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-non-inferiority"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-non-inferiority-introduction" number="5.24.1">
+<nav aria-label="Article view"><a href="read-05-power-power-non-inferiority.html#sec-chapters-05-power-power-non-inferiority">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-non-inferiority-introduction" number="5.24.1">
 <h3>
 <span class="header-section-number">5.24.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-non-inferiority-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2631,7 +2630,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.25</span> Power for One-Proportion Test<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-one-proportion"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-one-proportion-introduction" number="5.25.1">
+<nav aria-label="Article view"><a href="read-05-power-power-one-proportion.html#sec-chapters-05-power-power-one-proportion">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-one-proportion-introduction" number="5.25.1">
 <h3>
 <span class="header-section-number">5.25.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-one-proportion-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2738,7 +2737,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.26</span> Power for One-Sample t-Test<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-one-sample-t"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-one-sample-t-introduction" number="5.26.1">
+<nav aria-label="Article view"><a href="read-05-power-power-one-sample-t.html#sec-chapters-05-power-power-one-sample-t">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-one-sample-t-introduction" number="5.26.1">
 <h3>
 <span class="header-section-number">5.26.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-one-sample-t-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2841,7 +2840,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.27</span> Power for Paired t-Test<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-paired-t"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-paired-t-introduction" number="5.27.1">
+<nav aria-label="Article view"><a href="read-05-power-power-paired-t.html#sec-chapters-05-power-power-paired-t">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-paired-t-introduction" number="5.27.1">
 <h3>
 <span class="header-section-number">5.27.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-paired-t-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2945,7 +2944,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.28</span> Power for Repeated-Measures ANOVA<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-repeated-measures"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-repeated-measures-introduction" number="5.28.1">
+<nav aria-label="Article view"><a href="read-05-power-power-repeated-measures.html#sec-chapters-05-power-power-repeated-measures">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-repeated-measures-introduction" number="5.28.1">
 <h3>
 <span class="header-section-number">5.28.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-repeated-measures-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3047,7 +3046,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.29</span> Power for Stepped-Wedge Trials<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-stepped-wedge"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-stepped-wedge-introduction" number="5.29.1">
+<nav aria-label="Article view"><a href="read-05-power-power-stepped-wedge.html#sec-chapters-05-power-power-stepped-wedge">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-stepped-wedge-introduction" number="5.29.1">
 <h3>
 <span class="header-section-number">5.29.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-stepped-wedge-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3149,7 +3148,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.30</span> Power for Two-Proportion Test<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-two-proportions"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-two-proportions-introduction" number="5.30.1">
+<nav aria-label="Article view"><a href="read-05-power-power-two-proportions.html#sec-chapters-05-power-power-two-proportions">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-two-proportions-introduction" number="5.30.1">
 <h3>
 <span class="header-section-number">5.30.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-two-proportions-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3254,7 +3253,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.31</span> Sample Size for a Two-Sample t-Test<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-two-sample-t"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-power-two-sample-t-introduction" number="5.31.1">
+<nav aria-label="Article view"><a href="read-05-power-power-two-sample-t.html#sec-chapters-05-power-power-two-sample-t">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-power-two-sample-t-introduction" number="5.31.1">
 <h3>
 <span class="header-section-number">5.31.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-two-sample-t-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3371,7 +3370,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.32</span> Sample Size Sensitivity Analysis<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-sensitivity-analysis-sample-size"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-05-power-sensitivity-analysis-sample-size-introduction" number="5.32.1">
+<nav aria-label="Article view"><a href="read-05-power-sensitivity-analysis-sample-size.html#sec-chapters-05-power-sensitivity-analysis-sample-size">Open as an article</a></nav><div class="section level3" id="sec-chapters-05-power-sensitivity-analysis-sample-size-introduction" number="5.32.1">
 <h3>
 <span class="header-section-number">5.32.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-sensitivity-analysis-sample-size-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3484,7 +3483,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">5.33</span> Week 1, Session 5 — Power: closed-form and simulation<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-labs-lab-power-closed-form-and-simulation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-05-power-labs-lab-power-closed-form-and-simulation.html#sec-chapters-05-power-labs-lab-power-closed-form-and-simulation">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference lab</strong> using the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -3670,7 +3669,7 @@ analysis of generalized linear mixed models</em>.</li>
 <h2>
 <span class="header-section-number">5.34</span> Week 4, Session 5 — Sample size, power, and Quarto reporting<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-labs-lab-sample-size-power-and-quarto-reporting"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-05-power-labs-lab-sample-size-power-and-quarto-reporting.html#sec-chapters-05-power-labs-lab-sample-size-power-and-quarto-reporting">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow lab:</strong> Goal → Approach → Execution → Check → Report.</p>
 </div>
 <div class="section level3" id="sec-chapters-05-power-labs-lab-sample-size-power-and-quarto-reporting-learning-objectives" number="5.34.1">
@@ -4052,7 +4051,7 @@ the render trail will eventually break the numbers.</li>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sec-ch-05-power"><span class="header-section-number">5</span> Sample Size &amp; Power</a></li>

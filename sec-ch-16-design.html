@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 16 Experimental Design | Methods in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Study design across the spectrum: observational designs and STROBE, randomised trials, missing-data mechanisms and multiple imputation,..." name="description"/>
-<meta content="bookdown 0.48 with bs4_book()" name="generator"/>
-<meta content="Chapter 16 Experimental Design | Methods in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://cttir.github.io/methods-in-r/sec-ch-16-design.html" property="og:url"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Study design across the spectrum: observational designs and STROBE, randomised trials, missing-data mechanisms and multiple imputation,..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 16 Experimental Design | Methods in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Study design across the spectrum: observational designs and STROBE, randomised trials, missing-data mechanisms and multiple imputation,..." name="twitter:description"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="cttir.github.io/methods-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Study design across the spectrum: observational designs and STROBE, randomised trials, missing-data mechanisms and multiple imputation,..." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="Chapter 16 Experimental Design | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/sec-ch-16-design.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Study design across the spectrum: observational designs and STROBE, randomised trials, missing-data mechanisms and multiple imputation,..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 16 Experimental Design | Methods in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Study design across the spectrum: observational designs and STROBE, randomised trials, missing-data mechanisms and multiple imputation,..." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,11 +77,11 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
 <li><a class="" href="sec-00-impressum.html">Impressum</a></li>
 <li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="sec-00-notation.html">Notation</a></li>
@@ -129,7 +128,7 @@
 <h1>
 <span class="header-section-number">16</span> Experimental Design<a aria-label="anchor" class="anchor" href="#sec-ch-16-design"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-16-design.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-16-design.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (43)</summary><ol><li><a href="read-16-design-balanced-incomplete-block.html">16.3 Balanced Incomplete Block Designs</a></li><li><a href="read-16-design-blocking-principles.html">16.4 Principles of Blocking</a></li><li><a href="read-16-design-box-behnken-design.html">16.5 Box-Behnken Designs</a></li><li><a href="read-16-design-central-composite-design.html">16.6 Central Composite Designs</a></li><li><a href="read-16-design-completely-randomized-design.html">16.7 Completely Randomised Design</a></li><li><a href="read-16-design-constrained-mixture.html">16.8 Constrained Mixture Designs</a></li><li><a href="read-16-design-crossover-designs.html">16.9 Crossover Designs</a></li><li><a href="read-16-design-desirability-function.html">16.10 Desirability Functions</a></li><li><a href="read-16-design-factorial-2k.html">16.11 2^k Factorial Designs</a></li><li><a href="read-16-design-factorial-3k.html">16.12 3^k Factorial Designs</a></li><li><a href="read-16-design-fractional-factorial-design.html">16.13 Fractional Factorial Designs</a></li><li><a href="read-16-design-graeco-latin-square.html">16.14 Graeco-Latin Square Designs</a></li><li><a href="read-16-design-latin-square.html">16.15 Latin Square Designs</a></li><li><a href="read-16-design-mixture-centroid.html">16.16 Simplex Centroid Designs</a></li><li><a href="read-16-design-mixture-designs-simplex.html">16.17 Simplex Lattice Mixture Designs</a></li><li><a href="read-16-design-optimal-design-d-a-i.html">16.18 Optimal Designs: D, A, I</a></li><li><a href="read-16-design-orthogonal-arrays.html">16.19 Orthogonal Arrays</a></li><li><a href="read-16-design-plackett-burman.html">16.20 Plackett-Burman Designs</a></li><li><a href="read-16-design-power-in-doe.html">16.21 Power Analysis for DOE</a></li><li><a href="read-16-design-randomised-complete-block.html">16.22 Randomised Complete Block Design</a></li><li><a href="read-16-design-randomization-in-design.html">16.23 Randomisation in Design</a></li><li><a href="read-16-design-repeated-measures-design.html">16.24 Repeated-Measures Designs</a></li><li><a href="read-16-design-resolution-aliasing.html">16.25 Resolution and Aliasing</a></li><li><a href="read-16-design-response-surface-methodology.html">16.26 Response Surface Methodology</a></li><li><a href="read-16-design-robust-parameter-design.html">16.27 Robust Parameter Design</a></li><li><a href="read-16-design-signal-to-noise-ratio.html">16.28 Signal-to-Noise Ratios</a></li><li><a href="read-16-design-split-plot-design.html">16.29 Split-Plot Designs</a></li><li><a href="read-16-design-steepest-ascent.html">16.30 Method of Steepest Ascent</a></li><li><a href="read-16-design-strip-plot-design.html">16.31 Strip-Plot Designs</a></li><li><a href="read-16-design-taguchi-methods.html">16.32 Taguchi Methods</a></li><li><a href="read-16-design-labs-lab-adaptive-non-inferiority-equivalence-trials.html">16.33 Week 1, Session 3 — Adaptive, non-inferiority, equivalence trials</a></li><li><a href="read-16-design-labs-lab-bench-and-translational-design.html">16.34 Week 1, Session 4 — Bench and translational design</a></li><li><a href="read-16-design-labs-lab-dags-with-dagitty-and-ggdag.html">16.35 Week 3, Session 3 — DAGs with dagitty and ggdag</a></li><li><a href="read-16-design-labs-lab-g-methods-iv-did-rdd-heterogeneity-of-treatment-effect.html">16.36 Week 3, Session 5 — G-methods, IV, DiD, RDD; heterogeneity of treatment effect</a></li><li><a href="read-16-design-labs-lab-glmms-and-gee.html">16.37 Week 2, Session 4 — GLMMs and GEE</a></li><li><a href="read-16-design-labs-lab-linear-mixed-models-with-lme4.html">16.38 Week 2, Session 3 — Linear mixed models with lme4</a></li><li><a href="read-16-design-labs-lab-mcar-mar-mnar.html">16.39 Week 2, Session 1 — MCAR, MAR, MNAR</a></li><li><a href="read-16-design-labs-lab-multiple-imputation-with-mice.html">16.40 Week 2, Session 2 — Multiple imputation with mice</a></li><li><a href="read-16-design-labs-lab-observational-designs-and-strobe.html">16.41 Week 1, Session 1 — Observational designs and STROBE</a></li><li><a href="read-16-design-labs-lab-pre-registration-and-statistical-analysis-plans.html">16.42 Week 4, Session 5 — Pre-registration and statistical analysis plans</a></li><li><a href="read-16-design-labs-lab-propensity-scores-and-iptw.html">16.43 Week 3, Session 4 — Propensity scores and IPTW</a></li><li><a href="read-16-design-labs-lab-randomised-controlled-trials.html">16.44 Week 1, Session 2 — Randomised controlled trials</a></li><li><a href="read-16-design-labs-lab-sir-and-seir-models-with-desolve.html">16.45 Week 4, Session 4 — SIR and SEIR models with deSolve</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
@@ -142,8 +141,8 @@
 </h2>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
-<col width="50%"/>
-<col width="50%"/>
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr class="header">
 <th>Method</th>
@@ -278,7 +277,7 @@
 <span class="header-section-number">16.2</span> Labs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-index-labs"><i class="fas fa-link"></i></a>
 </h2>
 <div class="inline-table"><table class="table table-sm">
-<colgroup><col width="100%"/></colgroup>
+<colgroup><col width="100%"></colgroup>
 <thead><tr class="header">
 <th>Lab</th>
 </tr></thead>
@@ -329,7 +328,7 @@
 <h2>
 <span class="header-section-number">16.3</span> Balanced Incomplete Block Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-balanced-incomplete-block"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-balanced-incomplete-block-introduction" number="16.3.1">
+<nav aria-label="Article view"><a href="read-16-design-balanced-incomplete-block.html#sec-chapters-16-design-balanced-incomplete-block">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-balanced-incomplete-block-introduction" number="16.3.1">
 <h3>
 <span class="header-section-number">16.3.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-balanced-incomplete-block-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -457,7 +456,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.4</span> Principles of Blocking<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-blocking-principles"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-blocking-principles-introduction" number="16.4.1">
+<nav aria-label="Article view"><a href="read-16-design-blocking-principles.html#sec-chapters-16-design-blocking-principles">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-blocking-principles-introduction" number="16.4.1">
 <h3>
 <span class="header-section-number">16.4.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-blocking-principles-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -574,7 +573,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.5</span> Box-Behnken Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-box-behnken-design"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-box-behnken-design-introduction" number="16.5.1">
+<nav aria-label="Article view"><a href="read-16-design-box-behnken-design.html#sec-chapters-16-design-box-behnken-design">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-box-behnken-design-introduction" number="16.5.1">
 <h3>
 <span class="header-section-number">16.5.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-box-behnken-design-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -687,7 +686,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.6</span> Central Composite Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-central-composite-design"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-central-composite-design-introduction" number="16.6.1">
+<nav aria-label="Article view"><a href="read-16-design-central-composite-design.html#sec-chapters-16-design-central-composite-design">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-central-composite-design-introduction" number="16.6.1">
 <h3>
 <span class="header-section-number">16.6.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-central-composite-design-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -811,7 +810,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.7</span> Completely Randomised Design<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-completely-randomized-design"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-completely-randomized-design-introduction" number="16.7.1">
+<nav aria-label="Article view"><a href="read-16-design-completely-randomized-design.html#sec-chapters-16-design-completely-randomized-design">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-completely-randomized-design-introduction" number="16.7.1">
 <h3>
 <span class="header-section-number">16.7.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-completely-randomized-design-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -923,7 +922,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.8</span> Constrained Mixture Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-constrained-mixture"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-constrained-mixture-introduction" number="16.8.1">
+<nav aria-label="Article view"><a href="read-16-design-constrained-mixture.html#sec-chapters-16-design-constrained-mixture">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-constrained-mixture-introduction" number="16.8.1">
 <h3>
 <span class="header-section-number">16.8.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-constrained-mixture-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1040,7 +1039,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.9</span> Crossover Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-crossover-designs"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-crossover-designs-introduction" number="16.9.1">
+<nav aria-label="Article view"><a href="read-16-design-crossover-designs.html#sec-chapters-16-design-crossover-designs">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-crossover-designs-introduction" number="16.9.1">
 <h3>
 <span class="header-section-number">16.9.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-crossover-designs-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1163,7 +1162,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.10</span> Desirability Functions<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-desirability-function"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-desirability-function-introduction" number="16.10.1">
+<nav aria-label="Article view"><a href="read-16-design-desirability-function.html#sec-chapters-16-design-desirability-function">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-desirability-function-introduction" number="16.10.1">
 <h3>
 <span class="header-section-number">16.10.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-desirability-function-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1287,7 +1286,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.11</span> 2^k Factorial Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-factorial-2k"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-factorial-2k-introduction" number="16.11.1">
+<nav aria-label="Article view"><a href="read-16-design-factorial-2k.html#sec-chapters-16-design-factorial-2k">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-factorial-2k-introduction" number="16.11.1">
 <h3>
 <span class="header-section-number">16.11.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-factorial-2k-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1404,7 +1403,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.12</span> 3^k Factorial Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-factorial-3k"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-factorial-3k-introduction" number="16.12.1">
+<nav aria-label="Article view"><a href="read-16-design-factorial-3k.html#sec-chapters-16-design-factorial-3k">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-factorial-3k-introduction" number="16.12.1">
 <h3>
 <span class="header-section-number">16.12.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-factorial-3k-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1515,7 +1514,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.13</span> Fractional Factorial Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-fractional-factorial-design"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-fractional-factorial-design-introduction" number="16.13.1">
+<nav aria-label="Article view"><a href="read-16-design-fractional-factorial-design.html#sec-chapters-16-design-fractional-factorial-design">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-fractional-factorial-design-introduction" number="16.13.1">
 <h3>
 <span class="header-section-number">16.13.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-fractional-factorial-design-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1636,7 +1635,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.14</span> Graeco-Latin Square Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-graeco-latin-square"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-graeco-latin-square-introduction" number="16.14.1">
+<nav aria-label="Article view"><a href="read-16-design-graeco-latin-square.html#sec-chapters-16-design-graeco-latin-square">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-graeco-latin-square-introduction" number="16.14.1">
 <h3>
 <span class="header-section-number">16.14.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-graeco-latin-square-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1749,7 +1748,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.15</span> Latin Square Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-latin-square"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-latin-square-introduction" number="16.15.1">
+<nav aria-label="Article view"><a href="read-16-design-latin-square.html#sec-chapters-16-design-latin-square">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-latin-square-introduction" number="16.15.1">
 <h3>
 <span class="header-section-number">16.15.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-latin-square-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1863,7 +1862,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.16</span> Simplex Centroid Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-mixture-centroid"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-mixture-centroid-introduction" number="16.16.1">
+<nav aria-label="Article view"><a href="read-16-design-mixture-centroid.html#sec-chapters-16-design-mixture-centroid">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-mixture-centroid-introduction" number="16.16.1">
 <h3>
 <span class="header-section-number">16.16.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-mixture-centroid-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1980,7 +1979,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.17</span> Simplex Lattice Mixture Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-mixture-designs-simplex"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-mixture-designs-simplex-introduction" number="16.17.1">
+<nav aria-label="Article view"><a href="read-16-design-mixture-designs-simplex.html#sec-chapters-16-design-mixture-designs-simplex">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-mixture-designs-simplex-introduction" number="16.17.1">
 <h3>
 <span class="header-section-number">16.17.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-mixture-designs-simplex-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2094,7 +2093,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.18</span> Optimal Designs: D, A, I<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-optimal-design-d-a-i"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-optimal-design-d-a-i-introduction" number="16.18.1">
+<nav aria-label="Article view"><a href="read-16-design-optimal-design-d-a-i.html#sec-chapters-16-design-optimal-design-d-a-i">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-optimal-design-d-a-i-introduction" number="16.18.1">
 <h3>
 <span class="header-section-number">16.18.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-optimal-design-d-a-i-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2213,7 +2212,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.19</span> Orthogonal Arrays<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-orthogonal-arrays"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-orthogonal-arrays-introduction" number="16.19.1">
+<nav aria-label="Article view"><a href="read-16-design-orthogonal-arrays.html#sec-chapters-16-design-orthogonal-arrays">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-orthogonal-arrays-introduction" number="16.19.1">
 <h3>
 <span class="header-section-number">16.19.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-orthogonal-arrays-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2338,7 +2337,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.20</span> Plackett-Burman Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-plackett-burman"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-plackett-burman-introduction" number="16.20.1">
+<nav aria-label="Article view"><a href="read-16-design-plackett-burman.html#sec-chapters-16-design-plackett-burman">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-plackett-burman-introduction" number="16.20.1">
 <h3>
 <span class="header-section-number">16.20.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-plackett-burman-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2452,7 +2451,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.21</span> Power Analysis for DOE<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-power-in-doe"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-power-in-doe-introduction" number="16.21.1">
+<nav aria-label="Article view"><a href="read-16-design-power-in-doe.html#sec-chapters-16-design-power-in-doe">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-power-in-doe-introduction" number="16.21.1">
 <h3>
 <span class="header-section-number">16.21.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-power-in-doe-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2571,7 +2570,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.22</span> Randomised Complete Block Design<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-randomised-complete-block"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-randomised-complete-block-introduction" number="16.22.1">
+<nav aria-label="Article view"><a href="read-16-design-randomised-complete-block.html#sec-chapters-16-design-randomised-complete-block">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-randomised-complete-block-introduction" number="16.22.1">
 <h3>
 <span class="header-section-number">16.22.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-randomised-complete-block-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2705,7 +2704,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.23</span> Randomisation in Design<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-randomization-in-design"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-randomization-in-design-introduction" number="16.23.1">
+<nav aria-label="Article view"><a href="read-16-design-randomization-in-design.html#sec-chapters-16-design-randomization-in-design">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-randomization-in-design-introduction" number="16.23.1">
 <h3>
 <span class="header-section-number">16.23.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-randomization-in-design-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2815,7 +2814,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.24</span> Repeated-Measures Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-repeated-measures-design"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-repeated-measures-design-introduction" number="16.24.1">
+<nav aria-label="Article view"><a href="read-16-design-repeated-measures-design.html#sec-chapters-16-design-repeated-measures-design">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-repeated-measures-design-introduction" number="16.24.1">
 <h3>
 <span class="header-section-number">16.24.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-repeated-measures-design-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2941,7 +2940,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.25</span> Resolution and Aliasing<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-resolution-aliasing"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-resolution-aliasing-introduction" number="16.25.1">
+<nav aria-label="Article view"><a href="read-16-design-resolution-aliasing.html#sec-chapters-16-design-resolution-aliasing">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-resolution-aliasing-introduction" number="16.25.1">
 <h3>
 <span class="header-section-number">16.25.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-resolution-aliasing-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3059,7 +3058,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.26</span> Response Surface Methodology<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-response-surface-methodology"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-response-surface-methodology-introduction" number="16.26.1">
+<nav aria-label="Article view"><a href="read-16-design-response-surface-methodology.html#sec-chapters-16-design-response-surface-methodology">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-response-surface-methodology-introduction" number="16.26.1">
 <h3>
 <span class="header-section-number">16.26.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-response-surface-methodology-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3183,7 +3182,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.27</span> Robust Parameter Design<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-robust-parameter-design"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-robust-parameter-design-introduction" number="16.27.1">
+<nav aria-label="Article view"><a href="read-16-design-robust-parameter-design.html#sec-chapters-16-design-robust-parameter-design">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-robust-parameter-design-introduction" number="16.27.1">
 <h3>
 <span class="header-section-number">16.27.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-robust-parameter-design-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3304,7 +3303,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.28</span> Signal-to-Noise Ratios<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-signal-to-noise-ratio"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-signal-to-noise-ratio-introduction" number="16.28.1">
+<nav aria-label="Article view"><a href="read-16-design-signal-to-noise-ratio.html#sec-chapters-16-design-signal-to-noise-ratio">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-signal-to-noise-ratio-introduction" number="16.28.1">
 <h3>
 <span class="header-section-number">16.28.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-signal-to-noise-ratio-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3421,7 +3420,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.29</span> Split-Plot Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-split-plot-design"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-split-plot-design-introduction" number="16.29.1">
+<nav aria-label="Article view"><a href="read-16-design-split-plot-design.html#sec-chapters-16-design-split-plot-design">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-split-plot-design-introduction" number="16.29.1">
 <h3>
 <span class="header-section-number">16.29.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-split-plot-design-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3537,7 +3536,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.30</span> Method of Steepest Ascent<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-steepest-ascent"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-steepest-ascent-introduction" number="16.30.1">
+<nav aria-label="Article view"><a href="read-16-design-steepest-ascent.html#sec-chapters-16-design-steepest-ascent">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-steepest-ascent-introduction" number="16.30.1">
 <h3>
 <span class="header-section-number">16.30.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-steepest-ascent-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3652,7 +3651,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.31</span> Strip-Plot Designs<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-strip-plot-design"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-strip-plot-design-introduction" number="16.31.1">
+<nav aria-label="Article view"><a href="read-16-design-strip-plot-design.html#sec-chapters-16-design-strip-plot-design">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-strip-plot-design-introduction" number="16.31.1">
 <h3>
 <span class="header-section-number">16.31.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-strip-plot-design-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3782,7 +3781,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.32</span> Taguchi Methods<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-taguchi-methods"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-16-design-taguchi-methods-introduction" number="16.32.1">
+<nav aria-label="Article view"><a href="read-16-design-taguchi-methods.html#sec-chapters-16-design-taguchi-methods">Open as an article</a></nav><div class="section level3" id="sec-chapters-16-design-taguchi-methods-introduction" number="16.32.1">
 <h3>
 <span class="header-section-number">16.32.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-taguchi-methods-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3892,7 +3891,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">16.33</span> Week 1, Session 3 — Adaptive, non-inferiority, equivalence trials<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-adaptive-non-inferiority-equivalence-trials"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-16-design-labs-lab-adaptive-non-inferiority-equivalence-trials.html#sec-chapters-16-design-labs-lab-adaptive-non-inferiority-equivalence-trials">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference lab</strong> using the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -4079,7 +4078,7 @@ Effectiveness</em>.</li>
 <h2>
 <span class="header-section-number">16.34</span> Week 1, Session 4 — Bench and translational design<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-bench-and-translational-design"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-16-design-labs-lab-bench-and-translational-design.html#sec-chapters-16-design-labs-lab-bench-and-translational-design">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference lab</strong> using the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -4271,7 +4270,7 @@ using animal models</em>.</li>
 <h2>
 <span class="header-section-number">16.35</span> Week 3, Session 3 — DAGs with dagitty and ggdag<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-dags-with-dagitty-and-ggdag"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-16-design-labs-lab-dags-with-dagitty-and-ggdag.html#sec-chapters-16-design-labs-lab-dags-with-dagitty-and-ggdag">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow lab</strong> using the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -4461,7 +4460,7 @@ epidemiologic research</em>.</li>
 <h2>
 <span class="header-section-number">16.36</span> Week 3, Session 5 — G-methods, IV, DiD, RDD; heterogeneity of treatment effect<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-g-methods-iv-did-rdd-heterogeneity-of-treatment-effect"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-16-design-labs-lab-g-methods-iv-did-rdd-heterogeneity-of-treatment-effect.html#sec-chapters-16-design-labs-lab-g-methods-iv-did-rdd-heterogeneity-of-treatment-effect">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow lab:</strong> Goal → Approach → Execution → Check → Report.</p>
 </div>
 <div class="section level3" id="sec-chapters-16-design-labs-lab-g-methods-iv-did-rdd-heterogeneity-of-treatment-effect-learning-objectives" number="16.36.1">
@@ -4646,7 +4645,7 @@ evidence.</li>
 <h2>
 <span class="header-section-number">16.37</span> Week 2, Session 4 — GLMMs and GEE<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-glmms-and-gee"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-16-design-labs-lab-glmms-and-gee.html#sec-chapters-16-design-labs-lab-glmms-and-gee">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference lab</strong> using the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -4834,7 +4833,7 @@ flexibility</em>.</li>
 <h2>
 <span class="header-section-number">16.38</span> Week 2, Session 3 — Linear mixed models with lme4<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-linear-mixed-models-with-lme4"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-16-design-labs-lab-linear-mixed-models-with-lme4.html#sec-chapters-16-design-labs-lab-linear-mixed-models-with-lme4">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference lab</strong> using the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -5009,7 +5008,7 @@ Multilevel/Hierarchical Models</em>.</li>
 <h2>
 <span class="header-section-number">16.39</span> Week 2, Session 1 — MCAR, MAR, MNAR<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-mcar-mar-mnar"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-16-design-labs-lab-mcar-mar-mnar.html#sec-chapters-16-design-labs-lab-mcar-mar-mnar">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference lab</strong> using the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -5194,7 +5193,7 @@ in epidemiological and clinical research</em>.</li>
 <h2>
 <span class="header-section-number">16.40</span> Week 2, Session 2 — Multiple imputation with mice<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-multiple-imputation-with-mice"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-16-design-labs-lab-multiple-imputation-with-mice.html#sec-chapters-16-design-labs-lab-multiple-imputation-with-mice">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference lab</strong> using the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -5356,7 +5355,7 @@ chained equations: issues and guidance for practice</em>.</li>
 <h2>
 <span class="header-section-number">16.41</span> Week 1, Session 1 — Observational designs and STROBE<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-observational-designs-and-strobe"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-16-design-labs-lab-observational-designs-and-strobe.html#sec-chapters-16-design-labs-lab-observational-designs-and-strobe">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow lab</strong> using the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -5557,7 +5556,7 @@ common.</li>
 <h2>
 <span class="header-section-number">16.42</span> Week 4, Session 5 — Pre-registration and statistical analysis plans<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-pre-registration-and-statistical-analysis-plans"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-16-design-labs-lab-pre-registration-and-statistical-analysis-plans.html#sec-chapters-16-design-labs-lab-pre-registration-and-statistical-analysis-plans">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow lab:</strong> Goal → Approach → Execution → Check → Report.</p>
 </div>
 <div class="section level3" id="sec-chapters-16-design-labs-lab-pre-registration-and-statistical-analysis-plans-learning-objectives" number="16.42.1">
@@ -5744,7 +5743,7 @@ plan.</li>
 <h2>
 <span class="header-section-number">16.43</span> Week 3, Session 4 — Propensity scores and IPTW<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-propensity-scores-and-iptw"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-16-design-labs-lab-propensity-scores-and-iptw.html#sec-chapters-16-design-labs-lab-propensity-scores-and-iptw">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference lab</strong> using the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -5925,7 +5924,7 @@ studies</em>.</li>
 <h2>
 <span class="header-section-number">16.44</span> Week 1, Session 2 — Randomised controlled trials<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-randomised-controlled-trials"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-16-design-labs-lab-randomised-controlled-trials.html#sec-chapters-16-design-labs-lab-randomised-controlled-trials">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference lab</strong> using the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -6100,7 +6099,7 @@ in comparative effectiveness research</em>.</li>
 <h2>
 <span class="header-section-number">16.45</span> Week 4, Session 4 — SIR and SEIR models with deSolve<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-sir-and-seir-models-with-desolve"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-16-design-labs-lab-sir-and-seir-models-with-desolve.html#sec-chapters-16-design-labs-lab-sir-and-seir-models-with-desolve">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow lab:</strong> Goal → Approach → Execution → Check → Report.</p>
 </div>
 <div class="section level3" id="sec-chapters-16-design-labs-lab-sir-and-seir-models-with-desolve-learning-objectives" number="16.45.1">
@@ -6443,7 +6442,7 @@ Animals.</em>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sec-ch-16-design"><span class="header-section-number">16</span> Experimental Design</a></li>

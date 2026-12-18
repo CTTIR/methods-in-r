@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 11 Survival Analysis | Methods in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Time-to-event methods: Kaplan-Meier, Cox regression, time-varying covariates, competing risks, multistate models, and survival-targeted..." name="description"/>
-<meta content="bookdown 0.48 with bs4_book()" name="generator"/>
-<meta content="Chapter 11 Survival Analysis | Methods in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://cttir.github.io/methods-in-r/sec-ch-11-survival.html" property="og:url"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Time-to-event methods: Kaplan-Meier, Cox regression, time-varying covariates, competing risks, multistate models, and survival-targeted..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 11 Survival Analysis | Methods in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Time-to-event methods: Kaplan-Meier, Cox regression, time-varying covariates, competing risks, multistate models, and survival-targeted..." name="twitter:description"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="cttir.github.io/methods-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Time-to-event methods: Kaplan-Meier, Cox regression, time-varying covariates, competing risks, multistate models, and survival-targeted..." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="Chapter 11 Survival Analysis | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/sec-ch-11-survival.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Time-to-event methods: Kaplan-Meier, Cox regression, time-varying covariates, competing risks, multistate models, and survival-targeted..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 11 Survival Analysis | Methods in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Time-to-event methods: Kaplan-Meier, Cox regression, time-varying covariates, competing risks, multistate models, and survival-targeted..." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,11 +77,11 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
 <li><a class="" href="sec-00-impressum.html">Impressum</a></li>
 <li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="sec-00-notation.html">Notation</a></li>
@@ -129,7 +128,7 @@
 <h1>
 <span class="header-section-number">11</span> Survival Analysis<a aria-label="anchor" class="anchor" href="#sec-ch-11-survival"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-11-survival.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-11-survival.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (35)</summary><ol><li><a href="read-11-survival-accelerated-failure-time.html">11.3 Accelerated Failure Time Models</a></li><li><a href="read-11-survival-brier-score-survival.html">11.4 The Brier Score for Survival</a></li><li><a href="read-11-survival-censoring-types.html">11.5 Censoring Types</a></li><li><a href="read-11-survival-competing-risks-cif.html">11.6 Competing Risks: Cumulative Incidence</a></li><li><a href="read-11-survival-concordance-c-index.html">11.7 Concordance and the C-Index</a></li><li><a href="read-11-survival-conditional-survival.html">11.8 Conditional Survival</a></li><li><a href="read-11-survival-cox-assumptions-check.html">11.9 Checking Cox Assumptions</a></li><li><a href="read-11-survival-cox-proportional-hazards.html">11.10 Cox Proportional Hazards Regression</a></li><li><a href="read-11-survival-fine-gray-regression.html">11.11 Fine-Gray Subdistribution Hazards</a></li><li><a href="read-11-survival-flexible-parametric-royston-parmar.html">11.12 Royston-Parmar Flexible Parametric Models</a></li><li><a href="read-11-survival-frailty-models.html">11.13 Frailty Models</a></li><li><a href="read-11-survival-hazard-survival-cumulative.html">11.14 Hazard, Survival, and Cumulative Hazard</a></li><li><a href="read-11-survival-interval-censored-data.html">11.15 Interval-Censored Data</a></li><li><a href="read-11-survival-joint-longitudinal-survival.html">11.16 Joint Longitudinal-Survival Models</a></li><li><a href="read-11-survival-kaplan-meier.html">11.17 Kaplan-Meier Estimation</a></li><li><a href="read-11-survival-landmark-analysis.html">11.18 Landmark Analysis</a></li><li><a href="read-11-survival-left-truncation.html">11.19 Left Truncation</a></li><li><a href="read-11-survival-log-rank-test-details.html">11.20 Log-Rank Test: Details</a></li><li><a href="read-11-survival-multi-state-models.html">11.21 Multi-State Models</a></li><li><a href="read-11-survival-nelson-aalen-estimator.html">11.22 The Nelson-Aalen Estimator</a></li><li><a href="read-11-survival-parametric-survival-lognormal.html">11.23 Parametric Survival: Log-Normal</a></li><li><a href="read-11-survival-parametric-survival-weibull.html">11.24 Parametric Survival: Weibull</a></li><li><a href="read-11-survival-recurrent-events.html">11.25 Recurrent Events</a></li><li><a href="read-11-survival-restricted-mean-survival-time.html">11.26 Restricted Mean Survival Time (RMST)</a></li><li><a href="read-11-survival-schoenfeld-residuals.html">11.27 Schoenfeld Residuals</a></li><li><a href="read-11-survival-stratified-cox.html">11.28 Stratified Cox Models</a></li><li><a href="read-11-survival-survival-simulation.html">11.29 Simulating Survival Data</a></li><li><a href="read-11-survival-time-dependent-roc.html">11.30 Time-Dependent ROC</a></li><li><a href="read-11-survival-time-varying-covariates.html">11.31 Time-Varying Covariates</a></li><li><a href="read-11-survival-weighted-log-rank.html">11.32 Weighted Log-Rank Tests</a></li><li><a href="read-11-survival-labs-lab-competing-risks-and-multistate-models.html">11.33 Week 3, Session 2 — Competing risks and multistate models</a></li><li><a href="read-11-survival-labs-lab-survival-ml-random-survival-forest-deepsurv.html">11.34 Week 3, Session 4 — Survival ML (random survival forest, DeepSurv)</a></li><li><a href="read-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph.html">11.35 Week 4, Session 3 — Survival primer: KM, log-rank, Cox PH</a></li><li><a href="read-11-survival-labs-lab-time-dependent-brier-ipa-external-validation.html">11.36 Week 3, Session 5 — Time-dependent Brier, IPA, external validation</a></li><li><a href="read-11-survival-labs-lab-time-varying-covariates-and-immortal-time-bias.html">11.37 Week 3, Session 1 — Time-varying covariates and immortal-time bias</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
@@ -142,8 +141,8 @@
 </h2>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
-<col width="50%"/>
-<col width="50%"/>
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr class="header">
 <th>Method</th>
@@ -278,7 +277,7 @@
 <span class="header-section-number">11.2</span> Labs<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-index-labs"><i class="fas fa-link"></i></a>
 </h2>
 <div class="inline-table"><table class="table table-sm">
-<colgroup><col width="100%"/></colgroup>
+<colgroup><col width="100%"></colgroup>
 <thead><tr class="header">
 <th>Lab</th>
 </tr></thead>
@@ -305,7 +304,7 @@
 <h2>
 <span class="header-section-number">11.3</span> Accelerated Failure Time Models<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-accelerated-failure-time"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-accelerated-failure-time-introduction" number="11.3.1">
+<nav aria-label="Article view"><a href="read-11-survival-accelerated-failure-time.html#sec-chapters-11-survival-accelerated-failure-time">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-accelerated-failure-time-introduction" number="11.3.1">
 <h3>
 <span class="header-section-number">11.3.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-accelerated-failure-time-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -426,7 +425,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.4</span> The Brier Score for Survival<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-brier-score-survival"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-brier-score-survival-introduction" number="11.4.1">
+<nav aria-label="Article view"><a href="read-11-survival-brier-score-survival.html#sec-chapters-11-survival-brier-score-survival">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-brier-score-survival-introduction" number="11.4.1">
 <h3>
 <span class="header-section-number">11.4.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-brier-score-survival-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -530,7 +529,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.5</span> Censoring Types<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-censoring-types"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-censoring-types-introduction" number="11.5.1">
+<nav aria-label="Article view"><a href="read-11-survival-censoring-types.html#sec-chapters-11-survival-censoring-types">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-censoring-types-introduction" number="11.5.1">
 <h3>
 <span class="header-section-number">11.5.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-censoring-types-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -648,7 +647,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.6</span> Competing Risks: Cumulative Incidence<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-competing-risks-cif"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-competing-risks-cif-introduction" number="11.6.1">
+<nav aria-label="Article view"><a href="read-11-survival-competing-risks-cif.html#sec-chapters-11-survival-competing-risks-cif">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-competing-risks-cif-introduction" number="11.6.1">
 <h3>
 <span class="header-section-number">11.6.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-competing-risks-cif-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -755,7 +754,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.7</span> Concordance and the C-Index<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-concordance-c-index"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-concordance-c-index-introduction" number="11.7.1">
+<nav aria-label="Article view"><a href="read-11-survival-concordance-c-index.html#sec-chapters-11-survival-concordance-c-index">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-concordance-c-index-introduction" number="11.7.1">
 <h3>
 <span class="header-section-number">11.7.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-concordance-c-index-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -856,7 +855,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.8</span> Conditional Survival<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-conditional-survival"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-conditional-survival-introduction" number="11.8.1">
+<nav aria-label="Article view"><a href="read-11-survival-conditional-survival.html#sec-chapters-11-survival-conditional-survival">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-conditional-survival-introduction" number="11.8.1">
 <h3>
 <span class="header-section-number">11.8.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-conditional-survival-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -962,7 +961,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.9</span> Checking Cox Assumptions<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-cox-assumptions-check"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-cox-assumptions-check-introduction" number="11.9.1">
+<nav aria-label="Article view"><a href="read-11-survival-cox-assumptions-check.html#sec-chapters-11-survival-cox-assumptions-check">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-cox-assumptions-check-introduction" number="11.9.1">
 <h3>
 <span class="header-section-number">11.9.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-cox-assumptions-check-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1078,7 +1077,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.10</span> Cox Proportional Hazards Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-cox-proportional-hazards"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-cox-proportional-hazards-introduction" number="11.10.1">
+<nav aria-label="Article view"><a href="read-11-survival-cox-proportional-hazards.html#sec-chapters-11-survival-cox-proportional-hazards">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-cox-proportional-hazards-introduction" number="11.10.1">
 <h3>
 <span class="header-section-number">11.10.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-cox-proportional-hazards-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1182,7 +1181,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.11</span> Fine-Gray Subdistribution Hazards<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-fine-gray-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-fine-gray-regression-introduction" number="11.11.1">
+<nav aria-label="Article view"><a href="read-11-survival-fine-gray-regression.html#sec-chapters-11-survival-fine-gray-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-fine-gray-regression-introduction" number="11.11.1">
 <h3>
 <span class="header-section-number">11.11.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-fine-gray-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1288,7 +1287,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.12</span> Royston-Parmar Flexible Parametric Models<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-flexible-parametric-royston-parmar"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-flexible-parametric-royston-parmar-introduction" number="11.12.1">
+<nav aria-label="Article view"><a href="read-11-survival-flexible-parametric-royston-parmar.html#sec-chapters-11-survival-flexible-parametric-royston-parmar">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-flexible-parametric-royston-parmar-introduction" number="11.12.1">
 <h3>
 <span class="header-section-number">11.12.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-flexible-parametric-royston-parmar-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1392,7 +1391,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.13</span> Frailty Models<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-frailty-models"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-frailty-models-introduction" number="11.13.1">
+<nav aria-label="Article view"><a href="read-11-survival-frailty-models.html#sec-chapters-11-survival-frailty-models">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-frailty-models-introduction" number="11.13.1">
 <h3>
 <span class="header-section-number">11.13.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-frailty-models-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1493,7 +1492,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.14</span> Hazard, Survival, and Cumulative Hazard<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-hazard-survival-cumulative"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-hazard-survival-cumulative-introduction" number="11.14.1">
+<nav aria-label="Article view"><a href="read-11-survival-hazard-survival-cumulative.html#sec-chapters-11-survival-hazard-survival-cumulative">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-hazard-survival-cumulative-introduction" number="11.14.1">
 <h3>
 <span class="header-section-number">11.14.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-hazard-survival-cumulative-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1603,7 +1602,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.15</span> Interval-Censored Data<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-interval-censored-data"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-interval-censored-data-introduction" number="11.15.1">
+<nav aria-label="Article view"><a href="read-11-survival-interval-censored-data.html#sec-chapters-11-survival-interval-censored-data">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-interval-censored-data-introduction" number="11.15.1">
 <h3>
 <span class="header-section-number">11.15.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-interval-censored-data-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1708,7 +1707,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.16</span> Joint Longitudinal-Survival Models<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-joint-longitudinal-survival"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-joint-longitudinal-survival-introduction" number="11.16.1">
+<nav aria-label="Article view"><a href="read-11-survival-joint-longitudinal-survival.html#sec-chapters-11-survival-joint-longitudinal-survival">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-joint-longitudinal-survival-introduction" number="11.16.1">
 <h3>
 <span class="header-section-number">11.16.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-joint-longitudinal-survival-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1813,7 +1812,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.17</span> Kaplan-Meier Estimation<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-kaplan-meier"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-kaplan-meier-introduction" number="11.17.1">
+<nav aria-label="Article view"><a href="read-11-survival-kaplan-meier.html#sec-chapters-11-survival-kaplan-meier">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-kaplan-meier-introduction" number="11.17.1">
 <h3>
 <span class="header-section-number">11.17.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-kaplan-meier-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1927,7 +1926,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.18</span> Landmark Analysis<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-landmark-analysis"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-landmark-analysis-introduction" number="11.18.1">
+<nav aria-label="Article view"><a href="read-11-survival-landmark-analysis.html#sec-chapters-11-survival-landmark-analysis">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-landmark-analysis-introduction" number="11.18.1">
 <h3>
 <span class="header-section-number">11.18.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-landmark-analysis-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2045,7 +2044,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.19</span> Left Truncation<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-left-truncation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-left-truncation-introduction" number="11.19.1">
+<nav aria-label="Article view"><a href="read-11-survival-left-truncation.html#sec-chapters-11-survival-left-truncation">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-left-truncation-introduction" number="11.19.1">
 <h3>
 <span class="header-section-number">11.19.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-left-truncation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2155,7 +2154,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.20</span> Log-Rank Test: Details<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-log-rank-test-details"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-log-rank-test-details-introduction" number="11.20.1">
+<nav aria-label="Article view"><a href="read-11-survival-log-rank-test-details.html#sec-chapters-11-survival-log-rank-test-details">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-log-rank-test-details-introduction" number="11.20.1">
 <h3>
 <span class="header-section-number">11.20.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-log-rank-test-details-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2255,7 +2254,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.21</span> Multi-State Models<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-multi-state-models"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-multi-state-models-introduction" number="11.21.1">
+<nav aria-label="Article view"><a href="read-11-survival-multi-state-models.html#sec-chapters-11-survival-multi-state-models">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-multi-state-models-introduction" number="11.21.1">
 <h3>
 <span class="header-section-number">11.21.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-multi-state-models-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2363,7 +2362,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.22</span> The Nelson-Aalen Estimator<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-nelson-aalen-estimator"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-nelson-aalen-estimator-introduction" number="11.22.1">
+<nav aria-label="Article view"><a href="read-11-survival-nelson-aalen-estimator.html#sec-chapters-11-survival-nelson-aalen-estimator">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-nelson-aalen-estimator-introduction" number="11.22.1">
 <h3>
 <span class="header-section-number">11.22.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-nelson-aalen-estimator-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2468,7 +2467,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.23</span> Parametric Survival: Log-Normal<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-parametric-survival-lognormal"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-parametric-survival-lognormal-introduction" number="11.23.1">
+<nav aria-label="Article view"><a href="read-11-survival-parametric-survival-lognormal.html#sec-chapters-11-survival-parametric-survival-lognormal">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-parametric-survival-lognormal-introduction" number="11.23.1">
 <h3>
 <span class="header-section-number">11.23.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-parametric-survival-lognormal-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2572,7 +2571,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.24</span> Parametric Survival: Weibull<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-parametric-survival-weibull"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-parametric-survival-weibull-introduction" number="11.24.1">
+<nav aria-label="Article view"><a href="read-11-survival-parametric-survival-weibull.html#sec-chapters-11-survival-parametric-survival-weibull">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-parametric-survival-weibull-introduction" number="11.24.1">
 <h3>
 <span class="header-section-number">11.24.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-parametric-survival-weibull-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2686,7 +2685,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.25</span> Recurrent Events<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-recurrent-events"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-recurrent-events-introduction" number="11.25.1">
+<nav aria-label="Article view"><a href="read-11-survival-recurrent-events.html#sec-chapters-11-survival-recurrent-events">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-recurrent-events-introduction" number="11.25.1">
 <h3>
 <span class="header-section-number">11.25.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-recurrent-events-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2802,7 +2801,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.26</span> Restricted Mean Survival Time (RMST)<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-restricted-mean-survival-time"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-restricted-mean-survival-time-introduction" number="11.26.1">
+<nav aria-label="Article view"><a href="read-11-survival-restricted-mean-survival-time.html#sec-chapters-11-survival-restricted-mean-survival-time">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-restricted-mean-survival-time-introduction" number="11.26.1">
 <h3>
 <span class="header-section-number">11.26.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-restricted-mean-survival-time-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2902,7 +2901,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.27</span> Schoenfeld Residuals<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-schoenfeld-residuals"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-schoenfeld-residuals-introduction" number="11.27.1">
+<nav aria-label="Article view"><a href="read-11-survival-schoenfeld-residuals.html#sec-chapters-11-survival-schoenfeld-residuals">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-schoenfeld-residuals-introduction" number="11.27.1">
 <h3>
 <span class="header-section-number">11.27.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-schoenfeld-residuals-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3007,7 +3006,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.28</span> Stratified Cox Models<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-stratified-cox"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-stratified-cox-introduction" number="11.28.1">
+<nav aria-label="Article view"><a href="read-11-survival-stratified-cox.html#sec-chapters-11-survival-stratified-cox">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-stratified-cox-introduction" number="11.28.1">
 <h3>
 <span class="header-section-number">11.28.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-stratified-cox-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3108,7 +3107,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.29</span> Simulating Survival Data<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-survival-simulation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-survival-simulation-introduction" number="11.29.1">
+<nav aria-label="Article view"><a href="read-11-survival-survival-simulation.html#sec-chapters-11-survival-survival-simulation">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-survival-simulation-introduction" number="11.29.1">
 <h3>
 <span class="header-section-number">11.29.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-survival-simulation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3224,7 +3223,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.30</span> Time-Dependent ROC<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-time-dependent-roc"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-time-dependent-roc-introduction" number="11.30.1">
+<nav aria-label="Article view"><a href="read-11-survival-time-dependent-roc.html#sec-chapters-11-survival-time-dependent-roc">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-time-dependent-roc-introduction" number="11.30.1">
 <h3>
 <span class="header-section-number">11.30.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-time-dependent-roc-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3334,7 +3333,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.31</span> Time-Varying Covariates<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-time-varying-covariates"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-time-varying-covariates-introduction" number="11.31.1">
+<nav aria-label="Article view"><a href="read-11-survival-time-varying-covariates.html#sec-chapters-11-survival-time-varying-covariates">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-time-varying-covariates-introduction" number="11.31.1">
 <h3>
 <span class="header-section-number">11.31.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-time-varying-covariates-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3444,7 +3443,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.32</span> Weighted Log-Rank Tests<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-weighted-log-rank"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-11-survival-weighted-log-rank-introduction" number="11.32.1">
+<nav aria-label="Article view"><a href="read-11-survival-weighted-log-rank.html#sec-chapters-11-survival-weighted-log-rank">Open as an article</a></nav><div class="section level3" id="sec-chapters-11-survival-weighted-log-rank-introduction" number="11.32.1">
 <h3>
 <span class="header-section-number">11.32.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-weighted-log-rank-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3558,7 +3557,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">11.33</span> Week 3, Session 2 — Competing risks and multistate models<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-competing-risks-and-multistate-models"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-11-survival-labs-lab-competing-risks-and-multistate-models.html#sec-chapters-11-survival-labs-lab-competing-risks-and-multistate-models">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference lab</strong> using the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -3765,7 +3764,7 @@ reporting Fine-Gray model analyses</em>.</li>
 <h2>
 <span class="header-section-number">11.34</span> Week 3, Session 4 — Survival ML (random survival forest, DeepSurv)<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-survival-ml-random-survival-forest-deepsurv"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-11-survival-labs-lab-survival-ml-random-survival-forest-deepsurv.html#sec-chapters-11-survival-labs-lab-survival-ml-random-survival-forest-deepsurv">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -3952,7 +3951,7 @@ network</em>.</li>
 <h2>
 <span class="header-section-number">11.35</span> Week 4, Session 3 — Survival primer: KM, log-rank, Cox PH<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph.html#sec-chapters-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference lab:</strong> Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
 <div class="section level3" id="sec-chapters-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph-learning-objectives" number="11.35.1">
@@ -4114,7 +4113,7 @@ censoring without justification.</li>
 <h2>
 <span class="header-section-number">11.36</span> Week 3, Session 5 — Time-dependent Brier, IPA, external validation<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-time-dependent-brier-ipa-external-validation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-11-survival-labs-lab-time-dependent-brier-ipa-external-validation.html#sec-chapters-11-survival-labs-lab-time-dependent-brier-ipa-external-validation">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Testing labs</strong> use the main template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -4322,7 +4321,7 @@ intuitive measure useful for evaluating risk prediction models</em>.</li>
 <h2>
 <span class="header-section-number">11.37</span> Week 3, Session 1 — Time-varying covariates and immortal-time bias<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-time-varying-covariates-and-immortal-time-bias"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-11-survival-labs-lab-time-varying-covariates-and-immortal-time-bias.html#sec-chapters-11-survival-labs-lab-time-varying-covariates-and-immortal-time-bias">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference lab</strong> using the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -4700,7 +4699,7 @@ point</em>.</li>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sec-ch-11-survival"><span class="header-section-number">11</span> Survival Analysis</a></li>

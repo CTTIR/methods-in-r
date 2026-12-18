@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 7 Regression &amp; Modelling | Methods in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Linear models, GLMs, GAMs, non-linear least squares, the ANOVA family, ANCOVA, robust regression, residual diagnostics, calibration, and..." name="description"/>
-<meta content="bookdown 0.48 with bs4_book()" name="generator"/>
-<meta content="Chapter 7 Regression &amp; Modelling | Methods in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://cttir.github.io/methods-in-r/sec-ch-07-regression.html" property="og:url"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Linear models, GLMs, GAMs, non-linear least squares, the ANOVA family, ANCOVA, robust regression, residual diagnostics, calibration, and..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 7 Regression &amp; Modelling | Methods in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Linear models, GLMs, GAMs, non-linear least squares, the ANOVA family, ANCOVA, robust regression, residual diagnostics, calibration, and..." name="twitter:description"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="cttir.github.io/methods-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Linear models, GLMs, GAMs, non-linear least squares, the ANOVA family, ANCOVA, robust regression, residual diagnostics, calibration, and..." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="Chapter 7 Regression &amp; Modelling | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/sec-ch-07-regression.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Linear models, GLMs, GAMs, non-linear least squares, the ANOVA family, ANCOVA, robust regression, residual diagnostics, calibration, and..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 7 Regression &amp; Modelling | Methods in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Linear models, GLMs, GAMs, non-linear least squares, the ANOVA family, ANCOVA, robust regression, residual diagnostics, calibration, and..." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,11 +77,11 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
 <li><a class="" href="sec-00-impressum.html">Impressum</a></li>
 <li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="sec-00-notation.html">Notation</a></li>
@@ -129,7 +128,7 @@
 <h1>
 <span class="header-section-number">7</span> Regression &amp; Modelling<a aria-label="anchor" class="anchor" href="#sec-ch-07-regression"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-07-regression.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-07-regression.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (68)</summary><ol><li><a href="read-07-regression-added-variable-plots.html">7.3 Added-Variable Plots</a></li><li><a href="read-07-regression-best-subset-selection.html">7.4 Best Subset Selection</a></li><li><a href="read-07-regression-beta-regression.html">7.5 Beta Regression</a></li><li><a href="read-07-regression-centered-scaled-predictors.html">7.6 Centring and Scaling Predictors</a></li><li><a href="read-07-regression-contrasts-in-r.html">7.7 Contrasts in R</a></li><li><a href="read-07-regression-cooks-distance.html">7.8 Cook’s Distance</a></li><li><a href="read-07-regression-dirichlet-regression.html">7.9 Dirichlet Regression</a></li><li><a href="read-07-regression-dummy-coding.html">7.10 Dummy Coding</a></li><li><a href="read-07-regression-effect-coding.html">7.11 Effect (Deviation) Coding</a></li><li><a href="read-07-regression-elastic-net.html">7.12 Elastic Net</a></li><li><a href="read-07-regression-gam-introduction.html">7.13 GAMs: Introduction</a></li><li><a href="read-07-regression-gamm-additive-mixed.html">7.14 GAMMs: Additive Mixed Models</a></li><li><a href="read-07-regression-generalized-estimating-equations.html">7.15 Generalised Estimating Equations</a></li><li><a href="read-07-regression-glmer-generalized-mixed.html">7.16 glmer: Generalised Mixed Models</a></li><li><a href="read-07-regression-hurdle-models.html">7.17 Hurdle Models</a></li><li><a href="read-07-regression-interactions-in-regression.html">7.18 Interactions in Regression</a></li><li><a href="read-07-regression-lasso-regression.html">7.19 Lasso Regression</a></li><li><a href="read-07-regression-leverage-influence.html">7.20 Leverage and Influence</a></li><li><a href="read-07-regression-lme4-lmer-examples.html">7.21 Worked lme4::lmer Examples</a></li><li><a href="read-07-regression-logistic-regression-diagnostics.html">7.22 Logistic Regression Diagnostics</a></li><li><a href="read-07-regression-logistic-regression.html">7.23 Logistic Regression</a></li><li><a href="read-07-regression-mixed-models-intro.html">7.24 Mixed-Effects Models: Introduction</a></li><li><a href="read-07-regression-model-selection-aic-bic.html">7.25 Model Selection with AIC and BIC</a></li><li><a href="read-07-regression-multicollinearity-vif.html">7.26 Multicollinearity and VIF</a></li><li><a href="read-07-regression-multinomial-logistic.html">7.27 Multinomial Logistic Regression</a></li><li><a href="read-07-regression-multiple-linear-regression.html">7.28 Multiple Linear Regression</a></li><li><a href="read-07-regression-negative-binomial-regression.html">7.29 Negative Binomial Regression</a></li><li><a href="read-07-regression-nested-crossed-random-effects.html">7.30 Nested vs Crossed Random Effects</a></li><li><a href="read-07-regression-offsets-in-regression.html">7.31 Offsets in Regression</a></li><li><a href="read-07-regression-ordinal-logistic.html">7.32 Ordinal Logistic Regression</a></li><li><a href="read-07-regression-partial-correlation.html">7.33 Partial Correlation</a></li><li><a href="read-07-regression-poisson-regression.html">7.34 Poisson Regression</a></li><li><a href="read-07-regression-polynomial-regression.html">7.35 Polynomial Regression</a></li><li><a href="read-07-regression-probit-regression.html">7.36 Probit Regression</a></li><li><a href="read-07-regression-quantile-regression.html">7.37 Quantile Regression</a></li><li><a href="read-07-regression-quasi-poisson.html">7.38 Quasi-Poisson Regression</a></li><li><a href="read-07-regression-r-squared-adjusted.html">7.39 R-Squared and Adjusted R-Squared</a></li><li><a href="read-07-regression-random-intercepts.html">7.40 Random-Intercept Models</a></li><li><a href="read-07-regression-random-slopes.html">7.41 Random-Slope Models</a></li><li><a href="read-07-regression-regression-assumptions.html">7.42 Linear Regression Assumptions</a></li><li><a href="read-07-regression-residual-diagnostics.html">7.43 Residual Diagnostics</a></li><li><a href="read-07-regression-ridge-regression.html">7.44 Ridge Regression</a></li><li><a href="read-07-regression-robust-regression.html">7.45 Robust Regression</a></li><li><a href="read-07-regression-roc-auc-for-logistic.html">7.46 ROC and AUC for Logistic Models</a></li><li><a href="read-07-regression-simple-linear-regression.html">7.47 Simple Linear Regression</a></li><li><a href="read-07-regression-spline-regression.html">7.48 Spline Regression</a></li><li><a href="read-07-regression-stepwise-regression-pitfalls.html">7.49 Stepwise Regression: Pitfalls</a></li><li><a href="read-07-regression-survival-regression-cox.html">7.50 Cox Regression as Regression</a></li><li><a href="read-07-regression-tobit-regression.html">7.51 Tobit Regression</a></li><li><a href="read-07-regression-truncated-regression.html">7.52 Truncated Regression</a></li><li><a href="read-07-regression-zero-inflated-models.html">7.53 Zero-Inflated Models</a></li><li><a href="read-07-regression-labs-lab-ancova-in-rcts-baseline-adjustment.html">7.54 Week 3, Session 2 — ANCOVA in RCTs (baseline adjustment)</a></li><li><a href="read-07-regression-labs-lab-calibration-discrimination-roc-auc-brier-score.html">7.55 Week 3, Session 5 — Calibration, discrimination, ROC/AUC, Brier score</a></li><li><a href="read-07-regression-labs-lab-correlation-vs-regression-model-i-ii-regression.html">7.56 Week 1, Session 1 — Correlation vs regression; Model-I/II regression</a></li><li><a href="read-07-regression-labs-lab-decision-curves-nri-idi.html">7.57 Week 4, Session 4 — Decision curves, NRI, IDI</a></li><li><a href="read-07-regression-labs-lab-diagnostics-residuals-qq-leverage-cook-s-distance-vif.html">7.58 Week 1, Session 4 — Diagnostics: residuals, QQ, leverage, Cook’s distance, VIF</a></li><li><a href="read-07-regression-labs-lab-dichotomisation-change-scores-regression-to-the-mean.html">7.59 Week 4, Session 1 — Dichotomisation, change scores, regression to the mean</a></li><li><a href="read-07-regression-labs-lab-gams-with-mgcv.html">7.60 Week 2, Session 4 — GAMs with mgcv</a></li><li><a href="read-07-regression-labs-lab-logistic-regression-binomial-glm.html">7.61 Week 3, Session 1 — Logistic regression (binomial GLM)</a></li><li><a href="read-07-regression-labs-lab-multiple-regression-confounding-interaction-centring.html">7.62 Week 1, Session 3 — Multiple regression: confounding, interaction, centring</a></li><li><a href="read-07-regression-labs-lab-non-linear-regression-with-nls.html">7.63 Week 2, Session 5 — Non-linear regression with nls</a></li><li><a href="read-07-regression-labs-lab-one-way-anova-and-contrasts-emmeans.html">7.64 Week 2, Session 1 — One-way ANOVA and contrasts (emmeans)</a></li><li><a href="read-07-regression-labs-lab-ordinal-and-multinomial-regression.html">7.65 Week 3, Session 3 — Ordinal and multinomial regression</a></li><li><a href="read-07-regression-labs-lab-poisson-and-negative-binomial-regression.html">7.66 Week 3, Session 4 — Poisson and negative-binomial regression</a></li><li><a href="read-07-regression-labs-lab-rcbd-and-repeated-measures-mixed-models.html">7.67 Week 2, Session 3 — RCBD and repeated measures → mixed models</a></li><li><a href="read-07-regression-labs-lab-robust-regression-weighted-ls-hc-sandwich-standard-errors.html">7.68 Week 1, Session 5 — Robust regression, weighted LS, HC (sandwich) standard errors</a></li><li><a href="read-07-regression-labs-lab-simple-linear-regression.html">7.69 Week 1, Session 2 — Simple linear regression</a></li><li><a href="read-07-regression-labs-lab-two-way-factorial-anova-with-interaction.html">7.70 Week 2, Session 2 — Two-way / factorial ANOVA with interaction</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
@@ -142,8 +141,8 @@
 </h2>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
-<col width="50%"/>
-<col width="50%"/>
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr class="header">
 <th>Method</th>
@@ -362,7 +361,7 @@
 <span class="header-section-number">7.2</span> Labs<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-index-labs"><i class="fas fa-link"></i></a>
 </h2>
 <div class="inline-table"><table class="table table-sm">
-<colgroup><col width="100%"/></colgroup>
+<colgroup><col width="100%"></colgroup>
 <thead><tr class="header">
 <th>Lab</th>
 </tr></thead>
@@ -425,7 +424,7 @@
 <h2>
 <span class="header-section-number">7.3</span> Added-Variable Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-added-variable-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-added-variable-plots-introduction" number="7.3.1">
+<nav aria-label="Article view"><a href="read-07-regression-added-variable-plots.html#sec-chapters-07-regression-added-variable-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-added-variable-plots-introduction" number="7.3.1">
 <h3>
 <span class="header-section-number">7.3.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-added-variable-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -543,7 +542,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.4</span> Best Subset Selection<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-best-subset-selection"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-best-subset-selection-introduction" number="7.4.1">
+<nav aria-label="Article view"><a href="read-07-regression-best-subset-selection.html#sec-chapters-07-regression-best-subset-selection">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-best-subset-selection-introduction" number="7.4.1">
 <h3>
 <span class="header-section-number">7.4.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-best-subset-selection-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -679,7 +678,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.5</span> Beta Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-beta-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-beta-regression-introduction" number="7.5.1">
+<nav aria-label="Article view"><a href="read-07-regression-beta-regression.html#sec-chapters-07-regression-beta-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-beta-regression-introduction" number="7.5.1">
 <h3>
 <span class="header-section-number">7.5.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-beta-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -800,7 +799,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.6</span> Centring and Scaling Predictors<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-centered-scaled-predictors"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-centered-scaled-predictors-introduction" number="7.6.1">
+<nav aria-label="Article view"><a href="read-07-regression-centered-scaled-predictors.html#sec-chapters-07-regression-centered-scaled-predictors">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-centered-scaled-predictors-introduction" number="7.6.1">
 <h3>
 <span class="header-section-number">7.6.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-centered-scaled-predictors-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -923,7 +922,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.7</span> Contrasts in R<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-contrasts-in-r"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-contrasts-in-r-introduction" number="7.7.1">
+<nav aria-label="Article view"><a href="read-07-regression-contrasts-in-r.html#sec-chapters-07-regression-contrasts-in-r">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-contrasts-in-r-introduction" number="7.7.1">
 <h3>
 <span class="header-section-number">7.7.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-contrasts-in-r-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1058,7 +1057,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.8</span> Cook’s Distance<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-cooks-distance"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-cooks-distance-introduction" number="7.8.1">
+<nav aria-label="Article view"><a href="read-07-regression-cooks-distance.html#sec-chapters-07-regression-cooks-distance">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-cooks-distance-introduction" number="7.8.1">
 <h3>
 <span class="header-section-number">7.8.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-cooks-distance-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1176,7 +1175,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.9</span> Dirichlet Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dirichlet-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-dirichlet-regression-introduction" number="7.9.1">
+<nav aria-label="Article view"><a href="read-07-regression-dirichlet-regression.html#sec-chapters-07-regression-dirichlet-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-dirichlet-regression-introduction" number="7.9.1">
 <h3>
 <span class="header-section-number">7.9.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dirichlet-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1299,7 +1298,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.10</span> Dummy Coding<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-dummy-coding-introduction" number="7.10.1">
+<nav aria-label="Article view"><a href="read-07-regression-dummy-coding.html#sec-chapters-07-regression-dummy-coding">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-dummy-coding-introduction" number="7.10.1">
 <h3>
 <span class="header-section-number">7.10.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1420,7 +1419,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.11</span> Effect (Deviation) Coding<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-effect-coding"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-effect-coding-introduction" number="7.11.1">
+<nav aria-label="Article view"><a href="read-07-regression-effect-coding.html#sec-chapters-07-regression-effect-coding">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-effect-coding-introduction" number="7.11.1">
 <h3>
 <span class="header-section-number">7.11.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-effect-coding-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1540,7 +1539,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.12</span> Elastic Net<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-elastic-net"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-elastic-net-introduction" number="7.12.1">
+<nav aria-label="Article view"><a href="read-07-regression-elastic-net.html#sec-chapters-07-regression-elastic-net">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-elastic-net-introduction" number="7.12.1">
 <h3>
 <span class="header-section-number">7.12.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-elastic-net-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1666,7 +1665,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.13</span> GAMs: Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-gam-introduction"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-gam-introduction-introduction" number="7.13.1">
+<nav aria-label="Article view"><a href="read-07-regression-gam-introduction.html#sec-chapters-07-regression-gam-introduction">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-gam-introduction-introduction" number="7.13.1">
 <h3>
 <span class="header-section-number">7.13.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-gam-introduction-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1789,7 +1788,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.14</span> GAMMs: Additive Mixed Models<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-gamm-additive-mixed"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-gamm-additive-mixed-introduction" number="7.14.1">
+<nav aria-label="Article view"><a href="read-07-regression-gamm-additive-mixed.html#sec-chapters-07-regression-gamm-additive-mixed">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-gamm-additive-mixed-introduction" number="7.14.1">
 <h3>
 <span class="header-section-number">7.14.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-gamm-additive-mixed-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1910,7 +1909,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.15</span> Generalised Estimating Equations<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-generalized-estimating-equations"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-generalized-estimating-equations-introduction" number="7.15.1">
+<nav aria-label="Article view"><a href="read-07-regression-generalized-estimating-equations.html#sec-chapters-07-regression-generalized-estimating-equations">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-generalized-estimating-equations-introduction" number="7.15.1">
 <h3>
 <span class="header-section-number">7.15.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-generalized-estimating-equations-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2039,7 +2038,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.16</span> glmer: Generalised Mixed Models<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-glmer-generalized-mixed"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-glmer-generalized-mixed-introduction" number="7.16.1">
+<nav aria-label="Article view"><a href="read-07-regression-glmer-generalized-mixed.html#sec-chapters-07-regression-glmer-generalized-mixed">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-glmer-generalized-mixed-introduction" number="7.16.1">
 <h3>
 <span class="header-section-number">7.16.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-glmer-generalized-mixed-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2162,7 +2161,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.17</span> Hurdle Models<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-hurdle-models"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-hurdle-models-introduction" number="7.17.1">
+<nav aria-label="Article view"><a href="read-07-regression-hurdle-models.html#sec-chapters-07-regression-hurdle-models">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-hurdle-models-introduction" number="7.17.1">
 <h3>
 <span class="header-section-number">7.17.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-hurdle-models-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2282,7 +2281,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.18</span> Interactions in Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-interactions-in-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-interactions-in-regression-introduction" number="7.18.1">
+<nav aria-label="Article view"><a href="read-07-regression-interactions-in-regression.html#sec-chapters-07-regression-interactions-in-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-interactions-in-regression-introduction" number="7.18.1">
 <h3>
 <span class="header-section-number">7.18.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-interactions-in-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2405,7 +2404,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.19</span> Lasso Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-lasso-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-lasso-regression-introduction" number="7.19.1">
+<nav aria-label="Article view"><a href="read-07-regression-lasso-regression.html#sec-chapters-07-regression-lasso-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-lasso-regression-introduction" number="7.19.1">
 <h3>
 <span class="header-section-number">7.19.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-lasso-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2523,7 +2522,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.20</span> Leverage and Influence<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-leverage-influence"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-leverage-influence-introduction" number="7.20.1">
+<nav aria-label="Article view"><a href="read-07-regression-leverage-influence.html#sec-chapters-07-regression-leverage-influence">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-leverage-influence-introduction" number="7.20.1">
 <h3>
 <span class="header-section-number">7.20.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-leverage-influence-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2648,7 +2647,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.21</span> Worked lme4::lmer Examples<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-lme4-lmer-examples"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-lme4-lmer-examples-introduction" number="7.21.1">
+<nav aria-label="Article view"><a href="read-07-regression-lme4-lmer-examples.html#sec-chapters-07-regression-lme4-lmer-examples">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-lme4-lmer-examples-introduction" number="7.21.1">
 <h3>
 <span class="header-section-number">7.21.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-lme4-lmer-examples-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2800,7 +2799,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.22</span> Logistic Regression Diagnostics<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-logistic-regression-diagnostics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-logistic-regression-diagnostics-introduction" number="7.22.1">
+<nav aria-label="Article view"><a href="read-07-regression-logistic-regression-diagnostics.html#sec-chapters-07-regression-logistic-regression-diagnostics">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-logistic-regression-diagnostics-introduction" number="7.22.1">
 <h3>
 <span class="header-section-number">7.22.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-logistic-regression-diagnostics-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2929,7 +2928,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.23</span> Logistic Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-logistic-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-logistic-regression-introduction" number="7.23.1">
+<nav aria-label="Article view"><a href="read-07-regression-logistic-regression.html#sec-chapters-07-regression-logistic-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-logistic-regression-introduction" number="7.23.1">
 <h3>
 <span class="header-section-number">7.23.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-logistic-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3049,7 +3048,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.24</span> Mixed-Effects Models: Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-mixed-models-intro"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-mixed-models-intro-introduction" number="7.24.1">
+<nav aria-label="Article view"><a href="read-07-regression-mixed-models-intro.html#sec-chapters-07-regression-mixed-models-intro">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-mixed-models-intro-introduction" number="7.24.1">
 <h3>
 <span class="header-section-number">7.24.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-mixed-models-intro-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3168,7 +3167,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.25</span> Model Selection with AIC and BIC<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-model-selection-aic-bic"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-model-selection-aic-bic-introduction" number="7.25.1">
+<nav aria-label="Article view"><a href="read-07-regression-model-selection-aic-bic.html#sec-chapters-07-regression-model-selection-aic-bic">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-model-selection-aic-bic-introduction" number="7.25.1">
 <h3>
 <span class="header-section-number">7.25.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-model-selection-aic-bic-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3284,7 +3283,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.26</span> Multicollinearity and VIF<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-multicollinearity-vif"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-multicollinearity-vif-introduction" number="7.26.1">
+<nav aria-label="Article view"><a href="read-07-regression-multicollinearity-vif.html#sec-chapters-07-regression-multicollinearity-vif">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-multicollinearity-vif-introduction" number="7.26.1">
 <h3>
 <span class="header-section-number">7.26.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-multicollinearity-vif-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3404,7 +3403,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.27</span> Multinomial Logistic Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-multinomial-logistic"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-multinomial-logistic-introduction" number="7.27.1">
+<nav aria-label="Article view"><a href="read-07-regression-multinomial-logistic.html#sec-chapters-07-regression-multinomial-logistic">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-multinomial-logistic-introduction" number="7.27.1">
 <h3>
 <span class="header-section-number">7.27.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-multinomial-logistic-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3528,7 +3527,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.28</span> Multiple Linear Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-multiple-linear-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-multiple-linear-regression-introduction" number="7.28.1">
+<nav aria-label="Article view"><a href="read-07-regression-multiple-linear-regression.html#sec-chapters-07-regression-multiple-linear-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-multiple-linear-regression-introduction" number="7.28.1">
 <h3>
 <span class="header-section-number">7.28.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-multiple-linear-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3638,7 +3637,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.29</span> Negative Binomial Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-negative-binomial-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-negative-binomial-regression-introduction" number="7.29.1">
+<nav aria-label="Article view"><a href="read-07-regression-negative-binomial-regression.html#sec-chapters-07-regression-negative-binomial-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-negative-binomial-regression-introduction" number="7.29.1">
 <h3>
 <span class="header-section-number">7.29.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-negative-binomial-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3755,7 +3754,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.30</span> Nested vs Crossed Random Effects<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-nested-crossed-random-effects"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-nested-crossed-random-effects-introduction" number="7.30.1">
+<nav aria-label="Article view"><a href="read-07-regression-nested-crossed-random-effects.html#sec-chapters-07-regression-nested-crossed-random-effects">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-nested-crossed-random-effects-introduction" number="7.30.1">
 <h3>
 <span class="header-section-number">7.30.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-nested-crossed-random-effects-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3878,7 +3877,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.31</span> Offsets in Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-offsets-in-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-offsets-in-regression-introduction" number="7.31.1">
+<nav aria-label="Article view"><a href="read-07-regression-offsets-in-regression.html#sec-chapters-07-regression-offsets-in-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-offsets-in-regression-introduction" number="7.31.1">
 <h3>
 <span class="header-section-number">7.31.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-offsets-in-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4001,7 +4000,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.32</span> Ordinal Logistic Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-ordinal-logistic"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-ordinal-logistic-introduction" number="7.32.1">
+<nav aria-label="Article view"><a href="read-07-regression-ordinal-logistic.html#sec-chapters-07-regression-ordinal-logistic">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-ordinal-logistic-introduction" number="7.32.1">
 <h3>
 <span class="header-section-number">7.32.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-ordinal-logistic-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4126,7 +4125,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.33</span> Partial Correlation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-partial-correlation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-partial-correlation-introduction" number="7.33.1">
+<nav aria-label="Article view"><a href="read-07-regression-partial-correlation.html#sec-chapters-07-regression-partial-correlation">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-partial-correlation-introduction" number="7.33.1">
 <h3>
 <span class="header-section-number">7.33.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-partial-correlation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4245,7 +4244,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.34</span> Poisson Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-poisson-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-poisson-regression-introduction" number="7.34.1">
+<nav aria-label="Article view"><a href="read-07-regression-poisson-regression.html#sec-chapters-07-regression-poisson-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-poisson-regression-introduction" number="7.34.1">
 <h3>
 <span class="header-section-number">7.34.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-poisson-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4372,7 +4371,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.35</span> Polynomial Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-polynomial-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-polynomial-regression-introduction" number="7.35.1">
+<nav aria-label="Article view"><a href="read-07-regression-polynomial-regression.html#sec-chapters-07-regression-polynomial-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-polynomial-regression-introduction" number="7.35.1">
 <h3>
 <span class="header-section-number">7.35.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-polynomial-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4502,7 +4501,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.36</span> Probit Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-probit-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-probit-regression-introduction" number="7.36.1">
+<nav aria-label="Article view"><a href="read-07-regression-probit-regression.html#sec-chapters-07-regression-probit-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-probit-regression-introduction" number="7.36.1">
 <h3>
 <span class="header-section-number">7.36.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-probit-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4623,7 +4622,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.37</span> Quantile Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-quantile-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-quantile-regression-introduction" number="7.37.1">
+<nav aria-label="Article view"><a href="read-07-regression-quantile-regression.html#sec-chapters-07-regression-quantile-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-quantile-regression-introduction" number="7.37.1">
 <h3>
 <span class="header-section-number">7.37.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-quantile-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4743,7 +4742,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.38</span> Quasi-Poisson Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-quasi-poisson"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-quasi-poisson-introduction" number="7.38.1">
+<nav aria-label="Article view"><a href="read-07-regression-quasi-poisson.html#sec-chapters-07-regression-quasi-poisson">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-quasi-poisson-introduction" number="7.38.1">
 <h3>
 <span class="header-section-number">7.38.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-quasi-poisson-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4860,7 +4859,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.39</span> R-Squared and Adjusted R-Squared<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-r-squared-adjusted"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-r-squared-adjusted-introduction" number="7.39.1">
+<nav aria-label="Article view"><a href="read-07-regression-r-squared-adjusted.html#sec-chapters-07-regression-r-squared-adjusted">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-r-squared-adjusted-introduction" number="7.39.1">
 <h3>
 <span class="header-section-number">7.39.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-r-squared-adjusted-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4980,7 +4979,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.40</span> Random-Intercept Models<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-random-intercepts"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-random-intercepts-introduction" number="7.40.1">
+<nav aria-label="Article view"><a href="read-07-regression-random-intercepts.html#sec-chapters-07-regression-random-intercepts">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-random-intercepts-introduction" number="7.40.1">
 <h3>
 <span class="header-section-number">7.40.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-random-intercepts-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5098,7 +5097,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.41</span> Random-Slope Models<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-random-slopes"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-random-slopes-introduction" number="7.41.1">
+<nav aria-label="Article view"><a href="read-07-regression-random-slopes.html#sec-chapters-07-regression-random-slopes">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-random-slopes-introduction" number="7.41.1">
 <h3>
 <span class="header-section-number">7.41.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-random-slopes-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5220,7 +5219,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.42</span> Linear Regression Assumptions<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-regression-assumptions"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-regression-assumptions-introduction" number="7.42.1">
+<nav aria-label="Article view"><a href="read-07-regression-regression-assumptions.html#sec-chapters-07-regression-regression-assumptions">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-regression-assumptions-introduction" number="7.42.1">
 <h3>
 <span class="header-section-number">7.42.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-regression-assumptions-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5356,7 +5355,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.43</span> Residual Diagnostics<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-residual-diagnostics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-residual-diagnostics-introduction" number="7.43.1">
+<nav aria-label="Article view"><a href="read-07-regression-residual-diagnostics.html#sec-chapters-07-regression-residual-diagnostics">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-residual-diagnostics-introduction" number="7.43.1">
 <h3>
 <span class="header-section-number">7.43.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-residual-diagnostics-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5482,7 +5481,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.44</span> Ridge Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-ridge-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-ridge-regression-introduction" number="7.44.1">
+<nav aria-label="Article view"><a href="read-07-regression-ridge-regression.html#sec-chapters-07-regression-ridge-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-ridge-regression-introduction" number="7.44.1">
 <h3>
 <span class="header-section-number">7.44.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-ridge-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5600,7 +5599,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.45</span> Robust Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-robust-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-robust-regression-introduction" number="7.45.1">
+<nav aria-label="Article view"><a href="read-07-regression-robust-regression.html#sec-chapters-07-regression-robust-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-robust-regression-introduction" number="7.45.1">
 <h3>
 <span class="header-section-number">7.45.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-robust-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5719,7 +5718,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.46</span> ROC and AUC for Logistic Models<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-roc-auc-for-logistic"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-roc-auc-for-logistic-introduction" number="7.46.1">
+<nav aria-label="Article view"><a href="read-07-regression-roc-auc-for-logistic.html#sec-chapters-07-regression-roc-auc-for-logistic">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-roc-auc-for-logistic-introduction" number="7.46.1">
 <h3>
 <span class="header-section-number">7.46.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-roc-auc-for-logistic-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5840,7 +5839,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.47</span> Simple Linear Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-simple-linear-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-simple-linear-regression-introduction" number="7.47.1">
+<nav aria-label="Article view"><a href="read-07-regression-simple-linear-regression.html#sec-chapters-07-regression-simple-linear-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-simple-linear-regression-introduction" number="7.47.1">
 <h3>
 <span class="header-section-number">7.47.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-simple-linear-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5913,13 +5912,13 @@ manuscript’s application of the method.</p>
 <p>Typical coefficient output:</p>
 <div class="inline-table"><table class="table table-sm" style="width:100%;">
 <colgroup>
-<col width="14%"/>
-<col width="14%"/>
-<col width="14%"/>
-<col width="14%"/>
-<col width="14%"/>
-<col width="14%"/>
-<col width="14%"/>
+<col width="14%">
+<col width="14%">
+<col width="14%">
+<col width="14%">
+<col width="14%">
+<col width="14%">
+<col width="14%">
 </colgroup>
 <thead><tr class="header">
 <th>term</th>
@@ -6015,7 +6014,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.48</span> Spline Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-spline-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-spline-regression-introduction" number="7.48.1">
+<nav aria-label="Article view"><a href="read-07-regression-spline-regression.html#sec-chapters-07-regression-spline-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-spline-regression-introduction" number="7.48.1">
 <h3>
 <span class="header-section-number">7.48.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-spline-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -6140,7 +6139,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.49</span> Stepwise Regression: Pitfalls<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-stepwise-regression-pitfalls"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-stepwise-regression-pitfalls-introduction" number="7.49.1">
+<nav aria-label="Article view"><a href="read-07-regression-stepwise-regression-pitfalls.html#sec-chapters-07-regression-stepwise-regression-pitfalls">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-stepwise-regression-pitfalls-introduction" number="7.49.1">
 <h3>
 <span class="header-section-number">7.49.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-stepwise-regression-pitfalls-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -6270,7 +6269,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.50</span> Cox Regression as Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-survival-regression-cox"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-survival-regression-cox-introduction" number="7.50.1">
+<nav aria-label="Article view"><a href="read-07-regression-survival-regression-cox.html#sec-chapters-07-regression-survival-regression-cox">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-survival-regression-cox-introduction" number="7.50.1">
 <h3>
 <span class="header-section-number">7.50.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-survival-regression-cox-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -6385,7 +6384,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.51</span> Tobit Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-tobit-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-tobit-regression-introduction" number="7.51.1">
+<nav aria-label="Article view"><a href="read-07-regression-tobit-regression.html#sec-chapters-07-regression-tobit-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-tobit-regression-introduction" number="7.51.1">
 <h3>
 <span class="header-section-number">7.51.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-tobit-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -6503,7 +6502,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.52</span> Truncated Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-truncated-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-truncated-regression-introduction" number="7.52.1">
+<nav aria-label="Article view"><a href="read-07-regression-truncated-regression.html#sec-chapters-07-regression-truncated-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-truncated-regression-introduction" number="7.52.1">
 <h3>
 <span class="header-section-number">7.52.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-truncated-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -6622,7 +6621,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.53</span> Zero-Inflated Models<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-zero-inflated-models"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-07-regression-zero-inflated-models-introduction" number="7.53.1">
+<nav aria-label="Article view"><a href="read-07-regression-zero-inflated-models.html#sec-chapters-07-regression-zero-inflated-models">Open as an article</a></nav><div class="section level3" id="sec-chapters-07-regression-zero-inflated-models-introduction" number="7.53.1">
 <h3>
 <span class="header-section-number">7.53.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-zero-inflated-models-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -6749,7 +6748,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">7.54</span> Week 3, Session 2 — ANCOVA in RCTs (baseline adjustment)<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-ancova-in-rcts-baseline-adjustment"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-ancova-in-rcts-baseline-adjustment.html#sec-chapters-07-regression-labs-lab-ancova-in-rcts-baseline-adjustment">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -6922,7 +6921,7 @@ prespecifying a policy.</li>
 <h2>
 <span class="header-section-number">7.55</span> Week 3, Session 5 — Calibration, discrimination, ROC/AUC, Brier score<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-calibration-discrimination-roc-auc-brier-score"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-calibration-discrimination-roc-auc-brier-score.html#sec-chapters-07-regression-labs-lab-calibration-discrimination-roc-auc-brier-score">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -7098,7 +7097,7 @@ logistic model achieved AUC =
 <h2>
 <span class="header-section-number">7.56</span> Week 1, Session 1 — Correlation vs regression; Model-I/II regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-correlation-vs-regression-model-i-ii-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-correlation-vs-regression-model-i-ii-regression.html#sec-chapters-07-regression-labs-lab-correlation-vs-regression-model-i-ii-regression">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -7291,7 +7290,7 @@ an effect size on the measurement scale.</li>
 <h2>
 <span class="header-section-number">7.57</span> Week 4, Session 4 — Decision curves, NRI, IDI<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-decision-curves-nri-idi"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-decision-curves-nri-idi.html#sec-chapters-07-regression-labs-lab-decision-curves-nri-idi">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow lab:</strong> Goal → Approach → Execution → Check → Report.</p>
 </div>
 <div class="section level3" id="sec-chapters-07-regression-labs-lab-decision-curves-nri-idi-learning-objectives" number="7.57.1">
@@ -7475,7 +7474,7 @@ of a new marker.</em>
 <h2>
 <span class="header-section-number">7.58</span> Week 1, Session 4 — Diagnostics: residuals, QQ, leverage, Cook’s distance, VIF<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-diagnostics-residuals-qq-leverage-cook-s-distance-vif"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-diagnostics-residuals-qq-leverage-cook-s-distance-vif.html#sec-chapters-07-regression-labs-lab-diagnostics-residuals-qq-leverage-cook-s-distance-vif">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -7645,7 +7644,7 @@ underlying issue is that two predictors measure the same thing.</li>
 <h2>
 <span class="header-section-number">7.59</span> Week 4, Session 1 — Dichotomisation, change scores, regression to the mean<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-dichotomisation-change-scores-regression-to-the-mean"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-dichotomisation-change-scores-regression-to-the-mean.html#sec-chapters-07-regression-labs-lab-dichotomisation-change-scores-regression-to-the-mean">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -7827,7 +7826,7 @@ decline an effect.</li>
 <h2>
 <span class="header-section-number">7.60</span> Week 2, Session 4 — GAMs with mgcv<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-gams-with-mgcv"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-gams-with-mgcv.html#sec-chapters-07-regression-labs-lab-gams-with-mgcv">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -7984,7 +7983,7 @@ the shape, not a scalar slope, is the scientific object.</p>
 <h2>
 <span class="header-section-number">7.61</span> Week 3, Session 1 — Logistic regression (binomial GLM)<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-logistic-regression-binomial-glm"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-logistic-regression-binomial-glm.html#sec-chapters-07-regression-labs-lab-logistic-regression-binomial-glm">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -8145,7 +8144,7 @@ threshold-free assessment appears in a later lab.</p>
 <h2>
 <span class="header-section-number">7.62</span> Week 1, Session 3 — Multiple regression: confounding, interaction, centring<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-multiple-regression-confounding-interaction-centring"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-multiple-regression-confounding-interaction-centring.html#sec-chapters-07-regression-labs-lab-multiple-regression-confounding-interaction-centring">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -8322,7 +8321,7 @@ the main effects.</li>
 <h2>
 <span class="header-section-number">7.63</span> Week 2, Session 5 — Non-linear regression with nls<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-non-linear-regression-with-nls"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-non-linear-regression-with-nls.html#sec-chapters-07-regression-labs-lab-non-linear-regression-with-nls">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -8483,7 +8482,7 @@ asymmetric; prefer <code>confint</code>.</li>
 <h2>
 <span class="header-section-number">7.64</span> Week 2, Session 1 — One-way ANOVA and contrasts (emmeans)<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-one-way-anova-and-contrasts-emmeans"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-one-way-anova-and-contrasts-emmeans.html#sec-chapters-07-regression-labs-lab-one-way-anova-and-contrasts-emmeans">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -8634,7 +8633,7 @@ it.</li>
 <h2>
 <span class="header-section-number">7.65</span> Week 3, Session 3 — Ordinal and multinomial regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-ordinal-and-multinomial-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-ordinal-and-multinomial-regression.html#sec-chapters-07-regression-labs-lab-ordinal-and-multinomial-regression">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -8815,7 +8814,7 @@ holds.</li>
 <h2>
 <span class="header-section-number">7.66</span> Week 3, Session 4 — Poisson and negative-binomial regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-poisson-and-negative-binomial-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-poisson-and-negative-binomial-regression.html#sec-chapters-07-regression-labs-lab-poisson-and-negative-binomial-regression">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -8976,7 +8975,7 @@ negative-binomial fit as primary.</p>
 <h2>
 <span class="header-section-number">7.67</span> Week 2, Session 3 — RCBD and repeated measures → mixed models<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-rcbd-and-repeated-measures-mixed-models"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-rcbd-and-repeated-measures-mixed-models.html#sec-chapters-07-regression-labs-lab-rcbd-and-repeated-measures-mixed-models">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -9135,7 +9134,7 @@ components.</li>
 <h2>
 <span class="header-section-number">7.68</span> Week 1, Session 5 — Robust regression, weighted LS, HC (sandwich) standard errors<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-robust-regression-weighted-ls-hc-sandwich-standard-errors"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-robust-regression-weighted-ls-hc-sandwich-standard-errors.html#sec-chapters-07-regression-labs-lab-robust-regression-weighted-ls-hc-sandwich-standard-errors">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -9316,7 +9315,7 @@ acknowledging the circularity.</li>
 <h2>
 <span class="header-section-number">7.69</span> Week 1, Session 2 — Simple linear regression<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-simple-linear-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-simple-linear-regression.html#sec-chapters-07-regression-labs-lab-simple-linear-regression">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -9474,7 +9473,7 @@ mass.</p>
 <h2>
 <span class="header-section-number">7.70</span> Week 2, Session 2 — Two-way / factorial ANOVA with interaction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-two-way-factorial-anova-with-interaction"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-07-regression-labs-lab-two-way-factorial-anova-with-interaction.html#sec-chapters-07-regression-labs-lab-two-way-factorial-anova-with-interaction">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -9806,7 +9805,7 @@ unbalanced designs; the output depends on the contrast coding.</li>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sec-ch-07-regression"><span class="header-section-number">7</span> Regression &amp; Modelling</a></li>

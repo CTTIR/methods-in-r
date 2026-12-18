@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<title>7.10 Dummy Coding | Methods in R</title>
+<meta content="R. Heller" name="author">
+<meta content="Categorical predictors in regression must be encoded as numeric indicator variables before they enter the linear predictor. R’s default is treatment-contrast coding (also called dummy coding" name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="7.10 Dummy Coding | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/read-07-regression-dummy-coding.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="Categorical predictors in regression must be encoded as numeric indicator variables before they enter the linear predictor. R’s default is treatment-contrast coding (also called dummy coding" property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="7.10 Dummy Coding | Methods in R" name="twitter:title">
+<meta content="Categorical predictors in regression must be encoded as numeric indicator variables before they enter the linear predictor. R’s default is treatment-contrast coding (also called dummy coding" name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link href="style/style.css" rel="stylesheet">
+<style id="unified-book-download-style">
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}
+</style><link rel="canonical" href="https://cttir.github.io/methods-in-r/read-07-regression-dummy-coding.html"></head>
+<body data-spy="scroll" data-target="#toc">
+<div class="container-fluid">
+<div class="row">
+<header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<div class="d-flex align-items-start justify-content-between">
+<h1>
+<a href="index.html" title="A topic reference for biomedical research and peer review">Methods in R</a>:
+        <small class="text-muted">A topic reference for biomedical research and peer review</small>
+</h1>
+<button aria-controls="main-nav" aria-expanded="true" class="btn btn-outline-primary d-lg-none ml-2 mt-1" data-target="#main-nav" data-toggle="collapse" type="button"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+</div>
+<div class="collapse-lg" id="main-nav">
+<form role="search">
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
+</form>
+<nav aria-label="Table of contents"><h2>Table of contents</h2>
+<ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
+<li><a class="" href="sec-00-impressum.html">Impressum</a></li>
+<li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
+<li><a class="" href="sec-00-notation.html">Notation</a></li>
+<li><a class="" href="sec-00-about-the-author.html">About the author</a></li>
+<li><a class="" href="sec-how-to-use.html">How to use this book</a></li>
+<li><a class="" href="sec-find-your-method.html">Find your method</a></li>
+<li><a class="" href="sec-ch-01-foundations.html"><span class="header-section-number">1</span> Statistical Foundations</a></li>
+<li><a class="" href="sec-ch-02-descriptives.html"><span class="header-section-number">2</span> Descriptive Statistics</a></li>
+<li><a class="" href="sec-ch-03-probability.html"><span class="header-section-number">3</span> Probability Theory</a></li>
+<li><a class="" href="sec-ch-04-inferential.html"><span class="header-section-number">4</span> Inferential Statistics</a></li>
+<li><a class="" href="sec-ch-05-power.html"><span class="header-section-number">5</span> Sample Size &amp; Power</a></li>
+<li><a class="" href="sec-ch-06-visualisation.html"><span class="header-section-number">6</span> Data Visualisation</a></li>
+<li><a class="active" href="sec-ch-07-regression.html"><span class="header-section-number">7</span> Regression &amp; Modelling</a></li>
+<li><a class="" href="sec-ch-08-multivariate.html"><span class="header-section-number">8</span> Multivariate Methods</a></li>
+<li><a class="" href="sec-ch-09-timeseries.html"><span class="header-section-number">9</span> Time-Series Analysis</a></li>
+<li><a class="" href="sec-ch-10-bayesian.html"><span class="header-section-number">10</span> Bayesian Statistics</a></li>
+<li><a class="" href="sec-ch-11-survival.html"><span class="header-section-number">11</span> Survival Analysis</a></li>
+<li><a class="" href="sec-ch-12-bioinformatics.html"><span class="header-section-number">12</span> Bioinformatics</a></li>
+<li><a class="" href="sec-ch-13-ml.html"><span class="header-section-number">13</span> Machine Learning</a></li>
+<li><a class="" href="sec-ch-14-clinical.html"><span class="header-section-number">14</span> Clinical Biostatistics</a></li>
+<li><a class="" href="sec-ch-15-metaanalysis.html"><span class="header-section-number">15</span> Meta-Analysis</a></li>
+<li><a class="" href="sec-ch-16-design.html"><span class="header-section-number">16</span> Experimental Design</a></li>
+<li><a class="" href="sec-reporting-index.html"><span class="header-section-number">17</span> Reporting Templates</a></li>
+<li><a class="" href="sec-reporting-strobe.html"><span class="header-section-number">18</span> STROBE — observational studies</a></li>
+<li><a class="" href="sec-reporting-consort.html"><span class="header-section-number">19</span> CONSORT — randomised trials</a></li>
+<li><a class="" href="sec-reporting-tripod-ai.html"><span class="header-section-number">20</span> TRIPOD-AI — prediction models</a></li>
+<li><a class="" href="sec-reporting-prisma.html"><span class="header-section-number">21</span> PRISMA — systematic reviews &amp; meta-analyses</a></li>
+<li><a class="" href="sec-reporting-arrive.html"><span class="header-section-number">22</span> ARRIVE — animal research</a></li>
+<li><a class="" href="sec-appendices-a-research-workflow.html"><span class="header-section-number">23</span> The research workflow</a></li>
+<li><a class="" href="sec-appendices-b-glossary.html"><span class="header-section-number">24</span> Glossary</a></li>
+<li><a class="" href="sec-appendices-c-common-errors.html"><span class="header-section-number">25</span> Common errors</a></li>
+<li><a class="" href="sec-appendices-d-writing-a-report.html"><span class="header-section-number">26</span> Writing a report</a></li>
+<li><a class="" href="sec-appendices-e-cheatsheets.html"><span class="header-section-number">27</span> Cheatsheets</a></li>
+<li><a class="" href="sec-95-colophon.html">Colophon</a></li>
+<li><a class="" href="sec-98-citing-this-guide.html">Citing this Guide</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+<div class="book-extra">
+<p><a href="https://github.com/CTTIR/methods-in-r" id="book-repo">View book source <i class="fab fa-github"></i></a></p>
+</div>
+</nav>
+</div>
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/17b886c19890476f86d42dbc0c4ef28c" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="sec-ch-07-regression" number="7">
+<h1>7.10 Dummy Coding</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-07-regression.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-07-regression.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
+<nav aria-label="Article navigation"><a href="sec-ch-07-regression.html">7 Regression &amp; Modelling</a> · <a href="read-07-regression-dirichlet-regression.html">Previous article</a> · <a href="read-07-regression-effect-coding.html">Next article</a></nav><!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+</div>
+<!-- page-provenance:end -->
+<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-07-regression-dummy-coding" number="7.10">
+
+<div class="section level3" id="sec-chapters-07-regression-dummy-coding-introduction" number="7.10.1">
+<h3>
+<span class="header-section-number">7.10.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding-introduction"><i class="fas fa-link"></i></a>
+</h3>
+<p>Categorical predictors in regression must be encoded as numeric indicator variables before they enter the linear predictor. R’s default is treatment-contrast coding (also called dummy coding), where one level is the implicit reference and the remaining <span class="math inline">\(k - 1\)</span> levels each get a 0/1 indicator. The choice of reference level is partly arbitrary and partly substantive: the reference becomes the baseline against which all other levels are compared, so it should be the level that makes scientific sense — placebo in a clinical trial, “no symptom” in symptom-based predictors, the largest stratum in observational studies.</p>
+</div>
+<div class="section level3" id="sec-chapters-07-regression-dummy-coding-prerequisites" number="7.10.2">
+<h3>
+<span class="header-section-number">7.10.2</span> Prerequisites<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding-prerequisites"><i class="fas fa-link"></i></a>
+</h3>
+<p>A working understanding of categorical variables, factor handling in R, and the role of design matrices in regression.</p>
+</div>
+<div class="section level3" id="sec-chapters-07-regression-dummy-coding-theory" number="7.10.3">
+<h3>
+<span class="header-section-number">7.10.3</span> Theory<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding-theory"><i class="fas fa-link"></i></a>
+</h3>
+<p>For a factor with <span class="math inline">\(k\)</span> levels, treatment coding produces a <span class="math inline">\(k \times (k-1)\)</span> contrast matrix. The reference level has all-zero indicator entries; each other level has a 1 in its own column and 0 elsewhere. Substituting into the linear model:</p>
+<ul>
+<li>Intercept = mean of the reference level (in a model with only the factor as predictor).</li>
+<li>Coefficient on indicator <span class="math inline">\(j\)</span> = difference <span class="math inline">\(\mu_j - \mu_{\mathrm{ref}}\)</span>.</li>
+</ul>
+<p>Alternative coding schemes — sum-to-zero (<code>contr.sum</code>), Helmert (<code>contr.helmert</code>), polynomial (<code>contr.poly</code>) — change the meaning of the intercept and coefficients but produce identical fits. Ordered factors default to polynomial contrasts in R, which decompose the trend into linear, quadratic, etc. components; override with <code>contrasts(f) &lt;- contr.treatment</code> if you want familiar group differences.</p>
+</div>
+<div class="section level3" id="sec-chapters-07-regression-dummy-coding-assumptions" number="7.10.4">
+<h3>
+<span class="header-section-number">7.10.4</span> Assumptions<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding-assumptions"><i class="fas fa-link"></i></a>
+</h3>
+<p>Same as the underlying regression: linearity in the linear predictor, etc. The choice of contrast affects coefficient interpretation but not model fit, residuals, or predictions.</p>
+</div>
+<div class="section level3" id="sec-chapters-07-regression-dummy-coding-r-implementation" number="7.10.5">
+<h3>
+<span class="header-section-number">7.10.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding-r-implementation"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb503"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Default: treatment contrasts with first level as reference</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Change reference level</span></span>
+<span><span class="va">mtcars</span><span class="op">$</span><span class="va">cyl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">$</span><span class="va">cyl</span><span class="op">)</span></span>
+<span><span class="va">mtcars</span><span class="op">$</span><span class="va">cyl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/relevel.html">relevel</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">$</span><span class="va">cyl</span>, ref <span class="op">=</span> <span class="st">"6"</span><span class="op">)</span></span>
+<span><span class="va">fit2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">cyl</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Inspect contrast matrix</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/contrasts.html">contrasts</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">$</span><span class="va">cyl</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3" id="sec-chapters-07-regression-dummy-coding-output-results" number="7.10.6">
+<h3>
+<span class="header-section-number">7.10.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding-output-results"><i class="fas fa-link"></i></a>
+</h3>
+<p>The fitted intercept equals the reference-level mean; each coefficient equals the difference from the reference. Re-leveling changes the intercept and coefficients but does not change predictions or residuals.</p>
+</div>
+<div class="section level3" id="sec-chapters-07-regression-dummy-coding-interpretation" number="7.10.7">
+<h3>
+<span class="header-section-number">7.10.7</span> Interpretation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding-interpretation"><i class="fas fa-link"></i></a>
+</h3>
+<p>A reporting sentence: “Compared to 4-cylinder cars (reference; mean 26.7 mpg), 6-cylinder cars averaged 6.9 mpg less (<span class="math inline">\(p &lt; 0.001\)</span>) and 8-cylinder cars averaged 11.6 mpg less (<span class="math inline">\(p &lt; 0.001\)</span>). Treatment contrasts with 4-cylinder as reference were used throughout.” Always state the reference level explicitly; reviewers and reanalysts cannot tell from coefficients alone.</p>
+</div>
+<div class="section level3" id="sec-chapters-07-regression-dummy-coding-practical-tips" number="7.10.8">
+<h3>
+<span class="header-section-number">7.10.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding-practical-tips"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li>Choose the reference level to match the scientific question — placebo, baseline, control, or “most common” — rather than relying on alphabetic default.</li>
+<li>Use <code>relevel(f, ref = "...")</code> or <code>forcats::fct_relevel()</code> to set a specific reference; in <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code>/<code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code>, the first factor level is always the reference.</li>
+<li>For ordered factors, R defaults to polynomial contrasts (<code>contr.poly</code>); override with <code>contrasts(f) &lt;- contr.treatment</code> if you want pairwise group differences.</li>
+<li>For ANOVA-style hypothesis testing, sum-to-zero contrasts (<code>contr.sum</code>) make the intercept the grand mean and produce orthogonal Type II / Type III sums of squares; specify with <code>options(contrasts = c("contr.sum", "contr.poly"))</code>.</li>
+<li>Inspect contrast matrices with <code>contrasts(f)</code> to confirm what is actually being fitted; mismatch between expected and actual contrasts is a common source of misinterpreted output.</li>
+<li>Document the contrast type in methods: “treatment contrasts with placebo as reference” leaves no room for ambiguity.</li>
+</ul>
+</div>
+<div class="section level3" id="sec-chapters-07-regression-dummy-coding-r-packages-used" number="7.10.9">
+<h3>
+<span class="header-section-number">7.10.9</span> R Packages Used<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding-r-packages-used"><i class="fas fa-link"></i></a>
+</h3>
+<p>Base R <code><a href="https://rdrr.io/r/base/factor.html">factor()</a></code>, <code><a href="https://rdrr.io/r/stats/relevel.html">relevel()</a></code>, <code><a href="https://rdrr.io/r/stats/contrasts.html">contrasts()</a></code>, <code><a href="https://rdrr.io/r/stats/contrast.html">contr.treatment()</a></code>, <code><a href="https://rdrr.io/r/stats/contrast.html">contr.sum()</a></code>, <code><a href="https://rdrr.io/r/stats/contrast.html">contr.helmert()</a></code>, <code><a href="https://rdrr.io/r/stats/contrast.html">contr.poly()</a></code>; <code>forcats</code> for tidy factor manipulation including <code>fct_relevel()</code>; <code>emmeans::emmeans()</code> for marginal means and post-hoc contrasts that are interpretation-stable across coding choices.</p>
+<!-- BEGIN for-reviewers (auto-inserted skeleton) -->
+</div>
+<div class="section level3" id="sec-chapters-07-regression-dummy-coding-for-reviewers" number="7.10.10">
+<h3>
+<span class="header-section-number">7.10.10</span> For Reviewers<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding-for-reviewers"><i class="fas fa-link"></i></a>
+</h3>
+<p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
+method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-dummy-coding-assumptions">assumptions</a> and
+<a href="sec-ch-07-regression.html#sec-chapters-07-regression-dummy-coding-practical-tips">practical tips</a>.</p>
+<p>Method-specific reviewer notes have not yet been developed for this entry. The
+links above support a structured review; they do not certify the example or a
+manuscript’s application of the method.</p>
+<!-- BEGIN see-also (auto-injected) -->
+</div>
+<div class="section level3" id="sec-chapters-07-regression-dummy-coding-see-also-labs-in-this-chapter" number="7.10.11">
+<h3>
+<span class="header-section-number">7.10.11</span> See also — labs in this chapter<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding-see-also-labs-in-this-chapter"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-correlation-vs-regression-model-i-ii-regression">Correlation vs regression; Model-I/II regression</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-simple-linear-regression">Simple linear regression</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-multiple-regression-confounding-interaction-centring">Multiple regression: confounding, interaction, centring</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-diagnostics-residuals-qq-leverage-cook-s-distance-vif">Diagnostics: residuals, QQ, leverage, Cook’s distance, VIF</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-robust-regression-weighted-ls-hc-sandwich-standard-errors">Robust regression, weighted LS, HC (sandwich) standard errors</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-one-way-anova-and-contrasts-emmeans">One-way ANOVA and contrasts (emmeans)</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-two-way-factorial-anova-with-interaction">Two-way / factorial ANOVA with interaction</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-rcbd-and-repeated-measures-mixed-models">RCBD and repeated measures → mixed models</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-gams-with-mgcv">GAMs with mgcv</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-non-linear-regression-with-nls">Non-linear regression with nls</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-logistic-regression-binomial-glm">Logistic regression (binomial GLM)</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-ancova-in-rcts-baseline-adjustment">ANCOVA in RCTs (baseline adjustment)</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-ordinal-and-multinomial-regression">Ordinal and multinomial regression</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-poisson-and-negative-binomial-regression">Poisson and negative-binomial regression</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-calibration-discrimination-roc-auc-brier-score">Calibration, discrimination, ROC/AUC, Brier score</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-dichotomisation-change-scores-regression-to-the-mean">Dichotomisation, change scores, regression to the mean</a></li>
+<li><a href="sec-ch-07-regression.html#sec-chapters-07-regression-labs-lab-decision-curves-nri-idi">Decision curves, NRI, IDI</a></li>
+</ul>
+<!-- END see-also -->
+</div>
+</div>
+</div></div>
+<button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
+<style>
+.cttir-mode-button,.cttir-mode-panel button {
+  font: 500 16px/1.35 system-ui,sans-serif !important;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-indent: 0;
+  white-space: nowrap;
+}
+.cttir-mode-button {flex-shrink: 0;vertical-align: middle;align-self: center;}
+.cttir-mode-button svg,.cttir-mode-panel svg {
+  display:block;position:static; flex:0 0 20px;width:20px;height:20px;
+  max-width:none;margin:0;color:inherit;
+}
+.cttir-mode-button::after {
+  content: "";border: 4px solid transparent;border-top-color: currentColor;
+  margin-top: 5px;
+}
+.cttir-mode-panel,.cttir-mode-float {
+  font-size: 16px;
+  border:1px solid #8797a8;
+  color:#212121;
+  background:#fafafa;
+  position:fixed;
+  margin:0;
+  z-index:10001;
+  border-radius:8px;
+  box-shadow:0 4px 16px #0e233221;
+}
+.cttir-mode-panel {width:164px;max-width:95vw;max-height:92vh;overflow:auto;padding:4px;}
+.cttir-mode-panel[hidden] {display:none!important;}
+.cttir-mode-float {right:14px;bottom:18px;}
+.cttir-mode-panel[data-scheme=dark],.cttir-mode-float[data-scheme=dark] {
+  background:#212121;color:#fafafa;
+}
+.cttir-mode-panel button {
+  width:100%;justify-content:flex-start;column-gap:10px;padding:8px 12px;
+}
+.cttir-mode-panel button:hover,.cttir-mode-button:hover {box-shadow:inset 0 0 0 2px #7896b3;}
+.cttir-mode-panel button[aria-pressed=true] {color:white;background:#155eab;}
+.cttir-mode-panel button[aria-pressed=true]::after {content:"✓";margin-left:auto;}
+.cttir-mode-button:focus-visible,.cttir-mode-panel button:focus-visible {outline:2px solid currentColor;outline-offset:-3px;}
+.cttir-mode-ready .quarto-color-scheme-toggle,.cttir-mode-ready #dark-mode-toggle {display:none!important;}
+@media print {.cttir-mode-panel,.cttir-mode-button {display:none!important;}}
+</style>
+<script>
+(() => {
+  function prepare() {
+    if (document.querySelector('.cttir-mode-button')) return;
+    const quarto = document.querySelector('.quarto-color-scheme-toggle');
+    const original = quarto || document.querySelector('#mode-switch,#dark-mode-toggle,#lightswitch');
+    if (!original) return;
+    const os = window.matchMedia('(prefers-color-scheme: dark)');
+    const label = {light:'Light', dark:'Dark', auto:'Auto'};
+    const glyphs = {
+      light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+      dark:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
+      auto:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>'
+    };
+    const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[key]+'</svg>';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'cttir-mode-button';
+    toggle.id = 'dropdown-lightswitch';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','cttir-mode-panel');
+    const panel = document.createElement('div');
+    panel.className = panel.id = 'cttir-mode-panel';
+    panel.hidden = true;
+    panel.setAttribute('role','group');
+    panel.setAttribute('aria-label','Colour mode');
+    const fixed = !original.closest('.navbar') && original.id !== 'lightswitch';
+    if (fixed) {
+      toggle.classList.add('cttir-mode-float');
+      document.body.append(toggle);
+    } else original.before(toggle);
+    original.hidden = true;
+    document.body.append(panel);
+    document.documentElement.classList.add('cttir-mode-ready');
+    let mode = 'auto';
+    try {
+      const value = localStorage.getItem('theme');
+      if (Object.hasOwn(label,value)) mode = value;
+    } catch (_) {}
+    function apply() {
+      const scheme = mode === 'auto' ? (os.matches ? 'dark' : 'light') : mode;
+      if (quarto) {
+        const dark = document.body.classList.contains('quarto-dark');
+        if ((scheme === 'dark') !== dark && window.quartoToggleColorScheme) {
+          try { window.quartoToggleColorScheme(); } catch (_) {}
+        }
+      } else if (original.id === 'dark-mode-toggle') {
+        document.body.classList.remove('colorscheme-auto','colorscheme-dark','colorscheme-light');
+        document.body.classList.add('colorscheme-'+scheme);
+      } else document.documentElement.dataset.theme = scheme;
+      toggle.title = 'Colour mode, '+label[mode];
+      toggle.setAttribute('aria-label',toggle.title);
+      toggle.innerHTML = icon(mode);
+      panel.dataset.scheme = toggle.dataset.scheme = scheme;
+      for (const option of panel.children) {
+        const on = option.dataset.bsThemeValue === mode;
+        option.setAttribute('aria-pressed',String(on));
+        option.classList.toggle('active',on);
+      }
+    }
+    function close(focus) {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+      if (focus) toggle.focus({preventScroll:true});
+    }
+    for (const key of Object.keys(label)) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.dataset.bsThemeValue = key;
+      item.innerHTML = icon(key)+label[key];
+      item.onclick = () => {
+        mode = key;
+        try { localStorage.setItem('theme',key); } catch (_) {}
+        close(true);
+        apply();
+      };
+      panel.append(item);
+    }
+    function place() {
+      if (panel.hidden) return;
+      const r = toggle.getBoundingClientRect();
+      panel.style.left = Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,r.right-panel.offsetWidth))+'px';
+      panel.style.top = Math.max(6,r.bottom+panel.offsetHeight+12 > innerHeight ?
+        r.top-panel.offsetHeight-4 : r.bottom+4)+'px';
+    }
+    toggle.onclick = e => {
+      e.stopPropagation();
+      if (!panel.hidden) return close(true);
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      place();
+      panel.querySelector('.active').focus({preventScroll:true});
+    };
+    panel.onkeydown = e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      if (e.key === 'Tab') close(true);
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const i = Array.from(panel.children).indexOf(document.activeElement);
+        panel.children[(i+(e.key==='ArrowDown'?1:2))%3].focus();
+      }
+    };
+    document.addEventListener('pointerdown', e => {
+      if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close(false);
+    });
+    window.addEventListener('resize',place);
+    document.addEventListener('scroll',place,true);
+    os.addEventListener('change',()=> { if(mode==='auto') apply(); });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',prepare);
+  else prepare();
+})();
+</script><!-- Offer only downloads produced and inventoried by this build. --><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+<div class="chapter-nav">
+<div class="prev"><a href="sec-ch-06-visualisation.html"><span class="header-section-number">6</span> Data Visualisation</a></div>
+<div class="next"><a href="sec-ch-08-multivariate.html"><span class="header-section-number">8</span> Multivariate Methods</a></div>
+</div>
+<!-- verified-downloads:start -->
+
+<!-- verified-downloads:end -->
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
+
+<div class="book-extra">
+<ul class="list-unstyled">
+<li><a href="https://github.com/CTTIR/methods-in-r/blob/main/chapters/07-regression/index.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
+<li><a href="https://github.com/CTTIR/methods-in-r/edit/main/chapters/07-regression/index.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
+</ul>
+</div>
+<ul class="nav navbar-nav"><li><a href="#sec-chapters-07-regression-dummy-coding-introduction" class="nav-link" data-scroll-target="#sec-chapters-07-regression-dummy-coding-introduction">7.10.1 Introduction</a></li><li><a href="#sec-chapters-07-regression-dummy-coding-prerequisites" class="nav-link" data-scroll-target="#sec-chapters-07-regression-dummy-coding-prerequisites">7.10.2 Prerequisites</a></li><li><a href="#sec-chapters-07-regression-dummy-coding-theory" class="nav-link" data-scroll-target="#sec-chapters-07-regression-dummy-coding-theory">7.10.3 Theory</a></li><li><a href="#sec-chapters-07-regression-dummy-coding-assumptions" class="nav-link" data-scroll-target="#sec-chapters-07-regression-dummy-coding-assumptions">7.10.4 Assumptions</a></li><li><a href="#sec-chapters-07-regression-dummy-coding-r-implementation" class="nav-link" data-scroll-target="#sec-chapters-07-regression-dummy-coding-r-implementation">7.10.5 R Implementation</a></li><li><a href="#sec-chapters-07-regression-dummy-coding-output-results" class="nav-link" data-scroll-target="#sec-chapters-07-regression-dummy-coding-output-results">7.10.6 Output &amp; Results</a></li><li><a href="#sec-chapters-07-regression-dummy-coding-interpretation" class="nav-link" data-scroll-target="#sec-chapters-07-regression-dummy-coding-interpretation">7.10.7 Interpretation</a></li><li><a href="#sec-chapters-07-regression-dummy-coding-practical-tips" class="nav-link" data-scroll-target="#sec-chapters-07-regression-dummy-coding-practical-tips">7.10.8 Practical Tips</a></li><li><a href="#sec-chapters-07-regression-dummy-coding-r-packages-used" class="nav-link" data-scroll-target="#sec-chapters-07-regression-dummy-coding-r-packages-used">7.10.9 R Packages Used</a></li><li><a href="#sec-chapters-07-regression-dummy-coding-for-reviewers" class="nav-link" data-scroll-target="#sec-chapters-07-regression-dummy-coding-for-reviewers">7.10.10 For Reviewers</a></li><li><a href="#sec-chapters-07-regression-dummy-coding-see-also-labs-in-this-chapter" class="nav-link" data-scroll-target="#sec-chapters-07-regression-dummy-coding-see-also-labs-in-this-chapter">7.10.11 See also — labs in this chapter</a></li></ul></nav>
+</div>
+</div>
+</div> <!-- .container -->
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+<div class="col-12 col-md-6 mt-3">
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+</div>
+<div class="col-12 col-md-6 mt-3">
+<p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+</div>
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

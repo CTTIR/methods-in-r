@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 6 Data Visualisation | Methods in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  The ggplot2 grammar, panelled and faceted layouts, statistical graphics for regression and survival, and visual diagnostics. Style choices..." name="description"/>
-<meta content="bookdown 0.48 with bs4_book()" name="generator"/>
-<meta content="Chapter 6 Data Visualisation | Methods in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://cttir.github.io/methods-in-r/sec-ch-06-visualisation.html" property="og:url"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  The ggplot2 grammar, panelled and faceted layouts, statistical graphics for regression and survival, and visual diagnostics. Style choices..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 6 Data Visualisation | Methods in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  The ggplot2 grammar, panelled and faceted layouts, statistical graphics for regression and survival, and visual diagnostics. Style choices..." name="twitter:description"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="cttir.github.io/methods-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  The ggplot2 grammar, panelled and faceted layouts, statistical graphics for regression and survival, and visual diagnostics. Style choices..." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="Chapter 6 Data Visualisation | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/sec-ch-06-visualisation.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  The ggplot2 grammar, panelled and faceted layouts, statistical graphics for regression and survival, and visual diagnostics. Style choices..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 6 Data Visualisation | Methods in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  The ggplot2 grammar, panelled and faceted layouts, statistical graphics for regression and survival, and visual diagnostics. Style choices..." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,11 +77,11 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
 <li><a class="" href="sec-00-impressum.html">Impressum</a></li>
 <li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="sec-00-notation.html">Notation</a></li>
@@ -129,7 +128,7 @@
 <h1>
 <span class="header-section-number">6</span> Data Visualisation<a aria-label="anchor" class="anchor" href="#sec-ch-06-visualisation"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-06-visualisation.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-06-visualisation.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (36)</summary><ol><li><a href="read-06-visualisation-aesthetics-and-geoms.html">6.3 Aesthetics and Geoms</a></li><li><a href="read-06-visualisation-annotations-and-labels.html">6.4 Annotations and Labels</a></li><li><a href="read-06-visualisation-bar-charts.html">6.5 Bar Charts</a></li><li><a href="read-06-visualisation-bland-altman-plots.html">6.6 Bland-Altman Plots</a></li><li><a href="read-06-visualisation-boxplots.html">6.7 Boxplots</a></li><li><a href="read-06-visualisation-bubble-plots.html">6.8 Bubble Plots</a></li><li><a href="read-06-visualisation-colour-blind-safe-plots.html">6.9 Colour-Blind-Safe Plots</a></li><li><a href="read-06-visualisation-colour-palettes.html">6.10 Colour Palettes</a></li><li><a href="read-06-visualisation-contour-plots.html">6.11 Contour Plots</a></li><li><a href="read-06-visualisation-correlation-heatmaps.html">6.12 Correlation Heatmaps</a></li><li><a href="read-06-visualisation-density-plots.html">6.13 Density Plots</a></li><li><a href="read-06-visualisation-dot-plots.html">6.14 Dot Plots</a></li><li><a href="read-06-visualisation-facets-and-panels.html">6.15 Facets and Panels</a></li><li><a href="read-06-visualisation-forest-plots-viz.html">6.16 Forest Plots (Visualisation)</a></li><li><a href="read-06-visualisation-funnel-plots-viz.html">6.17 Funnel Plots (Visualisation)</a></li><li><a href="read-06-visualisation-ggplot-themes.html">6.18 ggplot2 Themes</a></li><li><a href="read-06-visualisation-ggsave-and-export.html">6.19 Saving and Exporting Figures</a></li><li><a href="read-06-visualisation-grammar-of-graphics.html">6.20 The Grammar of Graphics</a></li><li><a href="read-06-visualisation-heatmaps.html">6.21 Heatmaps</a></li><li><a href="read-06-visualisation-hexbin-plots.html">6.22 Hexbin Plots</a></li><li><a href="read-06-visualisation-histograms.html">6.23 Histograms</a></li><li><a href="read-06-visualisation-interactive-ggiraph.html">6.24 Interactive Plots with ggiraph</a></li><li><a href="read-06-visualisation-interactive-plotly.html">6.25 Interactive Plots with plotly</a></li><li><a href="read-06-visualisation-line-plots.html">6.26 Line Plots</a></li><li><a href="read-06-visualisation-pairs-plots.html">6.27 Pairs Plots</a></li><li><a href="read-06-visualisation-patchwork-composition.html">6.28 Patchwork: Multi-Plot Composition</a></li><li><a href="read-06-visualisation-raincloud-plots.html">6.29 Raincloud Plots</a></li><li><a href="read-06-visualisation-ridge-plots.html">6.30 Ridge Plots</a></li><li><a href="read-06-visualisation-roc-curves-plot.html">6.31 ROC Curves</a></li><li><a href="read-06-visualisation-scales-and-coordinates.html">6.32 Scales and Coordinates</a></li><li><a href="read-06-visualisation-scatter-plots.html">6.33 Scatter Plots</a></li><li><a href="read-06-visualisation-stacked-dodged-bars.html">6.34 Stacked and Dodged Bars</a></li><li><a href="read-06-visualisation-survival-curves-plot.html">6.35 Survival Curves</a></li><li><a href="read-06-visualisation-time-series-plots.html">6.36 Time Series Plots</a></li><li><a href="read-06-visualisation-violin-plots.html">6.37 Violin Plots</a></li><li><a href="read-06-visualisation-labs-lab-ggplot2-grammar-and-multi-panel-layouts.html">6.38 Week 1, Session 5 — ggplot2 grammar and multi-panel layouts</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
@@ -142,8 +141,8 @@
 </h2>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
-<col width="50%"/>
-<col width="50%"/>
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr class="header">
 <th>Method</th>
@@ -298,7 +297,7 @@
 <span class="header-section-number">6.2</span> Labs<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-index-labs"><i class="fas fa-link"></i></a>
 </h2>
 <div class="inline-table"><table class="table table-sm">
-<colgroup><col width="100%"/></colgroup>
+<colgroup><col width="100%"></colgroup>
 <thead><tr class="header">
 <th>Lab</th>
 </tr></thead>
@@ -311,7 +310,7 @@
 <h2>
 <span class="header-section-number">6.3</span> Aesthetics and Geoms<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-aesthetics-and-geoms"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-aesthetics-and-geoms-introduction" number="6.3.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-aesthetics-and-geoms.html#sec-chapters-06-visualisation-aesthetics-and-geoms">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-aesthetics-and-geoms-introduction" number="6.3.1">
 <h3>
 <span class="header-section-number">6.3.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-aesthetics-and-geoms-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -428,7 +427,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.4</span> Annotations and Labels<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-annotations-and-labels"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-annotations-and-labels-introduction" number="6.4.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-annotations-and-labels.html#sec-chapters-06-visualisation-annotations-and-labels">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-annotations-and-labels-introduction" number="6.4.1">
 <h3>
 <span class="header-section-number">6.4.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-annotations-and-labels-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -546,7 +545,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.5</span> Bar Charts<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-bar-charts"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-bar-charts-introduction" number="6.5.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-bar-charts.html#sec-chapters-06-visualisation-bar-charts">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-bar-charts-introduction" number="6.5.1">
 <h3>
 <span class="header-section-number">6.5.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-bar-charts-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -657,7 +656,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.6</span> Bland-Altman Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-bland-altman-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-bland-altman-plots-introduction" number="6.6.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-bland-altman-plots.html#sec-chapters-06-visualisation-bland-altman-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-bland-altman-plots-introduction" number="6.6.1">
 <h3>
 <span class="header-section-number">6.6.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-bland-altman-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -774,7 +773,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.7</span> Boxplots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-boxplots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-boxplots-introduction" number="6.7.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-boxplots.html#sec-chapters-06-visualisation-boxplots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-boxplots-introduction" number="6.7.1">
 <h3>
 <span class="header-section-number">6.7.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-boxplots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -896,7 +895,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.8</span> Bubble Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-bubble-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-bubble-plots-introduction" number="6.8.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-bubble-plots.html#sec-chapters-06-visualisation-bubble-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-bubble-plots-introduction" number="6.8.1">
 <h3>
 <span class="header-section-number">6.8.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-bubble-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -991,7 +990,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.9</span> Colour-Blind-Safe Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-colour-blind-safe-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-colour-blind-safe-plots-introduction" number="6.9.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-colour-blind-safe-plots.html#sec-chapters-06-visualisation-colour-blind-safe-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-colour-blind-safe-plots-introduction" number="6.9.1">
 <h3>
 <span class="header-section-number">6.9.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-colour-blind-safe-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1103,7 +1102,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.10</span> Colour Palettes<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-colour-palettes"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-colour-palettes-introduction" number="6.10.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-colour-palettes.html#sec-chapters-06-visualisation-colour-palettes">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-colour-palettes-introduction" number="6.10.1">
 <h3>
 <span class="header-section-number">6.10.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-colour-palettes-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1222,7 +1221,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.11</span> Contour Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-contour-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-contour-plots-introduction" number="6.11.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-contour-plots.html#sec-chapters-06-visualisation-contour-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-contour-plots-introduction" number="6.11.1">
 <h3>
 <span class="header-section-number">6.11.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-contour-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1338,7 +1337,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.12</span> Correlation Heatmaps<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-correlation-heatmaps"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-correlation-heatmaps-introduction" number="6.12.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-correlation-heatmaps.html#sec-chapters-06-visualisation-correlation-heatmaps">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-correlation-heatmaps-introduction" number="6.12.1">
 <h3>
 <span class="header-section-number">6.12.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-correlation-heatmaps-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1445,7 +1444,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.13</span> Density Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-density-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-density-plots-introduction" number="6.13.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-density-plots.html#sec-chapters-06-visualisation-density-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-density-plots-introduction" number="6.13.1">
 <h3>
 <span class="header-section-number">6.13.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-density-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1561,7 +1560,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.14</span> Dot Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-dot-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-dot-plots-introduction" number="6.14.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-dot-plots.html#sec-chapters-06-visualisation-dot-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-dot-plots-introduction" number="6.14.1">
 <h3>
 <span class="header-section-number">6.14.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-dot-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1669,7 +1668,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.15</span> Facets and Panels<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-facets-and-panels"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-facets-and-panels-introduction" number="6.15.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-facets-and-panels.html#sec-chapters-06-visualisation-facets-and-panels">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-facets-and-panels-introduction" number="6.15.1">
 <h3>
 <span class="header-section-number">6.15.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-facets-and-panels-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1785,7 +1784,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.16</span> Forest Plots (Visualisation)<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-forest-plots-viz"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-forest-plots-viz-introduction" number="6.16.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-forest-plots-viz.html#sec-chapters-06-visualisation-forest-plots-viz">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-forest-plots-viz-introduction" number="6.16.1">
 <h3>
 <span class="header-section-number">6.16.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-forest-plots-viz-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1898,7 +1897,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.17</span> Funnel Plots (Visualisation)<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-funnel-plots-viz"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-funnel-plots-viz-introduction" number="6.17.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-funnel-plots-viz.html#sec-chapters-06-visualisation-funnel-plots-viz">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-funnel-plots-viz-introduction" number="6.17.1">
 <h3>
 <span class="header-section-number">6.17.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-funnel-plots-viz-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2005,7 +2004,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.18</span> ggplot2 Themes<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-ggplot-themes"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-ggplot-themes-introduction" number="6.18.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-ggplot-themes.html#sec-chapters-06-visualisation-ggplot-themes">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-ggplot-themes-introduction" number="6.18.1">
 <h3>
 <span class="header-section-number">6.18.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-ggplot-themes-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2119,7 +2118,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.19</span> Saving and Exporting Figures<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-ggsave-and-export"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-ggsave-and-export-introduction" number="6.19.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-ggsave-and-export.html#sec-chapters-06-visualisation-ggsave-and-export">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-ggsave-and-export-introduction" number="6.19.1">
 <h3>
 <span class="header-section-number">6.19.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-ggsave-and-export-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2237,7 +2236,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.20</span> The Grammar of Graphics<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-grammar-of-graphics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-grammar-of-graphics-introduction" number="6.20.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-grammar-of-graphics.html#sec-chapters-06-visualisation-grammar-of-graphics">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-grammar-of-graphics-introduction" number="6.20.1">
 <h3>
 <span class="header-section-number">6.20.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-grammar-of-graphics-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2357,7 +2356,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.21</span> Heatmaps<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-heatmaps"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-heatmaps-introduction" number="6.21.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-heatmaps.html#sec-chapters-06-visualisation-heatmaps">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-heatmaps-introduction" number="6.21.1">
 <h3>
 <span class="header-section-number">6.21.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-heatmaps-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2469,7 +2468,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.22</span> Hexbin Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-hexbin-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-hexbin-plots-introduction" number="6.22.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-hexbin-plots.html#sec-chapters-06-visualisation-hexbin-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-hexbin-plots-introduction" number="6.22.1">
 <h3>
 <span class="header-section-number">6.22.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-hexbin-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2573,7 +2572,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.23</span> Histograms<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-histograms"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-histograms-introduction" number="6.23.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-histograms.html#sec-chapters-06-visualisation-histograms">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-histograms-introduction" number="6.23.1">
 <h3>
 <span class="header-section-number">6.23.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-histograms-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2689,7 +2688,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.24</span> Interactive Plots with ggiraph<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-interactive-ggiraph"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-interactive-ggiraph-introduction" number="6.24.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-interactive-ggiraph.html#sec-chapters-06-visualisation-interactive-ggiraph">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-interactive-ggiraph-introduction" number="6.24.1">
 <h3>
 <span class="header-section-number">6.24.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-interactive-ggiraph-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2796,7 +2795,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.25</span> Interactive Plots with plotly<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-interactive-plotly"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-interactive-plotly-introduction" number="6.25.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-interactive-plotly.html#sec-chapters-06-visualisation-interactive-plotly">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-interactive-plotly-introduction" number="6.25.1">
 <h3>
 <span class="header-section-number">6.25.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-interactive-plotly-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2897,7 +2896,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.26</span> Line Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-line-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-line-plots-introduction" number="6.26.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-line-plots.html#sec-chapters-06-visualisation-line-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-line-plots-introduction" number="6.26.1">
 <h3>
 <span class="header-section-number">6.26.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-line-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3021,7 +3020,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.27</span> Pairs Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-pairs-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-pairs-plots-introduction" number="6.27.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-pairs-plots.html#sec-chapters-06-visualisation-pairs-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-pairs-plots-introduction" number="6.27.1">
 <h3>
 <span class="header-section-number">6.27.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-pairs-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3119,7 +3118,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.28</span> Patchwork: Multi-Plot Composition<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-patchwork-composition"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-patchwork-composition-introduction" number="6.28.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-patchwork-composition.html#sec-chapters-06-visualisation-patchwork-composition">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-patchwork-composition-introduction" number="6.28.1">
 <h3>
 <span class="header-section-number">6.28.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-patchwork-composition-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3240,7 +3239,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.29</span> Raincloud Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-raincloud-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-raincloud-plots-introduction" number="6.29.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-raincloud-plots.html#sec-chapters-06-visualisation-raincloud-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-raincloud-plots-introduction" number="6.29.1">
 <h3>
 <span class="header-section-number">6.29.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-raincloud-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3347,7 +3346,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.30</span> Ridge Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-ridge-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-ridge-plots-introduction" number="6.30.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-ridge-plots.html#sec-chapters-06-visualisation-ridge-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-ridge-plots-introduction" number="6.30.1">
 <h3>
 <span class="header-section-number">6.30.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-ridge-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3449,7 +3448,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.31</span> ROC Curves<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-roc-curves-plot"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-roc-curves-plot-introduction" number="6.31.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-roc-curves-plot.html#sec-chapters-06-visualisation-roc-curves-plot">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-roc-curves-plot-introduction" number="6.31.1">
 <h3>
 <span class="header-section-number">6.31.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-roc-curves-plot-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3557,7 +3556,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.32</span> Scales and Coordinates<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-scales-and-coordinates"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-scales-and-coordinates-introduction" number="6.32.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-scales-and-coordinates.html#sec-chapters-06-visualisation-scales-and-coordinates">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-scales-and-coordinates-introduction" number="6.32.1">
 <h3>
 <span class="header-section-number">6.32.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-scales-and-coordinates-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3695,7 +3694,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.33</span> Scatter Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-scatter-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-scatter-plots-introduction" number="6.33.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-scatter-plots.html#sec-chapters-06-visualisation-scatter-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-scatter-plots-introduction" number="6.33.1">
 <h3>
 <span class="header-section-number">6.33.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-scatter-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3819,7 +3818,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.34</span> Stacked and Dodged Bars<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-stacked-dodged-bars"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-stacked-dodged-bars-introduction" number="6.34.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-stacked-dodged-bars.html#sec-chapters-06-visualisation-stacked-dodged-bars">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-stacked-dodged-bars-introduction" number="6.34.1">
 <h3>
 <span class="header-section-number">6.34.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-stacked-dodged-bars-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3936,7 +3935,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.35</span> Survival Curves<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-survival-curves-plot"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-survival-curves-plot-introduction" number="6.35.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-survival-curves-plot.html#sec-chapters-06-visualisation-survival-curves-plot">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-survival-curves-plot-introduction" number="6.35.1">
 <h3>
 <span class="header-section-number">6.35.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-survival-curves-plot-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4044,7 +4043,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.36</span> Time Series Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-time-series-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-time-series-plots-introduction" number="6.36.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-time-series-plots.html#sec-chapters-06-visualisation-time-series-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-time-series-plots-introduction" number="6.36.1">
 <h3>
 <span class="header-section-number">6.36.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-time-series-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4155,7 +4154,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.37</span> Violin Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-violin-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-06-visualisation-violin-plots-introduction" number="6.37.1">
+<nav aria-label="Article view"><a href="read-06-visualisation-violin-plots.html#sec-chapters-06-visualisation-violin-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-06-visualisation-violin-plots-introduction" number="6.37.1">
 <h3>
 <span class="header-section-number">6.37.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-violin-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4264,7 +4263,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">6.38</span> Week 1, Session 5 — ggplot2 grammar and multi-panel layouts<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-labs-lab-ggplot2-grammar-and-multi-panel-layouts"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-06-visualisation-labs-lab-ggplot2-grammar-and-multi-panel-layouts.html#sec-chapters-06-visualisation-labs-lab-ggplot2-grammar-and-multi-panel-layouts">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -4623,7 +4622,7 @@ on the grammar and on faceting.</li>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sec-ch-06-visualisation"><span class="header-section-number">6</span> Data Visualisation</a></li>

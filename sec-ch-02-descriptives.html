@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 2 Descriptive Statistics | Methods in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  Methods for summarising a dataset before any inference: Table 1 construction, numerical summaries, and visual exploratory data analysis...." name="description"/>
-<meta content="bookdown 0.48 with bs4_book()" name="generator"/>
-<meta content="Chapter 2 Descriptive Statistics | Methods in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://cttir.github.io/methods-in-r/sec-ch-02-descriptives.html" property="og:url"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  Methods for summarising a dataset before any inference: Table 1 construction, numerical summaries, and visual exploratory data analysis...." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 2 Descriptive Statistics | Methods in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  Methods for summarising a dataset before any inference: Table 1 construction, numerical summaries, and visual exploratory data analysis...." name="twitter:description"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="cttir.github.io/methods-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  Methods for summarising a dataset before any inference: Table 1 construction, numerical summaries, and visual exploratory data analysis...." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="Chapter 2 Descriptive Statistics | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/sec-ch-02-descriptives.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  Methods for summarising a dataset before any inference: Table 1 construction, numerical summaries, and visual exploratory data analysis...." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 2 Descriptive Statistics | Methods in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  Methods for summarising a dataset before any inference: Table 1 construction, numerical summaries, and visual exploratory data analysis...." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,11 +77,11 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
 <li><a class="" href="sec-00-impressum.html">Impressum</a></li>
 <li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="sec-00-notation.html">Notation</a></li>
@@ -129,7 +128,7 @@
 <h1>
 <span class="header-section-number">2</span> Descriptive Statistics<a aria-label="anchor" class="anchor" href="#sec-ch-02-descriptives"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-02-descriptives.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-02-descriptives.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (26)</summary><ol><li><a href="read-02-descriptives-coefficient-of-variation.html">2.3 Coefficient of Variation</a></li><li><a href="read-02-descriptives-contingency-tables.html">2.4 Contingency Tables</a></li><li><a href="read-02-descriptives-cross-tabulations.html">2.5 Cross-Tabulations</a></li><li><a href="read-02-descriptives-descriptive-vs-inferential.html">2.6 Descriptive vs Inferential Statistics</a></li><li><a href="read-02-descriptives-five-number-summary.html">2.7 Five-Number Summary</a></li><li><a href="read-02-descriptives-frequency-tables.html">2.8 Frequency Tables</a></li><li><a href="read-02-descriptives-geometric-mean.html">2.9 The Geometric Mean</a></li><li><a href="read-02-descriptives-harmonic-mean.html">2.10 The Harmonic Mean</a></li><li><a href="read-02-descriptives-interquartile-range.html">2.11 The Interquartile Range</a></li><li><a href="read-02-descriptives-kurtosis.html">2.12 Kurtosis</a></li><li><a href="read-02-descriptives-mean-absolute-deviation.html">2.13 Mean Absolute Deviation</a></li><li><a href="read-02-descriptives-measures-of-dispersion.html">2.14 Measures of Dispersion</a></li><li><a href="read-02-descriptives-measures-of-location.html">2.15 Measures of Central Tendency</a></li><li><a href="read-02-descriptives-measures-of-shape.html">2.16 Measures of Shape</a></li><li><a href="read-02-descriptives-outlier-detection-rules.html">2.17 Outlier Detection Rules</a></li><li><a href="read-02-descriptives-percentile-rank.html">2.18 Percentile Ranks</a></li><li><a href="read-02-descriptives-quantiles-and-percentiles.html">2.19 Quantiles and Percentiles</a></li><li><a href="read-02-descriptives-robust-statistics-overview.html">2.20 Robust Statistics: An Overview</a></li><li><a href="read-02-descriptives-skewness.html">2.21 Skewness</a></li><li><a href="read-02-descriptives-standardisation-zscore.html">2.22 Standardisation and z-Scores</a></li><li><a href="read-02-descriptives-stem-and-leaf-plots.html">2.23 Stem-and-Leaf Plots</a></li><li><a href="read-02-descriptives-summary-by-group.html">2.24 Summary by Group</a></li><li><a href="read-02-descriptives-trimmed-winsorized-mean.html">2.25 Trimmed and Winsorised Means</a></li><li><a href="read-02-descriptives-variance-and-sd.html">2.26 Variance and Standard Deviation</a></li><li><a href="read-02-descriptives-weighted-mean.html">2.27 The Weighted Mean</a></li><li><a href="read-02-descriptives-labs-lab-descriptive-statistics-and-table-1.html">2.28 Week 2, Session 1 — Descriptive statistics and Table 1</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10</em></p>
 </div>
@@ -142,8 +141,8 @@
 </h2>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
-<col width="50%"/>
-<col width="50%"/>
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr class="header">
 <th>Method</th>
@@ -258,7 +257,7 @@
 <span class="header-section-number">2.2</span> Labs<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-index-labs"><i class="fas fa-link"></i></a>
 </h2>
 <div class="inline-table"><table class="table table-sm">
-<colgroup><col width="100%"/></colgroup>
+<colgroup><col width="100%"></colgroup>
 <thead><tr class="header">
 <th>Lab</th>
 </tr></thead>
@@ -271,7 +270,7 @@
 <h2>
 <span class="header-section-number">2.3</span> Coefficient of Variation<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-coefficient-of-variation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-coefficient-of-variation-introduction" number="2.3.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-coefficient-of-variation.html#sec-chapters-02-descriptives-coefficient-of-variation">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-coefficient-of-variation-introduction" number="2.3.1">
 <h3>
 <span class="header-section-number">2.3.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-coefficient-of-variation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -371,7 +370,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.4</span> Contingency Tables<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-contingency-tables"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-contingency-tables-introduction" number="2.4.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-contingency-tables.html#sec-chapters-02-descriptives-contingency-tables">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-contingency-tables-introduction" number="2.4.1">
 <h3>
 <span class="header-section-number">2.4.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-contingency-tables-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -498,7 +497,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.5</span> Cross-Tabulations<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-cross-tabulations"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-cross-tabulations-introduction" number="2.5.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-cross-tabulations.html#sec-chapters-02-descriptives-cross-tabulations">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-cross-tabulations-introduction" number="2.5.1">
 <h3>
 <span class="header-section-number">2.5.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-cross-tabulations-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -643,7 +642,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.6</span> Descriptive vs Inferential Statistics<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-descriptive-vs-inferential"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-descriptive-vs-inferential-introduction" number="2.6.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-descriptive-vs-inferential.html#sec-chapters-02-descriptives-descriptive-vs-inferential">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-descriptive-vs-inferential-introduction" number="2.6.1">
 <h3>
 <span class="header-section-number">2.6.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-descriptive-vs-inferential-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -756,7 +755,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.7</span> Five-Number Summary<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-five-number-summary"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-five-number-summary-introduction" number="2.7.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-five-number-summary.html#sec-chapters-02-descriptives-five-number-summary">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-five-number-summary-introduction" number="2.7.1">
 <h3>
 <span class="header-section-number">2.7.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-five-number-summary-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -870,7 +869,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.8</span> Frequency Tables<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-frequency-tables"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-frequency-tables-introduction" number="2.8.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-frequency-tables.html#sec-chapters-02-descriptives-frequency-tables">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-frequency-tables-introduction" number="2.8.1">
 <h3>
 <span class="header-section-number">2.8.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-frequency-tables-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -997,7 +996,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.9</span> The Geometric Mean<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-geometric-mean"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-geometric-mean-introduction" number="2.9.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-geometric-mean.html#sec-chapters-02-descriptives-geometric-mean">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-geometric-mean-introduction" number="2.9.1">
 <h3>
 <span class="header-section-number">2.9.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-geometric-mean-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1111,7 +1110,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.10</span> The Harmonic Mean<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-harmonic-mean"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-harmonic-mean-introduction" number="2.10.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-harmonic-mean.html#sec-chapters-02-descriptives-harmonic-mean">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-harmonic-mean-introduction" number="2.10.1">
 <h3>
 <span class="header-section-number">2.10.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-harmonic-mean-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1215,7 +1214,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.11</span> The Interquartile Range<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-interquartile-range"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-interquartile-range-introduction" number="2.11.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-interquartile-range.html#sec-chapters-02-descriptives-interquartile-range">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-interquartile-range-introduction" number="2.11.1">
 <h3>
 <span class="header-section-number">2.11.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-interquartile-range-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1326,7 +1325,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.12</span> Kurtosis<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-kurtosis"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-kurtosis-introduction" number="2.12.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-kurtosis.html#sec-chapters-02-descriptives-kurtosis">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-kurtosis-introduction" number="2.12.1">
 <h3>
 <span class="header-section-number">2.12.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-kurtosis-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1432,7 +1431,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.13</span> Mean Absolute Deviation<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-mean-absolute-deviation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-mean-absolute-deviation-introduction" number="2.13.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-mean-absolute-deviation.html#sec-chapters-02-descriptives-mean-absolute-deviation">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-mean-absolute-deviation-introduction" number="2.13.1">
 <h3>
 <span class="header-section-number">2.13.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-mean-absolute-deviation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1528,7 +1527,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.14</span> Measures of Dispersion<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-measures-of-dispersion"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-measures-of-dispersion-introduction" number="2.14.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-measures-of-dispersion.html#sec-chapters-02-descriptives-measures-of-dispersion">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-measures-of-dispersion-introduction" number="2.14.1">
 <h3>
 <span class="header-section-number">2.14.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-measures-of-dispersion-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1697,7 +1696,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.15</span> Measures of Central Tendency<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-measures-of-location"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-measures-of-location-introduction" number="2.15.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-measures-of-location.html#sec-chapters-02-descriptives-measures-of-location">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-measures-of-location-introduction" number="2.15.1">
 <h3>
 <span class="header-section-number">2.15.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-measures-of-location-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1821,7 +1820,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.16</span> Measures of Shape<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-measures-of-shape"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-measures-of-shape-introduction" number="2.16.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-measures-of-shape.html#sec-chapters-02-descriptives-measures-of-shape">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-measures-of-shape-introduction" number="2.16.1">
 <h3>
 <span class="header-section-number">2.16.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-measures-of-shape-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1962,7 +1961,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.17</span> Outlier Detection Rules<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-outlier-detection-rules"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-outlier-detection-rules-introduction" number="2.17.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-outlier-detection-rules.html#sec-chapters-02-descriptives-outlier-detection-rules">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-outlier-detection-rules-introduction" number="2.17.1">
 <h3>
 <span class="header-section-number">2.17.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-outlier-detection-rules-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2082,7 +2081,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.18</span> Percentile Ranks<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-percentile-rank"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-percentile-rank-introduction" number="2.18.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-percentile-rank.html#sec-chapters-02-descriptives-percentile-rank">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-percentile-rank-introduction" number="2.18.1">
 <h3>
 <span class="header-section-number">2.18.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-percentile-rank-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2190,7 +2189,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.19</span> Quantiles and Percentiles<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-quantiles-and-percentiles"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-quantiles-and-percentiles-introduction" number="2.19.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-quantiles-and-percentiles.html#sec-chapters-02-descriptives-quantiles-and-percentiles">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-quantiles-and-percentiles-introduction" number="2.19.1">
 <h3>
 <span class="header-section-number">2.19.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-quantiles-and-percentiles-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2315,7 +2314,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.20</span> Robust Statistics: An Overview<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-robust-statistics-overview"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-robust-statistics-overview-introduction" number="2.20.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-robust-statistics-overview.html#sec-chapters-02-descriptives-robust-statistics-overview">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-robust-statistics-overview-introduction" number="2.20.1">
 <h3>
 <span class="header-section-number">2.20.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-robust-statistics-overview-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2473,7 +2472,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.21</span> Skewness<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-skewness"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-skewness-introduction" number="2.21.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-skewness.html#sec-chapters-02-descriptives-skewness">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-skewness-introduction" number="2.21.1">
 <h3>
 <span class="header-section-number">2.21.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-skewness-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2571,7 +2570,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.22</span> Standardisation and z-Scores<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-standardisation-zscore"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-standardisation-zscore-introduction" number="2.22.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-standardisation-zscore.html#sec-chapters-02-descriptives-standardisation-zscore">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-standardisation-zscore-introduction" number="2.22.1">
 <h3>
 <span class="header-section-number">2.22.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-standardisation-zscore-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2680,7 +2679,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.23</span> Stem-and-Leaf Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-stem-and-leaf-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-stem-and-leaf-plots-introduction" number="2.23.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-stem-and-leaf-plots.html#sec-chapters-02-descriptives-stem-and-leaf-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-stem-and-leaf-plots-introduction" number="2.23.1">
 <h3>
 <span class="header-section-number">2.23.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-stem-and-leaf-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2787,7 +2786,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.24</span> Summary by Group<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-summary-by-group"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-summary-by-group-introduction" number="2.24.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-summary-by-group.html#sec-chapters-02-descriptives-summary-by-group">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-summary-by-group-introduction" number="2.24.1">
 <h3>
 <span class="header-section-number">2.24.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-summary-by-group-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2917,7 +2916,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.25</span> Trimmed and Winsorised Means<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-trimmed-winsorized-mean"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-trimmed-winsorized-mean-introduction" number="2.25.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-trimmed-winsorized-mean.html#sec-chapters-02-descriptives-trimmed-winsorized-mean">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-trimmed-winsorized-mean-introduction" number="2.25.1">
 <h3>
 <span class="header-section-number">2.25.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-trimmed-winsorized-mean-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3022,7 +3021,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.26</span> Variance and Standard Deviation<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-variance-and-sd"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-variance-and-sd-introduction" number="2.26.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-variance-and-sd.html#sec-chapters-02-descriptives-variance-and-sd">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-variance-and-sd-introduction" number="2.26.1">
 <h3>
 <span class="header-section-number">2.26.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-variance-and-sd-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3131,7 +3130,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.27</span> The Weighted Mean<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-weighted-mean"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-02-descriptives-weighted-mean-introduction" number="2.27.1">
+<nav aria-label="Article view"><a href="read-02-descriptives-weighted-mean.html#sec-chapters-02-descriptives-weighted-mean">Open as an article</a></nav><div class="section level3" id="sec-chapters-02-descriptives-weighted-mean-introduction" number="2.27.1">
 <h3>
 <span class="header-section-number">2.27.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-weighted-mean-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3242,7 +3241,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">2.28</span> Week 2, Session 1 — Descriptive statistics and Table 1<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-labs-lab-descriptive-statistics-and-table-1"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-02-descriptives-labs-lab-descriptive-statistics-and-table-1.html#sec-chapters-02-descriptives-labs-lab-descriptive-statistics-and-table-1">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -3615,7 +3614,7 @@ describing data.</li>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sec-ch-02-descriptives"><span class="header-section-number">2</span> Descriptive Statistics</a></li>

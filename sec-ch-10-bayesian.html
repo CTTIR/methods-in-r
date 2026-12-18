@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 10 Bayesian Statistics | Methods in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Posterior inference via brms and Stan: priors, hierarchical models, posterior predictive checks, leave-one-out cross-validation, and Bayes..." name="description"/>
-<meta content="bookdown 0.48 with bs4_book()" name="generator"/>
-<meta content="Chapter 10 Bayesian Statistics | Methods in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://cttir.github.io/methods-in-r/sec-ch-10-bayesian.html" property="og:url"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Posterior inference via brms and Stan: priors, hierarchical models, posterior predictive checks, leave-one-out cross-validation, and Bayes..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 10 Bayesian Statistics | Methods in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Posterior inference via brms and Stan: priors, hierarchical models, posterior predictive checks, leave-one-out cross-validation, and Bayes..." name="twitter:description"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="cttir.github.io/methods-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Posterior inference via brms and Stan: priors, hierarchical models, posterior predictive checks, leave-one-out cross-validation, and Bayes..." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="Chapter 10 Bayesian Statistics | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/sec-ch-10-bayesian.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Posterior inference via brms and Stan: priors, hierarchical models, posterior predictive checks, leave-one-out cross-validation, and Bayes..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 10 Bayesian Statistics | Methods in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Posterior inference via brms and Stan: priors, hierarchical models, posterior predictive checks, leave-one-out cross-validation, and Bayes..." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,11 +77,11 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
 <li><a class="" href="sec-00-impressum.html">Impressum</a></li>
 <li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="sec-00-notation.html">Notation</a></li>
@@ -129,7 +128,7 @@
 <h1>
 <span class="header-section-number">10</span> Bayesian Statistics<a aria-label="anchor" class="anchor" href="#sec-ch-10-bayesian"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-10-bayesian.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-10-bayesian.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (37)</summary><ol><li><a href="read-10-bayesian-bayes-factors.html">10.3 Bayes Factors</a></li><li><a href="read-10-bayesian-bayes-hypothesis-testing.html">10.4 Bayesian Hypothesis Testing</a></li><li><a href="read-10-bayesian-bayes-theorem-for-parameters.html">10.5 Bayes’ Theorem for Parameters</a></li><li><a href="read-10-bayesian-bayesian-anova.html">10.6 Bayesian ANOVA</a></li><li><a href="read-10-bayesian-bayesian-hierarchical-intro.html">10.7 Bayesian Hierarchical Models</a></li><li><a href="read-10-bayesian-bayesian-mediation.html">10.8 Bayesian Mediation Analysis</a></li><li><a href="read-10-bayesian-bayesian-meta-analysis.html">10.9 Bayesian Meta-Analysis</a></li><li><a href="read-10-bayesian-bayesian-mixed-models.html">10.10 Bayesian Mixed Models</a></li><li><a href="read-10-bayesian-beta-binomial-model.html">10.11 The Beta-Binomial Model</a></li><li><a href="read-10-bayesian-brms-basics.html">10.12 brms Basics</a></li><li><a href="read-10-bayesian-conjugate-priors.html">10.13 Conjugate Priors</a></li><li><a href="read-10-bayesian-credible-intervals.html">10.14 Credible Intervals</a></li><li><a href="read-10-bayesian-divergences-pairs-plots.html">10.15 Divergences and Pairs Plots</a></li><li><a href="read-10-bayesian-gamma-poisson-model.html">10.16 The Gamma-Poisson Model</a></li><li><a href="read-10-bayesian-gibbs-sampling.html">10.17 Gibbs Sampling</a></li><li><a href="read-10-bayesian-hamiltonian-monte-carlo.html">10.18 Hamiltonian Monte Carlo</a></li><li><a href="read-10-bayesian-hpd-interval.html">10.19 Highest Posterior Density Interval</a></li><li><a href="read-10-bayesian-informative-priors.html">10.20 Informative Priors</a></li><li><a href="read-10-bayesian-jeffreys-prior.html">10.21 Jeffreys’ Prior</a></li><li><a href="read-10-bayesian-linear-regression-bayes.html">10.22 Bayesian Linear Regression</a></li><li><a href="read-10-bayesian-logistic-regression-bayes.html">10.23 Bayesian Logistic Regression</a></li><li><a href="read-10-bayesian-loo-cv.html">10.24 Leave-One-Out Cross-Validation</a></li><li><a href="read-10-bayesian-metropolis-hastings.html">10.25 Metropolis-Hastings</a></li><li><a href="read-10-bayesian-normal-normal-model.html">10.26 The Normal-Normal Model</a></li><li><a href="read-10-bayesian-posterior-mean-variance.html">10.27 Posterior Mean and Variance</a></li><li><a href="read-10-bayesian-posterior-predictive-checks.html">10.28 Posterior Predictive Checks</a></li><li><a href="read-10-bayesian-posterior-predictive-distribution.html">10.29 The Posterior Predictive Distribution</a></li><li><a href="read-10-bayesian-prior-specification.html">10.30 Prior Specification</a></li><li><a href="read-10-bayesian-rhat-ess-diagnostics.html">10.31 R-hat and ESS Diagnostics</a></li><li><a href="read-10-bayesian-rstanarm.html">10.32 rstanarm</a></li><li><a href="read-10-bayesian-savage-dickey-ratio.html">10.33 The Savage-Dickey Density Ratio</a></li><li><a href="read-10-bayesian-stan-introduction.html">10.34 Stan: Introduction</a></li><li><a href="read-10-bayesian-tidybayes-workflow.html">10.35 tidybayes Workflow</a></li><li><a href="read-10-bayesian-waic.html">10.36 WAIC</a></li><li><a href="read-10-bayesian-weakly-informative-priors.html">10.37 Weakly Informative Priors</a></li><li><a href="read-10-bayesian-labs-lab-bayesian-thinking-control-vs-decision-error.html">10.38 Week 3, Session 1 — Bayesian thinking; α control vs decision error</a></li><li><a href="read-10-bayesian-labs-lab-brms-stan-loo-hierarchical-models.html">10.39 Week 3, Session 2 — brms / Stan, LOO, hierarchical models</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
@@ -142,8 +141,8 @@
 </h2>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
-<col width="50%"/>
-<col width="50%"/>
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr class="header">
 <th>Method</th>
@@ -298,7 +297,7 @@
 <span class="header-section-number">10.2</span> Labs<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-index-labs"><i class="fas fa-link"></i></a>
 </h2>
 <div class="inline-table"><table class="table table-sm">
-<colgroup><col width="100%"/></colgroup>
+<colgroup><col width="100%"></colgroup>
 <thead><tr class="header">
 <th>Lab</th>
 </tr></thead>
@@ -316,7 +315,7 @@
 <h2>
 <span class="header-section-number">10.3</span> Bayes Factors<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayes-factors"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-bayes-factors-introduction" number="10.3.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-bayes-factors.html#sec-chapters-10-bayesian-bayes-factors">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-bayes-factors-introduction" number="10.3.1">
 <h3>
 <span class="header-section-number">10.3.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayes-factors-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -418,7 +417,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.4</span> Bayesian Hypothesis Testing<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayes-hypothesis-testing"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-bayes-hypothesis-testing-introduction" number="10.4.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-bayes-hypothesis-testing.html#sec-chapters-10-bayesian-bayes-hypothesis-testing">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-bayes-hypothesis-testing-introduction" number="10.4.1">
 <h3>
 <span class="header-section-number">10.4.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayes-hypothesis-testing-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -516,7 +515,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.5</span> Bayes’ Theorem for Parameters<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayes-theorem-for-parameters"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-bayes-theorem-for-parameters-introduction" number="10.5.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-bayes-theorem-for-parameters.html#sec-chapters-10-bayesian-bayes-theorem-for-parameters">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-bayes-theorem-for-parameters-introduction" number="10.5.1">
 <h3>
 <span class="header-section-number">10.5.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayes-theorem-for-parameters-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -623,7 +622,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.6</span> Bayesian ANOVA<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayesian-anova"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-bayesian-anova-introduction" number="10.6.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-bayesian-anova.html#sec-chapters-10-bayesian-bayesian-anova">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-bayesian-anova-introduction" number="10.6.1">
 <h3>
 <span class="header-section-number">10.6.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayesian-anova-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -726,7 +725,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.7</span> Bayesian Hierarchical Models<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayesian-hierarchical-intro"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-bayesian-hierarchical-intro-introduction" number="10.7.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-bayesian-hierarchical-intro.html#sec-chapters-10-bayesian-bayesian-hierarchical-intro">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-bayesian-hierarchical-intro-introduction" number="10.7.1">
 <h3>
 <span class="header-section-number">10.7.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayesian-hierarchical-intro-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -836,7 +835,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.8</span> Bayesian Mediation Analysis<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayesian-mediation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-bayesian-mediation-introduction" number="10.8.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-bayesian-mediation.html#sec-chapters-10-bayesian-bayesian-mediation">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-bayesian-mediation-introduction" number="10.8.1">
 <h3>
 <span class="header-section-number">10.8.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayesian-mediation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -945,7 +944,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.9</span> Bayesian Meta-Analysis<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayesian-meta-analysis"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-bayesian-meta-analysis-introduction" number="10.9.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-bayesian-meta-analysis.html#sec-chapters-10-bayesian-bayesian-meta-analysis">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-bayesian-meta-analysis-introduction" number="10.9.1">
 <h3>
 <span class="header-section-number">10.9.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayesian-meta-analysis-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1049,7 +1048,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.10</span> Bayesian Mixed Models<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayesian-mixed-models"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-bayesian-mixed-models-introduction" number="10.10.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-bayesian-mixed-models.html#sec-chapters-10-bayesian-bayesian-mixed-models">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-bayesian-mixed-models-introduction" number="10.10.1">
 <h3>
 <span class="header-section-number">10.10.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayesian-mixed-models-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1156,7 +1155,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.11</span> The Beta-Binomial Model<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-beta-binomial-model"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-beta-binomial-model-introduction" number="10.11.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-beta-binomial-model.html#sec-chapters-10-bayesian-beta-binomial-model">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-beta-binomial-model-introduction" number="10.11.1">
 <h3>
 <span class="header-section-number">10.11.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-beta-binomial-model-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1266,7 +1265,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.12</span> brms Basics<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-brms-basics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-brms-basics-introduction" number="10.12.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-brms-basics.html#sec-chapters-10-bayesian-brms-basics">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-brms-basics-introduction" number="10.12.1">
 <h3>
 <span class="header-section-number">10.12.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-brms-basics-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1371,7 +1370,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.13</span> Conjugate Priors<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-conjugate-priors"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-conjugate-priors-introduction" number="10.13.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-conjugate-priors.html#sec-chapters-10-bayesian-conjugate-priors">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-conjugate-priors-introduction" number="10.13.1">
 <h3>
 <span class="header-section-number">10.13.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-conjugate-priors-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1511,7 +1510,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.14</span> Credible Intervals<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-credible-intervals"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-credible-intervals-introduction" number="10.14.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-credible-intervals.html#sec-chapters-10-bayesian-credible-intervals">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-credible-intervals-introduction" number="10.14.1">
 <h3>
 <span class="header-section-number">10.14.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-credible-intervals-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1616,7 +1615,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.15</span> Divergences and Pairs Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-divergences-pairs-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-divergences-pairs-plots-introduction" number="10.15.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-divergences-pairs-plots.html#sec-chapters-10-bayesian-divergences-pairs-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-divergences-pairs-plots-introduction" number="10.15.1">
 <h3>
 <span class="header-section-number">10.15.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-divergences-pairs-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1720,7 +1719,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.16</span> The Gamma-Poisson Model<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-gamma-poisson-model"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-gamma-poisson-model-introduction" number="10.16.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-gamma-poisson-model.html#sec-chapters-10-bayesian-gamma-poisson-model">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-gamma-poisson-model-introduction" number="10.16.1">
 <h3>
 <span class="header-section-number">10.16.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-gamma-poisson-model-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1822,7 +1821,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.17</span> Gibbs Sampling<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-gibbs-sampling"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-gibbs-sampling-introduction" number="10.17.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-gibbs-sampling.html#sec-chapters-10-bayesian-gibbs-sampling">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-gibbs-sampling-introduction" number="10.17.1">
 <h3>
 <span class="header-section-number">10.17.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-gibbs-sampling-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1941,7 +1940,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.18</span> Hamiltonian Monte Carlo<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-hamiltonian-monte-carlo"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-hamiltonian-monte-carlo-introduction" number="10.18.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-hamiltonian-monte-carlo.html#sec-chapters-10-bayesian-hamiltonian-monte-carlo">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-hamiltonian-monte-carlo-introduction" number="10.18.1">
 <h3>
 <span class="header-section-number">10.18.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-hamiltonian-monte-carlo-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2042,7 +2041,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.19</span> Highest Posterior Density Interval<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-hpd-interval"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-hpd-interval-introduction" number="10.19.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-hpd-interval.html#sec-chapters-10-bayesian-hpd-interval">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-hpd-interval-introduction" number="10.19.1">
 <h3>
 <span class="header-section-number">10.19.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-hpd-interval-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2143,7 +2142,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.20</span> Informative Priors<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-informative-priors"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-informative-priors-introduction" number="10.20.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-informative-priors.html#sec-chapters-10-bayesian-informative-priors">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-informative-priors-introduction" number="10.20.1">
 <h3>
 <span class="header-section-number">10.20.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-informative-priors-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2259,7 +2258,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.21</span> Jeffreys’ Prior<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-jeffreys-prior"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-jeffreys-prior-introduction" number="10.21.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-jeffreys-prior.html#sec-chapters-10-bayesian-jeffreys-prior">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-jeffreys-prior-introduction" number="10.21.1">
 <h3>
 <span class="header-section-number">10.21.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-jeffreys-prior-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2368,7 +2367,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.22</span> Bayesian Linear Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-linear-regression-bayes"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-linear-regression-bayes-introduction" number="10.22.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-linear-regression-bayes.html#sec-chapters-10-bayesian-linear-regression-bayes">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-linear-regression-bayes-introduction" number="10.22.1">
 <h3>
 <span class="header-section-number">10.22.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-linear-regression-bayes-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2472,7 +2471,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.23</span> Bayesian Logistic Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-logistic-regression-bayes"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-logistic-regression-bayes-introduction" number="10.23.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-logistic-regression-bayes.html#sec-chapters-10-bayesian-logistic-regression-bayes">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-logistic-regression-bayes-introduction" number="10.23.1">
 <h3>
 <span class="header-section-number">10.23.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-logistic-regression-bayes-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2576,7 +2575,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.24</span> Leave-One-Out Cross-Validation<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-loo-cv"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-loo-cv-introduction" number="10.24.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-loo-cv.html#sec-chapters-10-bayesian-loo-cv">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-loo-cv-introduction" number="10.24.1">
 <h3>
 <span class="header-section-number">10.24.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-loo-cv-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2679,7 +2678,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.25</span> Metropolis-Hastings<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-metropolis-hastings"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-metropolis-hastings-introduction" number="10.25.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-metropolis-hastings.html#sec-chapters-10-bayesian-metropolis-hastings">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-metropolis-hastings-introduction" number="10.25.1">
 <h3>
 <span class="header-section-number">10.25.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-metropolis-hastings-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2801,7 +2800,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.26</span> The Normal-Normal Model<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-normal-normal-model"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-normal-normal-model-introduction" number="10.26.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-normal-normal-model.html#sec-chapters-10-bayesian-normal-normal-model">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-normal-normal-model-introduction" number="10.26.1">
 <h3>
 <span class="header-section-number">10.26.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-normal-normal-model-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2906,7 +2905,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.27</span> Posterior Mean and Variance<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-posterior-mean-variance"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-posterior-mean-variance-introduction" number="10.27.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-posterior-mean-variance.html#sec-chapters-10-bayesian-posterior-mean-variance">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-posterior-mean-variance-introduction" number="10.27.1">
 <h3>
 <span class="header-section-number">10.27.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-posterior-mean-variance-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3018,7 +3017,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.28</span> Posterior Predictive Checks<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-posterior-predictive-checks"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-posterior-predictive-checks-introduction" number="10.28.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-posterior-predictive-checks.html#sec-chapters-10-bayesian-posterior-predictive-checks">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-posterior-predictive-checks-introduction" number="10.28.1">
 <h3>
 <span class="header-section-number">10.28.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-posterior-predictive-checks-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3124,7 +3123,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.29</span> The Posterior Predictive Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-posterior-predictive-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-posterior-predictive-distribution-introduction" number="10.29.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-posterior-predictive-distribution.html#sec-chapters-10-bayesian-posterior-predictive-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-posterior-predictive-distribution-introduction" number="10.29.1">
 <h3>
 <span class="header-section-number">10.29.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-posterior-predictive-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3226,7 +3225,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.30</span> Prior Specification<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-prior-specification"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-prior-specification-introduction" number="10.30.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-prior-specification.html#sec-chapters-10-bayesian-prior-specification">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-prior-specification-introduction" number="10.30.1">
 <h3>
 <span class="header-section-number">10.30.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-prior-specification-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3328,7 +3327,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.31</span> R-hat and ESS Diagnostics<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-rhat-ess-diagnostics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-rhat-ess-diagnostics-introduction" number="10.31.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-rhat-ess-diagnostics.html#sec-chapters-10-bayesian-rhat-ess-diagnostics">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-rhat-ess-diagnostics-introduction" number="10.31.1">
 <h3>
 <span class="header-section-number">10.31.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-rhat-ess-diagnostics-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3428,7 +3427,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.32</span> rstanarm<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-rstanarm"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-rstanarm-introduction" number="10.32.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-rstanarm.html#sec-chapters-10-bayesian-rstanarm">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-rstanarm-introduction" number="10.32.1">
 <h3>
 <span class="header-section-number">10.32.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-rstanarm-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3532,7 +3531,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.33</span> The Savage-Dickey Density Ratio<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-savage-dickey-ratio"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-savage-dickey-ratio-introduction" number="10.33.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-savage-dickey-ratio.html#sec-chapters-10-bayesian-savage-dickey-ratio">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-savage-dickey-ratio-introduction" number="10.33.1">
 <h3>
 <span class="header-section-number">10.33.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-savage-dickey-ratio-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3635,7 +3634,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.34</span> Stan: Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-stan-introduction"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-stan-introduction-introduction" number="10.34.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-stan-introduction.html#sec-chapters-10-bayesian-stan-introduction">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-stan-introduction-introduction" number="10.34.1">
 <h3>
 <span class="header-section-number">10.34.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-stan-introduction-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3763,7 +3762,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.35</span> tidybayes Workflow<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-tidybayes-workflow"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-tidybayes-workflow-introduction" number="10.35.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-tidybayes-workflow.html#sec-chapters-10-bayesian-tidybayes-workflow">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-tidybayes-workflow-introduction" number="10.35.1">
 <h3>
 <span class="header-section-number">10.35.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-tidybayes-workflow-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3877,7 +3876,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.36</span> WAIC<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-waic"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-waic-introduction" number="10.36.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-waic.html#sec-chapters-10-bayesian-waic">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-waic-introduction" number="10.36.1">
 <h3>
 <span class="header-section-number">10.36.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-waic-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3979,7 +3978,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.37</span> Weakly Informative Priors<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-weakly-informative-priors"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-10-bayesian-weakly-informative-priors-introduction" number="10.37.1">
+<nav aria-label="Article view"><a href="read-10-bayesian-weakly-informative-priors.html#sec-chapters-10-bayesian-weakly-informative-priors">Open as an article</a></nav><div class="section level3" id="sec-chapters-10-bayesian-weakly-informative-priors-introduction" number="10.37.1">
 <h3>
 <span class="header-section-number">10.37.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-weakly-informative-priors-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4086,7 +4085,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">10.38</span> Week 3, Session 1 — Bayesian thinking; α control vs decision error<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-labs-lab-bayesian-thinking-control-vs-decision-error"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-10-bayesian-labs-lab-bayesian-thinking-control-vs-decision-error.html#sec-chapters-10-bayesian-labs-lab-bayesian-thinking-control-vs-decision-error">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Testing labs</strong> use the main template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -4268,7 +4267,7 @@ Clinical Trials and Health-Care Evaluation</em>.</li>
 <h2>
 <span class="header-section-number">10.39</span> Week 3, Session 2 — brms / Stan, LOO, hierarchical models<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-labs-lab-brms-stan-loo-hierarchical-models"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-10-bayesian-labs-lab-brms-stan-loo-hierarchical-models.html#sec-chapters-10-bayesian-labs-lab-brms-stan-loo-hierarchical-models">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -4632,7 +4631,7 @@ evaluation using leave-one-out cross-validation</em>.</li>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sec-ch-10-bayesian"><span class="header-section-number">10</span> Bayesian Statistics</a></li>

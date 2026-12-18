@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 13 Machine Learning | Methods in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Cross-validation, regularisation (ridge/LASSO/elastic net), trees and ensembles, neural networks via torch/keras, SHAP and other..." name="description"/>
-<meta content="bookdown 0.48 with bs4_book()" name="generator"/>
-<meta content="Chapter 13 Machine Learning | Methods in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://cttir.github.io/methods-in-r/sec-ch-13-ml.html" property="og:url"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Cross-validation, regularisation (ridge/LASSO/elastic net), trees and ensembles, neural networks via torch/keras, SHAP and other..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 13 Machine Learning | Methods in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Cross-validation, regularisation (ridge/LASSO/elastic net), trees and ensembles, neural networks via torch/keras, SHAP and other..." name="twitter:description"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="cttir.github.io/methods-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Cross-validation, regularisation (ridge/LASSO/elastic net), trees and ensembles, neural networks via torch/keras, SHAP and other..." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="Chapter 13 Machine Learning | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/sec-ch-13-ml.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Cross-validation, regularisation (ridge/LASSO/elastic net), trees and ensembles, neural networks via torch/keras, SHAP and other..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 13 Machine Learning | Methods in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Cross-validation, regularisation (ridge/LASSO/elastic net), trees and ensembles, neural networks via torch/keras, SHAP and other..." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,11 +77,11 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
 <li><a class="" href="sec-00-impressum.html">Impressum</a></li>
 <li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="sec-00-notation.html">Notation</a></li>
@@ -129,7 +128,7 @@
 <h1>
 <span class="header-section-number">13</span> Machine Learning<a aria-label="anchor" class="anchor" href="#sec-ch-13-ml"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-13-ml.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-13-ml.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (54)</summary><ol><li><a href="read-13-ml-anomaly-detection.html">13.3 Anomaly Detection</a></li><li><a href="read-13-ml-bagging.html">13.4 Bagging</a></li><li><a href="read-13-ml-bias-variance-tradeoff.html">13.5 The Bias-Variance Tradeoff</a></li><li><a href="read-13-ml-calibration-plots.html">13.6 Calibration Plots</a></li><li><a href="read-13-ml-catboost.html">13.7 CatBoost</a></li><li><a href="read-13-ml-class-weights-imbalanced.html">13.8 Class Weights for Imbalanced Data</a></li><li><a href="read-13-ml-clustering-dbscan-ml.html">13.9 DBSCAN as an ML Tool</a></li><li><a href="read-13-ml-clustering-kmeans-ml.html">13.10 k-Means as an ML Tool</a></li><li><a href="read-13-ml-cnn-introduction.html">13.11 Convolutional Neural Networks: Introduction</a></li><li><a href="read-13-ml-cross-validation.html">13.12 Cross-Validation</a></li><li><a href="read-13-ml-decision-trees-cart.html">13.13 Decision Trees (CART)</a></li><li><a href="read-13-ml-dropout-early-stopping.html">13.14 Dropout and Early Stopping</a></li><li><a href="read-13-ml-extremely-randomized-trees.html">13.15 Extremely Randomised Trees</a></li><li><a href="read-13-ml-feature-engineering.html">13.16 Feature Engineering</a></li><li><a href="read-13-ml-feature-selection.html">13.17 Feature Selection</a></li><li><a href="read-13-ml-feedforward-networks-torch.html">13.18 Feedforward Networks in torch</a></li><li><a href="read-13-ml-gradient-boosting.html">13.19 Gradient Boosting</a></li><li><a href="read-13-ml-isolation-forest.html">13.20 Isolation Forest</a></li><li><a href="read-13-ml-isotonic-regression.html">13.21 Isotonic Regression Calibration</a></li><li><a href="read-13-ml-knn-classification.html">13.22 k-Nearest Neighbours Classification</a></li><li><a href="read-13-ml-knn-regression.html">13.23 k-Nearest Neighbours Regression</a></li><li><a href="read-13-ml-lightgbm.html">13.24 LightGBM</a></li><li><a href="read-13-ml-lime-explanations.html">13.25 LIME Explanations</a></li><li><a href="read-13-ml-linear-discriminant-ml.html">13.26 Linear Discriminant as ML</a></li><li><a href="read-13-ml-logistic-regression-ml.html">13.27 Logistic Regression as ML</a></li><li><a href="read-13-ml-mlr3-workflow.html">13.28 A Complete mlr3 Workflow</a></li><li><a href="read-13-ml-naive-bayes.html">13.29 Naive Bayes</a></li><li><a href="read-13-ml-nested-cv.html">13.30 Nested Cross-Validation</a></li><li><a href="read-13-ml-neural-networks-intro.html">13.31 Neural Networks: Introduction</a></li><li><a href="read-13-ml-partial-dependence-plots.html">13.32 Partial Dependence Plots</a></li><li><a href="read-13-ml-platt-scaling.html">13.33 Platt Scaling</a></li><li><a href="read-13-ml-random-forest.html">13.34 Random Forests</a></li><li><a href="read-13-ml-recipes-preprocessing.html">13.35 Preprocessing with recipes</a></li><li><a href="read-13-ml-regularization-ridge-lasso-ml.html">13.36 Regularisation in ML</a></li><li><a href="read-13-ml-rnn-lstm-intro.html">13.37 RNNs and LSTMs: Introduction</a></li><li><a href="read-13-ml-shap-values.html">13.38 SHAP Values</a></li><li><a href="read-13-ml-smote-imbalanced.html">13.39 SMOTE for Imbalanced Classes</a></li><li><a href="read-13-ml-stacking-ensembles.html">13.40 Stacking Ensembles</a></li><li><a href="read-13-ml-supervised-learning-overview.html">13.41 Supervised Learning: Overview</a></li><li><a href="read-13-ml-svm-kernel.html">13.42 Kernel SVMs</a></li><li><a href="read-13-ml-svm-linear.html">13.43 Linear Support Vector Machines</a></li><li><a href="read-13-ml-tidymodels-workflow.html">13.44 A Complete tidymodels Workflow</a></li><li><a href="read-13-ml-train-test-split.html">13.45 Train-Test Splits</a></li><li><a href="read-13-ml-transformer-overview.html">13.46 Transformers: Overview</a></li><li><a href="read-13-ml-variable-importance.html">13.47 Variable Importance</a></li><li><a href="read-13-ml-xgboost.html">13.48 XGBoost</a></li><li><a href="read-13-ml-labs-lab-cross-validation-nested-cv-bootstrap-632.html">13.49 Week 1, Session 1 — Cross-validation, nested CV, bootstrap .632+</a></li><li><a href="read-13-ml-labs-lab-fdr-knockoffs-replication-crisis.html">13.50 Week 4, Session 4 — FDR, knockoffs, replication crisis</a></li><li><a href="read-13-ml-labs-lab-imaging-and-sequence-models-intro.html">13.51 Week 2, Session 4 — Imaging and sequence models intro</a></li><li><a href="read-13-ml-labs-lab-interpretability-and-shap.html">13.52 Week 2, Session 2 — Interpretability and SHAP</a></li><li><a href="read-13-ml-labs-lab-regularisation-ridge-lasso-elastic-net.html">13.53 Week 1, Session 2 — Regularisation: ridge, lasso, elastic net</a></li><li><a href="read-13-ml-labs-lab-tabular-neural-networks-with-torch.html">13.54 Week 2, Session 3 — Tabular neural networks with torch</a></li><li><a href="read-13-ml-labs-lab-tidymodels-pipelines.html">13.55 Week 2, Session 5 — tidymodels pipelines</a></li><li><a href="read-13-ml-labs-lab-trees-random-forests-gradient-boosting.html">13.56 Week 2, Session 1 — Trees, random forests, gradient boosting</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
@@ -142,8 +141,8 @@
 </h2>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
-<col width="50%"/>
-<col width="50%"/>
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr class="header">
 <th>Method</th>
@@ -342,7 +341,7 @@
 <span class="header-section-number">13.2</span> Labs<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-index-labs"><i class="fas fa-link"></i></a>
 </h2>
 <div class="inline-table"><table class="table table-sm">
-<colgroup><col width="100%"/></colgroup>
+<colgroup><col width="100%"></colgroup>
 <thead><tr class="header">
 <th>Lab</th>
 </tr></thead>
@@ -378,7 +377,7 @@
 <h2>
 <span class="header-section-number">13.3</span> Anomaly Detection<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-anomaly-detection"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-anomaly-detection-introduction" number="13.3.1">
+<nav aria-label="Article view"><a href="read-13-ml-anomaly-detection.html#sec-chapters-13-ml-anomaly-detection">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-anomaly-detection-introduction" number="13.3.1">
 <h3>
 <span class="header-section-number">13.3.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-anomaly-detection-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -487,7 +486,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.4</span> Bagging<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-bagging"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-bagging-introduction" number="13.4.1">
+<nav aria-label="Article view"><a href="read-13-ml-bagging.html#sec-chapters-13-ml-bagging">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-bagging-introduction" number="13.4.1">
 <h3>
 <span class="header-section-number">13.4.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-bagging-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -598,7 +597,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.5</span> The Bias-Variance Tradeoff<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-bias-variance-tradeoff"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-bias-variance-tradeoff-introduction" number="13.5.1">
+<nav aria-label="Article view"><a href="read-13-ml-bias-variance-tradeoff.html#sec-chapters-13-ml-bias-variance-tradeoff">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-bias-variance-tradeoff-introduction" number="13.5.1">
 <h3>
 <span class="header-section-number">13.5.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-bias-variance-tradeoff-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -709,7 +708,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.6</span> Calibration Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-calibration-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-calibration-plots-introduction" number="13.6.1">
+<nav aria-label="Article view"><a href="read-13-ml-calibration-plots.html#sec-chapters-13-ml-calibration-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-calibration-plots-introduction" number="13.6.1">
 <h3>
 <span class="header-section-number">13.6.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-calibration-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -831,7 +830,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.7</span> CatBoost<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-catboost"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-catboost-introduction" number="13.7.1">
+<nav aria-label="Article view"><a href="read-13-ml-catboost.html#sec-chapters-13-ml-catboost">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-catboost-introduction" number="13.7.1">
 <h3>
 <span class="header-section-number">13.7.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-catboost-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -947,7 +946,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.8</span> Class Weights for Imbalanced Data<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-class-weights-imbalanced"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-class-weights-imbalanced-introduction" number="13.8.1">
+<nav aria-label="Article view"><a href="read-13-ml-class-weights-imbalanced.html#sec-chapters-13-ml-class-weights-imbalanced">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-class-weights-imbalanced-introduction" number="13.8.1">
 <h3>
 <span class="header-section-number">13.8.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-class-weights-imbalanced-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1071,7 +1070,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.9</span> DBSCAN as an ML Tool<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-clustering-dbscan-ml"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-clustering-dbscan-ml-introduction" number="13.9.1">
+<nav aria-label="Article view"><a href="read-13-ml-clustering-dbscan-ml.html#sec-chapters-13-ml-clustering-dbscan-ml">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-clustering-dbscan-ml-introduction" number="13.9.1">
 <h3>
 <span class="header-section-number">13.9.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-clustering-dbscan-ml-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1195,7 +1194,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.10</span> k-Means as an ML Tool<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-clustering-kmeans-ml"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-clustering-kmeans-ml-introduction" number="13.10.1">
+<nav aria-label="Article view"><a href="read-13-ml-clustering-kmeans-ml.html#sec-chapters-13-ml-clustering-kmeans-ml">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-clustering-kmeans-ml-introduction" number="13.10.1">
 <h3>
 <span class="header-section-number">13.10.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-clustering-kmeans-ml-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1314,7 +1313,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.11</span> Convolutional Neural Networks: Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-cnn-introduction"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-cnn-introduction-introduction" number="13.11.1">
+<nav aria-label="Article view"><a href="read-13-ml-cnn-introduction.html#sec-chapters-13-ml-cnn-introduction">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-cnn-introduction-introduction" number="13.11.1">
 <h3>
 <span class="header-section-number">13.11.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-cnn-introduction-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1431,7 +1430,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.12</span> Cross-Validation<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-cross-validation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-cross-validation-introduction" number="13.12.1">
+<nav aria-label="Article view"><a href="read-13-ml-cross-validation.html#sec-chapters-13-ml-cross-validation">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-cross-validation-introduction" number="13.12.1">
 <h3>
 <span class="header-section-number">13.12.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-cross-validation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1606,7 +1605,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.13</span> Decision Trees (CART)<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-decision-trees-cart"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-decision-trees-cart-introduction" number="13.13.1">
+<nav aria-label="Article view"><a href="read-13-ml-decision-trees-cart.html#sec-chapters-13-ml-decision-trees-cart">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-decision-trees-cart-introduction" number="13.13.1">
 <h3>
 <span class="header-section-number">13.13.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-decision-trees-cart-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1728,7 +1727,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.14</span> Dropout and Early Stopping<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-dropout-early-stopping"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-dropout-early-stopping-introduction" number="13.14.1">
+<nav aria-label="Article view"><a href="read-13-ml-dropout-early-stopping.html#sec-chapters-13-ml-dropout-early-stopping">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-dropout-early-stopping-introduction" number="13.14.1">
 <h3>
 <span class="header-section-number">13.14.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-dropout-early-stopping-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1852,7 +1851,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.15</span> Extremely Randomised Trees<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-extremely-randomized-trees"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-extremely-randomized-trees-introduction" number="13.15.1">
+<nav aria-label="Article view"><a href="read-13-ml-extremely-randomized-trees.html#sec-chapters-13-ml-extremely-randomized-trees">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-extremely-randomized-trees-introduction" number="13.15.1">
 <h3>
 <span class="header-section-number">13.15.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-extremely-randomized-trees-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1974,7 +1973,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.16</span> Feature Engineering<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-feature-engineering"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-feature-engineering-introduction" number="13.16.1">
+<nav aria-label="Article view"><a href="read-13-ml-feature-engineering.html#sec-chapters-13-ml-feature-engineering">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-feature-engineering-introduction" number="13.16.1">
 <h3>
 <span class="header-section-number">13.16.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-feature-engineering-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2091,7 +2090,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.17</span> Feature Selection<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-feature-selection"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-feature-selection-introduction" number="13.17.1">
+<nav aria-label="Article view"><a href="read-13-ml-feature-selection.html#sec-chapters-13-ml-feature-selection">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-feature-selection-introduction" number="13.17.1">
 <h3>
 <span class="header-section-number">13.17.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-feature-selection-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2207,7 +2206,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.18</span> Feedforward Networks in torch<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-feedforward-networks-torch"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-feedforward-networks-torch-introduction" number="13.18.1">
+<nav aria-label="Article view"><a href="read-13-ml-feedforward-networks-torch.html#sec-chapters-13-ml-feedforward-networks-torch">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-feedforward-networks-torch-introduction" number="13.18.1">
 <h3>
 <span class="header-section-number">13.18.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-feedforward-networks-torch-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2347,7 +2346,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.19</span> Gradient Boosting<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-gradient-boosting"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-gradient-boosting-introduction" number="13.19.1">
+<nav aria-label="Article view"><a href="read-13-ml-gradient-boosting.html#sec-chapters-13-ml-gradient-boosting">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-gradient-boosting-introduction" number="13.19.1">
 <h3>
 <span class="header-section-number">13.19.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-gradient-boosting-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2474,7 +2473,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.20</span> Isolation Forest<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-isolation-forest"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-isolation-forest-introduction" number="13.20.1">
+<nav aria-label="Article view"><a href="read-13-ml-isolation-forest.html#sec-chapters-13-ml-isolation-forest">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-isolation-forest-introduction" number="13.20.1">
 <h3>
 <span class="header-section-number">13.20.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-isolation-forest-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2591,7 +2590,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.21</span> Isotonic Regression Calibration<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-isotonic-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-isotonic-regression-introduction" number="13.21.1">
+<nav aria-label="Article view"><a href="read-13-ml-isotonic-regression.html#sec-chapters-13-ml-isotonic-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-isotonic-regression-introduction" number="13.21.1">
 <h3>
 <span class="header-section-number">13.21.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-isotonic-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2708,7 +2707,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.22</span> k-Nearest Neighbours Classification<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-knn-classification"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-knn-classification-introduction" number="13.22.1">
+<nav aria-label="Article view"><a href="read-13-ml-knn-classification.html#sec-chapters-13-ml-knn-classification">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-knn-classification-introduction" number="13.22.1">
 <h3>
 <span class="header-section-number">13.22.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-knn-classification-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2823,7 +2822,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.23</span> k-Nearest Neighbours Regression<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-knn-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-knn-regression-introduction" number="13.23.1">
+<nav aria-label="Article view"><a href="read-13-ml-knn-regression.html#sec-chapters-13-ml-knn-regression">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-knn-regression-introduction" number="13.23.1">
 <h3>
 <span class="header-section-number">13.23.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-knn-regression-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2939,7 +2938,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.24</span> LightGBM<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-lightgbm"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-lightgbm-introduction" number="13.24.1">
+<nav aria-label="Article view"><a href="read-13-ml-lightgbm.html#sec-chapters-13-ml-lightgbm">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-lightgbm-introduction" number="13.24.1">
 <h3>
 <span class="header-section-number">13.24.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-lightgbm-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3067,7 +3066,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.25</span> LIME Explanations<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-lime-explanations"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-lime-explanations-introduction" number="13.25.1">
+<nav aria-label="Article view"><a href="read-13-ml-lime-explanations.html#sec-chapters-13-ml-lime-explanations">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-lime-explanations-introduction" number="13.25.1">
 <h3>
 <span class="header-section-number">13.25.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-lime-explanations-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3181,7 +3180,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.26</span> Linear Discriminant as ML<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-linear-discriminant-ml"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-linear-discriminant-ml-introduction" number="13.26.1">
+<nav aria-label="Article view"><a href="read-13-ml-linear-discriminant-ml.html#sec-chapters-13-ml-linear-discriminant-ml">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-linear-discriminant-ml-introduction" number="13.26.1">
 <h3>
 <span class="header-section-number">13.26.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-linear-discriminant-ml-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3297,7 +3296,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.27</span> Logistic Regression as ML<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-logistic-regression-ml"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-logistic-regression-ml-introduction" number="13.27.1">
+<nav aria-label="Article view"><a href="read-13-ml-logistic-regression-ml.html#sec-chapters-13-ml-logistic-regression-ml">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-logistic-regression-ml-introduction" number="13.27.1">
 <h3>
 <span class="header-section-number">13.27.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-logistic-regression-ml-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3410,7 +3409,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.28</span> A Complete mlr3 Workflow<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-mlr3-workflow"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-mlr3-workflow-introduction" number="13.28.1">
+<nav aria-label="Article view"><a href="read-13-ml-mlr3-workflow.html#sec-chapters-13-ml-mlr3-workflow">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-mlr3-workflow-introduction" number="13.28.1">
 <h3>
 <span class="header-section-number">13.28.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-mlr3-workflow-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3551,7 +3550,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.29</span> Naive Bayes<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-naive-bayes"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-naive-bayes-introduction" number="13.29.1">
+<nav aria-label="Article view"><a href="read-13-ml-naive-bayes.html#sec-chapters-13-ml-naive-bayes">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-naive-bayes-introduction" number="13.29.1">
 <h3>
 <span class="header-section-number">13.29.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-naive-bayes-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3678,7 +3677,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.30</span> Nested Cross-Validation<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-nested-cv"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-nested-cv-introduction" number="13.30.1">
+<nav aria-label="Article view"><a href="read-13-ml-nested-cv.html#sec-chapters-13-ml-nested-cv">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-nested-cv-introduction" number="13.30.1">
 <h3>
 <span class="header-section-number">13.30.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-nested-cv-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3820,7 +3819,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.31</span> Neural Networks: Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-neural-networks-intro"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-neural-networks-intro-introduction" number="13.31.1">
+<nav aria-label="Article view"><a href="read-13-ml-neural-networks-intro.html#sec-chapters-13-ml-neural-networks-intro">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-neural-networks-intro-introduction" number="13.31.1">
 <h3>
 <span class="header-section-number">13.31.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-neural-networks-intro-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3937,7 +3936,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.32</span> Partial Dependence Plots<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-partial-dependence-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-partial-dependence-plots-introduction" number="13.32.1">
+<nav aria-label="Article view"><a href="read-13-ml-partial-dependence-plots.html#sec-chapters-13-ml-partial-dependence-plots">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-partial-dependence-plots-introduction" number="13.32.1">
 <h3>
 <span class="header-section-number">13.32.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-partial-dependence-plots-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4052,7 +4051,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.33</span> Platt Scaling<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-platt-scaling"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-platt-scaling-introduction" number="13.33.1">
+<nav aria-label="Article view"><a href="read-13-ml-platt-scaling.html#sec-chapters-13-ml-platt-scaling">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-platt-scaling-introduction" number="13.33.1">
 <h3>
 <span class="header-section-number">13.33.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-platt-scaling-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4168,7 +4167,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.34</span> Random Forests<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-random-forest"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-random-forest-introduction" number="13.34.1">
+<nav aria-label="Article view"><a href="read-13-ml-random-forest.html#sec-chapters-13-ml-random-forest">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-random-forest-introduction" number="13.34.1">
 <h3>
 <span class="header-section-number">13.34.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-random-forest-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4286,7 +4285,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.35</span> Preprocessing with recipes<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-recipes-preprocessing"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-recipes-preprocessing-introduction" number="13.35.1">
+<nav aria-label="Article view"><a href="read-13-ml-recipes-preprocessing.html#sec-chapters-13-ml-recipes-preprocessing">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-recipes-preprocessing-introduction" number="13.35.1">
 <h3>
 <span class="header-section-number">13.35.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-recipes-preprocessing-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4410,7 +4409,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.36</span> Regularisation in ML<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-regularization-ridge-lasso-ml"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-regularization-ridge-lasso-ml-introduction" number="13.36.1">
+<nav aria-label="Article view"><a href="read-13-ml-regularization-ridge-lasso-ml.html#sec-chapters-13-ml-regularization-ridge-lasso-ml">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-regularization-ridge-lasso-ml-introduction" number="13.36.1">
 <h3>
 <span class="header-section-number">13.36.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-regularization-ridge-lasso-ml-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4521,7 +4520,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.37</span> RNNs and LSTMs: Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-rnn-lstm-intro"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-rnn-lstm-intro-introduction" number="13.37.1">
+<nav aria-label="Article view"><a href="read-13-ml-rnn-lstm-intro.html#sec-chapters-13-ml-rnn-lstm-intro">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-rnn-lstm-intro-introduction" number="13.37.1">
 <h3>
 <span class="header-section-number">13.37.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-rnn-lstm-intro-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4642,7 +4641,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.38</span> SHAP Values<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-shap-values"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-shap-values-introduction" number="13.38.1">
+<nav aria-label="Article view"><a href="read-13-ml-shap-values.html#sec-chapters-13-ml-shap-values">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-shap-values-introduction" number="13.38.1">
 <h3>
 <span class="header-section-number">13.38.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-shap-values-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4752,7 +4751,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.39</span> SMOTE for Imbalanced Classes<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-smote-imbalanced"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-smote-imbalanced-introduction" number="13.39.1">
+<nav aria-label="Article view"><a href="read-13-ml-smote-imbalanced.html#sec-chapters-13-ml-smote-imbalanced">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-smote-imbalanced-introduction" number="13.39.1">
 <h3>
 <span class="header-section-number">13.39.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-smote-imbalanced-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4861,7 +4860,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.40</span> Stacking Ensembles<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-stacking-ensembles"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-stacking-ensembles-introduction" number="13.40.1">
+<nav aria-label="Article view"><a href="read-13-ml-stacking-ensembles.html#sec-chapters-13-ml-stacking-ensembles">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-stacking-ensembles-introduction" number="13.40.1">
 <h3>
 <span class="header-section-number">13.40.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-stacking-ensembles-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4997,7 +4996,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.41</span> Supervised Learning: Overview<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-supervised-learning-overview"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-supervised-learning-overview-introduction" number="13.41.1">
+<nav aria-label="Article view"><a href="read-13-ml-supervised-learning-overview.html#sec-chapters-13-ml-supervised-learning-overview">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-supervised-learning-overview-introduction" number="13.41.1">
 <h3>
 <span class="header-section-number">13.41.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-supervised-learning-overview-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5109,7 +5108,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.42</span> Kernel SVMs<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-svm-kernel"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-svm-kernel-introduction" number="13.42.1">
+<nav aria-label="Article view"><a href="read-13-ml-svm-kernel.html#sec-chapters-13-ml-svm-kernel">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-svm-kernel-introduction" number="13.42.1">
 <h3>
 <span class="header-section-number">13.42.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-svm-kernel-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5236,7 +5235,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.43</span> Linear Support Vector Machines<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-svm-linear"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-svm-linear-introduction" number="13.43.1">
+<nav aria-label="Article view"><a href="read-13-ml-svm-linear.html#sec-chapters-13-ml-svm-linear">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-svm-linear-introduction" number="13.43.1">
 <h3>
 <span class="header-section-number">13.43.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-svm-linear-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5357,7 +5356,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.44</span> A Complete tidymodels Workflow<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-tidymodels-workflow"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-tidymodels-workflow-introduction" number="13.44.1">
+<nav aria-label="Article view"><a href="read-13-ml-tidymodels-workflow.html#sec-chapters-13-ml-tidymodels-workflow">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-tidymodels-workflow-introduction" number="13.44.1">
 <h3>
 <span class="header-section-number">13.44.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-tidymodels-workflow-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5499,7 +5498,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.45</span> Train-Test Splits<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-train-test-split"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-train-test-split-introduction" number="13.45.1">
+<nav aria-label="Article view"><a href="read-13-ml-train-test-split.html#sec-chapters-13-ml-train-test-split">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-train-test-split-introduction" number="13.45.1">
 <h3>
 <span class="header-section-number">13.45.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-train-test-split-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5614,7 +5613,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.46</span> Transformers: Overview<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-transformer-overview"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-transformer-overview-introduction" number="13.46.1">
+<nav aria-label="Article view"><a href="read-13-ml-transformer-overview.html#sec-chapters-13-ml-transformer-overview">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-transformer-overview-introduction" number="13.46.1">
 <h3>
 <span class="header-section-number">13.46.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-transformer-overview-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5735,7 +5734,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.47</span> Variable Importance<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-variable-importance"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-variable-importance-introduction" number="13.47.1">
+<nav aria-label="Article view"><a href="read-13-ml-variable-importance.html#sec-chapters-13-ml-variable-importance">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-variable-importance-introduction" number="13.47.1">
 <h3>
 <span class="header-section-number">13.47.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-variable-importance-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5848,7 +5847,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.48</span> XGBoost<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-xgboost"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-13-ml-xgboost-introduction" number="13.48.1">
+<nav aria-label="Article view"><a href="read-13-ml-xgboost.html#sec-chapters-13-ml-xgboost">Open as an article</a></nav><div class="section level3" id="sec-chapters-13-ml-xgboost-introduction" number="13.48.1">
 <h3>
 <span class="header-section-number">13.48.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-xgboost-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5973,7 +5972,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">13.49</span> Week 1, Session 1 — Cross-validation, nested CV, bootstrap .632+<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-cross-validation-nested-cv-bootstrap-632"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-13-ml-labs-lab-cross-validation-nested-cv-bootstrap-632.html#sec-chapters-13-ml-labs-lab-cross-validation-nested-cv-bootstrap-632">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -5988,7 +5987,7 @@ with a package, and report an honest generalisation error.</li>
 fold inflates performance, and use nested CV to fix it.</li>
 <li>Compute a bootstrap .632+ estimate and say when it is preferable to
 <ol start="105" style="list-style-type: upper-roman">
-<li></li>
+<li>
 </ol>
 </li>
 </ul>
@@ -6178,7 +6177,7 @@ cross-validation for model selection</em>.</li>
 <h2>
 <span class="header-section-number">13.50</span> Week 4, Session 4 — FDR, knockoffs, replication crisis<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-fdr-knockoffs-replication-crisis"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-13-ml-labs-lab-fdr-knockoffs-replication-crisis.html#sec-chapters-13-ml-labs-lab-fdr-knockoffs-replication-crisis">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -6359,7 +6358,7 @@ false</em>.</li>
 <h2>
 <span class="header-section-number">13.51</span> Week 2, Session 4 — Imaging and sequence models intro<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-13-ml-labs-lab-imaging-and-sequence-models-intro.html#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -6555,7 +6554,7 @@ tokenisation used.</li>
 <h2>
 <span class="header-section-number">13.52</span> Week 2, Session 2 — Interpretability and SHAP<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-interpretability-and-shap"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-13-ml-labs-lab-interpretability-and-shap.html#sec-chapters-13-ml-labs-lab-interpretability-and-shap">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -6728,7 +6727,7 @@ model predictions</em>.</li>
 <h2>
 <span class="header-section-number">13.53</span> Week 1, Session 2 — Regularisation: ridge, lasso, elastic net<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-regularisation-ridge-lasso-elastic-net"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-13-ml-labs-lab-regularisation-ridge-lasso-elastic-net.html#sec-chapters-13-ml-labs-lab-regularisation-ridge-lasso-elastic-net">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -6902,7 +6901,7 @@ the elastic net</em>.</li>
 <h2>
 <span class="header-section-number">13.54</span> Week 2, Session 3 — Tabular neural networks with torch<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-tabular-neural-networks-with-torch"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-13-ml-labs-lab-tabular-neural-networks-with-torch.html#sec-chapters-13-ml-labs-lab-tabular-neural-networks-with-torch">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -7088,7 +7087,7 @@ calibrated on normalised scales.</li>
 <h2>
 <span class="header-section-number">13.55</span> Week 2, Session 5 — tidymodels pipelines<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-tidymodels-pipelines"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-13-ml-labs-lab-tidymodels-pipelines.html#sec-chapters-13-ml-labs-lab-tidymodels-pipelines">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -7253,7 +7252,7 @@ baked in.</li>
 <h2>
 <span class="header-section-number">13.56</span> Week 2, Session 1 — Trees, random forests, gradient boosting<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-trees-random-forests-gradient-boosting"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-13-ml-labs-lab-trees-random-forests-gradient-boosting.html#sec-chapters-13-ml-labs-lab-trees-random-forests-gradient-boosting">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -7614,7 +7613,7 @@ system</em>.</li>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sec-ch-13-ml"><span class="header-section-number">13</span> Machine Learning</a></li>

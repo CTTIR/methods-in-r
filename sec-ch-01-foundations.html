@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 1 Statistical Foundations | Methods in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  This chapter covers the prerequisites that every later chapter assumes: the scientific process, tidy data, the R/Quarto/renv toolchain,..." name="description"/>
-<meta content="bookdown 0.48 with bs4_book()" name="generator"/>
-<meta content="Chapter 1 Statistical Foundations | Methods in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://cttir.github.io/methods-in-r/sec-ch-01-foundations.html" property="og:url"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  This chapter covers the prerequisites that every later chapter assumes: the scientific process, tidy data, the R/Quarto/renv toolchain,..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 1 Statistical Foundations | Methods in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  This chapter covers the prerequisites that every later chapter assumes: the scientific process, tidy data, the R/Quarto/renv toolchain,..." name="twitter:description"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="cttir.github.io/methods-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  This chapter covers the prerequisites that every later chapter assumes: the scientific process, tidy data, the R/Quarto/renv toolchain,..." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="Chapter 1 Statistical Foundations | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/sec-ch-01-foundations.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  This chapter covers the prerequisites that every later chapter assumes: the scientific process, tidy data, the R/Quarto/renv toolchain,..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 1 Statistical Foundations | Methods in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  This chapter covers the prerequisites that every later chapter assumes: the scientific process, tidy data, the R/Quarto/renv toolchain,..." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,11 +77,11 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
 <li><a class="" href="sec-00-impressum.html">Impressum</a></li>
 <li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="sec-00-notation.html">Notation</a></li>
@@ -129,7 +128,7 @@
 <h1>
 <span class="header-section-number">1</span> Statistical Foundations<a aria-label="anchor" class="anchor" href="#sec-ch-01-foundations"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-01-foundations.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-01-foundations.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (35)</summary><ol><li><a href="read-01-foundations-bias-and-variance.html">1.3 Bias and Variance of Estimators</a></li><li><a href="read-01-foundations-big-op-little-op.html">1.4 Big-Op and Little-op Notation</a></li><li><a href="read-01-foundations-cauchy-schwarz.html">1.5 The Cauchy-Schwarz Inequality</a></li><li><a href="read-01-foundations-central-limit-theorem.html">1.6 The Central Limit Theorem</a></li><li><a href="read-01-foundations-characteristic-functions.html">1.7 Characteristic Functions</a></li><li><a href="read-01-foundations-chebyshev-markov.html">1.8 Markov and Chebyshev Inequalities</a></li><li><a href="read-01-foundations-confidence-intervals-introduction.html">1.9 Confidence Intervals: Introduction</a></li><li><a href="read-01-foundations-convergence-in-distribution.html">1.10 Convergence in Distribution</a></li><li><a href="read-01-foundations-convergence-in-probability.html">1.11 Convergence in Probability</a></li><li><a href="read-01-foundations-cramer-rao-lower-bound.html">1.12 The Cramer-Rao Lower Bound</a></li><li><a href="read-01-foundations-delta-method.html">1.13 The Delta Method</a></li><li><a href="read-01-foundations-empirical-distribution-function.html">1.14 The Empirical Distribution Function</a></li><li><a href="read-01-foundations-estimators-and-estimation.html">1.15 Estimators and Estimation</a></li><li><a href="read-01-foundations-fisher-information.html">1.16 Fisher Information</a></li><li><a href="read-01-foundations-glivenko-cantelli.html">1.17 The Glivenko-Cantelli Theorem</a></li><li><a href="read-01-foundations-jensens-inequality.html">1.18 Jensen’s Inequality</a></li><li><a href="read-01-foundations-law-of-large-numbers.html">1.19 The Law of Large Numbers</a></li><li><a href="read-01-foundations-likelihood-ratio-tests.html">1.20 Likelihood Ratio Tests</a></li><li><a href="read-01-foundations-maximum-likelihood-estimation.html">1.21 Maximum Likelihood Estimation</a></li><li><a href="read-01-foundations-method-of-moments.html">1.22 The Method of Moments</a></li><li><a href="read-01-foundations-moments-and-mgfs.html">1.23 Moments and Moment Generating Functions</a></li><li><a href="read-01-foundations-order-statistics.html">1.24 Order Statistics</a></li><li><a href="read-01-foundations-pivotal-quantities.html">1.25 Pivotal Quantities</a></li><li><a href="read-01-foundations-population-vs-sample.html">1.26 Population vs. Sample</a></li><li><a href="read-01-foundations-sampling-distributions.html">1.27 Sampling Distributions</a></li><li><a href="read-01-foundations-sampling-methods.html">1.28 Sampling Methods</a></li><li><a href="read-01-foundations-scales-of-measurement.html">1.29 Scales of Measurement</a></li><li><a href="read-01-foundations-slutsky-theorem.html">1.30 Slutsky’s Theorem</a></li><li><a href="read-01-foundations-standard-error.html">1.31 The Standard Error</a></li><li><a href="read-01-foundations-sufficient-statistics.html">1.32 Sufficient Statistics</a></li><li><a href="read-01-foundations-unbiasedness-consistency-efficiency.html">1.33 Unbiasedness, Consistency, Efficiency</a></li><li><a href="read-01-foundations-labs-lab-data-types-tidy-data-accuracy-and-precision.html">1.34 Week 1, Session 3 — Data types, tidy data, accuracy and precision</a></li><li><a href="read-01-foundations-labs-lab-import-joins-and-missingness-with-dplyr.html">1.35 Week 1, Session 4 — Import, joins, and missingness with dplyr</a></li><li><a href="read-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain.html">1.36 Week 1, Session 2 — R, RStudio, Quarto, and renv toolchain</a></li><li><a href="read-01-foundations-labs-lab-scientific-process-and-research-workflow.html">1.37 Week 1, Session 1 — Scientific process and research workflow</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
 </div>
@@ -142,8 +141,8 @@
 </h2>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
-<col width="50%"/>
-<col width="50%"/>
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr class="header">
 <th>Method</th>
@@ -282,7 +281,7 @@
 <span class="header-section-number">1.2</span> Labs<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-index-labs"><i class="fas fa-link"></i></a>
 </h2>
 <div class="inline-table"><table class="table table-sm">
-<colgroup><col width="100%"/></colgroup>
+<colgroup><col width="100%"></colgroup>
 <thead><tr class="header">
 <th>Lab</th>
 </tr></thead>
@@ -306,7 +305,7 @@
 <h2>
 <span class="header-section-number">1.3</span> Bias and Variance of Estimators<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-bias-and-variance"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-bias-and-variance-introduction" number="1.3.1">
+<nav aria-label="Article view"><a href="read-01-foundations-bias-and-variance.html#sec-chapters-01-foundations-bias-and-variance">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-bias-and-variance-introduction" number="1.3.1">
 <h3>
 <span class="header-section-number">1.3.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-bias-and-variance-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -432,7 +431,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.4</span> Big-Op and Little-op Notation<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-big-op-little-op"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-big-op-little-op-introduction" number="1.4.1">
+<nav aria-label="Article view"><a href="read-01-foundations-big-op-little-op.html#sec-chapters-01-foundations-big-op-little-op">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-big-op-little-op-introduction" number="1.4.1">
 <h3>
 <span class="header-section-number">1.4.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-big-op-little-op-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -565,7 +564,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.5</span> The Cauchy-Schwarz Inequality<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-cauchy-schwarz"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-cauchy-schwarz-introduction" number="1.5.1">
+<nav aria-label="Article view"><a href="read-01-foundations-cauchy-schwarz.html#sec-chapters-01-foundations-cauchy-schwarz">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-cauchy-schwarz-introduction" number="1.5.1">
 <h3>
 <span class="header-section-number">1.5.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-cauchy-schwarz-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -687,7 +686,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.6</span> The Central Limit Theorem<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-central-limit-theorem"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-central-limit-theorem-introduction" number="1.6.1">
+<nav aria-label="Article view"><a href="read-01-foundations-central-limit-theorem.html#sec-chapters-01-foundations-central-limit-theorem">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-central-limit-theorem-introduction" number="1.6.1">
 <h3>
 <span class="header-section-number">1.6.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-central-limit-theorem-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -807,7 +806,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.7</span> Characteristic Functions<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-characteristic-functions"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-characteristic-functions-introduction" number="1.7.1">
+<nav aria-label="Article view"><a href="read-01-foundations-characteristic-functions.html#sec-chapters-01-foundations-characteristic-functions">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-characteristic-functions-introduction" number="1.7.1">
 <h3>
 <span class="header-section-number">1.7.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-characteristic-functions-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -939,7 +938,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.8</span> Markov and Chebyshev Inequalities<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-chebyshev-markov"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-chebyshev-markov-introduction" number="1.8.1">
+<nav aria-label="Article view"><a href="read-01-foundations-chebyshev-markov.html#sec-chapters-01-foundations-chebyshev-markov">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-chebyshev-markov-introduction" number="1.8.1">
 <h3>
 <span class="header-section-number">1.8.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-chebyshev-markov-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1059,7 +1058,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.9</span> Confidence Intervals: Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-confidence-intervals-introduction"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-confidence-intervals-introduction-introduction" number="1.9.1">
+<nav aria-label="Article view"><a href="read-01-foundations-confidence-intervals-introduction.html#sec-chapters-01-foundations-confidence-intervals-introduction">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-confidence-intervals-introduction-introduction" number="1.9.1">
 <h3>
 <span class="header-section-number">1.9.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-confidence-intervals-introduction-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1175,7 +1174,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.10</span> Convergence in Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-convergence-in-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-convergence-in-distribution-introduction" number="1.10.1">
+<nav aria-label="Article view"><a href="read-01-foundations-convergence-in-distribution.html#sec-chapters-01-foundations-convergence-in-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-convergence-in-distribution-introduction" number="1.10.1">
 <h3>
 <span class="header-section-number">1.10.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-convergence-in-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1296,7 +1295,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.11</span> Convergence in Probability<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-convergence-in-probability"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-convergence-in-probability-introduction" number="1.11.1">
+<nav aria-label="Article view"><a href="read-01-foundations-convergence-in-probability.html#sec-chapters-01-foundations-convergence-in-probability">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-convergence-in-probability-introduction" number="1.11.1">
 <h3>
 <span class="header-section-number">1.11.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-convergence-in-probability-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1421,7 +1420,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.12</span> The Cramer-Rao Lower Bound<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-cramer-rao-lower-bound"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-cramer-rao-lower-bound-introduction" number="1.12.1">
+<nav aria-label="Article view"><a href="read-01-foundations-cramer-rao-lower-bound.html#sec-chapters-01-foundations-cramer-rao-lower-bound">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-cramer-rao-lower-bound-introduction" number="1.12.1">
 <h3>
 <span class="header-section-number">1.12.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-cramer-rao-lower-bound-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1539,7 +1538,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.13</span> The Delta Method<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-delta-method"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-delta-method-introduction" number="1.13.1">
+<nav aria-label="Article view"><a href="read-01-foundations-delta-method.html#sec-chapters-01-foundations-delta-method">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-delta-method-introduction" number="1.13.1">
 <h3>
 <span class="header-section-number">1.13.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-delta-method-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1663,7 +1662,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.14</span> The Empirical Distribution Function<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-empirical-distribution-function"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-empirical-distribution-function-introduction" number="1.14.1">
+<nav aria-label="Article view"><a href="read-01-foundations-empirical-distribution-function.html#sec-chapters-01-foundations-empirical-distribution-function">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-empirical-distribution-function-introduction" number="1.14.1">
 <h3>
 <span class="header-section-number">1.14.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-empirical-distribution-function-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1786,7 +1785,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.15</span> Estimators and Estimation<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-estimators-and-estimation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-estimators-and-estimation-introduction" number="1.15.1">
+<nav aria-label="Article view"><a href="read-01-foundations-estimators-and-estimation.html#sec-chapters-01-foundations-estimators-and-estimation">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-estimators-and-estimation-introduction" number="1.15.1">
 <h3>
 <span class="header-section-number">1.15.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-estimators-and-estimation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1908,7 +1907,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.16</span> Fisher Information<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-fisher-information"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-fisher-information-introduction" number="1.16.1">
+<nav aria-label="Article view"><a href="read-01-foundations-fisher-information.html#sec-chapters-01-foundations-fisher-information">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-fisher-information-introduction" number="1.16.1">
 <h3>
 <span class="header-section-number">1.16.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-fisher-information-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2033,7 +2032,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.17</span> The Glivenko-Cantelli Theorem<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-glivenko-cantelli"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-glivenko-cantelli-introduction" number="1.17.1">
+<nav aria-label="Article view"><a href="read-01-foundations-glivenko-cantelli.html#sec-chapters-01-foundations-glivenko-cantelli">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-glivenko-cantelli-introduction" number="1.17.1">
 <h3>
 <span class="header-section-number">1.17.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-glivenko-cantelli-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2148,7 +2147,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.18</span> Jensen’s Inequality<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-jensens-inequality"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-jensens-inequality-introduction" number="1.18.1">
+<nav aria-label="Article view"><a href="read-01-foundations-jensens-inequality.html#sec-chapters-01-foundations-jensens-inequality">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-jensens-inequality-introduction" number="1.18.1">
 <h3>
 <span class="header-section-number">1.18.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-jensens-inequality-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2274,7 +2273,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.19</span> The Law of Large Numbers<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-law-of-large-numbers"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-law-of-large-numbers-introduction" number="1.19.1">
+<nav aria-label="Article view"><a href="read-01-foundations-law-of-large-numbers.html#sec-chapters-01-foundations-law-of-large-numbers">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-law-of-large-numbers-introduction" number="1.19.1">
 <h3>
 <span class="header-section-number">1.19.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-law-of-large-numbers-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2387,7 +2386,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.20</span> Likelihood Ratio Tests<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-likelihood-ratio-tests"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-likelihood-ratio-tests-introduction" number="1.20.1">
+<nav aria-label="Article view"><a href="read-01-foundations-likelihood-ratio-tests.html#sec-chapters-01-foundations-likelihood-ratio-tests">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-likelihood-ratio-tests-introduction" number="1.20.1">
 <h3>
 <span class="header-section-number">1.20.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-likelihood-ratio-tests-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2507,7 +2506,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.21</span> Maximum Likelihood Estimation<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-maximum-likelihood-estimation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-maximum-likelihood-estimation-introduction" number="1.21.1">
+<nav aria-label="Article view"><a href="read-01-foundations-maximum-likelihood-estimation.html#sec-chapters-01-foundations-maximum-likelihood-estimation">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-maximum-likelihood-estimation-introduction" number="1.21.1">
 <h3>
 <span class="header-section-number">1.21.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-maximum-likelihood-estimation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2630,7 +2629,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.22</span> The Method of Moments<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-method-of-moments"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-method-of-moments-introduction" number="1.22.1">
+<nav aria-label="Article view"><a href="read-01-foundations-method-of-moments.html#sec-chapters-01-foundations-method-of-moments">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-method-of-moments-introduction" number="1.22.1">
 <h3>
 <span class="header-section-number">1.22.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-method-of-moments-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2739,7 +2738,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.23</span> Moments and Moment Generating Functions<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-moments-and-mgfs"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-moments-and-mgfs-introduction" number="1.23.1">
+<nav aria-label="Article view"><a href="read-01-foundations-moments-and-mgfs.html#sec-chapters-01-foundations-moments-and-mgfs">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-moments-and-mgfs-introduction" number="1.23.1">
 <h3>
 <span class="header-section-number">1.23.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-moments-and-mgfs-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2868,7 +2867,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.24</span> Order Statistics<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-order-statistics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-order-statistics-introduction" number="1.24.1">
+<nav aria-label="Article view"><a href="read-01-foundations-order-statistics.html#sec-chapters-01-foundations-order-statistics">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-order-statistics-introduction" number="1.24.1">
 <h3>
 <span class="header-section-number">1.24.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-order-statistics-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2989,7 +2988,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.25</span> Pivotal Quantities<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-pivotal-quantities"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-pivotal-quantities-introduction" number="1.25.1">
+<nav aria-label="Article view"><a href="read-01-foundations-pivotal-quantities.html#sec-chapters-01-foundations-pivotal-quantities">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-pivotal-quantities-introduction" number="1.25.1">
 <h3>
 <span class="header-section-number">1.25.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-pivotal-quantities-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3110,7 +3109,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.26</span> Population vs. Sample<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-population-vs-sample"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-population-vs-sample-introduction" number="1.26.1">
+<nav aria-label="Article view"><a href="read-01-foundations-population-vs-sample.html#sec-chapters-01-foundations-population-vs-sample">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-population-vs-sample-introduction" number="1.26.1">
 <h3>
 <span class="header-section-number">1.26.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-population-vs-sample-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3226,7 +3225,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.27</span> Sampling Distributions<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-sampling-distributions"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-sampling-distributions-introduction" number="1.27.1">
+<nav aria-label="Article view"><a href="read-01-foundations-sampling-distributions.html#sec-chapters-01-foundations-sampling-distributions">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-sampling-distributions-introduction" number="1.27.1">
 <h3>
 <span class="header-section-number">1.27.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-sampling-distributions-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3347,7 +3346,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.28</span> Sampling Methods<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-sampling-methods"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-sampling-methods-introduction" number="1.28.1">
+<nav aria-label="Article view"><a href="read-01-foundations-sampling-methods.html#sec-chapters-01-foundations-sampling-methods">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-sampling-methods-introduction" number="1.28.1">
 <h3>
 <span class="header-section-number">1.28.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-sampling-methods-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3465,7 +3464,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.29</span> Scales of Measurement<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-scales-of-measurement"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-scales-of-measurement-introduction" number="1.29.1">
+<nav aria-label="Article view"><a href="read-01-foundations-scales-of-measurement.html#sec-chapters-01-foundations-scales-of-measurement">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-scales-of-measurement-introduction" number="1.29.1">
 <h3>
 <span class="header-section-number">1.29.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-scales-of-measurement-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3581,7 +3580,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.30</span> Slutsky’s Theorem<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-slutsky-theorem"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-slutsky-theorem-introduction" number="1.30.1">
+<nav aria-label="Article view"><a href="read-01-foundations-slutsky-theorem.html#sec-chapters-01-foundations-slutsky-theorem">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-slutsky-theorem-introduction" number="1.30.1">
 <h3>
 <span class="header-section-number">1.30.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-slutsky-theorem-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3699,7 +3698,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.31</span> The Standard Error<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-standard-error"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-standard-error-introduction" number="1.31.1">
+<nav aria-label="Article view"><a href="read-01-foundations-standard-error.html#sec-chapters-01-foundations-standard-error">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-standard-error-introduction" number="1.31.1">
 <h3>
 <span class="header-section-number">1.31.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-standard-error-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3812,7 +3811,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.32</span> Sufficient Statistics<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-sufficient-statistics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-sufficient-statistics-introduction" number="1.32.1">
+<nav aria-label="Article view"><a href="read-01-foundations-sufficient-statistics.html#sec-chapters-01-foundations-sufficient-statistics">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-sufficient-statistics-introduction" number="1.32.1">
 <h3>
 <span class="header-section-number">1.32.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-sufficient-statistics-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3942,7 +3941,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.33</span> Unbiasedness, Consistency, Efficiency<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-unbiasedness-consistency-efficiency"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-01-foundations-unbiasedness-consistency-efficiency-introduction" number="1.33.1">
+<nav aria-label="Article view"><a href="read-01-foundations-unbiasedness-consistency-efficiency.html#sec-chapters-01-foundations-unbiasedness-consistency-efficiency">Open as an article</a></nav><div class="section level3" id="sec-chapters-01-foundations-unbiasedness-consistency-efficiency-introduction" number="1.33.1">
 <h3>
 <span class="header-section-number">1.33.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-unbiasedness-consistency-efficiency-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4059,7 +4058,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">1.34</span> Week 1, Session 3 — Data types, tidy data, accuracy and precision<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-data-types-tidy-data-accuracy-and-precision"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-01-foundations-labs-lab-data-types-tidy-data-accuracy-and-precision.html#sec-chapters-01-foundations-labs-lab-data-types-tidy-data-accuracy-and-precision">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -4273,7 +4272,7 @@ is still the wrong number.</li>
 <h2>
 <span class="header-section-number">1.35</span> Week 1, Session 4 — Import, joins, and missingness with dplyr<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-import-joins-and-missingness-with-dplyr"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-01-foundations-labs-lab-import-joins-and-missingness-with-dplyr.html#sec-chapters-01-foundations-labs-lab-import-joins-and-missingness-with-dplyr">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -4478,7 +4477,7 @@ transformation.</li>
 <h2>
 <span class="header-section-number">1.36</span> Week 1, Session 2 — R, RStudio, Quarto, and renv toolchain<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain.html#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -4692,7 +4691,7 @@ directory, then sharing only the <code>.qmd</code>.</li>
 <h2>
 <span class="header-section-number">1.37</span> Week 1, Session 1 — Scientific process and research workflow<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-scientific-process-and-research-workflow"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-01-foundations-labs-lab-scientific-process-and-research-workflow.html#sec-chapters-01-foundations-labs-lab-scientific-process-and-research-workflow">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Workflow labs</strong> use the variant template:
 Goal → Approach → Execution → Check → Report.</p>
 </div>
@@ -5037,7 +5036,7 @@ never plotted.</li>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sec-ch-01-foundations"><span class="header-section-number">1</span> Statistical Foundations</a></li>

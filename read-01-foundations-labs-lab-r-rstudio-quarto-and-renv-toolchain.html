@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<title>1.36 Week 1, Session 2 — R, RStudio, Quarto, and renv toolchain | Methods in R</title>
+<meta content="R. Heller" name="author">
+<meta content="Workflow labs use the variant template: Goal → Approach → Execution → Check → Report." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="1.36 Week 1, Session 2 — R, RStudio, Quarto, and renv toolchain | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/read-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="Workflow labs use the variant template: Goal → Approach → Execution → Check → Report." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="1.36 Week 1, Session 2 — R, RStudio, Quarto, and renv toolchain | Methods in R" name="twitter:title">
+<meta content="Workflow labs use the variant template: Goal → Approach → Execution → Check → Report." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link href="style/style.css" rel="stylesheet">
+<style id="unified-book-download-style">
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}
+</style><link rel="canonical" href="https://cttir.github.io/methods-in-r/read-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain.html"></head>
+<body data-spy="scroll" data-target="#toc">
+<div class="container-fluid">
+<div class="row">
+<header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<div class="d-flex align-items-start justify-content-between">
+<h1>
+<a href="index.html" title="A topic reference for biomedical research and peer review">Methods in R</a>:
+        <small class="text-muted">A topic reference for biomedical research and peer review</small>
+</h1>
+<button aria-controls="main-nav" aria-expanded="true" class="btn btn-outline-primary d-lg-none ml-2 mt-1" data-target="#main-nav" data-toggle="collapse" type="button"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+</div>
+<div class="collapse-lg" id="main-nav">
+<form role="search">
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
+</form>
+<nav aria-label="Table of contents"><h2>Table of contents</h2>
+<ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
+<li><a class="" href="sec-00-impressum.html">Impressum</a></li>
+<li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
+<li><a class="" href="sec-00-notation.html">Notation</a></li>
+<li><a class="" href="sec-00-about-the-author.html">About the author</a></li>
+<li><a class="" href="sec-how-to-use.html">How to use this book</a></li>
+<li><a class="" href="sec-find-your-method.html">Find your method</a></li>
+<li><a class="active" href="sec-ch-01-foundations.html"><span class="header-section-number">1</span> Statistical Foundations</a></li>
+<li><a class="" href="sec-ch-02-descriptives.html"><span class="header-section-number">2</span> Descriptive Statistics</a></li>
+<li><a class="" href="sec-ch-03-probability.html"><span class="header-section-number">3</span> Probability Theory</a></li>
+<li><a class="" href="sec-ch-04-inferential.html"><span class="header-section-number">4</span> Inferential Statistics</a></li>
+<li><a class="" href="sec-ch-05-power.html"><span class="header-section-number">5</span> Sample Size &amp; Power</a></li>
+<li><a class="" href="sec-ch-06-visualisation.html"><span class="header-section-number">6</span> Data Visualisation</a></li>
+<li><a class="" href="sec-ch-07-regression.html"><span class="header-section-number">7</span> Regression &amp; Modelling</a></li>
+<li><a class="" href="sec-ch-08-multivariate.html"><span class="header-section-number">8</span> Multivariate Methods</a></li>
+<li><a class="" href="sec-ch-09-timeseries.html"><span class="header-section-number">9</span> Time-Series Analysis</a></li>
+<li><a class="" href="sec-ch-10-bayesian.html"><span class="header-section-number">10</span> Bayesian Statistics</a></li>
+<li><a class="" href="sec-ch-11-survival.html"><span class="header-section-number">11</span> Survival Analysis</a></li>
+<li><a class="" href="sec-ch-12-bioinformatics.html"><span class="header-section-number">12</span> Bioinformatics</a></li>
+<li><a class="" href="sec-ch-13-ml.html"><span class="header-section-number">13</span> Machine Learning</a></li>
+<li><a class="" href="sec-ch-14-clinical.html"><span class="header-section-number">14</span> Clinical Biostatistics</a></li>
+<li><a class="" href="sec-ch-15-metaanalysis.html"><span class="header-section-number">15</span> Meta-Analysis</a></li>
+<li><a class="" href="sec-ch-16-design.html"><span class="header-section-number">16</span> Experimental Design</a></li>
+<li><a class="" href="sec-reporting-index.html"><span class="header-section-number">17</span> Reporting Templates</a></li>
+<li><a class="" href="sec-reporting-strobe.html"><span class="header-section-number">18</span> STROBE — observational studies</a></li>
+<li><a class="" href="sec-reporting-consort.html"><span class="header-section-number">19</span> CONSORT — randomised trials</a></li>
+<li><a class="" href="sec-reporting-tripod-ai.html"><span class="header-section-number">20</span> TRIPOD-AI — prediction models</a></li>
+<li><a class="" href="sec-reporting-prisma.html"><span class="header-section-number">21</span> PRISMA — systematic reviews &amp; meta-analyses</a></li>
+<li><a class="" href="sec-reporting-arrive.html"><span class="header-section-number">22</span> ARRIVE — animal research</a></li>
+<li><a class="" href="sec-appendices-a-research-workflow.html"><span class="header-section-number">23</span> The research workflow</a></li>
+<li><a class="" href="sec-appendices-b-glossary.html"><span class="header-section-number">24</span> Glossary</a></li>
+<li><a class="" href="sec-appendices-c-common-errors.html"><span class="header-section-number">25</span> Common errors</a></li>
+<li><a class="" href="sec-appendices-d-writing-a-report.html"><span class="header-section-number">26</span> Writing a report</a></li>
+<li><a class="" href="sec-appendices-e-cheatsheets.html"><span class="header-section-number">27</span> Cheatsheets</a></li>
+<li><a class="" href="sec-95-colophon.html">Colophon</a></li>
+<li><a class="" href="sec-98-citing-this-guide.html">Citing this Guide</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+<div class="book-extra">
+<p><a href="https://github.com/CTTIR/methods-in-r" id="book-repo">View book source <i class="fab fa-github"></i></a></p>
+</div>
+</nav>
+</div>
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><img src="https://vg09.met.vgwort.de/na/15d34a84486a4d9ebed52a8abbd9014a" width="1" height="1" alt="" loading="eager" referrerpolicy="no-referrer-when-downgrade"><div class="section level1" id="sec-ch-01-foundations" number="1">
+<h1>1.36 Week 1, Session 2 — R, RStudio, Quarto, and renv toolchain</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-01-foundations.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-01-foundations.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
+<nav aria-label="Article navigation"><a href="sec-ch-01-foundations.html">1 Statistical Foundations</a> · <a href="read-01-foundations-labs-lab-import-joins-and-missingness-with-dplyr.html">Previous article</a> · <a href="read-01-foundations-labs-lab-scientific-process-and-research-workflow.html">Next article</a></nav><!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+</div>
+<!-- page-provenance:end -->
+<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain" number="1.36">
+
+<div class="callout callout-note">
+<p><strong>Workflow labs</strong> use the variant template:
+Goal → Approach → Execution → Check → Report.</p>
+</div>
+<div class="section level3" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-learning-objectives" number="1.36.1">
+<h3>
+<span class="header-section-number">1.36.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-learning-objectives"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li>Describe the role of R, RStudio, Quarto, and renv in a reproducible
+analysis toolchain.</li>
+<li>Initialise a project that a collaborator can clone and run without
+guesswork.</li>
+<li>Produce a rendered Quarto document from an R chunk that draws on a
+pinned package environment.</li>
+</ul>
+</div>
+<div class="section level3" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-prerequisites" number="1.36.2">
+<h3>
+<span class="header-section-number">1.36.2</span> Prerequisites<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-prerequisites"><i class="fas fa-link"></i></a>
+</h3>
+<p>R, RStudio, and Quarto installed (see <a href="sec-how-to-use.html#sec-how-to-use">Get started</a>).</p>
+</div>
+<div class="section level3" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-background" number="1.36.3">
+<h3>
+<span class="header-section-number">1.36.3</span> Background<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-background"><i class="fas fa-link"></i></a>
+</h3>
+<p>A statistical analysis is only as trustworthy as the environment that
+produced it. A result that depends on the version of a package, the
+operating system of the analyst, or an undocumented installation step
+cannot be confidently rerun by anyone else — including the analyst six
+months later. The job of the toolchain is to make the set of
+dependencies explicit and easy to restore.</p>
+<p>R provides the language; RStudio provides an integrated environment
+that keeps project files, editor, console, and version control in one
+place; Quarto renders source documents into articles, slides, and
+reports while interleaving text and executable code. The last piece,
+renv, pins package versions to a lockfile that lives with the project.
+Together these give you a project that is self-contained, rebuildable
+on another machine, and testable against changes in its own
+dependencies.</p>
+<p>Beginners often think of reproducibility as a requirement imposed by
+journals. The real payoff is more selfish: a colleague can pick up a
+project without you having to answer questions, a revision cycle does
+not force you to reconstruct the environment you used six months ago,
+and a silent upgrade of a package does not break a graph you no
+longer remember how to draw.</p>
+</div>
+<div class="section level3" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-setup" number="1.36.4">
+<h3>
+<span class="header-section-number">1.36.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-setup"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb78"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-1-goal" number="1.36.5">
+<h3>
+<span class="header-section-number">1.36.5</span> 1. Goal<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-1-goal"><i class="fas fa-link"></i></a>
+</h3>
+<p>Stand up a minimal reproducible R project and demonstrate the commands
+that keep it reproducible: version reporting, environment snapshotting,
+and rendering.</p>
+</div>
+<div class="section level3" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-2-approach" number="1.36.6">
+<h3>
+<span class="header-section-number">1.36.6</span> 2. Approach<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-2-approach"><i class="fas fa-link"></i></a>
+</h3>
+<p>A reproducible project has four minimum ingredients: a working
+directory, a package lockfile, a document that can be re-rendered, and
+a record of the R session. In this lab we simulate a tiny dataset, draw
+a figure from it, and record the environment used to produce both.</p>
+<div class="sourceCode" id="cb79"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">lab</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="op">(</span></span>
+<span>  subject <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fl">30</span><span class="op">)</span>,</span>
+<span>  group   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">15</span><span class="op">)</span>,</span>
+<span>  value   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">15</span>, mean <span class="op">=</span> <span class="fl">10</span>, sd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>              <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">15</span>, mean <span class="op">=</span> <span class="fl">12</span>, sd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">lab</span></span></code></pre></div>
+</div>
+<div class="section level3" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-3-execution" number="1.36.7">
+<h3>
+<span class="header-section-number">1.36.7</span> 3. Execution<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-3-execution"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb80"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">lab</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">group</span>, <span class="va">value</span>, fill <span class="op">=</span> <span class="va">group</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.6</span>, colour <span class="op">=</span> <span class="st">"grey30"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Group"</span>, y <span class="op">=</span> <span class="st">"Measured value"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
+<p>The chunk above is what a reader would rerun. It must be
+self-contained: the data are simulated inside the document, the seed is
+set, and only tidyverse is required.</p>
+<div class="section level4" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-project-anatomy" number="1.36.7.1">
+<h4>
+<span class="header-section-number">1.36.7.1</span> Project anatomy<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-project-anatomy"><i class="fas fa-link"></i></a>
+</h4>
+<p>A minimal project contains:</p>
+<ul>
+<li>
+<code>my-project.Rproj</code> — the RStudio project file (an anchor for the
+working directory).</li>
+<li>
+<code>renv.lock</code> — the JSON lockfile of pinned package versions.</li>
+<li>
+<code>renv/</code> — the project’s private package library.</li>
+<li>An <code>index.qmd</code> or report <code>.qmd</code> — your narrative.</li>
+<li>A <code>code/</code> or <code>R/</code> folder — your scripts.</li>
+<li>A <code>data/</code> folder — ideally small and read-only; never raw CSVs you
+edited by hand.</li>
+</ul>
+</div>
+<div class="section level4" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-renv-in-three-commands" number="1.36.7.2">
+<h4>
+<span class="header-section-number">1.36.7.2</span> renv in three commands<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-renv-in-three-commands"><i class="fas fa-link"></i></a>
+</h4>
+<div class="sourceCode" id="cb81"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># run once per project, after creating the .Rproj</span></span>
+<span><span class="fu">renv</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/renv/reference/init.html">init</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># after installing or upgrading packages</span></span>
+<span><span class="fu">renv</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/renv/reference/snapshot.html">snapshot</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># on a new machine, after cloning the repo</span></span>
+<span><span class="fu">renv</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/renv/reference/restore.html">restore</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>The <code><a href="https://rstudio.github.io/renv/reference/status.html">renv::status()</a></code> command reports drift between the library and the
+lockfile. In a shared project, your rule of thumb is: if <code>status()</code>
+reports anything other than “project is synchronised with the
+lockfile”, do not commit.</p>
+</div>
+</div>
+<div class="section level3" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-4-check" number="1.36.8">
+<h3>
+<span class="header-section-number">1.36.8</span> 4. Check<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-4-check"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb82"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">R.version.string</span></span></code></pre></div>
+<div class="sourceCode" id="cb83"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># A minimal package-version report we can include in any write-up.</span></span>
+<span><span class="va">installed_versions</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="op">(</span></span>
+<span>  package <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"tidyverse"</span>, <span class="st">"ggplot2"</span>, <span class="st">"dplyr"</span><span class="op">)</span>,</span>
+<span>  version <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"tidyverse"</span>, <span class="st">"ggplot2"</span>, <span class="st">"dplyr"</span><span class="op">)</span>,</span>
+<span>                   <span class="kw">function</span><span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html">packageVersion</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">installed_versions</span></span></code></pre></div>
+<p>The two outputs above — R version plus a small table of key package
+versions — are what a reviewer needs to rerun the figure. Everything
+larger (<code><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo()</a></code>) lives at the bottom of the document.</p>
+</div>
+<div class="section level3" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-5-report" number="1.36.9">
+<h3>
+<span class="header-section-number">1.36.9</span> 5. Report<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-5-report"><i class="fas fa-link"></i></a>
+</h3>
+<blockquote>
+<p>A reproducible analysis is carried out in a project folder anchored
+by an <code>.Rproj</code> file, with dependencies pinned in <code>renv.lock</code> and
+narrative plus code in a Quarto document. In this lab, 30 simulated
+observations were generated from two normal distributions and plotted
+as a boxplot; the document was rendered with R
+<code>R.version.string</code> and tidyverse <code>packageVersion("tidyverse")</code>.</p>
+</blockquote>
+<p>The important phrase is <em>self-contained</em>. A file that someone else can
+run by cloning the repository and typing <code>quarto render</code> is the unit
+of reproducibility in this course.</p>
+</div>
+<div class="section level3" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-common-pitfalls" number="1.36.10">
+<h3>
+<span class="header-section-number">1.36.10</span> Common pitfalls<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-common-pitfalls"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li>Installing packages outside the project library, then wondering why
+<code><a href="https://rstudio.github.io/renv/reference/restore.html">renv::restore()</a></code> on another machine produces different output.</li>
+<li>Editing <code>renv.lock</code> by hand. Do not. Use <code>snapshot()</code>.</li>
+<li>Committing <code>renv/library/</code> to git. The lockfile is what is tracked;
+the library is restored locally.</li>
+<li>Rendering a Quarto doc that reads a file outside the project
+directory, then sharing only the <code>.qmd</code>.</li>
+</ul>
+</div>
+<div class="section level3" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-further-reading" number="1.36.11">
+<h3>
+<span class="header-section-number">1.36.11</span> Further reading<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-further-reading"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li>Quarto documentation: <a href="https://quarto.org">quarto.org</a>.</li>
+<li>renv documentation: <code>vignette("renv")</code>.</li>
+<li>Wickham H. <em>R Packages</em>, chapter on project organisation.</li>
+</ul>
+</div>
+<div class="section level3" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-session-info" number="1.36.12">
+<h3>
+<span class="header-section-number">1.36.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-session-info"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb84"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<!-- BEGIN see-also (auto-injected) -->
+</div>
+<div class="section level3" id="sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-see-also-chapter-index" number="1.36.13">
+<h3>
+<span class="header-section-number">1.36.13</span> See also — chapter index<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-see-also-chapter-index"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li><a href="sec-ch-01-foundations.html#sec-ch-01-foundations">Methods in this chapter</a></li>
+<li><a href="sec-find-your-method.html#sec-find-your-method">Find your method (Chapter 0)</a></li>
+</ul>
+<!-- END see-also -->
+</div>
+</div>
+</div></div>
+<button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
+<style>
+.cttir-mode-button,.cttir-mode-panel button {
+  font: 500 16px/1.35 system-ui,sans-serif !important;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-indent: 0;
+  white-space: nowrap;
+}
+.cttir-mode-button {flex-shrink: 0;vertical-align: middle;align-self: center;}
+.cttir-mode-button svg,.cttir-mode-panel svg {
+  display:block;position:static; flex:0 0 20px;width:20px;height:20px;
+  max-width:none;margin:0;color:inherit;
+}
+.cttir-mode-button::after {
+  content: "";border: 4px solid transparent;border-top-color: currentColor;
+  margin-top: 5px;
+}
+.cttir-mode-panel,.cttir-mode-float {
+  font-size: 16px;
+  border:1px solid #8797a8;
+  color:#212121;
+  background:#fafafa;
+  position:fixed;
+  margin:0;
+  z-index:10001;
+  border-radius:8px;
+  box-shadow:0 4px 16px #0e233221;
+}
+.cttir-mode-panel {width:164px;max-width:95vw;max-height:92vh;overflow:auto;padding:4px;}
+.cttir-mode-panel[hidden] {display:none!important;}
+.cttir-mode-float {right:14px;bottom:18px;}
+.cttir-mode-panel[data-scheme=dark],.cttir-mode-float[data-scheme=dark] {
+  background:#212121;color:#fafafa;
+}
+.cttir-mode-panel button {
+  width:100%;justify-content:flex-start;column-gap:10px;padding:8px 12px;
+}
+.cttir-mode-panel button:hover,.cttir-mode-button:hover {box-shadow:inset 0 0 0 2px #7896b3;}
+.cttir-mode-panel button[aria-pressed=true] {color:white;background:#155eab;}
+.cttir-mode-panel button[aria-pressed=true]::after {content:"✓";margin-left:auto;}
+.cttir-mode-button:focus-visible,.cttir-mode-panel button:focus-visible {outline:2px solid currentColor;outline-offset:-3px;}
+.cttir-mode-ready .quarto-color-scheme-toggle,.cttir-mode-ready #dark-mode-toggle {display:none!important;}
+@media print {.cttir-mode-panel,.cttir-mode-button {display:none!important;}}
+</style>
+<script>
+(() => {
+  function prepare() {
+    if (document.querySelector('.cttir-mode-button')) return;
+    const quarto = document.querySelector('.quarto-color-scheme-toggle');
+    const original = quarto || document.querySelector('#mode-switch,#dark-mode-toggle,#lightswitch');
+    if (!original) return;
+    const os = window.matchMedia('(prefers-color-scheme: dark)');
+    const label = {light:'Light', dark:'Dark', auto:'Auto'};
+    const glyphs = {
+      light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+      dark:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
+      auto:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>'
+    };
+    const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[key]+'</svg>';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'cttir-mode-button';
+    toggle.id = 'dropdown-lightswitch';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','cttir-mode-panel');
+    const panel = document.createElement('div');
+    panel.className = panel.id = 'cttir-mode-panel';
+    panel.hidden = true;
+    panel.setAttribute('role','group');
+    panel.setAttribute('aria-label','Colour mode');
+    const fixed = !original.closest('.navbar') && original.id !== 'lightswitch';
+    if (fixed) {
+      toggle.classList.add('cttir-mode-float');
+      document.body.append(toggle);
+    } else original.before(toggle);
+    original.hidden = true;
+    document.body.append(panel);
+    document.documentElement.classList.add('cttir-mode-ready');
+    let mode = 'auto';
+    try {
+      const value = localStorage.getItem('theme');
+      if (Object.hasOwn(label,value)) mode = value;
+    } catch (_) {}
+    function apply() {
+      const scheme = mode === 'auto' ? (os.matches ? 'dark' : 'light') : mode;
+      if (quarto) {
+        const dark = document.body.classList.contains('quarto-dark');
+        if ((scheme === 'dark') !== dark && window.quartoToggleColorScheme) {
+          try { window.quartoToggleColorScheme(); } catch (_) {}
+        }
+      } else if (original.id === 'dark-mode-toggle') {
+        document.body.classList.remove('colorscheme-auto','colorscheme-dark','colorscheme-light');
+        document.body.classList.add('colorscheme-'+scheme);
+      } else document.documentElement.dataset.theme = scheme;
+      toggle.title = 'Colour mode, '+label[mode];
+      toggle.setAttribute('aria-label',toggle.title);
+      toggle.innerHTML = icon(mode);
+      panel.dataset.scheme = toggle.dataset.scheme = scheme;
+      for (const option of panel.children) {
+        const on = option.dataset.bsThemeValue === mode;
+        option.setAttribute('aria-pressed',String(on));
+        option.classList.toggle('active',on);
+      }
+    }
+    function close(focus) {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+      if (focus) toggle.focus({preventScroll:true});
+    }
+    for (const key of Object.keys(label)) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.dataset.bsThemeValue = key;
+      item.innerHTML = icon(key)+label[key];
+      item.onclick = () => {
+        mode = key;
+        try { localStorage.setItem('theme',key); } catch (_) {}
+        close(true);
+        apply();
+      };
+      panel.append(item);
+    }
+    function place() {
+      if (panel.hidden) return;
+      const r = toggle.getBoundingClientRect();
+      panel.style.left = Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,r.right-panel.offsetWidth))+'px';
+      panel.style.top = Math.max(6,r.bottom+panel.offsetHeight+12 > innerHeight ?
+        r.top-panel.offsetHeight-4 : r.bottom+4)+'px';
+    }
+    toggle.onclick = e => {
+      e.stopPropagation();
+      if (!panel.hidden) return close(true);
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      place();
+      panel.querySelector('.active').focus({preventScroll:true});
+    };
+    panel.onkeydown = e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      if (e.key === 'Tab') close(true);
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const i = Array.from(panel.children).indexOf(document.activeElement);
+        panel.children[(i+(e.key==='ArrowDown'?1:2))%3].focus();
+      }
+    };
+    document.addEventListener('pointerdown', e => {
+      if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close(false);
+    });
+    window.addEventListener('resize',place);
+    document.addEventListener('scroll',place,true);
+    os.addEventListener('change',()=> { if(mode==='auto') apply(); });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',prepare);
+  else prepare();
+})();
+</script><!-- Offer only downloads produced and inventoried by this build. --><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+<div class="chapter-nav">
+<div class="prev"><a href="sec-find-your-method.html">Find your method</a></div>
+<div class="next"><a href="sec-ch-02-descriptives.html"><span class="header-section-number">2</span> Descriptive Statistics</a></div>
+</div>
+<!-- verified-downloads:start -->
+
+<!-- verified-downloads:end -->
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
+
+<div class="book-extra">
+<ul class="list-unstyled">
+<li><a href="https://github.com/CTTIR/methods-in-r/blob/main/chapters/01-foundations/index.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
+<li><a href="https://github.com/CTTIR/methods-in-r/edit/main/chapters/01-foundations/index.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
+</ul>
+</div>
+<ul class="nav navbar-nav"><li><a href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-learning-objectives" class="nav-link" data-scroll-target="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-learning-objectives">1.36.1 Learning objectives</a></li><li><a href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-prerequisites" class="nav-link" data-scroll-target="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-prerequisites">1.36.2 Prerequisites</a></li><li><a href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-background" class="nav-link" data-scroll-target="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-background">1.36.3 Background</a></li><li><a href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-setup" class="nav-link" data-scroll-target="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-setup">1.36.4 Setup</a></li><li><a href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-1-goal" class="nav-link" data-scroll-target="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-1-goal">1.36.5 1. Goal</a></li><li><a href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-2-approach" class="nav-link" data-scroll-target="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-2-approach">1.36.6 2. Approach</a></li><li><a href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-3-execution" class="nav-link" data-scroll-target="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-3-execution">1.36.7 3. Execution</a></li><li><a href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-4-check" class="nav-link" data-scroll-target="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-4-check">1.36.8 4. Check</a></li><li><a href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-5-report" class="nav-link" data-scroll-target="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-5-report">1.36.9 5. Report</a></li><li><a href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-common-pitfalls" class="nav-link" data-scroll-target="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-common-pitfalls">1.36.10 Common pitfalls</a></li><li><a href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-further-reading" class="nav-link" data-scroll-target="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-further-reading">1.36.11 Further reading</a></li><li><a href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-session-info" class="nav-link" data-scroll-target="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-session-info">1.36.12 Session info</a></li><li><a href="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-see-also-chapter-index" class="nav-link" data-scroll-target="#sec-chapters-01-foundations-labs-lab-r-rstudio-quarto-and-renv-toolchain-see-also-chapter-index">1.36.13 See also — chapter index</a></li></ul></nav>
+</div>
+</div>
+</div> <!-- .container -->
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+<div class="col-12 col-md-6 mt-3">
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+</div>
+<div class="col-12 col-md-6 mt-3">
+<p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+</div>
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

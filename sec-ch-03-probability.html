@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 3 Probability Theory | Methods in R</title>
-<meta content="R. Heller" name="author"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  The probability machinery the rest of the book leans on: Bayes’ rule, common discrete and continuous distributions, the law of total..." name="description"/>
-<meta content="bookdown 0.48 with bs4_book()" name="generator"/>
-<meta content="Chapter 3 Probability Theory | Methods in R" property="og:title"/>
-<meta content="book" property="og:type"/>
-<meta content="https://cttir.github.io/methods-in-r/sec-ch-03-probability.html" property="og:url"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  The probability machinery the rest of the book leans on: Bayes’ rule, common discrete and continuous distributions, the law of total..." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Chapter 3 Probability Theory | Methods in R" name="twitter:title"/>
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  The probability machinery the rest of the book leans on: Bayes’ rule, common discrete and continuous distributions, the law of total..." name="twitter:description"/>
-<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image"/>
-<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet"/>
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet"/>
-<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"/>
-<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet"/>
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="style/font-awesome.min.css" rel="stylesheet"/>
-<script data-domain="cttir.github.io/methods-in-r" defer="" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+<meta content="R. Heller" name="author">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  The probability machinery the rest of the book leans on: Bayes’ rule, common discrete and continuous distributions, the law of total..." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="Chapter 3 Probability Theory | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/sec-ch-03-probability.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  The probability machinery the rest of the book leans on: Bayes’ rule, common discrete and continuous distributions, the law of total..." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="Chapter 3 Probability Theory | Methods in R" name="twitter:title">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  The probability machinery the rest of the book leans on: Bayes’ rule, common discrete and continuous distributions, the law of total..." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -52,7 +51,7 @@
       margin-left: 2em;
     }
   </style>
-<link href="style/style.css" rel="stylesheet"/>
+<link href="style/style.css" rel="stylesheet">
 <style id="unified-book-download-style">
 .book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
 .book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
@@ -78,11 +77,11 @@
 </div>
 <div class="collapse-lg" id="main-nav">
 <form role="search">
-<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search"/>
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
 </form>
 <nav aria-label="Table of contents"><h2>Table of contents</h2>
 <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
 <li><a class="" href="sec-00-impressum.html">Impressum</a></li>
 <li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
 <li><a class="" href="sec-00-notation.html">Notation</a></li>
@@ -129,7 +128,7 @@
 <h1>
 <span class="header-section-number">3</span> Probability Theory<a aria-label="anchor" class="anchor" href="#sec-ch-03-probability"><i class="fas fa-link"></i></a>
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-03-probability.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-03-probability.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
-<!-- page-provenance:start -->
+<details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (43)</summary><ol><li><a href="read-03-probability-bayes-theorem.html">3.3 Bayes’ Theorem</a></li><li><a href="read-03-probability-bernoulli-distribution.html">3.4 The Bernoulli Distribution</a></li><li><a href="read-03-probability-beta-distribution.html">3.5 The Beta Distribution</a></li><li><a href="read-03-probability-binomial-distribution.html">3.6 The Binomial Distribution</a></li><li><a href="read-03-probability-chi-squared-distribution.html">3.7 The Chi-Squared Distribution</a></li><li><a href="read-03-probability-conditional-distributions.html">3.8 Conditional Distributions</a></li><li><a href="read-03-probability-conditional-probability.html">3.9 Conditional Probability</a></li><li><a href="read-03-probability-convolutions.html">3.10 Convolutions of Distributions</a></li><li><a href="read-03-probability-copulas-introduction.html">3.11 Copulas: An Introduction</a></li><li><a href="read-03-probability-correlation-coefficient.html">3.12 The Correlation Coefficient</a></li><li><a href="read-03-probability-cumulative-distribution-function.html">3.13 The Cumulative Distribution Function</a></li><li><a href="read-03-probability-discrete-vs-continuous.html">3.14 Discrete vs Continuous Variables</a></li><li><a href="read-03-probability-expectation.html">3.15 Expectation of a Random Variable</a></li><li><a href="read-03-probability-exponential-distribution.html">3.16 The Exponential Distribution</a></li><li><a href="read-03-probability-f-distribution.html">3.17 The F Distribution</a></li><li><a href="read-03-probability-gamma-distribution.html">3.18 The Gamma Distribution</a></li><li><a href="read-03-probability-geometric-distribution.html">3.19 The Geometric Distribution</a></li><li><a href="read-03-probability-hazard-function.html">3.20 The Hazard Function</a></li><li><a href="read-03-probability-hypergeometric-distribution.html">3.21 The Hypergeometric Distribution</a></li><li><a href="read-03-probability-independence.html">3.22 Independence</a></li><li><a href="read-03-probability-joint-distributions.html">3.23 Joint Distributions</a></li><li><a href="read-03-probability-kolmogorov-axioms.html">3.24 Kolmogorov’s Axioms of Probability</a></li><li><a href="read-03-probability-law-of-total-probability.html">3.25 Law of Total Probability</a></li><li><a href="read-03-probability-lognormal-distribution.html">3.26 The Log-Normal Distribution</a></li><li><a href="read-03-probability-marginal-distributions.html">3.27 Marginal Distributions</a></li><li><a href="read-03-probability-multinomial-distribution.html">3.28 The Multinomial Distribution</a></li><li><a href="read-03-probability-multivariate-normal.html">3.29 The Multivariate Normal Distribution</a></li><li><a href="read-03-probability-negative-binomial-distribution.html">3.30 The Negative Binomial Distribution</a></li><li><a href="read-03-probability-normal-distribution.html">3.31 The Normal Distribution</a></li><li><a href="read-03-probability-poisson-distribution.html">3.32 The Poisson Distribution</a></li><li><a href="read-03-probability-probability-density-function.html">3.33 The Probability Density Function</a></li><li><a href="read-03-probability-probability-mass-function.html">3.34 The Probability Mass Function</a></li><li><a href="read-03-probability-random-variables.html">3.35 Random Variables</a></li><li><a href="read-03-probability-sample-space-events.html">3.36 Sample Space and Events</a></li><li><a href="read-03-probability-survival-function.html">3.37 The Survival Function</a></li><li><a href="read-03-probability-t-distribution.html">3.38 Student’s t-Distribution</a></li><li><a href="read-03-probability-transformations-of-rv.html">3.39 Transformations of Random Variables</a></li><li><a href="read-03-probability-uniform-distribution.html">3.40 The Uniform Distribution</a></li><li><a href="read-03-probability-variance-covariance-of-rv.html">3.41 Variance and Covariance</a></li><li><a href="read-03-probability-weibull-distribution.html">3.42 The Weibull Distribution</a></li><li><a href="read-03-probability-labs-lab-continuous-distributions-and-q-q-plots.html">3.43 Week 2, Session 5 — Continuous distributions and Q-Q plots</a></li><li><a href="read-03-probability-labs-lab-discrete-distributions-bernoulli-binomial-poisson.html">3.44 Week 2, Session 4 — Discrete distributions: Bernoulli, binomial, Poisson</a></li><li><a href="read-03-probability-labs-lab-probability-conditional-probability-bayes-theorem.html">3.45 Week 2, Session 2 — Probability, conditional probability, Bayes’ theorem</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
 <p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10</em></p>
 </div>
@@ -142,8 +141,8 @@
 </h2>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
-<col width="50%"/>
-<col width="50%"/>
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr class="header">
 <th>Method</th>
@@ -318,7 +317,7 @@
 <span class="header-section-number">3.2</span> Labs<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-index-labs"><i class="fas fa-link"></i></a>
 </h2>
 <div class="inline-table"><table class="table table-sm">
-<colgroup><col width="100%"/></colgroup>
+<colgroup><col width="100%"></colgroup>
 <thead><tr class="header">
 <th>Lab</th>
 </tr></thead>
@@ -339,7 +338,7 @@
 <h2>
 <span class="header-section-number">3.3</span> Bayes’ Theorem<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-bayes-theorem"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-bayes-theorem-introduction" number="3.3.1">
+<nav aria-label="Article view"><a href="read-03-probability-bayes-theorem.html#sec-chapters-03-probability-bayes-theorem">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-bayes-theorem-introduction" number="3.3.1">
 <h3>
 <span class="header-section-number">3.3.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-bayes-theorem-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -466,7 +465,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.4</span> The Bernoulli Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-bernoulli-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-bernoulli-distribution-introduction" number="3.4.1">
+<nav aria-label="Article view"><a href="read-03-probability-bernoulli-distribution.html#sec-chapters-03-probability-bernoulli-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-bernoulli-distribution-introduction" number="3.4.1">
 <h3>
 <span class="header-section-number">3.4.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-bernoulli-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -594,7 +593,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.5</span> The Beta Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-beta-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-beta-distribution-introduction" number="3.5.1">
+<nav aria-label="Article view"><a href="read-03-probability-beta-distribution.html#sec-chapters-03-probability-beta-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-beta-distribution-introduction" number="3.5.1">
 <h3>
 <span class="header-section-number">3.5.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-beta-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -728,7 +727,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.6</span> The Binomial Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-binomial-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-binomial-distribution-introduction" number="3.6.1">
+<nav aria-label="Article view"><a href="read-03-probability-binomial-distribution.html#sec-chapters-03-probability-binomial-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-binomial-distribution-introduction" number="3.6.1">
 <h3>
 <span class="header-section-number">3.6.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-binomial-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -871,7 +870,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.7</span> The Chi-Squared Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-chi-squared-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-chi-squared-distribution-introduction" number="3.7.1">
+<nav aria-label="Article view"><a href="read-03-probability-chi-squared-distribution.html#sec-chapters-03-probability-chi-squared-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-chi-squared-distribution-introduction" number="3.7.1">
 <h3>
 <span class="header-section-number">3.7.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-chi-squared-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -995,7 +994,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.8</span> Conditional Distributions<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-conditional-distributions"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-conditional-distributions-introduction" number="3.8.1">
+<nav aria-label="Article view"><a href="read-03-probability-conditional-distributions.html#sec-chapters-03-probability-conditional-distributions">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-conditional-distributions-introduction" number="3.8.1">
 <h3>
 <span class="header-section-number">3.8.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-conditional-distributions-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1125,7 +1124,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.9</span> Conditional Probability<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-conditional-probability"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-conditional-probability-introduction" number="3.9.1">
+<nav aria-label="Article view"><a href="read-03-probability-conditional-probability.html#sec-chapters-03-probability-conditional-probability">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-conditional-probability-introduction" number="3.9.1">
 <h3>
 <span class="header-section-number">3.9.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-conditional-probability-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1262,7 +1261,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.10</span> Convolutions of Distributions<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-convolutions"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-convolutions-introduction" number="3.10.1">
+<nav aria-label="Article view"><a href="read-03-probability-convolutions.html#sec-chapters-03-probability-convolutions">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-convolutions-introduction" number="3.10.1">
 <h3>
 <span class="header-section-number">3.10.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-convolutions-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1397,7 +1396,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.11</span> Copulas: An Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-copulas-introduction"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-copulas-introduction-introduction" number="3.11.1">
+<nav aria-label="Article view"><a href="read-03-probability-copulas-introduction.html#sec-chapters-03-probability-copulas-introduction">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-copulas-introduction-introduction" number="3.11.1">
 <h3>
 <span class="header-section-number">3.11.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-copulas-introduction-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1529,7 +1528,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.12</span> The Correlation Coefficient<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-correlation-coefficient"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-correlation-coefficient-introduction" number="3.12.1">
+<nav aria-label="Article view"><a href="read-03-probability-correlation-coefficient.html#sec-chapters-03-probability-correlation-coefficient">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-correlation-coefficient-introduction" number="3.12.1">
 <h3>
 <span class="header-section-number">3.12.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-correlation-coefficient-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1660,7 +1659,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.13</span> The Cumulative Distribution Function<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-cumulative-distribution-function"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-cumulative-distribution-function-introduction" number="3.13.1">
+<nav aria-label="Article view"><a href="read-03-probability-cumulative-distribution-function.html#sec-chapters-03-probability-cumulative-distribution-function">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-cumulative-distribution-function-introduction" number="3.13.1">
 <h3>
 <span class="header-section-number">3.13.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-cumulative-distribution-function-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1790,7 +1789,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.14</span> Discrete vs Continuous Variables<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-discrete-vs-continuous"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-discrete-vs-continuous-introduction" number="3.14.1">
+<nav aria-label="Article view"><a href="read-03-probability-discrete-vs-continuous.html#sec-chapters-03-probability-discrete-vs-continuous">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-discrete-vs-continuous-introduction" number="3.14.1">
 <h3>
 <span class="header-section-number">3.14.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-discrete-vs-continuous-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -1924,7 +1923,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.15</span> Expectation of a Random Variable<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-expectation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-expectation-introduction" number="3.15.1">
+<nav aria-label="Article view"><a href="read-03-probability-expectation.html#sec-chapters-03-probability-expectation">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-expectation-introduction" number="3.15.1">
 <h3>
 <span class="header-section-number">3.15.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-expectation-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2057,7 +2056,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.16</span> The Exponential Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-exponential-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-exponential-distribution-introduction" number="3.16.1">
+<nav aria-label="Article view"><a href="read-03-probability-exponential-distribution.html#sec-chapters-03-probability-exponential-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-exponential-distribution-introduction" number="3.16.1">
 <h3>
 <span class="header-section-number">3.16.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-exponential-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2180,7 +2179,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.17</span> The F Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-f-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-f-distribution-introduction" number="3.17.1">
+<nav aria-label="Article view"><a href="read-03-probability-f-distribution.html#sec-chapters-03-probability-f-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-f-distribution-introduction" number="3.17.1">
 <h3>
 <span class="header-section-number">3.17.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-f-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2315,7 +2314,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.18</span> The Gamma Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-gamma-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-gamma-distribution-introduction" number="3.18.1">
+<nav aria-label="Article view"><a href="read-03-probability-gamma-distribution.html#sec-chapters-03-probability-gamma-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-gamma-distribution-introduction" number="3.18.1">
 <h3>
 <span class="header-section-number">3.18.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-gamma-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2445,7 +2444,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.19</span> The Geometric Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-geometric-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-geometric-distribution-introduction" number="3.19.1">
+<nav aria-label="Article view"><a href="read-03-probability-geometric-distribution.html#sec-chapters-03-probability-geometric-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-geometric-distribution-introduction" number="3.19.1">
 <h3>
 <span class="header-section-number">3.19.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-geometric-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2571,7 +2570,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.20</span> The Hazard Function<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-hazard-function"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-hazard-function-introduction" number="3.20.1">
+<nav aria-label="Article view"><a href="read-03-probability-hazard-function.html#sec-chapters-03-probability-hazard-function">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-hazard-function-introduction" number="3.20.1">
 <h3>
 <span class="header-section-number">3.20.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-hazard-function-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2698,7 +2697,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.21</span> The Hypergeometric Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-hypergeometric-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-hypergeometric-distribution-introduction" number="3.21.1">
+<nav aria-label="Article view"><a href="read-03-probability-hypergeometric-distribution.html#sec-chapters-03-probability-hypergeometric-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-hypergeometric-distribution-introduction" number="3.21.1">
 <h3>
 <span class="header-section-number">3.21.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-hypergeometric-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2823,7 +2822,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.22</span> Independence<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-independence"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-independence-introduction" number="3.22.1">
+<nav aria-label="Article view"><a href="read-03-probability-independence.html#sec-chapters-03-probability-independence">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-independence-introduction" number="3.22.1">
 <h3>
 <span class="header-section-number">3.22.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-independence-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -2950,7 +2949,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.23</span> Joint Distributions<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-joint-distributions"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-joint-distributions-introduction" number="3.23.1">
+<nav aria-label="Article view"><a href="read-03-probability-joint-distributions.html#sec-chapters-03-probability-joint-distributions">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-joint-distributions-introduction" number="3.23.1">
 <h3>
 <span class="header-section-number">3.23.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-joint-distributions-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3074,7 +3073,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.24</span> Kolmogorov’s Axioms of Probability<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-kolmogorov-axioms"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-kolmogorov-axioms-introduction" number="3.24.1">
+<nav aria-label="Article view"><a href="read-03-probability-kolmogorov-axioms.html#sec-chapters-03-probability-kolmogorov-axioms">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-kolmogorov-axioms-introduction" number="3.24.1">
 <h3>
 <span class="header-section-number">3.24.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-kolmogorov-axioms-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3224,7 +3223,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.25</span> Law of Total Probability<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-law-of-total-probability"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-law-of-total-probability-introduction" number="3.25.1">
+<nav aria-label="Article view"><a href="read-03-probability-law-of-total-probability.html#sec-chapters-03-probability-law-of-total-probability">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-law-of-total-probability-introduction" number="3.25.1">
 <h3>
 <span class="header-section-number">3.25.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-law-of-total-probability-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3337,7 +3336,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.26</span> The Log-Normal Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-lognormal-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-lognormal-distribution-introduction" number="3.26.1">
+<nav aria-label="Article view"><a href="read-03-probability-lognormal-distribution.html#sec-chapters-03-probability-lognormal-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-lognormal-distribution-introduction" number="3.26.1">
 <h3>
 <span class="header-section-number">3.26.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-lognormal-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3461,7 +3460,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.27</span> Marginal Distributions<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-marginal-distributions"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-marginal-distributions-introduction" number="3.27.1">
+<nav aria-label="Article view"><a href="read-03-probability-marginal-distributions.html#sec-chapters-03-probability-marginal-distributions">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-marginal-distributions-introduction" number="3.27.1">
 <h3>
 <span class="header-section-number">3.27.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-marginal-distributions-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3587,7 +3586,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.28</span> The Multinomial Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-multinomial-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-multinomial-distribution-introduction" number="3.28.1">
+<nav aria-label="Article view"><a href="read-03-probability-multinomial-distribution.html#sec-chapters-03-probability-multinomial-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-multinomial-distribution-introduction" number="3.28.1">
 <h3>
 <span class="header-section-number">3.28.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-multinomial-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3727,7 +3726,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.29</span> The Multivariate Normal Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-multivariate-normal"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-multivariate-normal-introduction" number="3.29.1">
+<nav aria-label="Article view"><a href="read-03-probability-multivariate-normal.html#sec-chapters-03-probability-multivariate-normal">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-multivariate-normal-introduction" number="3.29.1">
 <h3>
 <span class="header-section-number">3.29.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-multivariate-normal-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3863,7 +3862,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.30</span> The Negative Binomial Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-negative-binomial-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-negative-binomial-distribution-introduction" number="3.30.1">
+<nav aria-label="Article view"><a href="read-03-probability-negative-binomial-distribution.html#sec-chapters-03-probability-negative-binomial-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-negative-binomial-distribution-introduction" number="3.30.1">
 <h3>
 <span class="header-section-number">3.30.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-negative-binomial-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -3994,7 +3993,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.31</span> The Normal Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-normal-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-normal-distribution-introduction" number="3.31.1">
+<nav aria-label="Article view"><a href="read-03-probability-normal-distribution.html#sec-chapters-03-probability-normal-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-normal-distribution-introduction" number="3.31.1">
 <h3>
 <span class="header-section-number">3.31.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-normal-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4109,7 +4108,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.32</span> The Poisson Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-poisson-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-poisson-distribution-introduction" number="3.32.1">
+<nav aria-label="Article view"><a href="read-03-probability-poisson-distribution.html#sec-chapters-03-probability-poisson-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-poisson-distribution-introduction" number="3.32.1">
 <h3>
 <span class="header-section-number">3.32.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-poisson-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4250,7 +4249,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.33</span> The Probability Density Function<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-probability-density-function"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-probability-density-function-introduction" number="3.33.1">
+<nav aria-label="Article view"><a href="read-03-probability-probability-density-function.html#sec-chapters-03-probability-probability-density-function">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-probability-density-function-introduction" number="3.33.1">
 <h3>
 <span class="header-section-number">3.33.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-probability-density-function-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4384,7 +4383,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.34</span> The Probability Mass Function<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-probability-mass-function"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-probability-mass-function-introduction" number="3.34.1">
+<nav aria-label="Article view"><a href="read-03-probability-probability-mass-function.html#sec-chapters-03-probability-probability-mass-function">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-probability-mass-function-introduction" number="3.34.1">
 <h3>
 <span class="header-section-number">3.34.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-probability-mass-function-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4527,7 +4526,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.35</span> Random Variables<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-random-variables"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-random-variables-introduction" number="3.35.1">
+<nav aria-label="Article view"><a href="read-03-probability-random-variables.html#sec-chapters-03-probability-random-variables">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-random-variables-introduction" number="3.35.1">
 <h3>
 <span class="header-section-number">3.35.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-random-variables-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4658,7 +4657,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.36</span> Sample Space and Events<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-sample-space-events"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-sample-space-events-introduction" number="3.36.1">
+<nav aria-label="Article view"><a href="read-03-probability-sample-space-events.html#sec-chapters-03-probability-sample-space-events">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-sample-space-events-introduction" number="3.36.1">
 <h3>
 <span class="header-section-number">3.36.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-sample-space-events-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4801,7 +4800,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.37</span> The Survival Function<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-survival-function"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-survival-function-introduction" number="3.37.1">
+<nav aria-label="Article view"><a href="read-03-probability-survival-function.html#sec-chapters-03-probability-survival-function">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-survival-function-introduction" number="3.37.1">
 <h3>
 <span class="header-section-number">3.37.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-survival-function-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -4940,7 +4939,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.38</span> Student’s t-Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-t-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-t-distribution-introduction" number="3.38.1">
+<nav aria-label="Article view"><a href="read-03-probability-t-distribution.html#sec-chapters-03-probability-t-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-t-distribution-introduction" number="3.38.1">
 <h3>
 <span class="header-section-number">3.38.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-t-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5064,7 +5063,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.39</span> Transformations of Random Variables<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-transformations-of-rv"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-transformations-of-rv-introduction" number="3.39.1">
+<nav aria-label="Article view"><a href="read-03-probability-transformations-of-rv.html#sec-chapters-03-probability-transformations-of-rv">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-transformations-of-rv-introduction" number="3.39.1">
 <h3>
 <span class="header-section-number">3.39.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-transformations-of-rv-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5197,7 +5196,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.40</span> The Uniform Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-uniform-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-uniform-distribution-introduction" number="3.40.1">
+<nav aria-label="Article view"><a href="read-03-probability-uniform-distribution.html#sec-chapters-03-probability-uniform-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-uniform-distribution-introduction" number="3.40.1">
 <h3>
 <span class="header-section-number">3.40.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-uniform-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5309,7 +5308,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.41</span> Variance and Covariance<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-variance-covariance-of-rv"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-variance-covariance-of-rv-introduction" number="3.41.1">
+<nav aria-label="Article view"><a href="read-03-probability-variance-covariance-of-rv.html#sec-chapters-03-probability-variance-covariance-of-rv">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-variance-covariance-of-rv-introduction" number="3.41.1">
 <h3>
 <span class="header-section-number">3.41.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-variance-covariance-of-rv-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5448,7 +5447,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.42</span> The Weibull Distribution<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-weibull-distribution"><i class="fas fa-link"></i></a>
 </h2>
-<div class="section level3" id="sec-chapters-03-probability-weibull-distribution-introduction" number="3.42.1">
+<nav aria-label="Article view"><a href="read-03-probability-weibull-distribution.html#sec-chapters-03-probability-weibull-distribution">Open as an article</a></nav><div class="section level3" id="sec-chapters-03-probability-weibull-distribution-introduction" number="3.42.1">
 <h3>
 <span class="header-section-number">3.42.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-weibull-distribution-introduction"><i class="fas fa-link"></i></a>
 </h3>
@@ -5581,7 +5580,7 @@ manuscript’s application of the method.</p>
 <h2>
 <span class="header-section-number">3.43</span> Week 2, Session 5 — Continuous distributions and Q-Q plots<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-labs-lab-continuous-distributions-and-q-q-plots"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-03-probability-labs-lab-continuous-distributions-and-q-q-plots.html#sec-chapters-03-probability-labs-lab-continuous-distributions-and-q-q-plots">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -5788,7 +5787,7 @@ df = 500 in a fit-diagnostic mindset.</li>
 <h2>
 <span class="header-section-number">3.44</span> Week 2, Session 4 — Discrete distributions: Bernoulli, binomial, Poisson<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-labs-lab-discrete-distributions-bernoulli-binomial-poisson"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-03-probability-labs-lab-discrete-distributions-bernoulli-binomial-poisson.html#sec-chapters-03-probability-labs-lab-discrete-distributions-bernoulli-binomial-poisson">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -5985,7 +5984,7 @@ distributions.</li>
 <h2>
 <span class="header-section-number">3.45</span> Week 2, Session 2 — Probability, conditional probability, Bayes’ theorem<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-labs-lab-probability-conditional-probability-bayes-theorem"><i class="fas fa-link"></i></a>
 </h2>
-<div class="callout callout-note">
+<nav aria-label="Article view"><a href="read-03-probability-labs-lab-probability-conditional-probability-bayes-theorem.html#sec-chapters-03-probability-labs-lab-probability-conditional-probability-bayes-theorem">Open as an article</a></nav><div class="callout callout-note">
 <p><strong>Inference labs</strong> use the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 </div>
@@ -6367,7 +6366,7 @@ same.</li>
 <!-- verified-downloads:start -->
 
 <!-- verified-downloads:end -->
-</main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
 <nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
 <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#sec-ch-03-probability"><span class="header-section-number">3</span> Probability Theory</a></li>

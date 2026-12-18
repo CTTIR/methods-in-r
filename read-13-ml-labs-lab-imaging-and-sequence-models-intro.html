@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<title>13.51 Week 2, Session 4 — Imaging and sequence models intro | Methods in R</title>
+<meta content="R. Heller" name="author">
+<meta content="Workflow labs use the variant template: Goal → Approach → Execution → Check → Report." name="description">
+<meta content="bookdown 0.48 with bs4_book()" name="generator">
+<meta content="13.51 Week 2, Session 4 — Imaging and sequence models intro | Methods in R" property="og:title">
+<meta content="book" property="og:type">
+<meta content="https://cttir.github.io/methods-in-r/read-13-ml-labs-lab-imaging-and-sequence-models-intro.html" property="og:url">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
+<meta content="Workflow labs use the variant template: Goal → Approach → Execution → Check → Report." property="og:description">
+<meta content="summary" name="twitter:card">
+<meta content="13.51 Week 2, Session 4 — Imaging and sequence models intro | Methods in R" name="twitter:title">
+<meta content="Workflow labs use the variant template: Goal → Approach → Execution → Check → Report." name="twitter:description">
+<meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
+<!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.5.0/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="style/font-awesome.min.css" rel="stylesheet">
+<script data-domain="cttir.github.io/methods-in-r" defer src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script><script crossorigin="anonymous" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js"></script><script crossorigin="anonymous" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link href="style/style.css" rel="stylesheet">
+<style id="unified-book-download-style">
+.book-downloads--unified {display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px!important;padding:14px 16px!important;border:1px solid #a8adb4;border-radius:8px;background:transparent;color:inherit;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box;max-width:100%;}
+.book-downloads--unified .book-download-group {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.book-downloads--unified .book-download-label {font-weight:600;margin-right:4px;}
+.book-downloads--unified a {display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid currentColor;border-radius:5px;text-decoration:none!important;font-weight:600;color:inherit;}
+.book-downloads--unified a:hover {background:rgba(127,127,127,.14);}
+.book-downloads--unified a:focus-visible {outline:3px solid #2684d9;outline-offset:3px;}
+.book-downloads--unified svg {height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.book-downloads:not(.book-downloads--unified),.book-download-footer,.sidebar-downloads {display:none!important;}
+@media(max-width:500px){.book-downloads--unified{gap:12px;padding:12px!important;}.book-downloads--unified .book-download-group{width:100%;}.book-downloads--unified .book-download-label{min-width:92px;}}
+@media print{.book-downloads--unified{display:none!important;}}
+</style><link rel="canonical" href="https://cttir.github.io/methods-in-r/read-13-ml-labs-lab-imaging-and-sequence-models-intro.html"></head>
+<body data-spy="scroll" data-target="#toc">
+<div class="container-fluid">
+<div class="row">
+<header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<div class="d-flex align-items-start justify-content-between">
+<h1>
+<a href="index.html" title="A topic reference for biomedical research and peer review">Methods in R</a>:
+        <small class="text-muted">A topic reference for biomedical research and peer review</small>
+</h1>
+<button aria-controls="main-nav" aria-expanded="true" class="btn btn-outline-primary d-lg-none ml-2 mt-1" data-target="#main-nav" data-toggle="collapse" type="button"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+</div>
+<div class="collapse-lg" id="main-nav">
+<form role="search">
+<input aria-label="Search" class="form-control" id="search" placeholder="Search" type="search">
+</form>
+<nav aria-label="Table of contents"><h2>Table of contents</h2>
+<ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Choose a statistical method in R</a></li>
+<li><a class="" href="sec-00-impressum.html">Impressum</a></li>
+<li><a class="" href="sec-00-acknowledgments.html">Acknowledgments</a></li>
+<li><a class="" href="sec-00-notation.html">Notation</a></li>
+<li><a class="" href="sec-00-about-the-author.html">About the author</a></li>
+<li><a class="" href="sec-how-to-use.html">How to use this book</a></li>
+<li><a class="" href="sec-find-your-method.html">Find your method</a></li>
+<li><a class="" href="sec-ch-01-foundations.html"><span class="header-section-number">1</span> Statistical Foundations</a></li>
+<li><a class="" href="sec-ch-02-descriptives.html"><span class="header-section-number">2</span> Descriptive Statistics</a></li>
+<li><a class="" href="sec-ch-03-probability.html"><span class="header-section-number">3</span> Probability Theory</a></li>
+<li><a class="" href="sec-ch-04-inferential.html"><span class="header-section-number">4</span> Inferential Statistics</a></li>
+<li><a class="" href="sec-ch-05-power.html"><span class="header-section-number">5</span> Sample Size &amp; Power</a></li>
+<li><a class="" href="sec-ch-06-visualisation.html"><span class="header-section-number">6</span> Data Visualisation</a></li>
+<li><a class="" href="sec-ch-07-regression.html"><span class="header-section-number">7</span> Regression &amp; Modelling</a></li>
+<li><a class="" href="sec-ch-08-multivariate.html"><span class="header-section-number">8</span> Multivariate Methods</a></li>
+<li><a class="" href="sec-ch-09-timeseries.html"><span class="header-section-number">9</span> Time-Series Analysis</a></li>
+<li><a class="" href="sec-ch-10-bayesian.html"><span class="header-section-number">10</span> Bayesian Statistics</a></li>
+<li><a class="" href="sec-ch-11-survival.html"><span class="header-section-number">11</span> Survival Analysis</a></li>
+<li><a class="" href="sec-ch-12-bioinformatics.html"><span class="header-section-number">12</span> Bioinformatics</a></li>
+<li><a class="active" href="sec-ch-13-ml.html"><span class="header-section-number">13</span> Machine Learning</a></li>
+<li><a class="" href="sec-ch-14-clinical.html"><span class="header-section-number">14</span> Clinical Biostatistics</a></li>
+<li><a class="" href="sec-ch-15-metaanalysis.html"><span class="header-section-number">15</span> Meta-Analysis</a></li>
+<li><a class="" href="sec-ch-16-design.html"><span class="header-section-number">16</span> Experimental Design</a></li>
+<li><a class="" href="sec-reporting-index.html"><span class="header-section-number">17</span> Reporting Templates</a></li>
+<li><a class="" href="sec-reporting-strobe.html"><span class="header-section-number">18</span> STROBE — observational studies</a></li>
+<li><a class="" href="sec-reporting-consort.html"><span class="header-section-number">19</span> CONSORT — randomised trials</a></li>
+<li><a class="" href="sec-reporting-tripod-ai.html"><span class="header-section-number">20</span> TRIPOD-AI — prediction models</a></li>
+<li><a class="" href="sec-reporting-prisma.html"><span class="header-section-number">21</span> PRISMA — systematic reviews &amp; meta-analyses</a></li>
+<li><a class="" href="sec-reporting-arrive.html"><span class="header-section-number">22</span> ARRIVE — animal research</a></li>
+<li><a class="" href="sec-appendices-a-research-workflow.html"><span class="header-section-number">23</span> The research workflow</a></li>
+<li><a class="" href="sec-appendices-b-glossary.html"><span class="header-section-number">24</span> Glossary</a></li>
+<li><a class="" href="sec-appendices-c-common-errors.html"><span class="header-section-number">25</span> Common errors</a></li>
+<li><a class="" href="sec-appendices-d-writing-a-report.html"><span class="header-section-number">26</span> Writing a report</a></li>
+<li><a class="" href="sec-appendices-e-cheatsheets.html"><span class="header-section-number">27</span> Cheatsheets</a></li>
+<li><a class="" href="sec-95-colophon.html">Colophon</a></li>
+<li><a class="" href="sec-98-citing-this-guide.html">Citing this Guide</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+<div class="book-extra">
+<p><a href="https://github.com/CTTIR/methods-in-r" id="book-repo">View book source <i class="fab fa-github"></i></a></p>
+</div>
+</nav>
+</div>
+</header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div class="section level1" id="sec-ch-13-ml" number="13">
+<h1>13.51 Week 2, Session 4 — Imaging and sequence models intro</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-13-ml.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-13-ml.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
+<nav aria-label="Article navigation"><a href="sec-ch-13-ml.html">13 Machine Learning</a> · <a href="read-13-ml-labs-lab-fdr-knockoffs-replication-crisis.html">Previous article</a> · <a href="read-13-ml-labs-lab-interpretability-and-shap.html">Next article</a></nav><!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+</div>
+<!-- page-provenance:end -->
+<div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro" number="13.51">
+
+<div class="callout callout-note">
+<p><strong>Workflow labs</strong> use the variant template:
+Goal → Approach → Execution → Check → Report.</p>
+</div>
+<div class="section level3" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-learning-objectives" number="13.51.1">
+<h3>
+<span class="header-section-number">13.51.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-learning-objectives"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li>Describe how a 2-D convolution extracts spatial features from an
+image.</li>
+<li>Describe how a 1-D convolution or a recurrent layer processes a
+sequence.</li>
+<li>Recognise when to use a CNN, RNN, or transformer for biomedical data.</li>
+</ul>
+</div>
+<div class="section level3" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-prerequisites" number="13.51.2">
+<h3>
+<span class="header-section-number">13.51.2</span> Prerequisites<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-prerequisites"><i class="fas fa-link"></i></a>
+</h3>
+<p>A neural-network training loop in <code>torch</code>.</p>
+</div>
+<div class="section level3" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-background" number="13.51.3">
+<h3>
+<span class="header-section-number">13.51.3</span> Background<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-background"><i class="fas fa-link"></i></a>
+</h3>
+<p>Convolutional neural networks (CNNs) exploit the spatial locality of
+image data: a small filter is slid across the image, producing a
+feature map for each filter. Stacking convolutional layers lets the
+network learn increasingly abstract features, from edges to textures to
+whole tissue structures. In biomedical imaging — histopathology,
+radiology, dermatology — CNNs underpin the majority of deep-learning
+applications.</p>
+<p>For sequence data — gene sequences, electronic health record time
+series, wearable signals — the relevant operations are 1-D convolutions
+and attention. Transformers have become the dominant architecture for
+long sequences, but 1-D CNNs and gated recurrent networks remain
+competitive on shorter inputs and are easier to train. This lab
+illustrates the <em>shape</em> of the computation with a tiny hand-built 2-D
+convolution and a tiny 1-D convolution; the real training happens with
+frameworks that we mark <code>#| eval: false</code>.</p>
+<p>The conceptual point: image and sequence models share the training
+tabular <code>torch</code> training loop. What differs is the architecture, the data
+pipeline, and the inductive biases (locality for CNNs, ordered
+context for RNNs and attention).</p>
+</div>
+<div class="section level3" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-setup" number="13.51.4">
+<h3>
+<span class="header-section-number">13.51.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-setup"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb973"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-1-goal" number="13.51.5">
+<h3>
+<span class="header-section-number">13.51.5</span> 1. Goal<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-1-goal"><i class="fas fa-link"></i></a>
+</h3>
+<p>Show manually computed convolutions on a small image and sequence,
+then sketch the <code>torch</code> code that would perform the same operations
+inside a trained model.</p>
+</div>
+<div class="section level3" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-2-approach" number="13.51.6">
+<h3>
+<span class="header-section-number">13.51.6</span> 2. Approach<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-2-approach"><i class="fas fa-link"></i></a>
+</h3>
+<p>Create a toy 16×16 image with a bright square.</p>
+<div class="sourceCode" id="cb974"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">img</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">16</span>, <span class="fl">16</span><span class="op">)</span></span>
+<span><span class="va">img</span><span class="op">[</span><span class="fl">5</span><span class="op">:</span><span class="fl">10</span>, <span class="fl">5</span><span class="op">:</span><span class="fl">10</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
+<span><span class="va">img</span> <span class="op">&lt;-</span> <span class="va">img</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">256</span>, <span class="fl">0</span>, <span class="fl">0.1</span><span class="op">)</span>, <span class="fl">16</span>, <span class="fl">16</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/image.html">image</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">img</span><span class="op">[</span><span class="fl">16</span><span class="op">:</span><span class="fl">1</span>, <span class="op">]</span><span class="op">)</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/gray.colors.html">grey.colors</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">"toy image"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-3-execution" number="13.51.7">
+<h3>
+<span class="header-section-number">13.51.7</span> 3. Execution<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-3-execution"><i class="fas fa-link"></i></a>
+</h3>
+<p>A manual 3×3 edge filter convolved with the image.</p>
+<div class="sourceCode" id="cb975"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">kernel</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">8</span>, <span class="op">-</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span>, <span class="fl">3</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">conv2d</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">img</span>, <span class="va">k</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">kh</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span>; <span class="va">kw</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span></span>
+<span>  <span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">img</span><span class="op">)</span> <span class="op">-</span> <span class="va">kh</span> <span class="op">+</span> <span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">img</span><span class="op">)</span> <span class="op">-</span> <span class="va">kw</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="kw">for</span> <span class="op">(</span><span class="va">j</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="va">out</span><span class="op">[</span><span class="va">i</span>, <span class="va">j</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">img</span><span class="op">[</span><span class="va">i</span><span class="op">:</span><span class="op">(</span><span class="va">i</span> <span class="op">+</span> <span class="va">kh</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span>, <span class="va">j</span><span class="op">:</span><span class="op">(</span><span class="va">j</span> <span class="op">+</span> <span class="va">kw</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span><span class="op">]</span> <span class="op">*</span> <span class="va">k</span><span class="op">)</span></span>
+<span>  <span class="va">out</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">feat</span> <span class="op">&lt;-</span> <span class="fu">conv2d</span><span class="op">(</span><span class="va">img</span>, <span class="va">kernel</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/image.html">image</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">feat</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">feat</span><span class="op">)</span><span class="op">:</span><span class="fl">1</span>, <span class="op">]</span><span class="op">)</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/gray.colors.html">grey.colors</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span>,</span>
+<span>      main <span class="op">=</span> <span class="st">"edge-filter feature map"</span><span class="op">)</span></span></code></pre></div>
+<p>A 1-D convolution on a toy sequence.</p>
+<div class="sourceCode" id="cb976"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">seq1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">conv1d</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">k</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_along</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">)</span> <span class="va">out</span><span class="op">[</span><span class="va">i</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">i</span><span class="op">:</span><span class="op">(</span><span class="va">i</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span><span class="op">]</span> <span class="op">*</span> <span class="va">k</span><span class="op">)</span></span>
+<span>  <span class="va">out</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">feat1d</span> <span class="op">&lt;-</span> <span class="fu">conv1d</span><span class="op">(</span><span class="va">seq1</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>i <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_along</a></span><span class="op">(</span><span class="va">feat1d</span><span class="op">)</span>, v <span class="op">=</span> <span class="va">feat1d</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">i</span>, <span class="va">v</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"position"</span>, y <span class="op">=</span> <span class="st">"edge response"</span><span class="op">)</span></span></code></pre></div>
+<p>A tiny CNN in <code>torch</code> (sketch only).</p>
+<div class="sourceCode" id="cb977"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://torch.mlverse.org/docs">torch</a></span><span class="op">)</span></span>
+<span><span class="va">cnn</span> <span class="op">&lt;-</span> <span class="fu">nn_sequential</span><span class="op">(</span></span>
+<span>  <span class="fu">nn_conv2d</span><span class="op">(</span><span class="fl">1</span>, <span class="fl">8</span>, kernel_size <span class="op">=</span> <span class="fl">3</span>, padding <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span>
+<span>  <span class="fu">nn_relu</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="fu">nn_max_pool2d</span><span class="op">(</span><span class="fl">2</span><span class="op">)</span>,</span>
+<span>  <span class="fu">nn_conv2d</span><span class="op">(</span><span class="fl">8</span>, <span class="fl">16</span>, kernel_size <span class="op">=</span> <span class="fl">3</span>, padding <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span>
+<span>  <span class="fu">nn_relu</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="fu">nn_max_pool2d</span><span class="op">(</span><span class="fl">2</span><span class="op">)</span>,</span>
+<span>  <span class="fu">nn_flatten</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="fu">nn_linear</span><span class="op">(</span><span class="fl">16</span> <span class="op">*</span> <span class="fl">4</span> <span class="op">*</span> <span class="fl">4</span>, <span class="fl">10</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>A 1-D convolutional sequence model sketch.</p>
+<div class="sourceCode" id="cb978"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://torch.mlverse.org/docs">torch</a></span><span class="op">)</span></span>
+<span><span class="va">seq_model</span> <span class="op">&lt;-</span> <span class="fu">nn_sequential</span><span class="op">(</span></span>
+<span>  <span class="fu">nn_conv1d</span><span class="op">(</span><span class="fl">1</span>, <span class="fl">8</span>, kernel_size <span class="op">=</span> <span class="fl">5</span>, padding <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>  <span class="fu">nn_relu</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="fu">nn_adaptive_avg_pool1d</span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>,</span>
+<span>  <span class="fu">nn_flatten</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="fu">nn_linear</span><span class="op">(</span><span class="fl">8</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-4-check" number="13.51.8">
+<h3>
+<span class="header-section-number">13.51.8</span> 4. Check<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-4-check"><i class="fas fa-link"></i></a>
+</h3>
+<p>Inspect the convolution output shape and magnitude.</p>
+<div class="sourceCode" id="cb979"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">feat</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">feat</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-5-report" number="13.51.9">
+<h3>
+<span class="header-section-number">13.51.9</span> 5. Report<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-5-report"><i class="fas fa-link"></i></a>
+</h3>
+<blockquote>
+<p>A 3×3 edge filter applied to a 16×16 toy image produced a feature
+map of shape <code>paste(dim(feat), collapse = "×")</code>, with responses
+concentrated at the boundary of the bright square. Analogous 1-D
+convolutions applied to a binary step sequence produce sharp
+derivative-like responses at the transitions.</p>
+</blockquote>
+<p>Real CNNs and sequence models compose many such filters, learned from
+data. The lab establishes the building block so the architectures in
+the literature read as stacks of familiar operations, not black
+boxes.</p>
+</div>
+<div class="section level3" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-common-pitfalls" number="13.51.10">
+<h3>
+<span class="header-section-number">13.51.10</span> Common pitfalls<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-common-pitfalls"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li>Applying a CNN to tabular data; locality inductive bias is wasted.</li>
+<li>Forgetting input channel and batch dimensions in <code>torch</code>.</li>
+<li>Comparing accuracy of sequence models without specifying the
+tokenisation used.</li>
+</ul>
+</div>
+<div class="section level3" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-further-reading" number="13.51.11">
+<h3>
+<span class="header-section-number">13.51.11</span> Further reading<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-further-reading"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li>LeCun Y, Bengio Y, Hinton G (2015), <em>Deep learning</em>.</li>
+<li>Vaswani A et al. (2017), <em>Attention is all you need</em>.</li>
+</ul>
+</div>
+<div class="section level3" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-session-info" number="13.51.12">
+<h3>
+<span class="header-section-number">13.51.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-session-info"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb980"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<!-- BEGIN see-also (auto-injected) -->
+</div>
+<div class="section level3" id="sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-see-also-chapter-index" number="13.51.13">
+<h3>
+<span class="header-section-number">13.51.13</span> See also — chapter index<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-see-also-chapter-index"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li><a href="sec-ch-13-ml.html#sec-ch-13-ml">Methods in this chapter</a></li>
+<li><a href="sec-find-your-method.html#sec-find-your-method">Find your method (Chapter 0)</a></li>
+</ul>
+<!-- END see-also -->
+</div>
+</div>
+</div></div>
+<button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
+<style>
+.cttir-mode-button,.cttir-mode-panel button {
+  font: 500 16px/1.35 system-ui,sans-serif !important;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-indent: 0;
+  white-space: nowrap;
+}
+.cttir-mode-button {flex-shrink: 0;vertical-align: middle;align-self: center;}
+.cttir-mode-button svg,.cttir-mode-panel svg {
+  display:block;position:static; flex:0 0 20px;width:20px;height:20px;
+  max-width:none;margin:0;color:inherit;
+}
+.cttir-mode-button::after {
+  content: "";border: 4px solid transparent;border-top-color: currentColor;
+  margin-top: 5px;
+}
+.cttir-mode-panel,.cttir-mode-float {
+  font-size: 16px;
+  border:1px solid #8797a8;
+  color:#212121;
+  background:#fafafa;
+  position:fixed;
+  margin:0;
+  z-index:10001;
+  border-radius:8px;
+  box-shadow:0 4px 16px #0e233221;
+}
+.cttir-mode-panel {width:164px;max-width:95vw;max-height:92vh;overflow:auto;padding:4px;}
+.cttir-mode-panel[hidden] {display:none!important;}
+.cttir-mode-float {right:14px;bottom:18px;}
+.cttir-mode-panel[data-scheme=dark],.cttir-mode-float[data-scheme=dark] {
+  background:#212121;color:#fafafa;
+}
+.cttir-mode-panel button {
+  width:100%;justify-content:flex-start;column-gap:10px;padding:8px 12px;
+}
+.cttir-mode-panel button:hover,.cttir-mode-button:hover {box-shadow:inset 0 0 0 2px #7896b3;}
+.cttir-mode-panel button[aria-pressed=true] {color:white;background:#155eab;}
+.cttir-mode-panel button[aria-pressed=true]::after {content:"✓";margin-left:auto;}
+.cttir-mode-button:focus-visible,.cttir-mode-panel button:focus-visible {outline:2px solid currentColor;outline-offset:-3px;}
+.cttir-mode-ready .quarto-color-scheme-toggle,.cttir-mode-ready #dark-mode-toggle {display:none!important;}
+@media print {.cttir-mode-panel,.cttir-mode-button {display:none!important;}}
+</style>
+<script>
+(() => {
+  function prepare() {
+    if (document.querySelector('.cttir-mode-button')) return;
+    const quarto = document.querySelector('.quarto-color-scheme-toggle');
+    const original = quarto || document.querySelector('#mode-switch,#dark-mode-toggle,#lightswitch');
+    if (!original) return;
+    const os = window.matchMedia('(prefers-color-scheme: dark)');
+    const label = {light:'Light', dark:'Dark', auto:'Auto'};
+    const glyphs = {
+      light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+      dark:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
+      auto:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>'
+    };
+    const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[key]+'</svg>';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'cttir-mode-button';
+    toggle.id = 'dropdown-lightswitch';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','cttir-mode-panel');
+    const panel = document.createElement('div');
+    panel.className = panel.id = 'cttir-mode-panel';
+    panel.hidden = true;
+    panel.setAttribute('role','group');
+    panel.setAttribute('aria-label','Colour mode');
+    const fixed = !original.closest('.navbar') && original.id !== 'lightswitch';
+    if (fixed) {
+      toggle.classList.add('cttir-mode-float');
+      document.body.append(toggle);
+    } else original.before(toggle);
+    original.hidden = true;
+    document.body.append(panel);
+    document.documentElement.classList.add('cttir-mode-ready');
+    let mode = 'auto';
+    try {
+      const value = localStorage.getItem('theme');
+      if (Object.hasOwn(label,value)) mode = value;
+    } catch (_) {}
+    function apply() {
+      const scheme = mode === 'auto' ? (os.matches ? 'dark' : 'light') : mode;
+      if (quarto) {
+        const dark = document.body.classList.contains('quarto-dark');
+        if ((scheme === 'dark') !== dark && window.quartoToggleColorScheme) {
+          try { window.quartoToggleColorScheme(); } catch (_) {}
+        }
+      } else if (original.id === 'dark-mode-toggle') {
+        document.body.classList.remove('colorscheme-auto','colorscheme-dark','colorscheme-light');
+        document.body.classList.add('colorscheme-'+scheme);
+      } else document.documentElement.dataset.theme = scheme;
+      toggle.title = 'Colour mode, '+label[mode];
+      toggle.setAttribute('aria-label',toggle.title);
+      toggle.innerHTML = icon(mode);
+      panel.dataset.scheme = toggle.dataset.scheme = scheme;
+      for (const option of panel.children) {
+        const on = option.dataset.bsThemeValue === mode;
+        option.setAttribute('aria-pressed',String(on));
+        option.classList.toggle('active',on);
+      }
+    }
+    function close(focus) {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+      if (focus) toggle.focus({preventScroll:true});
+    }
+    for (const key of Object.keys(label)) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.dataset.bsThemeValue = key;
+      item.innerHTML = icon(key)+label[key];
+      item.onclick = () => {
+        mode = key;
+        try { localStorage.setItem('theme',key); } catch (_) {}
+        close(true);
+        apply();
+      };
+      panel.append(item);
+    }
+    function place() {
+      if (panel.hidden) return;
+      const r = toggle.getBoundingClientRect();
+      panel.style.left = Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,r.right-panel.offsetWidth))+'px';
+      panel.style.top = Math.max(6,r.bottom+panel.offsetHeight+12 > innerHeight ?
+        r.top-panel.offsetHeight-4 : r.bottom+4)+'px';
+    }
+    toggle.onclick = e => {
+      e.stopPropagation();
+      if (!panel.hidden) return close(true);
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      place();
+      panel.querySelector('.active').focus({preventScroll:true});
+    };
+    panel.onkeydown = e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      if (e.key === 'Tab') close(true);
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const i = Array.from(panel.children).indexOf(document.activeElement);
+        panel.children[(i+(e.key==='ArrowDown'?1:2))%3].focus();
+      }
+    };
+    document.addEventListener('pointerdown', e => {
+      if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close(false);
+    });
+    window.addEventListener('resize',place);
+    document.addEventListener('scroll',place,true);
+    os.addEventListener('change',()=> { if(mode==='auto') apply(); });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',prepare);
+  else prepare();
+})();
+</script><!-- Offer only downloads produced and inventoried by this build. --><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+<div class="chapter-nav">
+<div class="prev"><a href="sec-ch-12-bioinformatics.html"><span class="header-section-number">12</span> Bioinformatics</a></div>
+<div class="next"><a href="sec-ch-14-clinical.html"><span class="header-section-number">14</span> Clinical Biostatistics</a></div>
+</div>
+<!-- verified-downloads:start -->
+
+<!-- verified-downloads:end -->
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/methods-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+<nav aria-label="On this page" data-toggle="toc" id="toc"><h2>On this page</h2>
+
+<div class="book-extra">
+<ul class="list-unstyled">
+<li><a href="https://github.com/CTTIR/methods-in-r/blob/main/chapters/13-ml/index.Rmd" id="book-source">View source <i class="fab fa-github"></i></a></li>
+<li><a href="https://github.com/CTTIR/methods-in-r/edit/main/chapters/13-ml/index.Rmd" id="book-edit">Edit this page <i class="fab fa-github"></i></a></li>
+</ul>
+</div>
+<ul class="nav navbar-nav"><li><a href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-learning-objectives" class="nav-link" data-scroll-target="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-learning-objectives">13.51.1 Learning objectives</a></li><li><a href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-prerequisites" class="nav-link" data-scroll-target="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-prerequisites">13.51.2 Prerequisites</a></li><li><a href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-background" class="nav-link" data-scroll-target="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-background">13.51.3 Background</a></li><li><a href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-setup" class="nav-link" data-scroll-target="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-setup">13.51.4 Setup</a></li><li><a href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-1-goal" class="nav-link" data-scroll-target="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-1-goal">13.51.5 1. Goal</a></li><li><a href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-2-approach" class="nav-link" data-scroll-target="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-2-approach">13.51.6 2. Approach</a></li><li><a href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-3-execution" class="nav-link" data-scroll-target="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-3-execution">13.51.7 3. Execution</a></li><li><a href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-4-check" class="nav-link" data-scroll-target="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-4-check">13.51.8 4. Check</a></li><li><a href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-5-report" class="nav-link" data-scroll-target="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-5-report">13.51.9 5. Report</a></li><li><a href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-common-pitfalls" class="nav-link" data-scroll-target="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-common-pitfalls">13.51.10 Common pitfalls</a></li><li><a href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-further-reading" class="nav-link" data-scroll-target="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-further-reading">13.51.11 Further reading</a></li><li><a href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-session-info" class="nav-link" data-scroll-target="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-session-info">13.51.12 Session info</a></li><li><a href="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-see-also-chapter-index" class="nav-link" data-scroll-target="#sec-chapters-13-ml-labs-lab-imaging-and-sequence-models-intro-see-also-chapter-index">13.51.13 See also — chapter index</a></li></ul></nav>
+</div>
+</div>
+</div> <!-- .container -->
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+<div class="col-12 col-md-6 mt-3">
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+</div>
+<div class="col-12 col-md-6 mt-3">
+<p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+</div>
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>
