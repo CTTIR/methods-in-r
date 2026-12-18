@@ -88,7 +88,19 @@ def toc(doc, parent):
         nav.append(items)
 
 
+def method_sources():
+    base = Path(__file__).resolve().parents[1]
+    result = {}
+    for file in (base / 'chapters').rglob('*.Rmd'):
+        for key in re.findall(r'^## .*?\{#([^ }]+)',file.read_text(encoding='utf-8'),re.M):
+            if key in result:
+                raise ValueError('Duplicate method heading '+key)
+            result[key] = file.relative_to(base).as_posix()
+    return result
+
+
 def make_readings(root, site, plan, supplements):
+    sources = method_sources()
     new = []
     for path, group in plan.items():
         chapter = root / path
@@ -135,6 +147,16 @@ def make_readings(root, site, plan, supplements):
                 raise ValueError('Overlapping article addresses')
             rel = dest.relative_to(root).as_posix()
             page = deepcopy(doc)
+            # In the complete chapter these controls open its index. Each
+            # individual reading has its own source file and edit history.
+            key, = entry['sections']
+            source = sources[key]
+            for action in ('blob', 'edit'):
+                prefix = 'https://github.com/CTTIR/methods-in-r/'+action+'/main/'
+                anchors = page.xpath('//a[starts-with(@href,$prefix)]',prefix=prefix+'chapters/')
+                for anchor in anchors:
+                    if anchor.get('href').endswith('/index.Rmd'):
+                        anchor.set('href',prefix+source)
             body = container(page)
             h1 = page.xpath('//main//h1')[0]
             for child in list(h1):
