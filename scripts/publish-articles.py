@@ -1,5 +1,8 @@
 """Validate the final reading pages after offline editions are closed."""
 from collections import Counter
+import base64
+import zlib
+from reading_pages import make_readings
 import hashlib
 import json
 import os
@@ -22,7 +25,13 @@ def require(ok, message):
 def publish(root, approved, images):
     plan = json.loads((root / 'book-downloads.json').read_text())
     site = approved['site']
-    pages = [item['path'] for item in plan['chapters']]
+    scripts = Path(__file__).parent
+    groups = json.loads((scripts/'readings.json').read_text())
+    extra = scripts/'study-notes.json'
+    supplements = json.loads(extra.read_text()) if extra.exists() else {}
+    new = make_readings(root, site, groups, supplements)
+    (root/'reading-pages.json').write_text(json.dumps(new, ensure_ascii=False, indent=2))
+    pages = [item['path'] for item in plan['chapters'] + new]
     accepted = approved['articles']
     require(plan['site'] == site and set(accepted) <= set(pages)
             and len(set(pages)) == len(pages), 'Book or article inventory changed')
@@ -46,7 +55,8 @@ def publish(root, approved, images):
         title, paragraphs, reason = extract(raw,site+path)
         require(not reason, 'Review chapter structure in '+path)
         data[path], lines[path] = raw, paragraphs
-        frequency.update(set(paragraphs))
+        if path in approved['readings']:
+            frequency.update(set(paragraphs))
     require(approved['imprint'] in data and approved['imprint'] not in accepted,
             'Invalid imprint selection')
     updated = {}
@@ -71,4 +81,4 @@ def publish(root, approved, images):
 
 if __name__ == '__main__':
     manifest = json.loads(Path(__file__).with_name('approved-articles.json').read_text())
-    publish(Path(sys.argv[1]), manifest, json.loads(os.environ['ARTICLE_IMAGES']))
+    publish(Path(sys.argv[1]), manifest, json.loads(zlib.decompress(base64.b64decode(os.environ['ARTICLE_IMAGES']))))
