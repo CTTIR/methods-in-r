@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 6 Data Visualisation | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  The ggplot2 grammar, panelled and faceted layouts, statistical graphics for regression and survival, and visual diagnostics. Style choices..." name="description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  The ggplot2 grammar, panelled and faceted layouts, statistical graphics for regression and survival, and visual diagnostics. Style choices..." name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="Chapter 6 Data Visualisation | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/sec-ch-06-visualisation.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  The ggplot2 grammar, panelled and faceted layouts, statistical graphics for regression and survival, and visual diagnostics. Style choices..." property="og:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  The ggplot2 grammar, panelled and faceted layouts, statistical graphics for regression and survival, and visual diagnostics. Style choices..." property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="Chapter 6 Data Visualisation | Methods in R" name="twitter:title">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  The ggplot2 grammar, panelled and faceted layouts, statistical graphics for regression and survival, and visual diagnostics. Style choices..." name="twitter:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  The ggplot2 grammar, panelled and faceted layouts, statistical graphics for regression and survival, and visual diagnostics. Style choices..." name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -130,7 +130,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-06-visualisation.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-06-visualisation.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (36)</summary><ol><li><a href="read-06-visualisation-aesthetics-and-geoms.html">6.3 Aesthetics and Geoms</a></li><li><a href="read-06-visualisation-annotations-and-labels.html">6.4 Annotations and Labels</a></li><li><a href="read-06-visualisation-bar-charts.html">6.5 Bar Charts</a></li><li><a href="read-06-visualisation-bland-altman-plots.html">6.6 Bland-Altman Plots</a></li><li><a href="read-06-visualisation-boxplots.html">6.7 Boxplots</a></li><li><a href="read-06-visualisation-bubble-plots.html">6.8 Bubble Plots</a></li><li><a href="read-06-visualisation-colour-blind-safe-plots.html">6.9 Colour-Blind-Safe Plots</a></li><li><a href="read-06-visualisation-colour-palettes.html">6.10 Colour Palettes</a></li><li><a href="read-06-visualisation-contour-plots.html">6.11 Contour Plots</a></li><li><a href="read-06-visualisation-correlation-heatmaps.html">6.12 Correlation Heatmaps</a></li><li><a href="read-06-visualisation-density-plots.html">6.13 Density Plots</a></li><li><a href="read-06-visualisation-dot-plots.html">6.14 Dot Plots</a></li><li><a href="read-06-visualisation-facets-and-panels.html">6.15 Facets and Panels</a></li><li><a href="read-06-visualisation-forest-plots-viz.html">6.16 Forest Plots (Visualisation)</a></li><li><a href="read-06-visualisation-funnel-plots-viz.html">6.17 Funnel Plots (Visualisation)</a></li><li><a href="read-06-visualisation-ggplot-themes.html">6.18 ggplot2 Themes</a></li><li><a href="read-06-visualisation-ggsave-and-export.html">6.19 Saving and Exporting Figures</a></li><li><a href="read-06-visualisation-grammar-of-graphics.html">6.20 The Grammar of Graphics</a></li><li><a href="read-06-visualisation-heatmaps.html">6.21 Heatmaps</a></li><li><a href="read-06-visualisation-hexbin-plots.html">6.22 Hexbin Plots</a></li><li><a href="read-06-visualisation-histograms.html">6.23 Histograms</a></li><li><a href="read-06-visualisation-interactive-ggiraph.html">6.24 Interactive Plots with ggiraph</a></li><li><a href="read-06-visualisation-interactive-plotly.html">6.25 Interactive Plots with plotly</a></li><li><a href="read-06-visualisation-line-plots.html">6.26 Line Plots</a></li><li><a href="read-06-visualisation-pairs-plots.html">6.27 Pairs Plots</a></li><li><a href="read-06-visualisation-patchwork-composition.html">6.28 Patchwork: Multi-Plot Composition</a></li><li><a href="read-06-visualisation-raincloud-plots.html">6.29 Raincloud Plots</a></li><li><a href="read-06-visualisation-ridge-plots.html">6.30 Ridge Plots</a></li><li><a href="read-06-visualisation-roc-curves-plot.html">6.31 ROC Curves</a></li><li><a href="read-06-visualisation-scales-and-coordinates.html">6.32 Scales and Coordinates</a></li><li><a href="read-06-visualisation-scatter-plots.html">6.33 Scatter Plots</a></li><li><a href="read-06-visualisation-stacked-dodged-bars.html">6.34 Stacked and Dodged Bars</a></li><li><a href="read-06-visualisation-survival-curves-plot.html">6.35 Survival Curves</a></li><li><a href="read-06-visualisation-time-series-plots.html">6.36 Time Series Plots</a></li><li><a href="read-06-visualisation-violin-plots.html">6.37 Violin Plots</a></li><li><a href="read-06-visualisation-labs-lab-ggplot2-grammar-and-multi-panel-layouts.html">6.38 Week 1, Session 5 — ggplot2 grammar and multi-panel layouts</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <p>The <code>ggplot2</code> grammar, panelled and faceted layouts, statistical graphics for regression and survival, and visual diagnostics. Style choices are biased toward what reproduces in print and what survives a black-and-white photocopy.</p>
@@ -387,7 +387,7 @@
 </h3>
 <ul>
 <li>Put aesthetics shared across geoms in the base <code><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot()</a></code> call; put geom-specific aesthetics inside the geom. Repetition is fine for clarity but is rarely necessary.</li>
-<li>Reach for <code>alpha</code> to mitigate overplotting in dense scatter plots; values between 0.2 and 0.5 typically reveal density structure.</li>
+<li>Use <code>alpha</code> to reduce overplotting in dense scatter plots. Values between 0.2 and 0.5 generally reveal the underlying density structure.</li>
 <li>
 <code>fill</code> controls the interior of geoms with area (bars, boxplots, polygons); <code>colour</code> controls edges and points. Mixing them up is one of the most common <code>ggplot2</code> errors.</li>
 <li>For categorical colour scales, prefer <code>viridis::scale_colour_viridis_d()</code> or <code>RColorBrewer::scale_colour_brewer()</code>; avoid the default rainbow.</li>
@@ -408,9 +408,9 @@
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-aesthetics-and-geoms-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-aesthetics-and-geoms-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-aesthetics-and-geoms-see-also-labs-in-this-chapter" number="6.3.11">
@@ -526,9 +526,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-annotations-and-labels-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-annotations-and-labels-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-annotations-and-labels-see-also-labs-in-this-chapter" number="6.4.11">
@@ -617,7 +617,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Order categories by value (<code>forcats::fct_reorder()</code> or <code>fct_infreq()</code>) rather than alphabetically; sorted bars communicate ranking instantly.</li>
 <li>Use <code><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col()</a></code> when you already have summary statistics and <code><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_bar()</a></code> (default <code>stat = "count"</code>) when you want raw frequencies.</li>
-<li>For two-category comparisons, a simple sentence often beats a bar chart; reserve bars for three or more groups.</li>
+<li>A comparison between two categories can often be expressed more clearly in a sentence. Reserve bar charts for three or more groups.</li>
 <li>Add the underlying observations as jittered points (<code>geom_jitter(width = 0.2, alpha = 0.4)</code>) on top of summary bars to recover the distributional information bars hide.</li>
 <li>Always label the y-axis with units when bars summarise quantities (“Mean fuel economy (mpg)”) rather than counts.</li>
 <li>Avoid 3D bars, gradient fills along the bar length, and other ornamental flourishes; they distort the perceptual mapping between bar length and value.</li>
@@ -637,9 +637,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-bar-charts-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-bar-charts-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-bar-charts-see-also-labs-in-this-chapter" number="6.5.11">
@@ -735,7 +735,7 @@ manuscript’s application of the method.</p>
 <li>Report the LoA with confidence intervals; the standard formulae give intervals of <span class="math inline">\(\pm 1.71 \cdot \mathrm{SE}\)</span> around each LoA.</li>
 <li>For repeated measures within subjects, use Bland-Altman’s 1999 modified method that splits the variance into within- and between-subject components; ignoring the structure underestimates the LoA.</li>
 <li>A 45-degree scatter complements (but does not replace) the Bland-Altman plot; it reveals correlation but hides the level-dependent bias the Bland-Altman exposes.</li>
-<li>For heteroscedastic differences, log-transform both measurements first; the resulting Bland-Altman is on the log scale and the LoA become percentages.</li>
+<li>For heteroscedastic differences, first log-transform both measurements. The resulting Bland-Altman analysis uses the log scale and the LoA are expressed as percentages.</li>
 <li>
 <code>blandr::blandr.statistics()</code> returns the full statistical summary including bias, LoA, their CIs, and a Shapiro-Wilk test for the Normality of differences.</li>
 </ul>
@@ -754,9 +754,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-bland-altman-plots-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-bland-altman-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-bland-altman-plots-see-also-labs-in-this-chapter" number="6.6.11">
@@ -854,7 +854,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">6.7.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-boxplots-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Hide default outliers (<code>outlier.shape = NA</code>) whenever you overlay <code><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html">geom_jitter()</a></code>; otherwise extreme points appear twice.</li>
+<li>Suppress the default outlier symbols (<code>outlier.shape = NA</code>) whenever <code><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html">geom_jitter()</a></code> is superimposed, to avoid displaying extreme observations twice.</li>
 <li>Notches can overshoot the box for very small samples; R prints a warning when this happens, and the plot becomes uninterpretable.</li>
 <li>Use <code>varwidth = TRUE</code> to encode group sizes via box width when groups are unbalanced; the visual cue is subtle but informative.</li>
 <li>For very small samples (<span class="math inline">\(n &lt; 10\)</span>), prefer a dot plot or strip plot over a boxplot; quartile-based summaries are unstable for tiny groups.</li>
@@ -876,9 +876,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-boxplots-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-boxplots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-boxplots-see-also-labs-in-this-chapter" number="6.7.11">
@@ -952,7 +952,7 @@ manuscript’s application of the method.</p>
 <li>Always use <code><a href="https://ggplot2.tidyverse.org/reference/scale_size.html">scale_size_area()</a></code> so the visual area is proportional to the data; the default radius mapping double-counts magnitude.</li>
 <li>Set <code>max_size</code> deliberately (typically 8–15) to avoid enormous bubbles dominating the panel and obscuring smaller observations.</li>
 <li>For many overlapping bubbles, lower <code>alpha</code> to 0.4–0.6 and prefer a sequential fill so density still reads through the transparency.</li>
-<li>Do not map size to negative or signed values; area is undefined for negatives, and the visual mapping is ambiguous.</li>
+<li>Avoid encoding negative or signed values by size, as area is undefined for negative values and the visual interpretation is ambiguous.</li>
 <li>For a fourth dimension, prefer a facet over a colour aesthetic on top of size; combining both fights for the reader’s attention.</li>
 <li>For time series of bubbles (“Rosling-style”), use <code>gganimate::transition_time(year)</code> rather than a static panel; the temporal dimension is the variable that makes bubble plots compelling.</li>
 </ul>
@@ -971,9 +971,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-bubble-plots-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-bubble-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-bubble-plots-see-also-labs-in-this-chapter" number="6.8.11">
@@ -1063,7 +1063,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Default to <code>viridis</code> or <code>cividis</code> for continuous scales; both are perceptually uniform and remain ordered under all common colour-blindness simulations.</li>
 <li>For categorical groups, pair colour with shape (<code>shape = group</code>) or with linetype (<code>linetype = group</code>); colour alone is insufficient.</li>
-<li>Avoid red-on-green for success/failure annotations; use blue-on-orange or a categorical palette like <code>Okabe-Ito</code>.</li>
+<li>For annotations indicating success or failure, avoid red on green. Use blue on orange or a categorical palette such as <code>Okabe-Ito</code>.</li>
 <li>Use <code>colorBlindness::cvdPlot()</code> (or the <code>Color Oracle</code> desktop tool) on every figure before submission; simulating colour-vision deficiencies takes seconds and catches problems that the human eye cannot.</li>
 <li>Beyond colour, ensure adequate contrast (WCAG AA minimum 4.5:1 for body text), avoid pure red or pure green for thin lines, and keep font sizes large enough to remain legible in greyscale photocopies.</li>
 <li>For network or flow diagrams, prefer position and topology to colour as the primary information channel; colour should be reinforcement, not the only signal.</li>
@@ -1083,9 +1083,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-colour-blind-safe-plots-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-colour-blind-safe-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-colour-blind-safe-plots-see-also-labs-in-this-chapter" number="6.9.11">
@@ -1182,7 +1182,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Use <code>viridis</code> (or its variants <code>magma</code>, <code>plasma</code>, <code>inferno</code>, <code>cividis</code>) as the default for continuous scales; all are perceptually uniform and colour-blind safe.</li>
-<li>Limit qualitative palettes to 8 colours or fewer; beyond that, switch to shapes, linetypes, or facets to disambiguate groups.</li>
+<li>Use no more than 8 colours in a qualitative palette. Where more groups need to be distinguished, use shapes, linetypes, or facets.</li>
 <li>Use <code><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html">scale_colour_gradient2()</a></code> (or <code><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html">scale_fill_gradient2()</a></code>) for any signed quantity; the centred palette communicates symmetry that one-sided sequentials cannot.</li>
 <li>For greyscale fallback (photocopying, monochrome printing), <code>viridis</code> translates almost losslessly; rainbow hues collapse into similar greys and become unreadable.</li>
 <li>Verify colour-blind accessibility on every figure with <code>colorBlindness::cvdPlot()</code>; simulating deuteranopia and protanopia takes seconds and prevents costly resubmissions.</li>
@@ -1202,9 +1202,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-colour-palettes-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-colour-palettes-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-colour-palettes-see-also-labs-in-this-chapter" number="6.10.11">
@@ -1299,7 +1299,7 @@ manuscript’s application of the method.</p>
 <li>Always overlay raw points (with low alpha) on density contour plots; the points anchor the contours to actual observations and let readers spot extrapolation.</li>
 <li>For functional surfaces, increase grid resolution until the contours are visibly smooth; under-resolved grids produce stair-stepped lines.</li>
 <li>
-<code>metR::geom_contour_fill()</code> and <code>metR::geom_text_contour()</code> add labelled contours that read more clearly on filled backgrounds.</li>
+<code>metR::geom_contour_fill()</code> and <code>metR::geom_text_contour()</code> provide labelled contours that are more readily distinguished on filled backgrounds.</li>
 <li>Use sequential palettes (<code>viridis</code>, <code>magma</code>) for ordered density and diverging palettes (<code>RdBu</code>, <code>BrBG</code>) for surfaces that cross zero; qualitative palettes destroy the level ordering and are wrong for filled contours.</li>
 <li>For published figures with multiple contour layers, label a few key isolines with their level values so readers can read off heights without consulting a separate legend.</li>
 </ul>
@@ -1318,9 +1318,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-contour-plots-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-contour-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-contour-plots-see-also-labs-in-this-chapter" number="6.11.11">
@@ -1405,7 +1405,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Use a diverging palette centred at zero; the Brewer <code>RdBu</code> or <code>viridis::cividis</code> (with the centre stretched) work well in print.</li>
-<li>Hierarchical reordering (<code>hc.order = TRUE</code> in <code>ggcorrplot</code>, <code>order = "hclust"</code> in <code>corrplot</code>) brings related variables together and is almost always preferable to alphabetical order.</li>
+<li>Hierarchical reordering (<code>hc.order = TRUE</code> in <code>ggcorrplot</code>, <code>order = "hclust"</code> in <code>corrplot</code>) groups related variables together and is almost always preferable to arranging them alphabetically.</li>
 <li>Mask non-significant cells (<code>insig = "blank"</code>) to direct the reader’s attention to robust signals; alternatively, mark with crosses to show the test was performed.</li>
 <li>For more than 30 variables, the figure becomes a coloured pixel grid without readable labels; consider summarising via principal components or factor analysis instead.</li>
 <li>State the correlation type (Pearson, Spearman, Kendall) and the test correction (if any) in the caption; readers should not have to guess.</li>
@@ -1425,9 +1425,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-correlation-heatmaps-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-correlation-heatmaps-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-correlation-heatmaps-see-also-labs-in-this-chapter" number="6.12.11">
@@ -1520,7 +1520,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">6.13.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-density-plots-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Show a histogram alongside the density during exploratory work; the density alone can hide binning artefacts that the histogram makes visible.</li>
+<li>In exploratory analyses, display the histogram alongside the density. A histogram may reveal binning artefacts that are not apparent from the density alone.</li>
 <li>For bounded data (proportions on <span class="math inline">\([0, 1]\)</span>, response times bounded below by zero), use <code>density(..., from = 0, to = 1)</code> or a reflection-based estimator; default kernels spill past the boundary and produce artificially low density at the edges.</li>
 <li>For small samples (<span class="math inline">\(n &lt; 30\)</span>), the density estimate is noisy and misleading; show a strip plot, dot plot, or histogram instead.</li>
 <li>Compare densities across groups via <code>fill</code> (with <code>alpha = 0.4</code>) for translucent overlays or <code>colour</code> for line-only renderings; the latter scales better to many groups.</li>
@@ -1541,9 +1541,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-density-plots-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-density-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-density-plots-see-also-labs-in-this-chapter" number="6.13.11">
@@ -1630,7 +1630,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Order Cleveland-dot categories by value with <code>forcats::fct_reorder()</code> or <code><a href="https://rdrr.io/r/stats/reorder.factor.html">reorder()</a></code>; alphabetic orderings rarely communicate ranking.</li>
 <li>Combine Cleveland dot plots with horizontal error bars (<code><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html">geom_errorbarh()</a></code> or <code><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment()</a></code> for confidence intervals) when uncertainty is important.</li>
-<li>Choose Wilkinson dot binwidth to match the data resolution; for integer data, set binwidth equal to the unit step.</li>
+<li>Match the binwidth of a Wilkinson dot plot to the resolution of the data. For integer data, use the unit step as the binwidth.</li>
 <li>For grouped Wilkinson plots, set <code>stackdir = "center"</code> for symmetric stacks or <code>"up"</code> for one-sided; <code>binaxis = "y"</code> rotates the dotplot for vertical y-axis layouts.</li>
 <li>Dot plots in presentation slides work better than bar charts at small sizes; the bar’s length advantage becomes a length-perception headache when the bar is only a few pixels tall.</li>
 <li>Above a few hundred observations per category, switch from Wilkinson dot plots to strip plots, swarm plots (<code>ggbeeswarm</code>), or violin plots; stacked dots no longer scale.</li>
@@ -1649,9 +1649,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-dot-plots-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-dot-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-dot-plots-see-also-labs-in-this-chapter" number="6.14.11">
@@ -1745,7 +1745,7 @@ manuscript’s application of the method.</p>
 <li>Reach for <code><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap()</a></code> when there is one grouping variable; use <code><a href="https://ggplot2.tidyverse.org/reference/facet_grid.html">facet_grid()</a></code> only when the row/column structure is meaningful and balanced.</li>
 <li>Keep <code>scales = "fixed"</code> whenever the cross-panel comparison is the inferential focus; switch to free scales only when within-panel magnitudes differ enough to obscure shape.</li>
 <li>Limit the panel count: 9–12 is the practical upper bound on a journal-sized figure; beyond that, faceting fragments rather than illuminates.</li>
-<li>Use <code>labeller = labeller(var = c("M" = "Male", "F" = "Female"))</code> to spell out short factor levels for the reader.</li>
+<li>Use <code>labeller = labeller(var = c("M" = "Male", "F" = "Female"))</code> to display the full designations of abbreviated factor levels.</li>
 <li>For aligned axes across <code><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap()</a></code> panels with very different ranges, fix one axis (<code>scales = "free_y"</code>) rather than freeing both — this preserves comparability where it matters.</li>
 <li>
 <code>coord_cartesian(xlim = ..., ylim = ...)</code> zooms while leaving the underlying data unfiltered; combine with <code><a href="https://ggplot2.tidyverse.org/reference/facet_grid.html">facet_grid()</a></code> when you want fixed-scale comparisons but with a tighter view than the natural data range.</li>
@@ -1765,9 +1765,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-facets-and-panels-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-facets-and-panels-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-facets-and-panels-see-also-labs-in-this-chapter" number="6.15.11">
@@ -1858,7 +1858,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Log-transform ratios on the x-axis so confidence-interval widths correspond to multiplicative width; otherwise small effects look disproportionately large.</li>
 <li>Make marker size proportional to inverse-variance weight in meta-analysis (<code>size = 1/SE^2</code>); this is the convention readers expect.</li>
-<li>Use a diamond for pooled estimates with width equal to the CI; <code><a href="https://ggplot2.tidyverse.org/reference/geom_polygon.html">geom_polygon()</a></code> produces these cleanly.</li>
+<li>Represent pooled estimates by a diamond with a width corresponding to the CI. Such diamonds can be drawn readily using <code><a href="https://ggplot2.tidyverse.org/reference/geom_polygon.html">geom_polygon()</a></code>.</li>
 <li>Order studies meaningfully — chronologically, by size, by point estimate, or by subgroup — and disclose the ordering choice in the caption.</li>
 <li>Add a right-margin column with numerical effect estimates and CIs (<code><a href="https://ggplot2.tidyverse.org/reference/geom_text.html">geom_text()</a></code> at fixed x, mapped y); readers expect both visual and numeric information.</li>
 <li>For automated meta-analysis output, <code>metafor::forest.rma()</code> and <code>forestplot</code> produce publication-ready figures with weighted markers, columns, and heterogeneity annotations without hand-coding the <code>ggplot</code>.</li>
@@ -1878,9 +1878,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-forest-plots-viz-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-forest-plots-viz-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-forest-plots-viz-see-also-labs-in-this-chapter" number="6.16.11">
@@ -1968,7 +1968,7 @@ manuscript’s application of the method.</p>
 <li>
 <code>metafor::trimfill()</code> adjusts for detected asymmetry but is not a cure — it is one of several sensitivity analyses to report.</li>
 <li>Contour-enhanced funnel plots (<code>funnel(res, level = c(90, 95, 99))</code>) overlay significance contours, helping to distinguish bias from heterogeneity.</li>
-<li>For binary outcomes, plot on the log-OR or log-RR scale; raw OR axes distort the symmetry under the null.</li>
+<li>For binary outcomes, use the log-OR or log-RR scale, as axes on the raw OR scale distort symmetry under the null.</li>
 <li>Custom <code>ggplot2</code> funnel plots are easy to build (<code><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point()</a></code> plus <code><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment()</a></code> for the funnel boundaries) when journal style requires consistent typography across figures.</li>
 </ul>
 </div>
@@ -1985,9 +1985,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-funnel-plots-viz-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-funnel-plots-viz-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-funnel-plots-viz-see-also-labs-in-this-chapter" number="6.17.11">
@@ -2080,7 +2080,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Set a global theme once at the top of your analysis script via <code><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set()</a></code>; the rest of the figures inherit it automatically and stay consistent.</li>
 <li>For biomedical publications, <code>theme_minimal(base_size = 12)</code> with <code>panel.grid.minor = element_blank()</code> is a sensible default; it reads well in print and on screen.</li>
-<li>Use <code><a href="https://ggplot2.tidyverse.org/reference/element.html">element_blank()</a></code> to hide an element entirely; setting <code>colour = NA</code> only makes it invisible while still occupying its space.</li>
+<li>Use <code><a href="https://ggplot2.tidyverse.org/reference/element.html">element_blank()</a></code> to remove an element entirely. With <code>colour = NA</code>, the element remains in the layout and occupies space despite being invisible.</li>
 <li>Keep font choices simple: <code>theme(text = element_text(family = "Helvetica"))</code> (or the corresponding sans-serif default) avoids the rendering surprises that come with fancier typefaces.</li>
 <li>Always export with <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave()</a></code> at the final intended <code>width</code>, <code>height</code>, and <code>dpi</code> (300 for raster, 600+ for line art); judging a plot on a screen at the wrong dimensions hides legibility problems.</li>
 <li>For bespoke journal styles, build a wrapper function that returns a fully configured theme and use it instead of repeating the same <code><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme()</a></code> overrides in every script.</li>
@@ -2099,9 +2099,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-ggplot-themes-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-ggplot-themes-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-ggplot-themes-see-also-labs-in-this-chapter" number="6.18.11">
@@ -2198,7 +2198,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Always export at the final publication size; resizing a saved figure in a word processor distorts fonts and produces blurry raster edges.</li>
 <li>For multi-panel figures composed with <code>patchwork</code>, export the composed object directly; do not save panels separately and stitch them in an editor.</li>
-<li>Use <code><a href="https://ragg.r-lib.org/reference/agg_png.html">ragg::agg_png()</a></code> (or set <code>options(ragg.background = "white")</code>) for anti-aliased PNG output that handles UTF-8 and emoji correctly.</li>
+<li>Use <code><a href="https://ragg.r-lib.org/reference/agg_png.html">ragg::agg_png()</a></code> (or set <code>options(ragg.background = "white")</code>) to produce anti-aliased PNG output with correct rendering of UTF-8 and emoji.</li>
 <li>For TIFF submissions, <code>compression = "lzw"</code> produces lossless files at typically half the size of uncompressed; some journals also accept <code>"zip"</code>.</li>
 <li>Save a small reproducible script next to every published figure (<code>figure1.R</code>); regenerating a figure six months later is otherwise an exercise in archaeology.</li>
 <li>For vector figures with thousands of overlapping elements (large hexbins, dense scatter), file sizes balloon; rasterise the busy layer with <code>ggrastr::rasterise()</code> while keeping axes and text vector for a hybrid output that prints cleanly.</li>
@@ -2217,9 +2217,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-ggsave-and-export-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-ggsave-and-export-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-ggsave-and-export-see-also-labs-in-this-chapter" number="6.19.11">
@@ -2323,7 +2323,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">6.20.7</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-grammar-of-graphics-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Start with <code><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point()</a></code> and add layers; do not try to build the final plot in one shot.</li>
+<li>Begin with <code><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point()</a></code> and add successive layers, avoiding an attempt to construct the entire plot in a single step.</li>
 <li>Map aesthetics inside <code><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes()</a></code> when they depend on data; set them outside <code><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes()</a></code> (e.g. <code>colour = "steelblue"</code>) when they are constant.</li>
 <li>Use colour-blind-safe palettes by default: <code><a href="https://ggplot2.tidyverse.org/reference/scale_viridis.html">scale_colour_viridis_d()</a></code>, <code><a href="https://ggplot2.tidyverse.org/reference/scale_brewer.html">scale_colour_brewer()</a></code>, or the <code>colorblindr</code> package.</li>
 <li>Export figures with <code>ggsave(filename, width = 7, height = 5, dpi = 300)</code> to get publication-grade output. Most journals accept PDF or TIFF at 300+ DPI.</li>
@@ -2337,9 +2337,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-grammar-of-graphics-theory">theory</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-grammar-of-graphics-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-grammar-of-graphics-see-also-labs-in-this-chapter" number="6.20.9">
@@ -2430,7 +2430,7 @@ manuscript’s application of the method.</p>
 <li>Centre and scale rows (z-score per row) before clustering whenever variables are on different scales; otherwise, large-magnitude variables dominate the distance metric.</li>
 <li>Use a diverging palette with an explicit midpoint for z-scored data; one-sided sequential palettes collapse the visual midpoint and obscure structure.</li>
 <li>For large matrices (thousands of rows or columns), <code>ComplexHeatmap</code> scales better than <code>pheatmap</code> and supports complex annotation tracks (categorical, continuous, mark-driven).</li>
-<li>Add side annotations (group, condition, batch) to help readers spot whether clustering tracks biology or technical artefacts.</li>
+<li>Include side annotations (group, condition, batch) to help readers assess whether the clustering reflects biological differences or technical artefacts.</li>
 <li>Cluster only the dimensions that should be ordered; force the other dimension’s order when biological or temporal meaning matters.</li>
 <li>Use <code>cluster_rows = FALSE</code> (or <code>cluster_cols = FALSE</code>) when an existing ordering carries information you want preserved (e.g. chromosome position).</li>
 </ul>
@@ -2449,9 +2449,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-heatmaps-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-heatmaps-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-heatmaps-see-also-labs-in-this-chapter" number="6.21.11">
@@ -2532,7 +2532,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>
 <code>bins = 30</code> to <code>bins = 60</code> is a sensible default for tens of thousands of observations; finer grids reveal more detail at the cost of noisier counts per cell.</li>
-<li>Log-transform the fill scale when counts span orders of magnitude; otherwise the dense centre saturates the palette and the tails vanish.</li>
+<li>When counts span several orders of magnitude, log-transform the fill scale to prevent saturation of the palette in the dense centre and loss of detail in the tails.</li>
 <li>For square bins, use <code><a href="https://ggplot2.tidyverse.org/reference/geom_bin_2d.html">geom_bin2d()</a></code>; the choice between hex and square is largely aesthetic, but hex bins reduce diagonal-aliasing artefacts.</li>
 <li>Overlay a smoother (<code>geom_smooth(method = "gam")</code>) on top of the hexbin for a model-based summary; the bin colour shows where the smoother is well-supported.</li>
 <li>For extremely large <span class="math inline">\(n\)</span> (millions of points), hexbin remains fast and effective where individual scatter would crash the renderer; the underlying counts are stored as a small array regardless of input size.</li>
@@ -2553,9 +2553,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-hexbin-plots-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-hexbin-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-hexbin-plots-see-also-labs-in-this-chapter" number="6.22.11">
@@ -2669,9 +2669,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-histograms-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-histograms-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-histograms-see-also-labs-in-this-chapter" number="6.23.11">
@@ -2755,7 +2755,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">6.24.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-interactive-ggiraph-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Each <code>geom_*_interactive()</code> accepts the same arguments as its non-interactive parent plus the new aesthetics, so refactoring an existing plot is a one-word swap per layer.</li>
+<li>Each <code>geom_*_interactive()</code> accepts the same arguments as its non-interactive parent plus the new aesthetics, so that adapting an existing plot requires changing one word per layer.</li>
 <li>Use <code>data_id</code> to group elements that should highlight together (all points from one country, all bars in one facet); the SVG event system propagates by <code>data_id</code> automatically.</li>
 <li>Inside Shiny, swap <code>plotOutput()</code> and <code>renderPlot()</code> for <code>girafeOutput()</code> and <code>renderGirafe()</code>; selection and hover events become reactive inputs without additional plumbing.</li>
 <li>Customise hover and selection CSS with <code>opts_hover(css = ...)</code> and <code>opts_selection(css = ...)</code>; the same plot can present very different interactive feedback depending on context.</li>
@@ -2776,9 +2776,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-interactive-ggiraph-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-interactive-ggiraph-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-interactive-ggiraph-see-also-labs-in-this-chapter" number="6.24.11">
@@ -2860,7 +2860,7 @@ manuscript’s application of the method.</p>
 <code>subplot()</code> combines multiple <code>ggplotly</code> objects with optional shared axes; for many panels, build them via <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code> and combine with <code>do.call(subplot, ...)</code>.</li>
 <li>Performance degrades beyond a few thousand points; switch to <code>plot_ly(..., type = "scattergl")</code> for WebGL rendering when working with tens of thousands.</li>
 <li>Inside Shiny, swap <code>plotOutput()</code> / <code>renderPlot()</code> for <code>plotlyOutput()</code> / <code>renderPlotly()</code> and the rest of the app remains unchanged.</li>
-<li>Use <code>config(displayModeBar = FALSE)</code> to suppress the toolbar for embedded reports where the toolbar is more clutter than feature.</li>
+<li>Use <code>config(displayModeBar = FALSE)</code> to suppress the toolbar in embedded reports where it detracts from the presentation.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-interactive-plotly-r-packages-used" number="6.25.9">
@@ -2877,9 +2877,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-interactive-plotly-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-interactive-plotly-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-interactive-plotly-see-also-labs-in-this-chapter" number="6.25.11">
@@ -2982,7 +2982,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Set the <code>group</code> aesthetic explicitly for paired or repeated-measures data; the default group inferred from colour or linetype rarely matches the intended unit.</li>
 <li>Add <code><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point()</a></code> on top of <code><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line()</a></code> when x-values are sparse so individual observations remain visible; pure lines hide irregular sampling.</li>
-<li>For uncertainty bands, layer <code>geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.3)</code> <em>before</em> the line so the line draws on top.</li>
+<li>For uncertainty bands, layer <code>geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.3)</code> <em>before</em> adding the line, so that the line is drawn on top.</li>
 <li>Use <code><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_step()</a></code> for ECDFs and survival curves — they are step functions, not smooth ones, and a smooth interpolation misrepresents the underlying mathematics.</li>
 <li>For dozens of overlapping trajectories, lower <code>alpha</code> (0.2–0.4) and add a single bold line for the group mean or median; pure spaghetti loses readability above 30–40 trajectories.</li>
 <li>When the y-axis spans orders of magnitude with multiplicative growth, use <code><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_log10()</a></code> so constant-rate growth reads as a straight line.</li>
@@ -3001,9 +3001,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-line-plots-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-line-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-line-plots-see-also-labs-in-this-chapter" number="6.26.11">
@@ -3080,7 +3080,7 @@ manuscript’s application of the method.</p>
 <li>Add <code>aes(colour = group)</code> to surface between-group structure; the same colour propagates through diagonal densities and lower-triangle scatters automatically.</li>
 <li>For large <span class="math inline">\(n\)</span>, replace scatter cells with hexbin via <code>lower = list(continuous = "hex")</code>; a 50-by-50 grid scales to millions of points where individual scatters fail.</li>
 <li>
-<code>diag = list(continuous = "barDiag")</code> shows histograms instead of densities; useful for discrete-looking continuous variables (e.g. integer scores).</li>
+<code>diag = list(continuous = "barDiag")</code> displays histograms in place of densities. This is useful for continuous variables that appear discrete (e.g. integer scores).</li>
 <li>Save pairs plots at large dimensions (<code>ggsave(..., width = 10, height = 10, dpi = 300)</code>); shrinking them to a single column makes the cells unreadable.</li>
 <li>For posterior or simulation diagnostics, <code>bayesplot::mcmc_pairs()</code> is the Bayesian-flavoured analogue and overlays divergent transitions on the off-diagonal cells.</li>
 </ul>
@@ -3099,9 +3099,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-pairs-plots-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-pairs-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-pairs-plots-see-also-labs-in-this-chapter" number="6.27.11">
@@ -3198,8 +3198,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Use <code>plot_layout(widths = c(2, 1))</code> to give one panel twice the horizontal space of another; <code>heights</code> does the same vertically.</li>
-<li>
-<code>tag_levels = "A"</code> produces A, B, C tags; <code>"1"</code> produces 1, 2, 3; <code>"i"</code> produces lowercase Roman numerals.</li>
+<li>The setting <code>tag_levels = "A"</code> produces the labels A, B, C. With <code>"1"</code> the labels are 1, 2, 3, and with <code>"i"</code> they are lowercase Roman numerals.</li>
 <li>
 <code>&amp; theme_minimal()</code> (note the <code>&amp;</code>) applies a theme globally to every panel; <code>+</code> only applies to the most recently added plot.</li>
 <li>For many small panels with the same structure, prefer <code><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap()</a></code> inside a single <code>ggplot</code> rather than composing dozens of plots; faceting is more efficient and produces aligned axes by default.</li>
@@ -3220,9 +3219,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-patchwork-composition-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-patchwork-composition-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-patchwork-composition-see-also-labs-in-this-chapter" number="6.28.11">
@@ -3305,7 +3304,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">6.29.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-raincloud-plots-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Use <code><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html">coord_flip()</a></code> for long group names; vertical raincloud plots crowd labels and waste space.</li>
+<li>Use <code><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html">coord_flip()</a></code> for long group names, as vertical raincloud plots crowd the labels and use space inefficiently.</li>
 <li>Drop the boxplot layer when group sizes are small (&lt; 30); it adds visual clutter without summarising much.</li>
 <li>For very large per-group <span class="math inline">\(n\)</span> (thousands), replace jittered points with a single hexbin column or an alpha-blended strip; thousands of dots stack into noise.</li>
 <li>Set <code>outlier.shape = NA</code> in the boxplot so individual outliers do not appear twice (once in the rain, once flagged by the box whiskers).</li>
@@ -3327,9 +3326,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-raincloud-plots-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-raincloud-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-raincloud-plots-see-also-labs-in-this-chapter" number="6.29.11">
@@ -3411,7 +3410,7 @@ manuscript’s application of the method.</p>
 <li>Order groups meaningfully (<code>forcats::fct_reorder()</code>, <code>fct_relevel()</code>); alphabetical ordering rarely communicates the structure you want to show.</li>
 <li>For highly skewed distributions, log-transform the x-axis (<code>scale_x_continuous(trans = "log10")</code>); the ridges then capture multiplicative differences across groups.</li>
 <li>
-<code>theme_ridges()</code> removes axis lines and adjusts margins to suit stacked densities; pair with a sequential or qualitative palette.</li>
+<code>theme_ridges()</code> removes the axis lines and adjusts the margins for stacked densities. Use it with a sequential or qualitative palette.</li>
 <li>Ridge plots struggle with very few groups (two or three) where violin plots or paired density plots communicate better; reach for ridges when six or more groups need to be compared simultaneously.</li>
 <li>For groups with very different sample sizes, consider showing density on a comparable scale (<code>scale = 0.95</code>) so a small group does not dominate the figure visually.</li>
 </ul>
@@ -3429,9 +3428,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-ridge-plots-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-ridge-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-ridge-plots-see-also-labs-in-this-chapter" number="6.30.11">
@@ -3515,7 +3514,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">6.31.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-roc-curves-plot-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Report the AUC with its 95 % CI, not just a point estimate; the bootstrap interval (<code>ci.auc(roc_obj)</code>) handles the typical correlated-sample structure.</li>
+<li>Report the point estimate of the AUC together with its 95 % CI. The bootstrap interval (<code>ci.auc(roc_obj)</code>) handles the typical correlated-sample structure.</li>
 <li>Compare two ROC curves with DeLong’s test (<code>pROC::roc.test</code>); pairwise AUC differences with <span class="math inline">\(p\)</span>-values are the standard way to claim one classifier outperforms another.</li>
 <li>Avoid smoothed ROC curves (<code>smooth = TRUE</code>) for primary reporting; smoothing hides finite-sample irregularities. Show smoothed and raw side by side when smoothing aids interpretation.</li>
 <li>Under severe class imbalance, precision-recall curves often communicate operating-point trade-offs better than ROC; report both when positives are rare.</li>
@@ -3537,9 +3536,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-roc-curves-plot-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-roc-curves-plot-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-roc-curves-plot-see-also-labs-in-this-chapter" number="6.31.11">
@@ -3656,7 +3655,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Reach for <code><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_log10()</a></code> whenever the y-axis spans orders of magnitude; constant-rate growth then reads as a straight line.</li>
 <li>Use <code><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">coord_cartesian()</a></code> to zoom — <code>scale_x_continuous(limits = ...)</code> <em>removes</em> the filtered data and recomputes any smoother or summary, which can mislead.</li>
-<li>Always label axis units; “Weight” alone is ambiguous, “Weight (1000 lbs)” is informative.</li>
+<li>Always include the units in axis labels. The label “Weight” is ambiguous, whereas “Weight (1000 lbs)” specifies the unit.</li>
 <li>For date axes, use <code>scale_x_date(date_breaks = "1 year", date_labels = "%Y")</code> and pick break frequencies that match the publication width.</li>
 <li>Reverse a scale with <code><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_reverse()</a></code> (continuous) or <code>scale_x_discrete(limits = rev)</code> (categorical); avoid hand-flipping data frames.</li>
 <li>For diverging numeric scales centred at zero, combine <code><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html">scale_fill_gradient2()</a></code> with explicit <code>low</code>, <code>mid</code>, <code>high</code> colours; avoid one-sided palettes that misrepresent symmetry.</li>
@@ -3675,9 +3674,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-scales-and-coordinates-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-scales-and-coordinates-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-scales-and-coordinates-see-also-labs-in-this-chapter" number="6.32.11">
@@ -3778,7 +3777,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>For <span class="math inline">\(n &gt; 1{,}000\)</span> use alpha (0.1–0.3 typical); for <span class="math inline">\(n &gt; 10{,}000\)</span> switch to hexbin or density colouring outright.</li>
-<li>Always label axes with units; “Weight” is ambiguous, “Weight (1000 lbs)” is informative.</li>
+<li>Always include the units in axis labels. The label “Weight” is ambiguous, whereas “Weight (1000 lbs)” specifies the unit.</li>
 <li>Add a smoother only when a relationship is plausible; over-eager LOESS curves through random scatter create the illusion of structure.</li>
 <li>For paired samples, connect points with <code>geom_line(aes(group = subject))</code> so within-subject change is visible alongside the cross-sectional spread.</li>
 <li>Use <code><a href="https://ggplot2.tidyverse.org/reference/stat_ellipse.html">stat_ellipse()</a></code> to draw 95 % data ellipses for group boundaries when colour-coded clusters need an extra visual hint.</li>
@@ -3799,9 +3798,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-scatter-plots-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-scatter-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-scatter-plots-see-also-labs-in-this-chapter" number="6.33.11">
@@ -3899,7 +3898,7 @@ manuscript’s application of the method.</p>
 <li>Filled bars hide absolute counts entirely; pair them with a text or table summary giving the per-stage <span class="math inline">\(n\)</span>.</li>
 <li>For more than four fill levels, stacking and dodging both become hard to read; consider a heatmap, a faceted small-multiple, or a Sankey diagram instead.</li>
 <li>Order fill levels deliberately (<code>forcats::fct_relevel()</code>); the legend reads top-to-bottom and the bar reads bottom-to-top, so the visual flow depends on factor order.</li>
-<li>Use <code>geom_text(aes(label = count), position = position_stack(vjust = 0.5))</code> to label segments with their counts when the total alone is not enough.</li>
+<li>Use <code>geom_text(aes(label = count), position = position_stack(vjust = 0.5))</code> to display the count for each segment when the total alone is insufficient.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-stacked-dodged-bars-r-packages-used" number="6.34.9">
@@ -3916,9 +3915,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-stacked-dodged-bars-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-stacked-dodged-bars-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-stacked-dodged-bars-see-also-labs-in-this-chapter" number="6.34.11">
@@ -4007,7 +4006,7 @@ manuscript’s application of the method.</p>
 <li>For competing risks, switch to a cumulative incidence function (CIF) plot via <code>cmprsk::cuminc()</code> and <code>ggcompetingrisks()</code>; KM curves overestimate the event of interest when competing events are non-trivial.</li>
 <li>Pair the log-rank <span class="math inline">\(p\)</span>-value with a hazard-ratio estimate (e.g. from a univariate Cox model); the test alone gives no effect size.</li>
 <li>For multi-arm trials, lay out subgroups in panels (<code>facet.by = "subgroup"</code>) rather than crowding many curves into one panel.</li>
-<li>Export at 300 dpi (or higher for line art) and at the journal’s column width so the risk-table text remains legible.</li>
+<li>To preserve the legibility of the risk table, export the figure at the journal’s column width and at 300 dpi (or higher for line art).</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-survival-curves-plot-r-packages-used" number="6.35.9">
@@ -4024,9 +4023,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-survival-curves-plot-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-survival-curves-plot-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-survival-curves-plot-see-also-labs-in-this-chapter" number="6.35.11">
@@ -4114,7 +4113,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">6.36.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-time-series-plots-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Convert text dates to <code>Date</code> or <code>POSIXct</code> before plotting; <code>lubridate::ymd()</code>, <code>dmy()</code>, and <code>as_datetime()</code> cover the common cases.</li>
+<li>Convert text dates to <code>Date</code> or <code>POSIXct</code> before plotting. The functions <code>lubridate::ymd()</code>, <code>dmy()</code>, and <code>as_datetime()</code> cover the usual cases.</li>
 <li>Choose <code>date_breaks</code> to match the publication width: ten-year ticks for a multi-decade series, one-year ticks for a five-year window, monthly ticks for a single year.</li>
 <li>Log-transform the y-axis when the series exhibits multiplicative growth; the resulting plot reads percentage changes as constant slopes.</li>
 <li>For multiple series, prefer faceting (<code>facet_wrap(vars(metric), scales = "free_y")</code>) when scales differ; reach for colour only when all series share comparable scale.</li>
@@ -4135,9 +4134,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-time-series-plots-assumptions">assumptions</a> and <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-time-series-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-time-series-plots-see-also-labs-in-this-chapter" number="6.36.11">
@@ -4223,7 +4222,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>For multi-modal distributions (e.g. Old Faithful eruption times), the violin reveals the second mode that a boxplot would hide entirely; this is the strongest single argument for the geom.</li>
-<li>Set <code>trim = FALSE</code> only when the density tails are biologically meaningful; otherwise the default trim avoids implausible extrapolation.</li>
+<li>Set <code>trim = FALSE</code> only if the tails of the density have a biological interpretation. Otherwise, the default trim avoids implausible extrapolation.</li>
 <li>Combine with a narrow boxplot (<code>width = 0.15</code>) when readers expect numeric summaries; the inset preserves quartile information without dominating the visual.</li>
 <li>For paired or matched groups, <code>introdataviz::geom_split_violin()</code> produces left-right halves so two conditions share the same x-position.</li>
 <li>For large <span class="math inline">\(n\)</span>, prefer violins over jittered points; violins scale to millions of observations whereas individual points stack into uninformative blobs.</li>
@@ -4244,9 +4243,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-violin-plots-assumptions">assumptions</a> and
 <a href="sec-ch-06-visualisation.html#sec-chapters-06-visualisation-violin-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-06-visualisation-violin-plots-see-also-labs-in-this-chapter" number="6.37.11">
@@ -4272,8 +4271,8 @@ Goal → Approach → Execution → Check → Report.</p>
 <span class="header-section-number">6.38.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-labs-lab-ggplot2-grammar-and-multi-panel-layouts-learning-objectives"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Build a ggplot by naming data, aesthetics, geoms, and scales rather
-than by calling a plot type.</li>
+<li>Construct a ggplot by specifying the data, aesthetics, geoms, and scales in place of a call to a particular
+plot type.</li>
 <li>Use faceting to display the same relationship across subgroups.</li>
 <li>Combine several plots into a single figure with patchwork.</li>
 </ul>
@@ -5181,7 +5180,7 @@ on the grammar and on faceting.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

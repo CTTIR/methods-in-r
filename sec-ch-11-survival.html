@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 11 Survival Analysis | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Time-to-event methods: Kaplan-Meier, Cox regression, time-varying covariates, competing risks, multistate models, and survival-targeted..." name="description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Time-to-event methods: Kaplan-Meier, Cox regression, time-varying covariates, competing risks, multistate models, and survival-targeted..." name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="Chapter 11 Survival Analysis | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/sec-ch-11-survival.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Time-to-event methods: Kaplan-Meier, Cox regression, time-varying covariates, competing risks, multistate models, and survival-targeted..." property="og:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Time-to-event methods: Kaplan-Meier, Cox regression, time-varying covariates, competing risks, multistate models, and survival-targeted..." property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="Chapter 11 Survival Analysis | Methods in R" name="twitter:title">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Time-to-event methods: Kaplan-Meier, Cox regression, time-varying covariates, competing risks, multistate models, and survival-targeted..." name="twitter:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Time-to-event methods: Kaplan-Meier, Cox regression, time-varying covariates, competing risks, multistate models, and survival-targeted..." name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -130,7 +130,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-11-survival.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-11-survival.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (35)</summary><ol><li><a href="read-11-survival-accelerated-failure-time.html">11.3 Accelerated Failure Time Models</a></li><li><a href="read-11-survival-brier-score-survival.html">11.4 The Brier Score for Survival</a></li><li><a href="read-11-survival-censoring-types.html">11.5 Censoring Types</a></li><li><a href="read-11-survival-competing-risks-cif.html">11.6 Competing Risks: Cumulative Incidence</a></li><li><a href="read-11-survival-concordance-c-index.html">11.7 Concordance and the C-Index</a></li><li><a href="read-11-survival-conditional-survival.html">11.8 Conditional Survival</a></li><li><a href="read-11-survival-cox-assumptions-check.html">11.9 Checking Cox Assumptions</a></li><li><a href="read-11-survival-cox-proportional-hazards.html">11.10 Cox Proportional Hazards Regression</a></li><li><a href="read-11-survival-fine-gray-regression.html">11.11 Fine-Gray Subdistribution Hazards</a></li><li><a href="read-11-survival-flexible-parametric-royston-parmar.html">11.12 Royston-Parmar Flexible Parametric Models</a></li><li><a href="read-11-survival-frailty-models.html">11.13 Frailty Models</a></li><li><a href="read-11-survival-hazard-survival-cumulative.html">11.14 Hazard, Survival, and Cumulative Hazard</a></li><li><a href="read-11-survival-interval-censored-data.html">11.15 Interval-Censored Data</a></li><li><a href="read-11-survival-joint-longitudinal-survival.html">11.16 Joint Longitudinal-Survival Models</a></li><li><a href="read-11-survival-kaplan-meier.html">11.17 Kaplan-Meier Estimation</a></li><li><a href="read-11-survival-landmark-analysis.html">11.18 Landmark Analysis</a></li><li><a href="read-11-survival-left-truncation.html">11.19 Left Truncation</a></li><li><a href="read-11-survival-log-rank-test-details.html">11.20 Log-Rank Test: Details</a></li><li><a href="read-11-survival-multi-state-models.html">11.21 Multi-State Models</a></li><li><a href="read-11-survival-nelson-aalen-estimator.html">11.22 The Nelson-Aalen Estimator</a></li><li><a href="read-11-survival-parametric-survival-lognormal.html">11.23 Parametric Survival: Log-Normal</a></li><li><a href="read-11-survival-parametric-survival-weibull.html">11.24 Parametric Survival: Weibull</a></li><li><a href="read-11-survival-recurrent-events.html">11.25 Recurrent Events</a></li><li><a href="read-11-survival-restricted-mean-survival-time.html">11.26 Restricted Mean Survival Time (RMST)</a></li><li><a href="read-11-survival-schoenfeld-residuals.html">11.27 Schoenfeld Residuals</a></li><li><a href="read-11-survival-stratified-cox.html">11.28 Stratified Cox Models</a></li><li><a href="read-11-survival-survival-simulation.html">11.29 Simulating Survival Data</a></li><li><a href="read-11-survival-time-dependent-roc.html">11.30 Time-Dependent ROC</a></li><li><a href="read-11-survival-time-varying-covariates.html">11.31 Time-Varying Covariates</a></li><li><a href="read-11-survival-weighted-log-rank.html">11.32 Weighted Log-Rank Tests</a></li><li><a href="read-11-survival-labs-lab-competing-risks-and-multistate-models.html">11.33 Week 3, Session 2 — Competing risks and multistate models</a></li><li><a href="read-11-survival-labs-lab-survival-ml-random-survival-forest-deepsurv.html">11.34 Week 3, Session 4 — Survival ML (random survival forest, DeepSurv)</a></li><li><a href="read-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph.html">11.35 Week 4, Session 3 — Survival primer: KM, log-rank, Cox PH</a></li><li><a href="read-11-survival-labs-lab-time-dependent-brier-ipa-external-validation.html">11.36 Week 3, Session 5 — Time-dependent Brier, IPA, external validation</a></li><li><a href="read-11-survival-labs-lab-time-varying-covariates-and-immortal-time-bias.html">11.37 Week 3, Session 1 — Time-varying covariates and immortal-time bias</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <p>Time-to-event methods: Kaplan-Meier, Cox regression, time-varying covariates, competing risks, multistate models, and survival-targeted machine learning. Censoring is treated as a first-class concept, not a footnote.</p>
@@ -381,7 +381,7 @@
 <span class="header-section-number">11.3.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-accelerated-failure-time-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Weibull AFT is equivalent to Weibull PH up to a fixed transformation; choose the parameterisation that matches the audience.</li>
+<li>Weibull AFT and Weibull PH are equivalent up to a fixed transformation. Select the parameterisation that matches the audience.</li>
 <li>Use AIC across distributions (exponential, Weibull, log-Normal, log-logistic, generalised gamma) to select the family; AICs differ substantially when the hazard shape varies.</li>
 <li>Check goodness of fit with Cox-Snell residuals (<code>flexsurv::resid()</code>) — a Cox-Snell residual against <span class="math inline">\(\exp(1)\)</span> should follow the unit exponential.</li>
 <li>The log–log survival plot is the standard diagnostic for Weibull suitability; clear non-linearity rules it out and motivates a different family.</li>
@@ -402,9 +402,9 @@
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-accelerated-failure-time-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-accelerated-failure-time-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-accelerated-failure-time-see-also-labs-in-this-chapter" number="11.3.11">
@@ -487,7 +487,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Compare the model to the null KM at every time point you report; without that reference, an absolute Brier score is hard to interpret.</li>
 <li>Time-dependent Brier curves reveal when the model is most and least informative; this often identifies follow-up windows where extra covariates would help.</li>
-<li>For honest assessment, use cross-validation: <code>pec(..., splitMethod = "cv10")</code> performs 10-fold CV and adjusts for optimism.</li>
+<li>For an honest assessment, use cross-validation. The call <code>pec(..., splitMethod = "cv10")</code> performs 10-fold CV and adjusts for optimism.</li>
 <li>Integrated Brier (IBS) is a single-number summary suited to model ranking; report it alongside per-time-point Brier curves for transparency.</li>
 <li>Complement with calibration plots (predicted vs observed survival probabilities at <span class="math inline">\(t\)</span>) and the C-index; the three together give a full predictive-performance picture.</li>
 <li>Brier-score weights depend on a censoring model; if censoring depends on covariates, fit a Cox model for the censoring time and use it instead of the marginal KM.</li>
@@ -506,9 +506,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-brier-score-survival-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-brier-score-survival-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-brier-score-survival-see-also-labs-in-this-chapter" number="11.4.11">
@@ -603,7 +603,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">11.5.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-censoring-types-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Right censoring is the default; specifying other types requires the <code>type</code> argument to <code><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv()</a></code>.</li>
+<li>Right censoring is the default. To specify other types of censoring, use the <code>type</code> argument to <code><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv()</a></code>.</li>
 <li>Interval-censored data require <code>icenReg</code> or <code>survival</code> with <code>Surv(L, R, type = "interval2")</code>; treating intervals as exact event times biases estimates.</li>
 <li>Check for informative censoring by comparing baseline characteristics of censored vs event subjects; large differences are a warning sign.</li>
 <li>Distinguish administrative censoring (study end) from loss to follow-up (subject left); the two have different mechanisms and warrant separate sensitivity analyses.</li>
@@ -624,9 +624,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-censoring-types-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-censoring-types-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-censoring-types-see-also-labs-in-this-chapter" number="11.5.11">
@@ -711,7 +711,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Never report <span class="math inline">\(1 - \hat S(t)\)</span> from Kaplan-Meier as “cumulative incidence” in competing-risks settings; it overestimates the true cumulative incidence.</li>
-<li>Plot the CIF for every competing cause so readers see the partition of the overall event probability across causes.</li>
+<li>Plot the CIF for each competing cause to illustrate the partition of the overall event probability across causes.</li>
 <li>For regression effects on the CIF (e.g., “this covariate increases the cumulative incidence of cause 1”), use Fine-Gray subdistribution hazards (<code>cmprsk::crr</code> or <code>riskRegression::FGR</code>).</li>
 <li>For mechanistic effects on cause-specific hazards (e.g., “this drug accelerates cause-1 events but the drop in event-1 cumulative incidence is driven by competing event 2”), use cause-specific Cox models.</li>
 <li>Gray’s test compares CIFs; the log-rank test on cause-1 events with cause-2 events censored compares cause-specific hazards. Report both when they disagree.</li>
@@ -731,9 +731,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-competing-risks-cif-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-competing-risks-cif-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-competing-risks-cif-see-also-labs-in-this-chapter" number="11.6.11">
@@ -813,7 +813,7 @@ manuscript’s application of the method.</p>
 <li>
 <span class="math inline">\(C &gt; 0.7\)</span> is conventionally considered acceptable for clinical use, <span class="math inline">\(C &gt; 0.8\)</span> good; thresholds depend on the application and on what alternative classifiers achieve.</li>
 <li>Use Uno’s C-statistic (<code>survAUC::UnoC()</code>) when censoring is heavy or non-uniform; Harrell’s C can be biased upward in those settings.</li>
-<li>Report bootstrap confidence intervals via <code>survcomp::concordance.index()</code>; the analytical SE in <code>coxph</code> output is conservative.</li>
+<li>Report bootstrap confidence intervals obtained with <code>survcomp::concordance.index()</code>, as the analytical SE in the <code>coxph</code> output is conservative.</li>
 <li>Time-dependent AUCs (<code>timeROC::timeROC()</code>) complement the overall C-index by showing when discrimination is highest and lowest across follow-up.</li>
 <li>For external validation, compute the C-index on an independent dataset; a development-set C without validation should never be the only discrimination measure reported.</li>
 <li>Pair discrimination (C-index) with calibration (calibration-in-the-large, calibration slope, Brier score); a model can rank well but predict poorly calibrated absolute probabilities.</li>
@@ -832,9 +832,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-concordance-c-index-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-concordance-c-index-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-concordance-c-index-see-also-labs-in-this-chapter" number="11.7.11">
@@ -918,7 +918,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Report conditional survival at clinically meaningful landmarks: one-year, five-year, ten-year survivor checkpoints in oncology, post-transplant 90-day survival in transplantation.</li>
 <li>
-<code>condsurv</code> automates the computation and produces clean tables and plots; it handles confidence intervals via the log-log transformation by default.</li>
+<code>condsurv</code> automates the calculation and produces clearly formatted tables and plots. It handles confidence intervals via the log-log transformation by default.</li>
 <li>Confidence intervals must respect the <span class="math inline">\([0, 1]\)</span> bounds; the log-log transformation is the standard choice and is preferable to the naive Wald interval.</li>
 <li>For dynamic prediction (conditional survival as a function of <span class="math inline">\(s\)</span>), landmark analyses or joint longitudinal-survival models give more refined estimates that incorporate post-baseline information.</li>
 <li>Conditional survival is particularly useful in patient counselling because it answers the question patients actually ask: “Given that I’m still alive, how much longer can I expect to live?” rather than the population-level survival reported at diagnosis.</li>
@@ -938,9 +938,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-conditional-survival-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-conditional-survival-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-conditional-survival-see-also-labs-in-this-chapter" number="11.8.11">
@@ -1037,7 +1037,7 @@ manuscript’s application of the method.</p>
 <li>If linearity fails for a continuous covariate, add a restricted cubic spline (<code>rms::rcs()</code> or <code><a href="https://rdrr.io/r/splines/ns.html">splines::ns()</a></code>) instead of dichotomising; categorisation discards information.</li>
 <li>Influential observations identified by DFBETA should be inspected for data errors first; if real, rerun without them as a sensitivity analysis and report any material changes.</li>
 <li>The global Schoenfeld test aggregates per-covariate tests; a global non-significant result with one significant per-covariate test still warrants action on that covariate.</li>
-<li>For continuous covariates with non-linear effects, the martingale-residual plot against the variable is often more informative than any formal test.</li>
+<li>For a continuous covariate with a non-linear effect, the plot of martingale residuals against the covariate is often more informative than any formal test.</li>
 <li>All three diagnostics should appear in a model-checking section; reporting only the model output without diagnostics is no longer acceptable in clinical-trial publications.</li>
 </ul>
 </div>
@@ -1054,9 +1054,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-cox-assumptions-check-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-cox-assumptions-check-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-cox-assumptions-check-see-also-labs-in-this-chapter" number="11.9.11">
@@ -1140,7 +1140,7 @@ manuscript’s application of the method.</p>
 <li>Always check proportional hazards via <code><a href="https://rdrr.io/pkg/survival/man/cox.zph.html">cox.zph()</a></code> after fitting; reporting Cox HRs without PH diagnostics is no longer acceptable in clinical-trial publications.</li>
 <li>Use Efron’s tie-handling method (<code>ties = "efron"</code>) for tied event times; the default in older software is Breslow, which is less accurate.</li>
 <li>Report HRs with 95 % confidence intervals; <span class="math inline">\(p\)</span>-values alone are inadequate, and a CI that includes 1.0 is more interpretable than a <span class="math inline">\(p &gt; 0.05\)</span>.</li>
-<li>Small events-per-variable (EPV) ratios inflate standard errors and lead to unstable estimates; report the EPV alongside the model.</li>
+<li>Low events-per-variable (EPV) ratios increase standard errors and lead to unstable estimates. Report the EPV alongside the model.</li>
 <li>For continuous covariates, check linearity in the log-hazard via martingale residuals or restricted cubic splines; categorising a continuous covariate to “fix” non-linearity discards information.</li>
 <li>For non-PH covariates, choose between stratification (if the stratifier is not of interest) and time-varying coefficients (if the time-varying effect is itself the question).</li>
 </ul>
@@ -1158,9 +1158,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-cox-proportional-hazards-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-cox-proportional-hazards-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-cox-proportional-hazards-see-also-labs-in-this-chapter" number="11.10.11">
@@ -1247,7 +1247,7 @@ manuscript’s application of the method.</p>
 <li>For prediction tools (nomograms, risk calculators), Fine-Gray is the correct framework because absolute risk depends on cumulative incidence.</li>
 <li>Report both approaches when both questions matter; transparency about the difference prevents readers from misinterpreting one as the other.</li>
 <li>
-<code>riskRegression::FGR()</code> offers a modern alternative with cleaner diagnostics and better small-sample handling.</li>
+<code>riskRegression::FGR()</code> provides a modern alternative with clearer diagnostics and improved small-sample handling.</li>
 <li>Check proportional subdistribution hazards via <code>crskdiag</code> or simulated residual plots; the assumption can fail even when proportional cause-specific hazards holds.</li>
 </ul>
 </div>
@@ -1264,9 +1264,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-fine-gray-regression-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-fine-gray-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-fine-gray-regression-see-also-labs-in-this-chapter" number="11.11.11">
@@ -1347,7 +1347,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">11.12.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-flexible-parametric-royston-parmar-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Start with 2–3 knots and compare AIC across 1–4; more than 4 internal knots tends to overfit small datasets.</li>
+<li>Begin with 2–3 knots and compare the AIC across 1–4 knots. More than 4 internal knots tend to result in overfitting in small datasets.</li>
 <li>Use <code>scale = "hazard"</code> (PH) when the goal matches a Cox interpretation; <code>"odds"</code> for a proportional-odds analogue; <code>"normal"</code> for a probit / log-normal-like fit.</li>
 <li>Coefficient estimates should be close to those from a Cox model under PH; large discrepancies indicate either Cox tied-event handling differences or an issue with the spline baseline.</li>
 <li>Time-dependent covariate effects come from <code>gamma1 ~ x</code> interactions inside <code>flexsurvspline()</code>; this lets you test PH non-parametrically within the model.</li>
@@ -1368,9 +1368,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-flexible-parametric-royston-parmar-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-flexible-parametric-royston-parmar-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-flexible-parametric-royston-parmar-see-also-labs-in-this-chapter" number="11.12.11">
@@ -1453,7 +1453,7 @@ manuscript’s application of the method.</p>
 <li>Gamma frailty is the default choice for partial-likelihood implementations; log-Normal requires Laplace approximation and is implemented in <code>frailtypack</code> and <code>coxme</code>.</li>
 <li>Reported hazard ratios are <em>conditional</em> on the frailty (within-cluster); for marginal effects, integrate over the frailty distribution or use generalised estimating equations as an alternative.</li>
 <li>The LRT for <span class="math inline">\(\theta = 0\)</span> is on the parameter-space boundary; use the half-half mixture reference (or simulation-based <span class="math inline">\(p\)</span>-values) to avoid conservative tests.</li>
-<li>For high-dimensional clustering or complex frailty structures, <code>coxme</code> provides a mixed-model interface compatible with <code>lme4</code>-style formulas.</li>
+<li>In the presence of high-dimensional clustering or complex frailty structures, <code>coxme</code> provides a mixed-model interface compatible with <code>lme4</code>-style formulas.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-11-survival-frailty-models-r-packages-used" number="11.13.9">
@@ -1469,9 +1469,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-frailty-models-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-frailty-models-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-frailty-models-see-also-labs-in-this-chapter" number="11.13.11">
@@ -1559,7 +1559,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Hazard is a rate, not a probability; never describe a hazard ratio as “doubled probability” without converting through <span class="math inline">\(S(t)\)</span> or absolute differences.</li>
-<li>Compare cumulative hazards across groups when discriminating risk over follow-up; the log-rank test is essentially a comparison of cumulative hazards.</li>
+<li>To distinguish risks over follow-up, compare the cumulative hazards between groups. The log-rank test is essentially a comparison of cumulative hazards.</li>
 <li>Constant hazard implies exponential survival and a linear cumulative hazard; deviations from linearity in <span class="math inline">\(H(t)\)</span> are the easiest visual diagnostic for non-exponentiality.</li>
 <li>Kaplan-Meier and Nelson-Aalen estimators agree closely; prefer Nelson-Aalen when you specifically need <span class="math inline">\(\hat H(t)\)</span> in the right tail.</li>
 <li>Hazard ratios are interpretable only under proportional hazards; if the assumption fails, report cumulative incidence, restricted-mean survival time, or stratify the comparison.</li>
@@ -1579,9 +1579,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-hazard-survival-cumulative-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-hazard-survival-cumulative-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-hazard-survival-cumulative-see-also-labs-in-this-chapter" number="11.14.11">
@@ -1668,7 +1668,7 @@ manuscript’s application of the method.</p>
 <li>The NPMLE has indeterminate intervals (regions of constant survival between Turnbull intervals); plot the NPMLE as a band rather than a single curve when visualising.</li>
 <li>For Cox-style proportional-hazards regression with interval-censored data, <code>survival::survreg(dist = "weibull")</code> accepts a <code>Surv(L, R, type = "interval2")</code> object directly.</li>
 <li>For very heavy interval censoring (long inspection intervals), consider sensitivity analyses with imputed event times at the midpoint or right endpoint and check that conclusions are robust.</li>
-<li>Standard Cox-Snell residuals do not directly apply; use modified residuals from <code>icenReg::diag_baseline()</code> for goodness-of-fit checks.</li>
+<li>Standard Cox-Snell residuals are not directly applicable. Use modified residuals from <code>icenReg::diag_baseline()</code> for goodness-of-fit checks.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-11-survival-interval-censored-data-r-packages-used" number="11.15.9">
@@ -1684,9 +1684,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-interval-censored-data-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-interval-censored-data-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-interval-censored-data-see-also-labs-in-this-chapter" number="11.15.11">
@@ -1770,7 +1770,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Use <code>JM</code> for classical maximum-likelihood joint models; <code>JMbayes2</code> for Bayesian alternatives that handle complex random-effect structures and missing data more flexibly.</li>
 <li>Joint models handle informative dropout — subjects censored because their biomarker is deteriorating — that biases naive Cox time-varying-covariate analyses.</li>
-<li>Computational cost scales rapidly with the number of random effects; start with random intercept and slope, escalate only if diagnostics demand it.</li>
+<li>Computational cost increases rapidly with the number of random effects. Begin with a random intercept and slope. Increase model complexity only if the diagnostics warrant it.</li>
 <li>Dynamic predictions (“given the biomarker history to time <span class="math inline">\(s\)</span>, what is the predicted survival from <span class="math inline">\(s\)</span>?”) come from <code>survfitJM()</code> and are the headline clinical use case.</li>
 <li>Convergence diagnostics matter: check <code>joint_fit$convergence</code> and Gauss-Hermite node counts; raise <code>iter.qN</code> and <code>nQuad</code> if the model fails to converge.</li>
 <li>A simpler alternative is the time-varying Cox model with LOCF imputation; it loses efficiency and ignores measurement error but is easier to fit and explain to a non-statistical audience.</li>
@@ -1789,9 +1789,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-joint-longitudinal-survival-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-joint-longitudinal-survival-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-joint-longitudinal-survival-see-also-labs-in-this-chapter" number="11.16.11">
@@ -1892,7 +1892,7 @@ manuscript’s application of the method.</p>
 <li>Always include a risk table. Survival curves at late follow-up with only 2 or 3 subjects remaining can swing wildly and mislead readers.</li>
 <li>Do not rely on the median alone as a comparison statistic; if the curves cross, the median can flip direction as the study matures.</li>
 <li>The log-rank test is most powerful when the proportional-hazards assumption holds. For curves that cross or diverge late, consider the Renyi (weighted) log-rank or a restricted mean survival time comparison.</li>
-<li>Do not attempt a KM estimate without an event in the at-risk set; the curve will simply be flat at 1.</li>
+<li>Do not attempt a KM estimate in the absence of an event in the at-risk set. The curve will remain constant at 1.</li>
 <li>When follow-up is short relative to the event rate, many subjects will be censored and the KM estimate at late times will have wide confidence bands. Report the cumulative event count at a clinically relevant landmark (1-year, 5-year) rather than the tail of the curve.</li>
 </ul>
 <!-- BEGIN for-reviewers (auto-inserted skeleton) -->
@@ -1903,9 +1903,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-kaplan-meier-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-kaplan-meier-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-kaplan-meier-see-also-labs-in-this-chapter" number="11.17.10">
@@ -2002,7 +2002,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Choose the landmark time at a clinically meaningful assessment point (six-week imaging response, three-month biomarker re-measurement); arbitrary times can produce unstable estimates.</li>
 <li>Multiple landmarks (super-model approach) combine information across time and provide a smooth treatment-effect estimate; cluster the variance on subject id when fitting.</li>
-<li>Sample size drops at the landmark; power calculations should account for the post-landmark cohort, not the original.</li>
+<li>The sample size decreases at the landmark. Power calculations should therefore be based on the post-landmark cohort in place of the original cohort.</li>
 <li>Compare landmark results with a full time-varying Cox model that uses the covariate as a <code>tt()</code> term; both should agree if the landmark choice is reasonable.</li>
 <li>Be transparent about exclusions: report how many subjects had events before <span class="math inline">\(L\)</span> and were excluded, because this is the headline difference from a naive analysis.</li>
 <li>For complex time-varying patterns, consider joint longitudinal-survival models (<code>JM</code> or <code>joineRML</code>) instead of repeated landmark analyses.</li>
@@ -2021,9 +2021,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-landmark-analysis-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-landmark-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-landmark-analysis-see-also-labs-in-this-chapter" number="11.18.11">
@@ -2109,7 +2109,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">11.19.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-left-truncation-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always specify both <code>tstart</code> and <code>tstop</code> arguments to <code><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv()</a></code> when entry times vary across subjects; the single-argument form silently assumes all subjects entered at zero.</li>
+<li>When entry times differ between subjects, always specify both <code>tstart</code> and <code>tstop</code> in <code><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv()</a></code>. The single-argument form implicitly assumes that all subjects entered at zero.</li>
 <li>Age-as-timescale cohort studies are always left-truncated; this is the most common scenario in chronic-disease epidemiology and ageing research.</li>
 <li>Distinguish left truncation (subject only observable after a certain time) from left censoring (event occurred before observation began but the subject is observable now); the two are handled differently.</li>
 <li>Without left-truncation correction, you overestimate survival of cohorts enrolled at older ages because their early-life mortality is invisible to your data.</li>
@@ -2131,9 +2131,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-left-truncation-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-left-truncation-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-left-truncation-see-also-labs-in-this-chapter" number="11.19.11">
@@ -2215,7 +2215,7 @@ manuscript’s application of the method.</p>
 <li>For many groups, log-rank gives an omnibus test; for pairwise comparisons follow up with <code>pairwise_survdiff()</code> from <code>survminer</code> and apply Bonferroni or Hochberg correction.</li>
 <li>Report Kaplan-Meier curves alongside the test result; a <span class="math inline">\(p\)</span>-value without a curve is uninterpretable for clinical readers.</li>
 <li>Non-informative censoring is the assumption that fails most often in observational studies; if censoring depends on prognosis, the log-rank test is biased.</li>
-<li>For severely non-proportional hazards (clearly crossing curves), consider RMST as the primary summary instead of relying on the log-rank.</li>
+<li>For marked departures from proportional hazards (clearly crossing curves), consider RMST as the primary summary instead of relying on the log-rank.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-11-survival-log-rank-test-details-r-packages-used" number="11.20.9">
@@ -2231,9 +2231,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-log-rank-test-details-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-log-rank-test-details-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-log-rank-test-details-see-also-labs-in-this-chapter" number="11.20.11">
@@ -2317,7 +2317,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">11.21.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-multi-state-models-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Draw the state diagram before any analysis; a clear picture of allowed transitions prevents misspecified transition matrices.</li>
+<li>Draw the state diagram before undertaking any analysis. A clear representation of the permitted transitions prevents misspecified transition matrices.</li>
 <li>
 <code>msprep()</code> converts wide patient-level data into the long format with one row per allowed transition per subject; this is the most common entry barrier for new users.</li>
 <li>Use <code>probtrans()</code> predictions to communicate results in absolute terms — readers absorb “20 % probability of death by year 5” much better than three transition hazard ratios.</li>
@@ -2339,9 +2339,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-multi-state-models-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-multi-state-models-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-multi-state-models-see-also-labs-in-this-chapter" number="11.21.11">
@@ -2423,7 +2423,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">11.22.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-nelson-aalen-estimator-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Use Nelson-Aalen for cumulative-hazard reporting and diagnostic comparisons; use Kaplan-Meier for survival probabilities.</li>
+<li>Use Nelson-Aalen to report cumulative hazards and perform diagnostic comparisons. Use Kaplan-Meier for survival probabilities.</li>
 <li>Compare <span class="math inline">\(\log \hat H(t)\)</span> across groups: parallel lines indicate proportional hazards (the Cox-model assumption); divergent or crossing lines indicate non-proportionality.</li>
 <li>Construct confidence bands on the log-log scale or via <span class="math inline">\(H \pm z_{\alpha/2} \cdot \mathrm{SE}(H)\)</span>; the log-log version respects the non-negativity of cumulative hazard.</li>
 <li>For Cox regression baseline hazard estimation, Breslow’s estimator is the slight variant used internally; both reduce to Nelson-Aalen when no covariates are present.</li>
@@ -2444,9 +2444,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-nelson-aalen-estimator-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-nelson-aalen-estimator-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-nelson-aalen-estimator-see-also-labs-in-this-chapter" number="11.22.11">
@@ -2528,7 +2528,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Use log-normal when Kaplan-Meier or non-parametric hazard estimates show a clear “hump” of events early in follow-up; for monotone hazards, Weibull or exponential are simpler and more efficient.</li>
-<li>Log-logistic is a close alternative with similar non-monotone hazard but heavier tails; compare AICs across both before committing.</li>
+<li>The log-logistic distribution provides a close alternative with a similar non-monotone hazard but heavier tails. Compare AICs across both before committing.</li>
 <li>AIC comparison across parametric families (exponential, Weibull, log-normal, log-logistic, generalised gamma) is the standard model-selection workflow; the generalised gamma nests several of these.</li>
 <li>For very flexible hazards beyond the log-normal shape, Royston-Parmar spline-based models offer more freedom while remaining parametric.</li>
 <li>Predictions on the natural time scale come via <code>predict(fit, type = "quantile")</code> for <code>survreg</code> or <code>summary(flex, type = "quantile")</code> for <code>flexsurv</code> objects.</li>
@@ -2548,9 +2548,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-parametric-survival-lognormal-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-parametric-survival-lognormal-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-parametric-survival-lognormal-see-also-labs-in-this-chapter" number="11.23.11">
@@ -2645,7 +2645,7 @@ manuscript’s application of the method.</p>
 <li>Convert between PH and AFT carefully: <span class="math inline">\(\beta_{\mathrm{PH}} = -k \cdot \beta_{\mathrm{AFT}}\)</span>, and remember that AFT confidence intervals are on the log-time scale.</li>
 <li>For small samples, Weibull yields smoother survival estimates than Kaplan-Meier and lower-variance covariate effects than Cox; this is its main practical advantage over Cox.</li>
 <li>
-<code>flexsurv</code> simplifies prediction (<code>summary(fit, type = "survival", t = ...)</code>) and supports time-dependent shape parameters via spline extensions.</li>
+<code>flexsurv</code> facilitates prediction (<code>summary(fit, type = "survival", t = ...)</code>) and supports time-dependent shape parameters via spline extensions.</li>
 <li>Check Weibull plus Cox HR estimates; they should be close under PH. Material disagreement points to an assumption failure that should be investigated.</li>
 </ul>
 </div>
@@ -2662,9 +2662,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-parametric-survival-weibull-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-parametric-survival-weibull-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-parametric-survival-weibull-see-also-labs-in-this-chapter" number="11.24.11">
@@ -2757,7 +2757,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">11.25.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-recurrent-events-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>AG is the default starting point for most applications and the easiest to interpret.</li>
+<li>In most applications, AG is the default starting point and offers the simplest interpretation.</li>
 <li>PWP (gap-time) is appropriate when the hazard depends on time since the previous event; PWP (total time) when it depends on time since study start.</li>
 <li>WLW has fallen out of favour because it conditions on event order in a way that produces awkward causal interpretations.</li>
 <li>For unmeasured individual heterogeneity not captured by covariates, add a shared frailty term to the AG model (<code>+ frailty(id)</code>).</li>
@@ -2778,9 +2778,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-recurrent-events-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-recurrent-events-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-recurrent-events-see-also-labs-in-this-chapter" number="11.25.11">
@@ -2859,7 +2859,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Choose <span class="math inline">\(\tau\)</span> based on clinical relevance <em>and</em> on data adequacy: <span class="math inline">\(\tau\)</span> should be smaller than the longest follow-up time across both arms so the KM estimate is stable.</li>
 <li>RMST handles non-proportional hazards, treatment-effect waning, and crossing curves where Cox HR fails; for any trial with these features, RMST is preferable.</li>
-<li>Report RMST on the absolute time scale (days, months, years); clinicians and patients reason about absolute survival, not log hazard ratios.</li>
+<li>Report RMST in absolute units of time (days, months, years). Clinicians and patients reason about absolute survival, not log hazard ratios.</li>
 <li>For multi-arm trials, run pairwise RMST comparisons with Bonferroni or Hochberg correction; <code>survRM2::rmst2()</code> handles two-arm comparisons natively.</li>
 <li>Pair RMST with KM curves and a hazard-ratio sensitivity analysis; reviewers expect to see all three when proportional-hazards assumptions are in question.</li>
 <li>For very small samples or sparse late-time data, switch to bootstrap confidence intervals via <code>bootRMST</code> or hand-coded <code><a href="https://rdrr.io/pkg/boot/man/boot.html">boot::boot()</a></code> resampling on the patient-level data.</li>
@@ -2878,9 +2878,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-restricted-mean-survival-time-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-restricted-mean-survival-time-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-restricted-mean-survival-time-see-also-labs-in-this-chapter" number="11.26.11">
@@ -2962,7 +2962,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">11.27.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-schoenfeld-residuals-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always run <code><a href="https://rdrr.io/pkg/survival/man/cox.zph.html">cox.zph()</a></code> after fitting a Cox model; reporting an HR without a PH check is no longer acceptable in clinical-trial papers.</li>
+<li>Always run <code><a href="https://rdrr.io/pkg/survival/man/cox.zph.html">cox.zph()</a></code> after fitting a Cox model. Reporting an HR without a PH check is no longer acceptable in clinical-trial papers.</li>
 <li>When PH fails for one covariate, options include: stratifying by it (<code>+ strata(var)</code>), modelling its effect as time-varying with <code>tt()</code> or <code><a href="https://rdrr.io/pkg/survival/man/survSplit.html">survSplit()</a></code>, or switching to RMST as the summary of treatment effect.</li>
 <li>Categorical covariates with <span class="math inline">\(k\)</span> levels produce <span class="math inline">\(k-1\)</span> Schoenfeld tests; PH may hold for some contrasts and fail for others.</li>
 <li>Small samples have low power to detect PH violations; pair the formal test with a visual inspection of <code>plot(zph)</code> rather than relying on <span class="math inline">\(p\)</span>-values alone.</li>
@@ -2983,9 +2983,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-schoenfeld-residuals-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-schoenfeld-residuals-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-schoenfeld-residuals-see-also-labs-in-this-chapter" number="11.27.11">
@@ -3066,7 +3066,7 @@ manuscript’s application of the method.</p>
 <li>Stratify on a covariate when its PH fails and you do not need its hazard-ratio estimate; if you do need it, switch to a time-varying coefficient via <code>tt()</code> or <code><a href="https://rdrr.io/pkg/survival/man/survSplit.html">survSplit()</a></code> instead.</li>
 <li>Many small strata reduce the effective sample size for <span class="math inline">\(\hat\beta\)</span>; pool levels (e.g. ECOG 0 vs 1+) when raw stratification leaves few events per stratum.</li>
 <li>Interactions between stratum and other covariates allow different <span class="math inline">\(\beta\)</span> per stratum, generalising the model toward fully separate fits per stratum at the cost of degrees of freedom.</li>
-<li>Predictions and survival curves are stratum-specific; report which baseline is used for any predicted survival probability.</li>
+<li>Predictions and survival curves are specific to each stratum. Specify which baseline is used for any predicted survival probability.</li>
 <li>Always verify that PH still holds for the unstratified covariates after stratification; failure there motivates additional stratification or a switch to time-varying effects.</li>
 <li>For continuous covariates that violate PH, stratification requires categorisation (typically into quartiles), which loses information; time-varying coefficients are usually preferable.</li>
 </ul>
@@ -3084,9 +3084,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-stratified-cox-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-stratified-cox-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-stratified-cox-see-also-labs-in-this-chapter" number="11.28.11">
@@ -3179,7 +3179,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>
-<code>simsurv</code> supports Weibull and Gompertz baselines plus user-defined hazard functions; for arbitrary parametric shapes, supply <code>hazard</code> or <code>loghazard</code> directly.</li>
+<code>simsurv</code> supports Weibull and Gompertz baselines as well as user-defined hazard functions. For arbitrary parametric shapes, supply <code>hazard</code> or <code>loghazard</code> directly.</li>
 <li>For competing risks, simulate each cause’s event time independently and record the cause that occurred first; the resulting data have the correct cumulative incidence functions.</li>
 <li>Match the censoring distribution to the real-study target: administrative censoring at study end, plus loss-to-follow-up exponentials with rates calibrated to historical drop-out.</li>
 <li>For power calculations, run thousands of simulated datasets, fit the planned model on each, and record the proportion of times the test rejects at the chosen alpha; this is the standard Monte Carlo power estimator.</li>
@@ -3200,9 +3200,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-survival-simulation-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-survival-simulation-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-survival-simulation-see-also-labs-in-this-chapter" number="11.29.11">
@@ -3292,7 +3292,7 @@ manuscript’s application of the method.</p>
 <li>The cumulative/dynamic definition is more common in clinical reporting; incident/dynamic is more useful when modelling hazards directly.</li>
 <li>
 <code>timeROC()</code> supports competing risks via the <code>cause</code> argument; the same workflow applies with the failure of interest specified.</li>
-<li>AUC alone does not capture calibration; pair time-dependent AUCs with calibration plots and Brier scores at the same times.</li>
+<li>The AUC alone provides no measure of calibration. Present time-dependent AUCs together with calibration plots and Brier scores at the same times.</li>
 <li>For external validation, apply the development-cohort risk score to the validation cohort and compute time-dependent AUCs there; in-sample AUCs are optimistic.</li>
 <li>Use <code>weighting = "cox"</code> or <code>weighting = "aalen"</code> when censoring depends on covariates; the marginal weighting assumes censoring is uninformative given baseline covariates.</li>
 </ul>
@@ -3310,9 +3310,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-time-dependent-roc-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-time-dependent-roc-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-time-dependent-roc-see-also-labs-in-this-chapter" number="11.30.11">
@@ -3401,7 +3401,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Use <code><a href="https://rdrr.io/pkg/survival/man/survSplit.html">survSplit()</a></code> (or <code><a href="https://rdrr.io/pkg/survival/man/tmerge.html">tmerge()</a></code> for multi-event data) to convert wide-format clinical data into the counting-process layout; doing this by hand is error-prone.</li>
 <li>Always specify <code>cluster = id</code> (or <code>cluster(id)</code> in the formula) so robust standard errors account for multiple rows per subject; ignoring clustering produces SEs that are too small.</li>
-<li>Check for overlapping intervals: the same subject should never have two rows whose intervals share any time.</li>
+<li>Check for overlapping intervals. For any one subject, the time intervals represented by two rows should never overlap.</li>
 <li>For external time-varying covariates (treatment delivered at fixed planned times), landmark analysis is a cleaner alternative that avoids the data-management overhead.</li>
 <li>For internal time-varying covariates (biomarkers that respond to the disease course), joint longitudinal-survival models (<code>JM</code>, <code>joineRML</code>) are preferable because they correctly handle the feedback loop.</li>
 <li>Be explicit in the methods section about which covariates were treated as time-varying and how often they were updated; readers cannot reproduce the analysis without this information.</li>
@@ -3420,9 +3420,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-time-varying-covariates-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-time-varying-covariates-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-time-varying-covariates-see-also-labs-in-this-chapter" number="11.31.11">
@@ -3517,7 +3517,7 @@ manuscript’s application of the method.</p>
 <li>For trials with expected delayed treatment effects (immunotherapy), Fleming-Harrington <span class="math inline">\(G^{0, 1}\)</span> or a max-combo test is increasingly the standard.</li>
 <li>Restricted-mean survival time (RMST) is a complementary approach for non-proportional hazards; report both when proportional hazards is in question.</li>
 <li>Combination tests (max-combo: standard log-rank, <span class="math inline">\(G^{1, 0}\)</span>, <span class="math inline">\(G^{0, 1}\)</span>, <span class="math inline">\(G^{1, 1}\)</span>) preserve Type I control via Hochberg-style adjustment; <code>nph::nphRCT</code> implements them.</li>
-<li>Inspect the Kaplan-Meier curve before choosing a weight; a clearly delayed effect rules out the standard log-rank as the primary test.</li>
+<li>Examine the Kaplan-Meier curve before selecting a weight. A clearly delayed effect rules out the standard log-rank as the primary test.</li>
 <li>Modern immuno-oncology trials routinely pre-specify a max-combo or RMST primary analysis; the era of one-size-fits-all log-rank reporting is closing.</li>
 </ul>
 </div>
@@ -3534,9 +3534,9 @@ manuscript’s application of the method.</p>
 </h3>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-11-survival.html#sec-chapters-11-survival-weighted-log-rank-assumptions">assumptions</a> and <a href="sec-ch-11-survival.html#sec-chapters-11-survival-weighted-log-rank-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-11-survival-weighted-log-rank-see-also-labs-in-this-chapter" number="11.32.11">
@@ -5252,7 +5252,7 @@ point</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

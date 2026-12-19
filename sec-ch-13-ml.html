@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 13 Machine Learning | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Cross-validation, regularisation (ridge/LASSO/elastic net), trees and ensembles, neural networks via torch/keras, SHAP and other..." name="description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Cross-validation, regularisation (ridge/LASSO/elastic net), trees and ensembles, neural networks via torch/keras, SHAP and other..." name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="Chapter 13 Machine Learning | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/sec-ch-13-ml.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Cross-validation, regularisation (ridge/LASSO/elastic net), trees and ensembles, neural networks via torch/keras, SHAP and other..." property="og:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Cross-validation, regularisation (ridge/LASSO/elastic net), trees and ensembles, neural networks via torch/keras, SHAP and other..." property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="Chapter 13 Machine Learning | Methods in R" name="twitter:title">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Cross-validation, regularisation (ridge/LASSO/elastic net), trees and ensembles, neural networks via torch/keras, SHAP and other..." name="twitter:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Cross-validation, regularisation (ridge/LASSO/elastic net), trees and ensembles, neural networks via torch/keras, SHAP and other..." name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -130,7 +130,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-13-ml.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-13-ml.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (54)</summary><ol><li><a href="read-13-ml-anomaly-detection.html">13.3 Anomaly Detection</a></li><li><a href="read-13-ml-bagging.html">13.4 Bagging</a></li><li><a href="read-13-ml-bias-variance-tradeoff.html">13.5 The Bias-Variance Tradeoff</a></li><li><a href="read-13-ml-calibration-plots.html">13.6 Calibration Plots</a></li><li><a href="read-13-ml-catboost.html">13.7 CatBoost</a></li><li><a href="read-13-ml-class-weights-imbalanced.html">13.8 Class Weights for Imbalanced Data</a></li><li><a href="read-13-ml-clustering-dbscan-ml.html">13.9 DBSCAN as an ML Tool</a></li><li><a href="read-13-ml-clustering-kmeans-ml.html">13.10 k-Means as an ML Tool</a></li><li><a href="read-13-ml-cnn-introduction.html">13.11 Convolutional Neural Networks: Introduction</a></li><li><a href="read-13-ml-cross-validation.html">13.12 Cross-Validation</a></li><li><a href="read-13-ml-decision-trees-cart.html">13.13 Decision Trees (CART)</a></li><li><a href="read-13-ml-dropout-early-stopping.html">13.14 Dropout and Early Stopping</a></li><li><a href="read-13-ml-extremely-randomized-trees.html">13.15 Extremely Randomised Trees</a></li><li><a href="read-13-ml-feature-engineering.html">13.16 Feature Engineering</a></li><li><a href="read-13-ml-feature-selection.html">13.17 Feature Selection</a></li><li><a href="read-13-ml-feedforward-networks-torch.html">13.18 Feedforward Networks in torch</a></li><li><a href="read-13-ml-gradient-boosting.html">13.19 Gradient Boosting</a></li><li><a href="read-13-ml-isolation-forest.html">13.20 Isolation Forest</a></li><li><a href="read-13-ml-isotonic-regression.html">13.21 Isotonic Regression Calibration</a></li><li><a href="read-13-ml-knn-classification.html">13.22 k-Nearest Neighbours Classification</a></li><li><a href="read-13-ml-knn-regression.html">13.23 k-Nearest Neighbours Regression</a></li><li><a href="read-13-ml-lightgbm.html">13.24 LightGBM</a></li><li><a href="read-13-ml-lime-explanations.html">13.25 LIME Explanations</a></li><li><a href="read-13-ml-linear-discriminant-ml.html">13.26 Linear Discriminant as ML</a></li><li><a href="read-13-ml-logistic-regression-ml.html">13.27 Logistic Regression as ML</a></li><li><a href="read-13-ml-mlr3-workflow.html">13.28 A Complete mlr3 Workflow</a></li><li><a href="read-13-ml-naive-bayes.html">13.29 Naive Bayes</a></li><li><a href="read-13-ml-nested-cv.html">13.30 Nested Cross-Validation</a></li><li><a href="read-13-ml-neural-networks-intro.html">13.31 Neural Networks: Introduction</a></li><li><a href="read-13-ml-partial-dependence-plots.html">13.32 Partial Dependence Plots</a></li><li><a href="read-13-ml-platt-scaling.html">13.33 Platt Scaling</a></li><li><a href="read-13-ml-random-forest.html">13.34 Random Forests</a></li><li><a href="read-13-ml-recipes-preprocessing.html">13.35 Preprocessing with recipes</a></li><li><a href="read-13-ml-regularization-ridge-lasso-ml.html">13.36 Regularisation in ML</a></li><li><a href="read-13-ml-rnn-lstm-intro.html">13.37 RNNs and LSTMs: Introduction</a></li><li><a href="read-13-ml-shap-values.html">13.38 SHAP Values</a></li><li><a href="read-13-ml-smote-imbalanced.html">13.39 SMOTE for Imbalanced Classes</a></li><li><a href="read-13-ml-stacking-ensembles.html">13.40 Stacking Ensembles</a></li><li><a href="read-13-ml-supervised-learning-overview.html">13.41 Supervised Learning: Overview</a></li><li><a href="read-13-ml-svm-kernel.html">13.42 Kernel SVMs</a></li><li><a href="read-13-ml-svm-linear.html">13.43 Linear Support Vector Machines</a></li><li><a href="read-13-ml-tidymodels-workflow.html">13.44 A Complete tidymodels Workflow</a></li><li><a href="read-13-ml-train-test-split.html">13.45 Train-Test Splits</a></li><li><a href="read-13-ml-transformer-overview.html">13.46 Transformers: Overview</a></li><li><a href="read-13-ml-variable-importance.html">13.47 Variable Importance</a></li><li><a href="read-13-ml-xgboost.html">13.48 XGBoost</a></li><li><a href="read-13-ml-labs-lab-cross-validation-nested-cv-bootstrap-632.html">13.49 Week 1, Session 1 — Cross-validation, nested CV, bootstrap .632+</a></li><li><a href="read-13-ml-labs-lab-fdr-knockoffs-replication-crisis.html">13.50 Week 4, Session 4 — FDR, knockoffs, replication crisis</a></li><li><a href="read-13-ml-labs-lab-imaging-and-sequence-models-intro.html">13.51 Week 2, Session 4 — Imaging and sequence models intro</a></li><li><a href="read-13-ml-labs-lab-interpretability-and-shap.html">13.52 Week 2, Session 2 — Interpretability and SHAP</a></li><li><a href="read-13-ml-labs-lab-regularisation-ridge-lasso-elastic-net.html">13.53 Week 1, Session 2 — Regularisation: ridge, lasso, elastic net</a></li><li><a href="read-13-ml-labs-lab-tabular-neural-networks-with-torch.html">13.54 Week 2, Session 3 — Tabular neural networks with torch</a></li><li><a href="read-13-ml-labs-lab-tidymodels-pipelines.html">13.55 Week 2, Session 5 — tidymodels pipelines</a></li><li><a href="read-13-ml-labs-lab-trees-random-forests-gradient-boosting.html">13.56 Week 2, Session 1 — Trees, random forests, gradient boosting</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <p>Cross-validation, regularisation (ridge/LASSO/elastic net), trees and ensembles, neural networks via <code>torch</code>/<code>keras</code>, SHAP and other interpretability tools, and the <code>tidymodels</code> workflow. False-discovery and knockoff-based selection are treated alongside CV as competing answers to the same question.</p>
@@ -460,9 +460,9 @@
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-anomaly-detection-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-anomaly-detection-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-anomaly-detection-see-also-labs-in-this-chapter" number="13.3.10">
@@ -554,7 +554,7 @@ manuscript’s application of the method.</p>
 <li>OOB error is nearly unbiased for moderate to large <span class="math inline">\(n\)</span> and free to compute alongside training; prefer it to cross-validation for rapid iteration.</li>
 <li>Random forests (bagging + feature subsampling) almost always outperform plain bagged trees; reach for <code>ranger</code> directly rather than tuning <code>ipred::bagging</code>.</li>
 <li>For classification, average class probabilities (soft voting) rather than class labels (hard voting); soft voting is consistently more accurate.</li>
-<li>Bagging extends beyond trees: any learner can be bagged via <code>ipred::bagging</code> with <code>bf</code> set to a custom training function.</li>
+<li>Bagging also applies to learners other than trees. Any learner can be bagged using <code>ipred::bagging</code> with <code>bf</code> set to a custom training function.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-13-ml-bagging-r-packages-used" number="13.4.9">
@@ -571,9 +571,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-bagging-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-bagging-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-bagging-see-also-labs-in-this-chapter" number="13.4.11">
@@ -682,9 +682,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-bias-variance-tradeoff-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-bias-variance-tradeoff-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-bias-variance-tradeoff-see-also-labs-in-this-chapter" number="13.5.10">
@@ -804,9 +804,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-calibration-plots-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-calibration-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-calibration-plots-see-also-labs-in-this-chapter" number="13.6.10">
@@ -920,9 +920,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-catboost-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-catboost-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-catboost-see-also-labs-in-this-chapter" number="13.7.10">
@@ -1022,7 +1022,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">13.8.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-class-weights-imbalanced-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always try class weights before SMOTE-style oversampling; they are deterministic, faster, and produce reproducible results.</li>
+<li>Always assess class weights before applying SMOTE-style oversampling. They are deterministic, faster and yield reproducible results.</li>
 <li>Tune weights by cross-validation; inverse-frequency is a sensible default but not necessarily optimal for the cost structure of every application.</li>
 <li>All major classifiers support class weights natively: <code>glmnet(weights = ...)</code>, <code>ranger(class.weights = ...)</code>, <code>xgboost(scale_pos_weight = ...)</code>, <code>keras::compile(... loss_weights = ...)</code>.</li>
 <li>Weighting shifts the decision boundary; inspect calibration plots and ROC curves to check probabilistic quality after weighting.</li>
@@ -1044,9 +1044,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-class-weights-imbalanced-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-class-weights-imbalanced-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-class-weights-imbalanced-see-also-labs-in-this-chapter" number="13.8.11">
@@ -1151,7 +1151,7 @@ manuscript’s application of the method.</p>
 <li>For varying-density clusters, switch to HDBSCAN (<code>dbscan::hdbscan</code>); it adapts the density threshold per region and is more robust.</li>
 <li>Use the noise label (<code>cluster == 0</code>) as a built-in outlier detector; for anomaly-detection tasks, this is often the simplest and most interpretable approach.</li>
 <li>Scale features before clustering (<code><a href="https://rdrr.io/r/base/scale.html">scale()</a></code> or <code>recipes::step_normalize()</code>); DBSCAN’s Euclidean distance is sensitive to feature scales.</li>
-<li>For high-dimensional data, distance concentration weakens DBSCAN; reduce dimensionality with PCA or UMAP first.</li>
+<li>In high dimensions, concentration of distances impairs the performance of DBSCAN. First reduce dimensionality using PCA or UMAP.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-13-ml-clustering-dbscan-ml-r-packages-used" number="13.9.9">
@@ -1168,9 +1168,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-clustering-dbscan-ml-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-clustering-dbscan-ml-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-clustering-dbscan-ml-see-also-labs-in-this-chapter" number="13.9.11">
@@ -1268,7 +1268,7 @@ manuscript’s application of the method.</p>
 <li>Use <code>nstart = 20</code> or higher to escape local minima; <span class="math inline">\(k\)</span>-means is non-convex and a single start often produces sub-optimal solutions.</li>
 <li>
 <span class="math inline">\(k\)</span>-means-style feature engineering works best when clusters actually exist in the data; on truly random data it adds noise features and can hurt downstream performance.</li>
-<li>Distance-to-centroid features are often more informative than the raw cluster label because they capture the continuous geometry that the discrete label discards.</li>
+<li>The distances to the centroids are often more informative as features than the raw cluster label because they capture the continuous geometry that the discrete label discards.</li>
 <li>For high-dimensional data, reduce dimensionality with PCA before <span class="math inline">\(k\)</span>-means; Euclidean distances concentrate and clusters lose meaning in high dimensions.</li>
 <li>For categorical or mixed data, <span class="math inline">\(k\)</span>-means does not apply directly; use <span class="math inline">\(k\)</span>-modes or PAM with Gower distance instead.</li>
 </ul>
@@ -1287,9 +1287,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-clustering-kmeans-ml-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-clustering-kmeans-ml-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-clustering-kmeans-ml-see-also-labs-in-this-chapter" number="13.10.11">
@@ -1404,9 +1404,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-cnn-introduction-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-cnn-introduction-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-cnn-introduction-see-also-labs-in-this-chapter" number="13.11.10">
@@ -1565,7 +1565,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Preprocessing (scaling, imputation, encoding) must go <em>inside</em> the resampling loop to prevent leakage. <code>recipes</code> with <code>workflow()</code> does this correctly by default.</li>
-<li>Report both the mean and the standard error across folds so readers know how confident the estimate is.</li>
+<li>Report the mean and standard error across folds to indicate the uncertainty of the estimate.</li>
 <li>For hyperparameter tuning, use nested CV (or a train/validation/test split) – tuning on the same CV you report is biased.</li>
 <li>For time series, use <code>rolling_origin()</code> or <code>sliding_window()</code> in <code>rsample</code>; never use <code>vfold_cv()</code> on serial data.</li>
 <li>Small datasets have high-variance CV estimates – consider reporting a 95% CI across folds or using repeated CV.</li>
@@ -1579,9 +1579,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-cross-validation-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-cross-validation-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-cross-validation-see-also-labs-in-this-chapter" number="13.12.10">
@@ -1679,7 +1679,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">13.13.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-decision-trees-cart-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always prune using the <code>xerror</code> column of the CP table; unpruned trees over-fit severely.</li>
+<li>Always use the <code>xerror</code> column of the CP table for pruning. Unpruned trees exhibit substantial overfitting.</li>
 <li>A single tree has high variance; for predictive accuracy, prefer random forests, gradient boosting, or extra trees.</li>
 <li>Trees handle missing data via surrogate splits (rpart’s default); this is one of the few methods that does so without explicit imputation.</li>
 <li>Visualise with <code>rpart.plot()</code> for <code>ggplot</code>-friendly output; <code>partykit::as.party()</code> provides a richer object with print and plot methods.</li>
@@ -1701,9 +1701,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-decision-trees-cart-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-decision-trees-cart-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-decision-trees-cart-see-also-labs-in-this-chapter" number="13.13.11">
@@ -1825,9 +1825,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-dropout-early-stopping-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-dropout-early-stopping-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-dropout-early-stopping-see-also-labs-in-this-chapter" number="13.14.10">
@@ -1930,7 +1930,7 @@ manuscript’s application of the method.</p>
 <li>Training is typically 2–5× faster than random forest for the same tree count, because no threshold-optimisation search is performed at each split.</li>
 <li>Use random forest when a few features dominate the signal; use Extra Trees when signal is diffuse across many features.</li>
 <li>For variable importance, use permutation importance (<code>importance = "permutation"</code>); impurity-based importance is biased in Extra Trees just as in random forests.</li>
-<li>For very large datasets, Extra Trees’ speed advantage compounds; consider it as the default ensemble when training time matters.</li>
+<li>The speed advantage of Extra Trees increases with dataset size. For very large datasets, consider it as the default ensemble when training time is important.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-13-ml-extremely-randomized-trees-r-packages-used" number="13.15.9">
@@ -1947,9 +1947,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-extremely-randomized-trees-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-extremely-randomized-trees-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-extremely-randomized-trees-see-also-labs-in-this-chapter" number="13.15.11">
@@ -2064,9 +2064,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-feature-engineering-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-feature-engineering-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-feature-engineering-see-also-labs-in-this-chapter" number="13.16.10">
@@ -2159,7 +2159,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Perform feature selection <em>inside</em> cross-validation folds; selection on the full dataset before CV leaks information from test folds into the chosen feature set.</li>
-<li>Lasso is fast and principled for linear or near-linear relationships; random forest importance handles non-linear effects better.</li>
+<li>For linear or nearly linear relationships, lasso provides a fast, principled approach. Random forest importance handles non-linear effects better.</li>
 <li>Boruta’s multiple-run shadow-feature comparison is statistically cleaner than single-pass importance and provides confidence statements about selection.</li>
 <li>For <span class="math inline">\(p &gt; n\)</span> regimes, lasso (or elastic net) is nearly mandatory; random forest importance alone becomes unreliable in very high-dimensional settings.</li>
 <li>Stability selection (<code>stabs::stabsel</code>) fits many lassos on data subsamples and ranks features by their selection frequency; this is a robust alternative when a single CV run is unstable.</li>
@@ -2180,9 +2180,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-feature-selection-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-feature-selection-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-feature-selection-see-also-labs-in-this-chapter" number="13.17.11">
@@ -2300,7 +2300,7 @@ manuscript’s application of the method.</p>
 <li>Use <code>luz::fit()</code> for a scikit-learn-style interface that handles the training loop, dataloaders, and standard callbacks (early stopping, model checkpointing, learning-rate scheduling).</li>
 <li>Move tensors and models to GPU with <code>$to(device = "cuda")</code>; check <code>cuda_is_available()</code> first to handle CPU-only systems gracefully.</li>
 <li>Mini-batching via <code>dataloader()</code> is essential beyond toy problems; full-batch gradient descent is computationally inefficient and produces noisier optimisation trajectories than expected.</li>
-<li>Monitor training and validation loss separately; early-stop when validation loss plateaus or starts to rise to prevent over-fitting.</li>
+<li>Monitor training and validation loss separately. Use early stopping when validation loss plateaus or starts to rise to prevent over-fitting.</li>
 <li>
 <code>torchvision</code> and <code>torchaudio</code> add pre-trained models for transfer learning; these dramatically reduce training time and data requirements for common tasks (image classification, audio recognition).</li>
 <li>For tabular data, gradient-boosted trees (XGBoost, LightGBM) usually outperform feedforward networks; deep learning shines on raw modalities (images, text, audio) where structure is encoded in the data layout.</li>
@@ -2320,9 +2320,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-feedforward-networks-torch-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-feedforward-networks-torch-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-feedforward-networks-torch-see-also-labs-in-this-chapter" number="13.18.11">
@@ -2425,7 +2425,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Smaller learning rate (0.01–0.05) with many trees almost always generalises better than larger rate with few trees; this is the canonical regularisation trade-off in boosting.</li>
-<li>Use shallow trees (depth 3–6) as the standard weak learners; deeper trees approach a single-tree model and lose the boosting benefit.</li>
+<li>Use shallow trees (depth 3–6) as the standard weak learners. Deeper trees approach a single-tree model and lose the boosting benefit.</li>
 <li>
 <code>cv.folds = 5</code> in <code>gbm()</code> produces an early-stopping estimate without separate plumbing; <code>gbm.perf(method = "cv")</code> finds the optimal iteration count.</li>
 <li>For structured prediction problems, prefer XGBoost, LightGBM, or CatBoost over base <code>gbm</code>; they add regularisation, missing-value handling, GPU support, and substantially faster training.</li>
@@ -2447,9 +2447,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-gradient-boosting-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-gradient-boosting-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-gradient-boosting-see-also-labs-in-this-chapter" number="13.19.11">
@@ -2545,7 +2545,7 @@ manuscript’s application of the method.</p>
 <li>
 <code>num_trees = 100</code>-<code>200</code> is usually sufficient; returns diminish beyond 200 and computational cost grows linearly.</li>
 <li>Isolation Forest handles high-dimensional data well because it does not rely on distance computations; this is one of its main advantages over distance-based methods (kNN-distance, LOF).</li>
-<li>Excellent default choice for anomaly detection; requires no feature scaling and has few hyperparameters to tune.</li>
+<li>This is an excellent default for anomaly detection, as it requires no feature scaling and few hyperparameters need to be tuned.</li>
 <li>For improved separation in non-axis-aligned anomaly structures, Extended Isolation Forest adds random oblique splits; available via the <code>isotree</code> package.</li>
 <li>Pair anomaly scores with domain expertise; flagged observations should be investigated, not automatically removed or actioned.</li>
 </ul>
@@ -2564,9 +2564,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-isolation-forest-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-isolation-forest-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-isolation-forest-see-also-labs-in-this-chapter" number="13.20.11">
@@ -2662,7 +2662,7 @@ manuscript’s application of the method.</p>
 <li>Isotonic regression needs more validation data than Platt scaling (rule of thumb: at least 500 examples; for very imbalanced data, more for the minority class).</li>
 <li>Prone to over-fit when the validation set is small; the step function can track validation-specific noise, especially in the tails. Cross-validate the calibration step itself for small validation sets.</li>
 <li>For tree-ensemble classifiers (random forest, GBM, XGBoost), isotonic regression is usually preferred over Platt; their mis-calibration is rarely sigmoidal.</li>
-<li>For SVMs, Platt scaling is usually sufficient; the SVM decision-value distribution is closer to logistic.</li>
+<li>For SVMs, Platt scaling is generally sufficient, as the distribution of SVM decision values is closer to logistic.</li>
 <li>Step-function output produces piecewise-constant probabilities, which can look strange in sensitive applications; spline-smoothed isotonic exists but is rarely implemented in production.</li>
 <li>Always pair calibration with a reliability diagram (<code>probably::cal_plot</code>, <code>gbm::calibrate.plot</code>) showing pre- and post-calibration curves; verify visually that the calibration improved.</li>
 </ul>
@@ -2681,9 +2681,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-isotonic-regression-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-isotonic-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-isotonic-regression-see-also-labs-in-this-chapter" number="13.21.11">
@@ -2773,7 +2773,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">13.22.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-knn-classification-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always standardise features before kNN; unscaled features with different units dominate the distance computation and bias predictions.</li>
+<li>Always standardise features before applying kNN. Unscaled features with different units dominate the distance computation and bias predictions.</li>
 <li>Tune <span class="math inline">\(k\)</span> by cross-validation; the U-shaped accuracy-vs-<span class="math inline">\(k\)</span> curve has a clear optimum on most datasets.</li>
 <li>For high-dimensional data (<span class="math inline">\(d &gt; 20\)</span>), kNN suffers the curse of dimensionality: distances concentrate and discriminating power collapses. Reduce dimensionality with PCA or use a parametric / tree-based model.</li>
 <li>
@@ -2796,9 +2796,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-knn-classification-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-knn-classification-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-knn-classification-see-also-labs-in-this-chapter" number="13.22.11">
@@ -2894,7 +2894,7 @@ manuscript’s application of the method.</p>
 <li>Use distance-weighted kNN (<code>kknn::train.kknn</code>) for smoother predictions and slightly better accuracy at the cost of one extra hyperparameter.</li>
 <li>Prediction cost is <span class="math inline">\(O(n d)\)</span> per query for naive search; use kd-trees (default in <code>FNN::knn.reg</code>) for faster lookups in low-dimensional feature spaces.</li>
 <li>For high-dimensional data (<span class="math inline">\(d &gt; 20\)</span>), kNN’s accuracy collapses due to the curse of dimensionality; reduce dimensionality with PCA or use a parametric / tree-based model instead.</li>
-<li>kNN has no native handling of categorical predictors; encode as dummy variables or use Gower distance for mixed numeric-categorical inputs.</li>
+<li>kNN does not natively accommodate categorical predictors. Encode as dummy variables or use Gower distance for mixed numeric-categorical inputs.</li>
 <li>For large datasets, consider approximate nearest-neighbour search (<code>RANN</code>, <code>Annoy</code>); exact <span class="math inline">\(k\)</span>-NN becomes computationally prohibitive beyond a few million points.</li>
 </ul>
 </div>
@@ -2912,9 +2912,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-knn-regression-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-knn-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-knn-regression-see-also-labs-in-this-chapter" number="13.23.11">
@@ -3040,9 +3040,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-lightgbm-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-lightgbm-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-lightgbm-see-also-labs-in-this-chapter" number="13.24.11">
@@ -3142,7 +3142,7 @@ manuscript’s application of the method.</p>
 <li>LIME is unstable: different runs can produce different explanations due to random perturbations; set a seed and run several times.</li>
 <li>LIME’s linear surrogate is a local approximation; for globally highly non-linear models, explanations drift across neighbourhoods.</li>
 <li>Compare LIME with SHAP on the same observations; large disagreements indicate explanation fragility.</li>
-<li>For text, LIME removes words and recomputes predictions; for tabular, use binned perturbation.</li>
+<li>For text data, LIME removes words and recalculates predictions. For tabular data, use binned perturbation.</li>
 <li>Weighted sampling bandwidth <span class="math inline">\(\sigma\)</span> strongly affects results; tune by inspection.</li>
 </ul>
 <!-- BEGIN for-reviewers (auto-inserted skeleton) -->
@@ -3154,9 +3154,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-lime-explanations-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-lime-explanations-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-lime-explanations-see-also-labs-in-this-chapter" number="13.25.10">
@@ -3250,7 +3250,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>When classes are clearly Gaussian with similar covariances, LDA is nearly Bayes-optimal and outperforms logistic regression in finite samples because of its stronger model.</li>
 <li>For <span class="math inline">\(p\)</span> approaching <span class="math inline">\(n\)</span>, use shrinkage LDA (<code>klaR::rda()</code> or the <code>sda</code> package); unregularised LDA has unstable covariance estimates with poor predictions.</li>
-<li>LDA’s posterior probabilities are well-calibrated by construction when the model holds; no Platt scaling is typically needed.</li>
+<li>When the model holds, the posterior probabilities of LDA are well calibrated by construction. No Platt scaling is typically needed.</li>
 <li>QDA relaxes the shared-covariance assumption but needs more data per class; use it when class covariances differ visibly (Box’s M test gives a formal check).</li>
 <li>LDA also serves as a supervised dimensionality-reduction tool: project onto the top <span class="math inline">\(K - 1\)</span> discriminants for a low-dimensional class-aware visualisation.</li>
 <li>For high-dimensional sparse data (text, genomics), regularised LDA (<code>sparseLDA</code>, <code>penalizedLDA</code>) handles <span class="math inline">\(p \gg n\)</span> via L1 or grouped penalties.</li>
@@ -3270,9 +3270,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-linear-discriminant-ml-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-linear-discriminant-ml-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-linear-discriminant-ml-see-also-labs-in-this-chapter" number="13.26.11">
@@ -3362,7 +3362,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Standardise features before regularisation; <code>glmnet</code> does this internally and back-transforms, but explicit pre-scaling makes the workflow more transparent.</li>
-<li>Use <code>lambda.1se</code> for a sparser, more interpretable model; <code>lambda.min</code> is typically more accurate but less parsimonious.</li>
+<li>Use <code>lambda.1se</code> for a sparser model that is easier to interpret. The alternative <code>lambda.min</code> is typically more accurate but less parsimonious.</li>
 <li>Logistic regression produces well-calibrated probabilities for correctly-specified models; SVMs, trees, and neural networks typically need Platt scaling or isotonic regression to recover calibration.</li>
 <li>For massively sparse data (text bags-of-words, click logs), <code>LiblineaR</code> is dramatically faster than <code>glmnet</code>; it handles millions of features routinely.</li>
 <li>For multi-class problems, <code>family = "multinomial"</code> in <code>glmnet</code> extends the framework natively; alternatively, <code><a href="https://rdrr.io/pkg/nnet/man/multinom.html">nnet::multinom()</a></code> for unregularised multinomial regression.</li>
@@ -3383,9 +3383,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-logistic-regression-ml-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-logistic-regression-ml-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-logistic-regression-ml-see-also-labs-in-this-chapter" number="13.27.11">
@@ -3507,7 +3507,7 @@ manuscript’s application of the method.</p>
 <li>
 <code>benchmark_grid()</code> compares multiple learners on the same task under identical resampling, giving fair head-to-head performance comparisons.</li>
 <li>For big data, use <code>mlr3spatiotempcv</code> or <code>mlr3temporal</code> for time-aware resamplings; standard random CV leaks information for time-series problems.</li>
-<li>Parallelise tuning and resampling with <code>future::plan(multisession)</code>; mlr3 respects the <code>future</code> framework.</li>
+<li>Parallelise tuning and resampling with <code>future::plan(multisession)</code>, as mlr3 supports the <code>future</code> framework.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-13-ml-mlr3-workflow-r-packages-used" number="13.28.9">
@@ -3524,9 +3524,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-mlr3-workflow-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-mlr3-workflow-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-mlr3-workflow-see-also-labs-in-this-chapter" number="13.28.11">
@@ -3633,7 +3633,7 @@ manuscript’s application of the method.</p>
 <li>Apply Laplace smoothing (<code>laplace = 1</code>) for categorical features to avoid zero-probability cases that would otherwise propagate to make the entire posterior zero.</li>
 <li>Probability calibration is often poor (the independence assumption produces overconfident predictions); apply Platt scaling or isotonic regression if calibrated probabilities are needed.</li>
 <li>For continuous features that are not Gaussian, transform (log, Box-Cox) or bin to ordinal before fitting; alternatively, use a kernel-density NB variant.</li>
-<li>The <code>naivebayes</code> package provides faster implementations and supports kernel density estimation for non-Gaussian continuous features.</li>
+<li>The <code>naivebayes</code> package provides faster implementations and supports kernel density estimation for continuous features with non-Gaussian distributions.</li>
 <li>For text classification specifically, multinomial NB on TF-IDF features remains a strong baseline; only neural methods reliably beat it on large enough corpora.</li>
 </ul>
 </div>
@@ -3651,9 +3651,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-naive-bayes-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-naive-bayes-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-naive-bayes-see-also-labs-in-this-chapter" number="13.29.11">
@@ -3775,7 +3775,7 @@ manuscript’s application of the method.</p>
 <code>tidymodels::nested_cv()</code> and <code>mlr3::resampling_nested_cv()</code> formalise the structure and prevent the manual loop errors that nested CV is famous for.</li>
 <li>For small datasets (<span class="math inline">\(n &lt; 200\)</span>), repeated nested CV (repeating the outer split with different random seeds and averaging) reduces the outer-fold variance that small samples introduce.</li>
 <li>The final deployment model is tuned once on the <em>full</em> dataset with the chosen hyperparameter; nested CV informs uncertainty about generalisation, not the deployed model itself.</li>
-<li>Parallelise the inner loop with <code>future</code> or <code>doParallel</code>; the outer loop is typically fast enough to leave serial.</li>
+<li>Parallelise the inner loop using <code>future</code> or <code>doParallel</code>. The outer loop is generally fast enough to run sequentially.</li>
 <li>Computational budget can be substantial: 5 × 5 nested CV with 5-point hyperparameter grid runs <span class="math inline">\(5 \times 5 \times 5 = 125\)</span> model fits; account for this when planning.</li>
 </ul>
 </div>
@@ -3793,9 +3793,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-nested-cv-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-nested-cv-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-nested-cv-see-also-labs-in-this-chapter" number="13.30.11">
@@ -3888,7 +3888,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">13.31.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-neural-networks-intro-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always standardise inputs; unscaled features with different units make training unstable and slow.</li>
+<li>Always standardise inputs. Unscaled features with different units lead to slow and unstable training.</li>
 <li>Combine multiple regularisers: weight decay (L2), dropout, early stopping based on validation loss.</li>
 <li>Initialise weights carefully: Xavier (for tanh) or He (for ReLU) for deep networks; <code>nnet</code> uses small uniform initialisation that suffices for shallow nets.</li>
 <li>For tabular data, tree-based ensembles (XGBoost, LightGBM) usually outperform MLPs; neural networks dominate where structure matters (images, text, audio, time series).</li>
@@ -3910,9 +3910,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-neural-networks-intro-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-neural-networks-intro-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-neural-networks-intro-see-also-labs-in-this-chapter" number="13.31.11">
@@ -4007,7 +4007,7 @@ manuscript’s application of the method.</p>
 <li>PDPs extrapolate into low-density regions when features are correlated; for correlated-feature contexts, use Accumulated Local Effects (ALE) plots via <code>iml::FeatureEffect</code> or <code>ALEPlot</code>.</li>
 <li>Two-dimensional PDPs (pair of features) reveal interactions but are computationally expensive; use a sampled feature grid for large datasets.</li>
 <li>
-<code>DALEX::model_profile()</code> offers a unified interpretation interface across tree, linear, and deep models with consistent API.</li>
+<code>DALEX::model_profile()</code> provides a common interface for interpreting tree, linear, and deep models with a consistent API.</li>
 <li>For per-prediction explanations rather than global ones, use SHAP values (<code>shapviz</code>, <code>iml</code>); SHAP and PDP answer related but distinct interpretation questions.</li>
 </ul>
 </div>
@@ -4025,9 +4025,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-partial-dependence-plots-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-partial-dependence-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-partial-dependence-plots-see-also-labs-in-this-chapter" number="13.32.11">
@@ -4122,7 +4122,7 @@ manuscript’s application of the method.</p>
 <li>Platt scaling works best when mis-calibration is smooth and monotone; for wiggly or non-monotone calibration curves, isotonic regression is preferred.</li>
 <li>Use a separate validation set (not training data) to fit the calibration; in-sample calibration is self-reinforcing and biased.</li>
 <li>Platt scaling adds only 2 parameters and is extremely data-efficient — a few hundred validation points are usually sufficient.</li>
-<li>For multi-class problems, fit one-vs-rest Platt scaling per class and renormalise the resulting probabilities to sum to 1.</li>
+<li>For multi-class problems, perform one-vs-rest Platt scaling separately for each class and renormalise the resulting probabilities to sum to 1.</li>
 <li>Pair with a reliability diagram (<code>ggcalibrate</code> or hand-built) before and after calibration to verify the visual improvement.</li>
 <li>Platt scaling cannot improve discrimination; if AUC is poor, fix the underlying classifier rather than chasing better calibration.</li>
 </ul>
@@ -4141,9 +4141,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-platt-scaling-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-platt-scaling-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-platt-scaling-see-also-labs-in-this-chapter" number="13.33.11">
@@ -4239,7 +4239,7 @@ manuscript’s application of the method.</p>
 <li>Use <code>ranger</code> instead of the original <code>randomForest</code> package for new analyses; it is dramatically faster and lower-memory while producing essentially identical results.</li>
 <li>Tune <code>mtry</code> on 5-fold cross-validation; the default (<span class="math inline">\(\sqrt p\)</span> for classification, <span class="math inline">\(p/3\)</span> for regression) is reasonable but not always optimal.</li>
 <li>
-<code>min.node.size</code> controls leaf size; larger values give more bias and less variance — useful for very noisy datasets.</li>
+<code>min.node.size</code> determines leaf size. Larger values increase bias and reduce variance — useful for very noisy datasets.</li>
 <li>For unbiased variable importance, use <code>importance = "permutation"</code> instead of <code>"impurity"</code>; it is slower but less biased toward continuous features and high-cardinality categoricals.</li>
 <li>OOB error is nearly unbiased for moderate to large <span class="math inline">\(n\)</span>; use it instead of cross-validation for rapid hyperparameter screening, then validate the final choice on a held-out test set.</li>
 <li>For class imbalance, use <code>class.weights</code> or <code>case.weights</code> (in <code>ranger</code>); both are natively supported and more efficient than over- or under-sampling.</li>
@@ -4259,9 +4259,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-random-forest-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-random-forest-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-random-forest-see-also-labs-in-this-chapter" number="13.34.11">
@@ -4360,7 +4360,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">13.35.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-recipes-preprocessing-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Place imputation steps before scaling; you cannot meaningfully standardise a column that contains NAs.</li>
+<li>Perform imputation before scaling, as a column containing NAs cannot be standardised meaningfully.</li>
 <li>
 <code>step_normalize()</code> centres and scales; <code>step_range()</code> rescales to <span class="math inline">\([0, 1]\)</span> via min-max.</li>
 <li>For tree-based models (random forest, XGBoost), skip normalisation — trees are scale-invariant — but keep imputation and one-hot encoding.</li>
@@ -4383,9 +4383,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-recipes-preprocessing-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-recipes-preprocessing-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-recipes-preprocessing-see-also-labs-in-this-chapter" number="13.35.11">
@@ -4482,7 +4482,7 @@ manuscript’s application of the method.</p>
 <li>Always standardise features (<code>glmnet</code> does this internally); otherwise the penalty is scale-dependent.</li>
 <li>Use <code>lambda.1se</code> for a sparser, more parsimonious model within one SE of the CV minimum.</li>
 <li>Lasso picks one from correlated-feature groups arbitrarily; elastic net picks all – often more stable.</li>
-<li>For classification, extend via <code>family = "binomial"</code>; same rules apply.</li>
+<li>For classification, specify <code>family = "binomial"</code>. The same rules apply.</li>
 <li>Gradient-boosting frameworks expose L1/L2 regularisation on leaf weights; not identical to glmnet’s lasso/ridge but same motivation.</li>
 </ul>
 <!-- BEGIN for-reviewers (auto-inserted skeleton) -->
@@ -4494,9 +4494,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-regularization-ridge-lasso-ml-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-regularization-ridge-lasso-ml-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-regularization-ridge-lasso-ml-see-also-labs-in-this-chapter" number="13.36.10">
@@ -4615,9 +4615,9 @@ Gates control what is written, read, and forgotten in the memory cell.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-rnn-lstm-intro-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-rnn-lstm-intro-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-rnn-lstm-intro-see-also-labs-in-this-chapter" number="13.37.10">
@@ -4713,7 +4713,7 @@ manuscript’s application of the method.</p>
 <li>Use <strong>Tree SHAP</strong> (fast, exact) for tree models; fallback to <strong>Kernel SHAP</strong> for arbitrary models (approximate, slower).</li>
 <li>SHAP dependence plots (SHAP value vs feature value) reveal non-linear effects and interactions.</li>
 <li>SHAP values sum to <span class="math inline">\(f(x) - \mathbb{E}[f(X)]\)</span>, so per-observation explanations are additive.</li>
-<li>For deep learning, use <code>DeepSHAP</code> or integrated gradients; TreeSHAP does not apply.</li>
+<li>For deep learning, use <code>DeepSHAP</code> or integrated gradients, as TreeSHAP is not applicable.</li>
 <li>Global importance = mean |SHAP| across observations; usually close to permutation importance on tree ensembles.</li>
 </ul>
 <!-- BEGIN for-reviewers (auto-inserted skeleton) -->
@@ -4725,9 +4725,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-shap-values-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-shap-values-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-shap-values-see-also-labs-in-this-chapter" number="13.38.10">
@@ -4834,9 +4834,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-smote-imbalanced-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-smote-imbalanced-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-smote-imbalanced-see-also-labs-in-this-chapter" number="13.39.10">
@@ -4950,7 +4950,7 @@ manuscript’s application of the method.</p>
 <li>Base-model diversity (tree + linear + kNN + neural net) matters more than having many similar learners; a stack of five XGBoost variants is rarely better than a single well-tuned XGBoost.</li>
 <li>Use a regularised linear meta-learner (lasso or non-negative LS); unregularised meta-learners over-fit the relatively small set of OOF predictions.</li>
 <li>Pass <em>out-of-fold</em> predictions to the meta-learner, not in-sample predictions; this is the central correctness guarantee of stacking.</li>
-<li>Stacking plus bagging hybrids (super learner of van der Laan, Polley, Hubbard) perform best on moderate-to-large data.</li>
+<li>Hybrid methods combining stacking and bagging (super learner of van der Laan, Polley, Hubbard) perform best on moderate-to-large data.</li>
 <li>The <code>stacks</code> package (tidymodels) automates the workflow and integrates with the broader <code>tune</code> ecosystem for cross-validated base-model tuning.</li>
 <li>
 <code>SuperLearner</code> is the classical alternative outside tidymodels; both produce equivalent results given the same base models.</li>
@@ -4970,9 +4970,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-stacking-ensembles-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-stacking-ensembles-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-stacking-ensembles-see-also-labs-in-this-chapter" number="13.40.11">
@@ -5082,9 +5082,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-supervised-learning-overview-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-supervised-learning-overview-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-supervised-learning-overview-see-also-labs-in-this-chapter" number="13.41.10">
@@ -5186,7 +5186,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">13.42.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-svm-kernel-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always standardise features; kernel distances are scale-sensitive and unscaled features bias the geometry.</li>
+<li>Always standardise features, as kernel distances depend on scale and unscaled features bias the geometry.</li>
 <li>For RBF, <span class="math inline">\(\gamma\)</span> trades bias (small <span class="math inline">\(\gamma\)</span>, smoother boundary) for variance (large <span class="math inline">\(\gamma\)</span>, wigglier boundary); tune jointly with <span class="math inline">\(C\)</span> on a logarithmic 2D grid.</li>
 <li>
 <span class="math inline">\(C\)</span> and <span class="math inline">\(\gamma\)</span> are correlated; larger <span class="math inline">\(C\)</span> paired with smaller <span class="math inline">\(\gamma\)</span> often gives similar performance to smaller <span class="math inline">\(C\)</span> with larger <span class="math inline">\(\gamma\)</span>.</li>
@@ -5209,9 +5209,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-svm-kernel-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-svm-kernel-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-svm-kernel-see-also-labs-in-this-chapter" number="13.42.11">
@@ -5308,7 +5308,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">13.43.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-svm-linear-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Standardise features before fitting; unscaled features with different units bias the geometry of the margin.</li>
+<li>Standardise features before fitting. Unscaled features with different units bias the geometry of the margin.</li>
 <li>Tune <span class="math inline">\(C\)</span> by cross-validation over a logarithmic grid (typical range <span class="math inline">\(10^{-3}\)</span> to <span class="math inline">\(10^{3}\)</span>); the U-shaped CV-error curve has a clear optimum.</li>
 <li>For class imbalance, use <code>class.weights</code> to up-weight the minority class; alternatively, balance via under-sampling.</li>
 <li>For very large sparse feature spaces (text classification with millions of features), <code>LiblineaR</code> is dramatically faster than <code>e1071::svm</code> and equally accurate.</li>
@@ -5330,9 +5330,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-svm-linear-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-svm-linear-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-svm-linear-see-also-labs-in-this-chapter" number="13.43.11">
@@ -5472,9 +5472,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-tidymodels-workflow-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-tidymodels-workflow-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-tidymodels-workflow-see-also-labs-in-this-chapter" number="13.44.11">
@@ -5570,7 +5570,7 @@ manuscript’s application of the method.</p>
 <li>Test sets should be large enough for stable error estimates; below 200 observations the test error has high variance and a single split may not generalise.</li>
 <li>The test set is touched <em>once</em>: after model development is complete. Repeated use during development implicitly tunes against it and produces optimism that no single number can capture.</li>
 <li>For final deployment, refit the best model on the training and test sets combined; the test set served its purpose at evaluation time and there is no reason to discard its information.</li>
-<li>For small datasets, prefer cross-validation over a single train-test split; CV uses the data more efficiently and gives a less variable error estimate.</li>
+<li>For small datasets, prefer cross-validation to a single train-test split. CV uses the data more efficiently and gives a less variable error estimate.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-13-ml-train-test-split-r-packages-used" number="13.45.9">
@@ -5587,9 +5587,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-train-test-split-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-train-test-split-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-train-test-split-see-also-labs-in-this-chapter" number="13.45.11">
@@ -5708,9 +5708,9 @@ where <span class="math inline">\(Q, K, V\)</span> are query, key, and value pro
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-transformer-overview-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-transformer-overview-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-transformer-overview-see-also-labs-in-this-chapter" number="13.46.10">
@@ -5804,7 +5804,7 @@ manuscript’s application of the method.</p>
 <li>Drop correlated features or use grouped importance if groups of correlated variables share the signal.</li>
 <li>Importance alone does not reveal direction of effect; pair with partial dependence or SHAP.</li>
 <li>Normalise importance by the baseline model error to express as a relative increase.</li>
-<li>For deep learning, use integrated gradients or SHAP; RF-style permutation is not standard.</li>
+<li>For deep learning, use integrated gradients or SHAP. RF-style permutation is not standard practice.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-13-ml-variable-importance-reporting" number="13.47.9">
@@ -5821,9 +5821,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-variable-importance-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-variable-importance-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-variable-importance-see-also-labs-in-this-chapter" number="13.47.11">
@@ -5927,7 +5927,7 @@ manuscript’s application of the method.</p>
 <li>Choose <code>objective</code> to match the target: <code>"reg:squarederror"</code> for regression, <code>"binary:logistic"</code> for binary classification, <code>"multi:softprob"</code> for multiclass, <code>"count:poisson"</code> for counts, <code>"survival:cox"</code> for time-to-event.</li>
 <li>Tune with Bayesian optimisation (<code>ParBayesianOptimization</code>, <code>tune::tune_bayes()</code>) rather than grid search; XGBoost has many correlated knobs and grid search wastes evaluations.</li>
 <li>
-<code>tree_method = "hist"</code> accelerates training 5–10× on large data; <code>"gpu_hist"</code> adds another order of magnitude on GPU.</li>
+<code>tree_method = "hist"</code> accelerates training by 5–10× on large datasets. The option <code>"gpu_hist"</code> adds another order of magnitude on GPU.</li>
 <li>Monotone constraints (<code>monotone_constraints</code>) enforce domain-knowledge directions for predictor-outcome relationships; useful in regulated industries (credit risk, healthcare).</li>
 <li>For interpretation beyond feature importance, use SHAP values (<code>xgboost::predict(..., predcontrib = TRUE)</code> or the <code>shapviz</code> package); SHAP gives per-prediction explanations.</li>
 </ul>
@@ -5946,9 +5946,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-13-ml.html#sec-chapters-13-ml-xgboost-assumptions">assumptions</a> and
 <a href="sec-ch-13-ml.html#sec-chapters-13-ml-xgboost-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-13-ml-xgboost-see-also-labs-in-this-chapter" number="13.48.11">
@@ -5981,8 +5981,8 @@ Goal → Approach → Execution → Check → Report.</p>
 <span class="header-section-number">13.49.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-cross-validation-nested-cv-bootstrap-632-learning-objectives"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Implement k-fold and repeated k-fold cross-validation from scratch and
-with a package, and report an honest generalisation error.</li>
+<li>Implement both k-fold and repeated k-fold cross-validation from first principles and with a package, and
+report an honest estimate of generalisation error.</li>
 <li>Explain why selecting a model <em>and</em> tuning a hyperparameter on the same
 fold inflates performance, and use nested CV to fix it.</li>
 <li>Compute a bootstrap .632+ estimate and say when it is preferable to
@@ -6736,8 +6736,8 @@ Goal → Approach → Execution → Check → Report.</p>
 <span class="header-section-number">13.53.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-regularisation-ridge-lasso-elastic-net-learning-objectives"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Fit ridge, lasso, and elastic-net regressions with <code>glmnet</code>, and
-explain what each penalty does to the coefficient path.</li>
+<li>Fit ridge, lasso, and elastic-net regressions using <code>glmnet</code> and explain the effect of each penalty on the
+coefficient path.</li>
 <li>Select <code>lambda</code> and <code>alpha</code> by cross-validation, and describe the
 bias–variance trade-off the choice implies.</li>
 <li>Interpret a coefficient path figure and a set of standardised
@@ -8443,7 +8443,7 @@ system</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

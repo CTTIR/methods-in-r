@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 7 Regression &amp; Modelling | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Linear models, GLMs, GAMs, non-linear least squares, the ANOVA family, ANCOVA, robust regression, residual diagnostics, calibration, and..." name="description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Linear models, GLMs, GAMs, non-linear least squares, the ANOVA family, ANCOVA, robust regression, residual diagnostics, calibration, and..." name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="Chapter 7 Regression &amp; Modelling | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/sec-ch-07-regression.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Linear models, GLMs, GAMs, non-linear least squares, the ANOVA family, ANCOVA, robust regression, residual diagnostics, calibration, and..." property="og:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Linear models, GLMs, GAMs, non-linear least squares, the ANOVA family, ANCOVA, robust regression, residual diagnostics, calibration, and..." property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="Chapter 7 Regression &amp; Modelling | Methods in R" name="twitter:title">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Linear models, GLMs, GAMs, non-linear least squares, the ANOVA family, ANCOVA, robust regression, residual diagnostics, calibration, and..." name="twitter:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Linear models, GLMs, GAMs, non-linear least squares, the ANOVA family, ANCOVA, robust regression, residual diagnostics, calibration, and..." name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -130,7 +130,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-07-regression.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-07-regression.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (68)</summary><ol><li><a href="read-07-regression-added-variable-plots.html">7.3 Added-Variable Plots</a></li><li><a href="read-07-regression-best-subset-selection.html">7.4 Best Subset Selection</a></li><li><a href="read-07-regression-beta-regression.html">7.5 Beta Regression</a></li><li><a href="read-07-regression-centered-scaled-predictors.html">7.6 Centring and Scaling Predictors</a></li><li><a href="read-07-regression-contrasts-in-r.html">7.7 Contrasts in R</a></li><li><a href="read-07-regression-cooks-distance.html">7.8 Cook’s Distance</a></li><li><a href="read-07-regression-dirichlet-regression.html">7.9 Dirichlet Regression</a></li><li><a href="read-07-regression-dummy-coding.html">7.10 Dummy Coding</a></li><li><a href="read-07-regression-effect-coding.html">7.11 Effect (Deviation) Coding</a></li><li><a href="read-07-regression-elastic-net.html">7.12 Elastic Net</a></li><li><a href="read-07-regression-gam-introduction.html">7.13 GAMs: Introduction</a></li><li><a href="read-07-regression-gamm-additive-mixed.html">7.14 GAMMs: Additive Mixed Models</a></li><li><a href="read-07-regression-generalized-estimating-equations.html">7.15 Generalised Estimating Equations</a></li><li><a href="read-07-regression-glmer-generalized-mixed.html">7.16 glmer: Generalised Mixed Models</a></li><li><a href="read-07-regression-hurdle-models.html">7.17 Hurdle Models</a></li><li><a href="read-07-regression-interactions-in-regression.html">7.18 Interactions in Regression</a></li><li><a href="read-07-regression-lasso-regression.html">7.19 Lasso Regression</a></li><li><a href="read-07-regression-leverage-influence.html">7.20 Leverage and Influence</a></li><li><a href="read-07-regression-lme4-lmer-examples.html">7.21 Worked lme4::lmer Examples</a></li><li><a href="read-07-regression-logistic-regression-diagnostics.html">7.22 Logistic Regression Diagnostics</a></li><li><a href="read-07-regression-logistic-regression.html">7.23 Logistic Regression</a></li><li><a href="read-07-regression-mixed-models-intro.html">7.24 Mixed-Effects Models: Introduction</a></li><li><a href="read-07-regression-model-selection-aic-bic.html">7.25 Model Selection with AIC and BIC</a></li><li><a href="read-07-regression-multicollinearity-vif.html">7.26 Multicollinearity and VIF</a></li><li><a href="read-07-regression-multinomial-logistic.html">7.27 Multinomial Logistic Regression</a></li><li><a href="read-07-regression-multiple-linear-regression.html">7.28 Multiple Linear Regression</a></li><li><a href="read-07-regression-negative-binomial-regression.html">7.29 Negative Binomial Regression</a></li><li><a href="read-07-regression-nested-crossed-random-effects.html">7.30 Nested vs Crossed Random Effects</a></li><li><a href="read-07-regression-offsets-in-regression.html">7.31 Offsets in Regression</a></li><li><a href="read-07-regression-ordinal-logistic.html">7.32 Ordinal Logistic Regression</a></li><li><a href="read-07-regression-partial-correlation.html">7.33 Partial Correlation</a></li><li><a href="read-07-regression-poisson-regression.html">7.34 Poisson Regression</a></li><li><a href="read-07-regression-polynomial-regression.html">7.35 Polynomial Regression</a></li><li><a href="read-07-regression-probit-regression.html">7.36 Probit Regression</a></li><li><a href="read-07-regression-quantile-regression.html">7.37 Quantile Regression</a></li><li><a href="read-07-regression-quasi-poisson.html">7.38 Quasi-Poisson Regression</a></li><li><a href="read-07-regression-r-squared-adjusted.html">7.39 R-Squared and Adjusted R-Squared</a></li><li><a href="read-07-regression-random-intercepts.html">7.40 Random-Intercept Models</a></li><li><a href="read-07-regression-random-slopes.html">7.41 Random-Slope Models</a></li><li><a href="read-07-regression-regression-assumptions.html">7.42 Linear Regression Assumptions</a></li><li><a href="read-07-regression-residual-diagnostics.html">7.43 Residual Diagnostics</a></li><li><a href="read-07-regression-ridge-regression.html">7.44 Ridge Regression</a></li><li><a href="read-07-regression-robust-regression.html">7.45 Robust Regression</a></li><li><a href="read-07-regression-roc-auc-for-logistic.html">7.46 ROC and AUC for Logistic Models</a></li><li><a href="read-07-regression-simple-linear-regression.html">7.47 Simple Linear Regression</a></li><li><a href="read-07-regression-spline-regression.html">7.48 Spline Regression</a></li><li><a href="read-07-regression-stepwise-regression-pitfalls.html">7.49 Stepwise Regression: Pitfalls</a></li><li><a href="read-07-regression-survival-regression-cox.html">7.50 Cox Regression as Regression</a></li><li><a href="read-07-regression-tobit-regression.html">7.51 Tobit Regression</a></li><li><a href="read-07-regression-truncated-regression.html">7.52 Truncated Regression</a></li><li><a href="read-07-regression-zero-inflated-models.html">7.53 Zero-Inflated Models</a></li><li><a href="read-07-regression-labs-lab-ancova-in-rcts-baseline-adjustment.html">7.54 Week 3, Session 2 — ANCOVA in RCTs (baseline adjustment)</a></li><li><a href="read-07-regression-labs-lab-calibration-discrimination-roc-auc-brier-score.html">7.55 Week 3, Session 5 — Calibration, discrimination, ROC/AUC, Brier score</a></li><li><a href="read-07-regression-labs-lab-correlation-vs-regression-model-i-ii-regression.html">7.56 Week 1, Session 1 — Correlation vs regression; Model-I/II regression</a></li><li><a href="read-07-regression-labs-lab-decision-curves-nri-idi.html">7.57 Week 4, Session 4 — Decision curves, NRI, IDI</a></li><li><a href="read-07-regression-labs-lab-diagnostics-residuals-qq-leverage-cook-s-distance-vif.html">7.58 Week 1, Session 4 — Diagnostics: residuals, QQ, leverage, Cook’s distance, VIF</a></li><li><a href="read-07-regression-labs-lab-dichotomisation-change-scores-regression-to-the-mean.html">7.59 Week 4, Session 1 — Dichotomisation, change scores, regression to the mean</a></li><li><a href="read-07-regression-labs-lab-gams-with-mgcv.html">7.60 Week 2, Session 4 — GAMs with mgcv</a></li><li><a href="read-07-regression-labs-lab-logistic-regression-binomial-glm.html">7.61 Week 3, Session 1 — Logistic regression (binomial GLM)</a></li><li><a href="read-07-regression-labs-lab-multiple-regression-confounding-interaction-centring.html">7.62 Week 1, Session 3 — Multiple regression: confounding, interaction, centring</a></li><li><a href="read-07-regression-labs-lab-non-linear-regression-with-nls.html">7.63 Week 2, Session 5 — Non-linear regression with nls</a></li><li><a href="read-07-regression-labs-lab-one-way-anova-and-contrasts-emmeans.html">7.64 Week 2, Session 1 — One-way ANOVA and contrasts (emmeans)</a></li><li><a href="read-07-regression-labs-lab-ordinal-and-multinomial-regression.html">7.65 Week 3, Session 3 — Ordinal and multinomial regression</a></li><li><a href="read-07-regression-labs-lab-poisson-and-negative-binomial-regression.html">7.66 Week 3, Session 4 — Poisson and negative-binomial regression</a></li><li><a href="read-07-regression-labs-lab-rcbd-and-repeated-measures-mixed-models.html">7.67 Week 2, Session 3 — RCBD and repeated measures → mixed models</a></li><li><a href="read-07-regression-labs-lab-robust-regression-weighted-ls-hc-sandwich-standard-errors.html">7.68 Week 1, Session 5 — Robust regression, weighted LS, HC (sandwich) standard errors</a></li><li><a href="read-07-regression-labs-lab-simple-linear-regression.html">7.69 Week 1, Session 2 — Simple linear regression</a></li><li><a href="read-07-regression-labs-lab-two-way-factorial-anova-with-interaction.html">7.70 Week 2, Session 2 — Two-way / factorial ANOVA with interaction</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <p>Linear models, GLMs, GAMs, non-linear least squares, the ANOVA family, ANCOVA, robust regression, residual diagnostics, calibration, and decision-curve analysis. The chapter treats regression as a single object viewed from different angles.</p>
@@ -490,7 +490,7 @@
 <li>
 <code>car::avPlots(fit)</code> draws all AVPs in a single grid for compact diagnostic display.</li>
 <li>Distinguish from component-plus-residual plots (<code>crPlots</code>), which add the predictor’s full effect rather than partialling out other predictors; the two answer related but different diagnostic questions.</li>
-<li>For GLMs and mixed models, AVP analogues exist; see <code>car::avPlots()</code> and <code>effects::predictorEffects()</code>.</li>
+<li>For analogues of AVPs in GLMs and mixed models, see <code>car::avPlots()</code> and <code>effects::predictorEffects()</code>.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-07-regression-added-variable-plots-r-packages-used" number="7.3.9">
@@ -507,9 +507,9 @@
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-added-variable-plots-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-added-variable-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-added-variable-plots-see-also-labs-in-this-chapter" number="7.3.11">
@@ -643,9 +643,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-best-subset-selection-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-best-subset-selection-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-best-subset-selection-see-also-labs-in-this-chapter" number="7.4.11">
@@ -744,7 +744,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Outcomes exactly equal to 0 or 1 need either a small shift transformation (<span class="math inline">\(y^* = (y(n-1) + 0.5)/n\)</span>) or a zero-one-inflated beta model (<code>gamlss::gamlss(family = BEINF)</code> or <code>zoib::zoib</code>).</li>
 <li>Variable-dispersion beta regression — modelling <span class="math inline">\(\phi\)</span> on covariates — handles heteroscedasticity directly via <code>betareg(y ~ x | z)</code> syntax.</li>
-<li>For longitudinal or clustered proportion data, <code>glmmTMB(family = beta_family())</code> adds random effects to a beta GLM.</li>
+<li>For longitudinal or clustered proportion data, <code>glmmTMB(family = beta_family())</code> allows random effects to be included in a beta GLM.</li>
 <li>The default link is logit; alternatives (probit, cloglog) are available via the <code>link</code> argument and rarely change conclusions materially.</li>
 <li>Pearson and quantile residuals are the right diagnostic tools; standard residuals can be misleading for bounded outcomes.</li>
 <li>Compare beta regression against a quasi-binomial GLM with a logit link; the latter is sometimes simpler and gives similar conclusions for moderate dispersion.</li>
@@ -764,9 +764,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-beta-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-beta-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-beta-regression-see-also-labs-in-this-chapter" number="7.5.11">
@@ -868,7 +868,7 @@ manuscript’s application of the method.</p>
 <li>Scale predictors when benchmarking importance across units; a coefficient of 0.001 on annual income looks small but might be the strongest predictor on a per-SD basis.</li>
 <li>
 <code><a href="https://rdrr.io/r/base/scale.html">scale()</a></code> returns a matrix with attributes; index with <code>[, 1]</code> to get a plain numeric vector.</li>
-<li>Store means and SDs from training data when applying the same standardisation to test data; using the test-set mean/SD leaks information.</li>
+<li>Retain the means and SDs from the training data for standardisation of the test data. Using test-set means or SDs introduces information leakage.</li>
 <li>Do not centre or scale the outcome unless interpretation requires it; transformations on <span class="math inline">\(Y\)</span> change predictions and <span class="math inline">\(R^2\)</span> in ways that may be undesirable.</li>
 <li>For penalised regression (lasso, ridge, elastic net), <code>glmnet</code> standardises predictors internally and returns coefficients on the original scale; do not pre-standardise.</li>
 </ul>
@@ -887,9 +887,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-centered-scaled-predictors-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-centered-scaled-predictors-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-centered-scaled-predictors-see-also-labs-in-this-chapter" number="7.6.11">
@@ -1003,7 +1003,7 @@ manuscript’s application of the method.</p>
 <li>Match the contrast scheme to the scientific question rather than the software default; treatment contrasts are convenient but rarely optimal for ANOVA-style questions.</li>
 <li>Custom contrasts must be linearly independent (rank <span class="math inline">\(k-1\)</span>); orthogonal contrasts add the property that pairwise within-column products sum to zero.</li>
 <li>For Type III sums of squares in unbalanced ANOVA designs, use sum-to-zero (<code>contr.sum</code>) or Helmert; treatment contrasts produce non-orthogonal SS that confound main effects with interactions.</li>
-<li>For ordered factors, the polynomial default tests linear, quadratic, etc. trends; if you want pairwise group differences, override with <code>contr.treatment</code>.</li>
+<li>For ordered factors, the default polynomial contrasts test linear, quadratic and higher-order trends. To examine pairwise differences between groups, override the default with <code>contr.treatment</code>.</li>
 <li>Centring continuous predictors is conceptually analogous to using effect-coding for factors; both shift the intercept to a meaningful reference and reduce collinearity with interactions.</li>
 <li>Document the contrast scheme in the methods section: “treatment contrasts with placebo as reference” or “Helmert contrasts” leaves no room for misreading.</li>
 </ul>
@@ -1022,9 +1022,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-contrasts-in-r-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-contrasts-in-r-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-contrasts-in-r-see-also-labs-in-this-chapter" number="7.7.11">
@@ -1120,7 +1120,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Cook’s distance is sensitive to residual outliers as well as leverage; for robust alternatives, examine DFBETAs and consider robust regression.</li>
 <li>An observation with <span class="math inline">\(D_i &gt; 1\)</span> essentially guarantees the regression hinges on it; investigate the data point for errors before deciding whether to retain or exclude.</li>
-<li>Report sensitivity analyses with influential points removed; do not silently exclude.</li>
+<li>Report sensitivity analyses that exclude influential points and make any such exclusions explicit.</li>
 <li>Cook’s distance summarises overall influence; DFBETAs identify which specific coefficients are most affected by each observation.</li>
 <li>For GLMs, use <code>influence.measures(fit)</code>, which returns DFBETAs, hat values, and Cook’s-distance analogues for the chosen family.</li>
 <li>Influence diagnostics are not a substitute for substantive judgement — a high-leverage observation may be the most informative data point in the sample if it is correct.</li>
@@ -1140,9 +1140,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-cooks-distance-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-cooks-distance-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-cooks-distance-see-also-labs-in-this-chapter" number="7.8.11">
@@ -1242,7 +1242,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Exact zeros or exact ones in the composition need perturbation before fitting; <code>compositions::clr()</code> and <code>zCompositions::cmultRepl()</code> provide standard zero-replacement algorithms.</li>
-<li>For compositional data with many components (<span class="math inline">\(k &gt; 6\)</span>), consider aggregating to fewer meaningful categories or using additive-log-ratio (ALR) or centred-log-ratio (CLR) transformations followed by ordinary multivariate regression.</li>
+<li>For compositions with many components (<span class="math inline">\(k &gt; 6\)</span>), consider aggregation into fewer meaningful categories or using additive-log-ratio (ALR) or centred-log-ratio (CLR) transformations followed by ordinary multivariate regression.</li>
 <li>For zero-inflated compositions (many exact zeros), use zero-inflated Dirichlet or Zadeh-Aitchison ZI-logratio models.</li>
 <li>Interpretation is cleanest via predicted compositions plotted against covariate values; raw coefficients on the multinomial-logit scale are rarely communicative.</li>
 <li>For paired or longitudinal compositional data, a paired Dirichlet model or a mixed-effects extension is needed; ordinary Dirichlet regression assumes independence across observations.</li>
@@ -1263,9 +1263,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-dirichlet-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-dirichlet-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-dirichlet-regression-see-also-labs-in-this-chapter" number="7.9.11">
@@ -1367,7 +1367,7 @@ manuscript’s application of the method.</p>
 <li>For ordered factors, R defaults to polynomial contrasts (<code>contr.poly</code>); override with <code>contrasts(f) &lt;- contr.treatment</code> if you want pairwise group differences.</li>
 <li>For ANOVA-style hypothesis testing, sum-to-zero contrasts (<code>contr.sum</code>) make the intercept the grand mean and produce orthogonal Type II / Type III sums of squares; specify with <code>options(contrasts = c("contr.sum", "contr.poly"))</code>.</li>
 <li>Inspect contrast matrices with <code>contrasts(f)</code> to confirm what is actually being fitted; mismatch between expected and actual contrasts is a common source of misinterpreted output.</li>
-<li>Document the contrast type in methods: “treatment contrasts with placebo as reference” leaves no room for ambiguity.</li>
+<li>Specify the type of contrast in the methods section. For example, “treatment contrasts with placebo as reference” leaves no room for ambiguity.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-07-regression-dummy-coding-r-packages-used" number="7.10.9">
@@ -1384,9 +1384,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-dummy-coding-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-dummy-coding-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-dummy-coding-see-also-labs-in-this-chapter" number="7.10.11">
@@ -1484,7 +1484,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Use effect coding for factorial ANOVA with Type III SS; combine with <code>car::Anova(fit, type = 3)</code> for interpretable interaction tests in unbalanced designs.</li>
 <li>Set effect coding via <code>contrasts(factor) &lt;- contr.sum(k)</code> <em>before</em> fitting; changing contrasts on a fitted model does not retroactively reinterpret coefficients.</li>
-<li>Effect coding’s interpretation is symmetric across levels; no level is privileged as “reference”.</li>
+<li>Effect coding permits a symmetric interpretation across levels, with no single level privileged as the “reference”.</li>
 <li>Treatment (dummy) coding is more common in clinical reporting where a placebo or control condition naturally serves as reference; effect coding dominates experimental psychology and factorial ANOVA.</li>
 <li>For Type III SS with unbalanced factorial designs, effect coding (or Helmert) is essentially required; treatment coding produces non-orthogonal SS that depend on factor order.</li>
 <li>The implicit reference level (typically the last) is silent in the output; the user must compute its deviation as the negative sum of the explicit coefficients.</li>
@@ -1504,9 +1504,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-effect-coding-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-effect-coding-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-effect-coding-see-also-labs-in-this-chapter" number="7.11.11">
@@ -1610,7 +1610,7 @@ manuscript’s application of the method.</p>
 <li>A common starting value is <span class="math inline">\(\alpha = 0.5\)</span>; tune jointly with <span class="math inline">\(\lambda\)</span> over a grid.</li>
 <li>Elastic net is the default for high-dimensional biomedical data with correlated predictors (gene expression, imaging features); rarely should pure lasso or pure ridge be chosen without trying elastic net.</li>
 <li>
-<code>caret::train(method = "glmnet")</code> and <code>tidymodels</code> automate joint tuning across both hyperparameters.</li>
+<code>caret::train(method = "glmnet")</code> and <code>tidymodels</code> automate the joint tuning of both hyperparameters.</li>
 <li>For mostly uncorrelated sparse predictors, pure lasso (<span class="math inline">\(\alpha = 1\)</span>) may suffice and is computationally cheaper.</li>
 <li>For maximum stability under severe multicollinearity, lean closer to ridge (<span class="math inline">\(\alpha\)</span> near 0); the variable-selection benefit is small when nearly every predictor matters.</li>
 <li>For non-Gaussian outcomes, the family argument extends elastic net to logistic, Poisson, and Cox regression.</li>
@@ -1630,9 +1630,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-elastic-net-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-elastic-net-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-elastic-net-see-also-labs-in-this-chapter" number="7.12.11">
@@ -1733,7 +1733,7 @@ manuscript’s application of the method.</p>
 <code>s(x)</code> uses thin-plate regression splines by default; <code>s(x, bs = "cr")</code> for cubic regression splines (faster for one-dimensional smooths); <code>te(x, z)</code> for tensor product interactions between two continuous predictors.</li>
 <li>The basis dimension <code>k</code> defaults work for most smooth functions; raise it if <code><a href="https://rdrr.io/pkg/mgcv/man/gam.check.html">gam.check()</a></code> reports a low k-index, lower it for parsimony.</li>
 <li>Use <code>method = "REML"</code> for smoothing-parameter selection; it is more reliable than the default GCV for finite samples.</li>
-<li>For non-Gaussian outcomes, switch the family: <code>gam(y ~ s(x), family = binomial)</code>, <code>family = poisson</code>, etc.</li>
+<li>For non-Gaussian outcomes, select the corresponding family, e.g. <code>gam(y ~ s(x), family = binomial)</code>, <code>family = poisson</code>, etc.</li>
 <li>
 <code>gratia::draw(fit)</code> produces ggplot-style smooth-effect plots with cleaner formatting than base <code><a href="https://rdrr.io/pkg/mgcv/man/plot.gam.html">plot.gam()</a></code>.</li>
 <li>For very large datasets, use <code><a href="https://rdrr.io/pkg/mgcv/man/bam.html">mgcv::bam()</a></code> with <code>discrete = TRUE</code> for substantial speed-ups; the API is otherwise identical.</li>
@@ -1753,9 +1753,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-gam-introduction-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-gam-introduction-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-gam-introduction-see-also-labs-in-this-chapter" number="7.13.11">
@@ -1856,7 +1856,7 @@ manuscript’s application of the method.</p>
 <li>For GLMM-type responses (binomial, Poisson, beta), specify <code>family = binomial(link = "logit")</code> (etc.) and the same random-effect smooth syntax works.</li>
 <li>Use <code>mgcv::gam.check(fit)</code> for diagnostic plots of residuals and basis-dimension adequacy; raise <code>k</code> when basis dimensions are too small.</li>
 <li>
-<code>gratia::draw(fit)</code> produces ggplot-style visualisations of all model components, far cleaner than base <code><a href="https://rdrr.io/pkg/mgcv/man/plot.gam.html">plot.gam()</a></code> for publications.</li>
+<code>gratia::draw(fit)</code> provides ggplot-style visualisations of all model components. For publication, these are considerably clearer than the plots obtained with base <code><a href="https://rdrr.io/pkg/mgcv/man/plot.gam.html">plot.gam()</a></code>.</li>
 <li>For very large datasets (<span class="math inline">\(n &gt; 10{,}000\)</span>), use <code><a href="https://rdrr.io/pkg/mgcv/man/bam.html">mgcv::bam()</a></code> with <code>discrete = TRUE</code> for substantial speed-ups; the API is otherwise identical.</li>
 </ul>
 </div>
@@ -1874,9 +1874,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-gamm-additive-mixed-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-gamm-additive-mixed-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-gamm-additive-mixed-see-also-labs-in-this-chapter" number="7.14.11">
@@ -1981,7 +1981,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">7.15.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-generalized-estimating-equations-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Sandwich SEs are the standard inferential tool for GEE; do not rely on naive model-based SEs.</li>
+<li>Sandwich SEs are standard for inference in GEE. Do not rely on naive model-based SEs.</li>
 <li>Use QIC for selecting the working correlation; AIC and BIC do not apply because GEE is quasi-likelihood, not likelihood.</li>
 <li>Choose between mixed models and GEE based on the inferential question: mixed for subject-specific effects, GEE for population-averaged.</li>
 <li>For longitudinal binary outcomes, exchangeable working correlation is a sensible default; AR(1) when measurements are evenly spaced and correlation decays in time.</li>
@@ -2003,9 +2003,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-generalized-estimating-equations-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-generalized-estimating-equations-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-generalized-estimating-equations-see-also-labs-in-this-chapter" number="7.15.11">
@@ -2108,7 +2108,7 @@ manuscript’s application of the method.</p>
 <li>Convergence warnings are common with binary data; try <code>glmmTMB</code> for a more robust optimiser, or switch to Bayesian fitting (<code>brms</code>).</li>
 <li>Fixed-effect coefficients are conditional on the random effects; for marginal (population-averaged) effects, use generalised estimating equations (GEE) or post-process with <code>ggeffects::ggpredict()</code> or <code>marginaleffects::avg_predictions()</code>.</li>
 <li>For overdispersed counts, <code>glmmTMB(family = nbinom2)</code> is far cleaner than the deprecated <code>glmer.nb()</code>.</li>
-<li>For zero-inflated outcomes, <code>glmmTMB</code> handles the zero-inflation component natively; <code>lme4</code> does not.</li>
+<li>For zero-inflated outcomes, <code>glmmTMB</code> provides native support for the zero-inflation component, whereas <code>lme4</code> does not.</li>
 <li>Monitor singular fits — random-effect variances estimated near zero — and simplify the random structure when they appear.</li>
 </ul>
 </div>
@@ -2126,9 +2126,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-glmer-generalized-mixed-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-glmer-generalized-mixed-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-glmer-generalized-mixed-see-also-labs-in-this-chapter" number="7.16.11">
@@ -2225,7 +2225,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Hurdle is cleaner than zero-inflated when the scientific story has a clear two-stage interpretation; mixing the two approaches without justification confuses readers.</li>
-<li>For overdispersed positive counts, use <code>dist = "negbin"</code> in the count part; this is essential for most real count data.</li>
+<li>For overdispersed positive counts, specify <code>dist = "negbin"</code> in the count component. This is essential for most observed count data.</li>
 <li>Different covariates can drive the two parts; use <code>y ~ x_count | x_zero</code> to specify them separately.</li>
 <li>Zero-inflated assumes some zeros are structural and could not have been any other value; hurdle assumes all zeros come from one decision process.</li>
 <li>AIC and BIC compare hurdle and zero-inflated objectively when both are well-fitted; do not rely on visual inspection alone.</li>
@@ -2246,9 +2246,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-hurdle-models-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-hurdle-models-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-hurdle-models-see-also-labs-in-this-chapter" number="7.17.11">
@@ -2349,7 +2349,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Centre continuous predictors before adding interactions; this gives interpretable main effects (“effect at the mean of the other”) and reduces collinearity between main and interaction terms.</li>
 <li>Never interpret “main effects” when a significant interaction is present without specifying the reference value of the moderator; the main effect alone is incomplete.</li>
-<li>Use <code>emmeans::emtrends()</code> or <code>marginaleffects::slopes()</code> to compute simple slopes at meaningful covariate values; pair with confidence intervals.</li>
+<li>Use <code>emmeans::emtrends()</code> or <code>marginaleffects::slopes()</code> to calculate simple slopes at meaningful values of the covariates. Present these slopes with confidence intervals.</li>
 <li>Visualise interactions with <code>ggeffects::ggpredict()</code> plots showing <span class="math inline">\(Y\)</span> against the focal predictor at several values of the moderator; this communicates the interaction far better than coefficient tables.</li>
 <li>For categorical-by-categorical interactions, an interaction plot with separate lines per group is the standard display; for categorical-by-continuous, use facets or colour groups.</li>
 <li>Higher-order interactions (three-way and beyond) require much larger samples and careful interpretation; usually best avoided in confirmatory analyses.</li>
@@ -2369,9 +2369,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-interactions-in-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-interactions-in-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-interactions-in-regression-see-also-labs-in-this-chapter" number="7.18.11">
@@ -2469,7 +2469,7 @@ manuscript’s application of the method.</p>
 <li>Report the selected subset and the cross-validated fit, but never report naive <span class="math inline">\(p\)</span>-values after lasso selection; they are invalid.</li>
 <li>For inference on selected coefficients, use <code>selectiveInference::fixedLassoInf()</code> for properly adjusted confidence intervals; alternatively, debias the lasso with <code>hdi::lasso.proj()</code>.</li>
 <li>For binary or count outcomes, switch the family: <code>cv.glmnet(X, y, family = "binomial")</code> for logistic lasso, <code>family = "poisson"</code> for Poisson lasso.</li>
-<li>The relaxed lasso (re-fitting OLS on the selected variables) often improves predictive performance; available via <code>glmnet</code>’s <code>relax = TRUE</code>.</li>
+<li>The relaxed lasso (re-fitting OLS on the selected variables) often improves predictive performance. The procedure is available via <code>glmnet</code>’s <code>relax = TRUE</code>.</li>
 <li>Always set the random seed before <code>cv.glmnet()</code>; the cross-validation folds affect the chosen <span class="math inline">\(\lambda\)</span> and reproducibility requires a fixed seed.</li>
 </ul>
 </div>
@@ -2487,9 +2487,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-lasso-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-lasso-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-lasso-regression-see-also-labs-in-this-chapter" number="7.19.11">
@@ -2593,7 +2593,7 @@ manuscript’s application of the method.</p>
 <li>Leverage is determined by the predictor matrix alone; outliers in the response are residual problems, not leverage.</li>
 <li>Only the combination of leverage and large residual produces influence; investigate flagged points before removing them.</li>
 <li>Never delete influential observations without investigating their cause — they may be the most informative data points or signal genuine measurement errors.</li>
-<li>Report sensitivity analyses with influential points removed; transparency about robustness builds reader confidence.</li>
+<li>Report sensitivity analyses excluding influential points. Transparency regarding robustness increases readers’ confidence.</li>
 <li>For GLMs, <code>influence.measures(fit)</code> returns DFBETAs, hat values, and Cook’s-distance equivalents based on one-step approximations.</li>
 <li>Robust regression (<code><a href="https://rdrr.io/pkg/MASS/man/rlm.html">MASS::rlm</a></code>, <code>robustbase::lmrob</code>) automatically downweights influential observations; useful when influential points are genuine and should be retained but should not dominate the fit.</li>
 </ul>
@@ -2612,9 +2612,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-leverage-influence-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-leverage-influence-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-leverage-influence-see-also-labs-in-this-chapter" number="7.20.11">
@@ -2746,7 +2746,7 @@ manuscript’s application of the method.</p>
 <li>For convergence warnings, rescale predictors (<code><a href="https://rdrr.io/r/base/scale.html">scale()</a></code> continuous variables) and check with <code>allFit()</code> across multiple optimisers; a stable estimate across optimisers is reassuring.</li>
 <li>Singular fits (correlation between random effects estimated as <span class="math inline">\(\pm 1\)</span>) usually mean the random structure is over-specified for the data; simplify by removing slope-intercept correlations or random slopes.</li>
 <li>For likelihood-ratio tests of variance components, the null is on the boundary; use the half-half <span class="math inline">\(\chi^2\)</span> mixture or the parametric bootstrap (<code>pbkrtest::PBmodcomp</code>) rather than the standard <span class="math inline">\(\chi^2\)</span>.</li>
-<li>For non-Gaussian outcomes, <code>glmer()</code> extends the same formula syntax with <code>family = binomial</code>, <code>poisson</code>, etc.</li>
+<li>For non-Gaussian outcomes, the same formula syntax can be used in <code>glmer()</code> with <code>family = binomial</code>, <code>poisson</code>, etc.</li>
 <li>For Bayesian fits with identical formulas, <code>brms::brm()</code> is a near drop-in replacement and adds proper credible intervals.</li>
 </ul>
 </div>
@@ -2764,9 +2764,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-lme4-lmer-examples-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-lme4-lmer-examples-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-lme4-lmer-examples-see-also-labs-in-this-chapter" number="7.21.11">
@@ -2893,9 +2893,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-logistic-regression-diagnostics-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-logistic-regression-diagnostics-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-logistic-regression-diagnostics-see-also-labs-in-this-chapter" number="7.22.11">
@@ -2996,7 +2996,7 @@ manuscript’s application of the method.</p>
 <li>Small samples can produce complete separation, where MLE drifts to <span class="math inline">\(\pm\infty\)</span>; use Firth correction (<code>logistf::logistf</code>) or weakly informative Bayesian priors (<code>brms</code>) for finite estimates.</li>
 <li>Calibration matters as much as discrimination; assess with <code>performance::check_model()</code> calibration plots and the Hosmer-Lemeshow test (with caveats about its known limitations).</li>
 <li>For matched case-control data, use conditional logistic regression (<code><a href="https://rdrr.io/pkg/survival/man/clogit.html">survival::clogit</a></code>) which preserves the matched-pair structure.</li>
-<li>For high-dimensional or correlated predictors, switch to penalised logistic regression via <code>glmnet(family = "binomial")</code>.</li>
+<li>For high-dimensional or correlated predictors, use penalised logistic regression implemented in <code>glmnet(family = "binomial")</code>.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-07-regression-logistic-regression-r-packages-used" number="7.23.9">
@@ -3013,9 +3013,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-logistic-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-logistic-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-logistic-regression-see-also-labs-in-this-chapter" number="7.23.11">
@@ -3132,9 +3132,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-mixed-models-intro-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-mixed-models-intro-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-mixed-models-intro-see-also-labs-in-this-chapter" number="7.24.10">
@@ -3231,7 +3231,7 @@ manuscript’s application of the method.</p>
 <li>For nested models, likelihood-ratio tests and AIC both work; for non-nested models, AIC and BIC are the only options.</li>
 <li>Model averaging (<code>MuMIn::dredge</code> and <code>model.avg</code>) often outperforms single-model selection for prediction; the resulting predictions average across high-AIC-weight models.</li>
 <li>AICc (corrected AIC) adds a finite-sample correction and is preferable for small <span class="math inline">\(n\)</span> relative to <span class="math inline">\(k\)</span>; the formula is <span class="math inline">\(\mathrm{AICc} = \mathrm{AIC} + 2k(k+1)/(n-k-1)\)</span>.</li>
-<li>Reporting one fit’s AIC alone is uninformative; always quote the comparison set.</li>
+<li>Always specify the set of models compared. The AIC of a single fitted model is uninformative in isolation.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-07-regression-model-selection-aic-bic-r-packages-used" number="7.25.9">
@@ -3248,9 +3248,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-model-selection-aic-bic-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-model-selection-aic-bic-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-model-selection-aic-bic-see-also-labs-in-this-chapter" number="7.25.11">
@@ -3351,7 +3351,7 @@ manuscript’s application of the method.</p>
 <li>Ridge and elastic-net regression handle collinearity gracefully through the L2 penalty; they shrink coefficients on collinear predictors proportionally rather than picking one and inflating its SE.</li>
 <li>Check VIF after each model change; adding or removing predictors can change the collinearity structure dramatically.</li>
 <li>For polynomial or spline terms, use orthogonal polynomials (<code>poly(x, degree)</code>) which avoid the inherent collinearity between <span class="math inline">\(x, x^2, x^3, \dots\)</span>.</li>
-<li>Report VIF in the model diagnostics whenever multicollinearity is plausible; reviewers often request it.</li>
+<li>Where multicollinearity is plausible, include the VIF in the model diagnostics, as reviewers frequently request this measure.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-07-regression-multicollinearity-vif-r-packages-used" number="7.26.9">
@@ -3368,9 +3368,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-multicollinearity-vif-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-multicollinearity-vif-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-multicollinearity-vif-see-also-labs-in-this-chapter" number="7.26.11">
@@ -3469,7 +3469,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">7.27.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-multinomial-logistic-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Test IIA with the Hausman-McFadden test (<code>mlogit::hmftest</code>); if violated, switch to nested or mixed logit (<code>mlogit</code>).</li>
+<li>Assess IIA using the Hausman-McFadden test (<code>mlogit::hmftest</code>). If the assumption is violated, use a nested or mixed logit model (<code>mlogit</code>).</li>
 <li>Choose the reference category for the most interpretable contrasts — typically the most common category or a substantively meaningful baseline.</li>
 <li>
 <code><a href="https://rdrr.io/pkg/nnet/man/multinom.html">nnet::multinom()</a></code> uses BFGS optimisation; for very large problems with many categories or predictors, <code>mclogit</code> or <code>mlogit</code> scale better.</li>
@@ -3492,9 +3492,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-multinomial-logistic-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-multinomial-logistic-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-multinomial-logistic-see-also-labs-in-this-chapter" number="7.27.11">
@@ -3589,7 +3589,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Centre continuous predictors for interpretable intercepts.</li>
 <li>For highly collinear predictors, drop one, combine them, or use ridge regression.</li>
-<li>Always check residual plots before trusting p-values.</li>
+<li>Always examine the residual plots before relying on the p-values.</li>
 <li>Report both raw coefficients and standardised ones when comparing effect magnitudes across predictors on different scales.</li>
 <li>For prediction accuracy, cross-validate – in-sample <span class="math inline">\(R^2\)</span> is optimistic.</li>
 </ul>
@@ -3602,9 +3602,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-multiple-linear-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-multiple-linear-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-multiple-linear-regression-see-also-labs-in-this-chapter" number="7.28.10">
@@ -3698,7 +3698,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Compare NB and Poisson by AIC or likelihood-ratio test (<code>lmtest::lrtest</code>); the NB additional parameter <span class="math inline">\(\theta\)</span> has well-defined inference.</li>
-<li>For zero-inflation in addition to overdispersion, use <code>pscl::zeroinfl(..., dist = "negbin")</code> or <code>glmmTMB(family = nbinom2(), ziformula = ...)</code>.</li>
+<li>If both zero-inflation and overdispersion are present, use <code>pscl::zeroinfl(..., dist = "negbin")</code> or <code>glmmTMB(family = nbinom2(), ziformula = ...)</code>.</li>
 <li>For count data with hierarchical structure, <code>glmmTMB(family = nbinom2())</code> adds random effects on top of the NB likelihood; <code>lme4::glmer.nb()</code> is the older, less reliable alternative.</li>
 <li>Very large <span class="math inline">\(\hat\theta\)</span> (<span class="math inline">\(&gt; 100\)</span>) suggests Poisson would suffice and the NB extension is unnecessary; very small values (<span class="math inline">\(&lt; 1\)</span>) indicate severe overdispersion that may signal mis-specification rather than just Poisson failure.</li>
 <li>The NB1 parameterisation (<code>glmmTMB(family = nbinom1())</code>) gives variance proportional to the mean (linear); NB2 (the default in <code><a href="https://rdrr.io/pkg/MASS/man/glm.nb.html">MASS::glm.nb</a></code>) gives quadratic variance. Choose based on the variance-mean relationship in residual plots.</li>
@@ -3719,9 +3719,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-negative-binomial-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-negative-binomial-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-negative-binomial-regression-see-also-labs-in-this-chapter" number="7.29.11">
@@ -3823,7 +3823,7 @@ manuscript’s application of the method.</p>
 <li>
 <code>(1 | A/B)</code> shorthand is convenient but can be opaque; documenting the structure as <code>(1 | A) + (1 | A:B)</code> explicitly removes ambiguity.</li>
 <li>
-<code>glmmTMB</code> handles many complex random structures (crossed + non-Normal outcomes, structured covariance) more gracefully than <code>lme4</code>.</li>
+<code>glmmTMB</code> accommodates many complex random structures (crossed + non-Normal outcomes, structured covariance) more readily than <code>lme4</code>.</li>
 <li>For longitudinal data with crossed item / occasion structure, include both random factors plus any temporal autocorrelation as a within-subject correlation term.</li>
 <li>A common diagnosis tool: <code>xtabs(~ A + B, data = d)</code> shows the crossing pattern directly. A diagonal-block table indicates nesting; a dense table indicates crossing.</li>
 </ul>
@@ -3842,9 +3842,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-nested-crossed-random-effects-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-nested-crossed-random-effects-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-nested-crossed-random-effects-see-also-labs-in-this-chapter" number="7.30.11">
@@ -3948,7 +3948,7 @@ manuscript’s application of the method.</p>
 <li>Offsets generalise to negative-binomial, zero-inflated, and survival models; check the family-specific syntax (<code>glmmTMB</code>, <code><a href="https://rdrr.io/pkg/MASS/man/glm.nb.html">MASS::glm.nb</a></code>, <code><a href="https://rdrr.io/pkg/survival/man/coxph.html">survival::coxph</a></code>).</li>
 <li>For binomial regression, the analogous construction uses <code>offset = log(p_baseline / (1 - p_baseline))</code> when a known baseline is to be respected.</li>
 <li>Always inspect whether exposure varies meaningfully across observations before deciding to include or omit an offset; ignoring a varying exposure biases all coefficient estimates.</li>
-<li>Report rate ratios after exponentiating; coefficient on the log scale is rarely the most communicative summary for clinical readers.</li>
+<li>Report the rate ratios obtained by exponentiation. For clinical readers, the coefficient on the log scale is rarely the most informative summary.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-07-regression-offsets-in-regression-r-packages-used" number="7.31.9">
@@ -3965,9 +3965,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-offsets-in-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-offsets-in-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-offsets-in-regression-see-also-labs-in-this-chapter" number="7.31.11">
@@ -4071,7 +4071,7 @@ manuscript’s application of the method.</p>
 <li>When proportional odds fails for one or more covariates, use partial-proportional-odds (<code>VGAM::vglm</code> with <code>cumulative(parallel = FALSE ~ x)</code>) or generalised ordered logit (<code>oglmx</code>).</li>
 <li>For three or four categories with severe non-proportionality, multinomial logistic regression is sometimes simpler than partial-proportional-odds, at the cost of ignoring the ordering.</li>
 <li>
-<code>ordinal::clm()</code> provides a modern implementation with mixed-effects extensions (<code>clmm</code>) and richer post-hoc tools.</li>
+<code>ordinal::clm()</code> provides a modern implementation with extensions for mixed effects (<code>clmm</code>) and a broader range of post-hoc tools.</li>
 <li>Report cumulative odds ratios with confidence intervals; the phrasing “odds of being in a higher category” is the clearest way to communicate the cumulative-OR interpretation.</li>
 <li>For predictions on the absolute-probability scale, use <code>predict(fit, type = "probs")</code>; readers absorb predicted category probabilities better than cumulative odds ratios.</li>
 </ul>
@@ -4090,9 +4090,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-ordinal-logistic-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-ordinal-logistic-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-ordinal-logistic-see-also-labs-in-this-chapter" number="7.32.11">
@@ -4189,7 +4189,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Partial correlation is the bivariate analogue of an adjusted regression coefficient; if you have already fitted a multiple regression, the corresponding partial <span class="math inline">\(r\)</span> comes for free from the <span class="math inline">\(t\)</span>-statistic.</li>
 <li>Semi-partial correlations describe “unique variance contribution” in multiple regression; often what is reported as <span class="math inline">\(\Delta R^2\)</span> when adding one predictor to an existing model.</li>
-<li>For non-Normal or ordinal data, use partial Spearman correlation (<code>ppcor::pcor(method = "spearman")</code>); the rank-based version is more robust to outliers.</li>
+<li>For non-Normal or ordinal data, calculate the partial Spearman correlation (<code>ppcor::pcor(method = "spearman")</code>). The rank-based version is more robust to outliers.</li>
 <li>For graphical / network analyses, partial correlations are the natural input to Gaussian graphical models (<code>qgraph</code>, <code>huge</code>); they encode conditional dependencies in a multivariate Normal.</li>
 <li>Causal interpretation of partial correlations requires that the conditioning set blocks all confounding paths; statistical independence after conditioning does not by itself imply causation.</li>
 <li>For high-dimensional data (<span class="math inline">\(p\)</span> near <span class="math inline">\(n\)</span>), partial correlations from the inverse covariance matrix are unstable; use regularised graphical-lasso estimators (<code>glasso</code>).</li>
@@ -4209,9 +4209,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-partial-correlation-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-partial-correlation-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-partial-correlation-see-also-labs-in-this-chapter" number="7.33.11">
@@ -4316,7 +4316,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Check the dispersion statistic immediately after fitting; if <span class="math inline">\(\gg 1\)</span>, switch to quasi-Poisson (<code>family = quasipoisson</code>) for inflated SEs or to negative binomial (<code><a href="https://rdrr.io/pkg/MASS/man/glm.nb.html">MASS::glm.nb</a></code>) for explicit overdispersion modelling.</li>
 <li>Include an offset whenever exposure varies across observations; without it, coefficients absorb the exposure variation and are biased.</li>
-<li>Coefficients are on the log-rate scale; exponentiate for rate ratios in publication-friendly units.</li>
+<li>Exponentiate the coefficients on the log-rate scale to obtain rate ratios in units suitable for publication.</li>
 <li>For excessive zero counts beyond what Poisson predicts, fit a zero-inflated or hurdle model (<code>pscl::zeroinfl</code>, <code>glmmTMB</code>).</li>
 <li>For count data with hierarchical structure (repeated measures, clustered observations), use Poisson mixed models (<code>glmer(family = poisson)</code> or <code>glmmTMB(family = poisson)</code>).</li>
 <li>Pearson residuals should look approximately uniformly scattered; systematic patterns suggest model misspecification (missing covariates, non-linear effects, overdispersion).</li>
@@ -4336,9 +4336,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-poisson-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-poisson-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-poisson-regression-see-also-labs-in-this-chapter" number="7.34.11">
@@ -4444,7 +4444,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">7.35.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-polynomial-regression-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Degrees 2 or 3 usually suffice for biological and clinical applications; beyond that, splines are more disciplined.</li>
+<li>In biological and clinical applications, degrees 2 or 3 are usually sufficient. Beyond these degrees, splines provide a more disciplined approach.</li>
 <li>Orthogonal polynomials are more numerically stable for high degrees and avoid the matrix-conditioning problems that raw polynomials produce.</li>
 <li>Use <code>anova(fit1, fit2)</code> to test whether a higher-order term improves the fit; the partial <span class="math inline">\(F\)</span>-test is the right tool.</li>
 <li>Do not extrapolate beyond the range of <span class="math inline">\(X\)</span>; polynomials diverge to <span class="math inline">\(\pm\infty\)</span> rapidly outside the support.</li>
@@ -4466,9 +4466,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-polynomial-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-polynomial-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-polynomial-regression-see-also-labs-in-this-chapter" number="7.35.11">
@@ -4568,7 +4568,7 @@ manuscript’s application of the method.</p>
 <li>Probit and logistic give essentially identical predicted probabilities; choose based on convention or latent-variable interpretation, not on prediction accuracy.</li>
 <li>Probit coefficients lack the clean odds-ratio interpretation of logistic; report average marginal effects (<code>margins::margins</code>, <code>marginaleffects::avg_predictions</code>) for clinical communication.</li>
 <li>For multilevel or Bayesian binary models, probit links are sometimes computationally simpler than logistic; <code>brms</code> and <code>Stan</code> handle both.</li>
-<li>The probit-vs-logit choice is almost always a matter of reporting convention rather than statistical superiority.</li>
+<li>The choice between probit and logit almost always reflects reporting conventions rather than statistical superiority.</li>
 <li>For ordinal extensions, probit gives the cumulative-probit (or threshold) model; for survival analysis, the probit link appears in some accelerated-failure-time formulations.</li>
 <li>Predictions from both models should agree to within 1–2 percentage points across the full range of fitted probabilities; large discrepancies signal model misspecification.</li>
 </ul>
@@ -4587,9 +4587,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-probit-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-probit-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-probit-regression-see-also-labs-in-this-chapter" number="7.36.11">
@@ -4688,7 +4688,8 @@ manuscript’s application of the method.</p>
 <li>Median regression (<span class="math inline">\(\tau = 0.5\)</span>) is the L1 alternative to OLS and robust to outliers; reach for it when residual diagnostics show heavy tails.</li>
 <li>Multi-quantile fits expose heteroscedasticity and distributional shape changes; report at least three quantiles (<span class="math inline">\(\tau \in \{0.25, 0.5, 0.75\}\)</span>) to characterise the conditional distribution.</li>
 <li>Bootstrap standard errors (<code>se = "boot"</code>) are more reliable than rank-based in small samples; specify <code>R = 999</code> resamples.</li>
-<li>For non-linear effects, <code>quantreg::nlrq()</code> and <code>quantreg::rqss()</code> add non-linear and smoothing-spline extensions.</li>
+<li>
+<code>quantreg::nlrq()</code> and <code>quantreg::rqss()</code> provide extensions for non-linear effects and smoothing splines.</li>
 <li>For longitudinal or clustered data, <code>lqmm::lqmm()</code> or <code>qrLMM::QRLMM()</code> extend quantile regression to mixed-effects.</li>
 <li>Quantile regression does not require homoscedasticity and is often more informative than OLS plus robust SEs for heteroscedastic data.</li>
 </ul>
@@ -4707,9 +4708,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-quantile-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-quantile-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-quantile-regression-see-also-labs-in-this-chapter" number="7.37.11">
@@ -4806,7 +4807,7 @@ manuscript’s application of the method.</p>
 <li>For formal model selection by AIC, switch to negative binomial (<code><a href="https://rdrr.io/pkg/MASS/man/glm.nb.html">MASS::glm.nb</a></code> or <code>glmmTMB(family = nbinom2)</code>); the additional dispersion parameter is genuinely estimated.</li>
 <li>Quasi-Poisson assumes linear variance-mean (<span class="math inline">\(\mathrm{Var}(Y) = \phi \mu\)</span>); NB assumes quadratic (<span class="math inline">\(\mathrm{Var}(Y) = \mu + \mu^2/\theta\)</span>). Inspect Pearson residuals against fitted values to choose between them.</li>
 <li>For large dispersion (<span class="math inline">\(\hat\phi &gt; 3\)</span>), neither quasi-Poisson nor NB may suffice; consider zero-inflated or mixture models.</li>
-<li>Use F-tests (<code>anova(fit, test = "F")</code>) for nested quasi-Poisson model comparisons; LRTs are not available.</li>
+<li>Use F-tests (<code>anova(fit, test = "F")</code>) to compare nested quasi-Poisson models, as LRTs are unavailable.</li>
 <li>For longitudinal or clustered counts, <code>glmmTMB(family = nbinom2)</code> is preferable to quasi-Poisson because it provides random effects and a proper likelihood.</li>
 </ul>
 </div>
@@ -4824,9 +4825,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-quasi-poisson-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-quasi-poisson-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-quasi-poisson-see-also-labs-in-this-chapter" number="7.38.11">
@@ -4926,7 +4927,7 @@ manuscript’s application of the method.</p>
 <li>Adjusted <span class="math inline">\(R^2\)</span> can be negative for very poorly fitting models; this is informative, not a bug.</li>
 <li>For predictive modelling, prefer cross-validated <span class="math inline">\(R^2\)</span> or RMSE; in-sample <span class="math inline">\(R^2\)</span> is optimistic by design.</li>
 <li>Do not compare <span class="math inline">\(R^2\)</span> across different datasets with different outcome variance; the comparison is meaningless.</li>
-<li>Avoid causal language: “the model explains 83 % of the variance” is correct; “the model predicts 83 % of the outcome” is not.</li>
+<li>Avoid causal language. The statement “the model explains 83 % of the variance” is correct, whereas “the model predicts 83 % of the outcome” is incorrect.</li>
 <li>For GLMs, pseudo-<span class="math inline">\(R^2\)</span> measures (Cox-Snell, Nagelkerke, McFadden) generalise the concept; report the specific variant used because they give different numerical answers.</li>
 </ul>
 </div>
@@ -4944,9 +4945,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-r-squared-adjusted-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-r-squared-adjusted-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-r-squared-adjusted-see-also-labs-in-this-chapter" number="7.39.11">
@@ -5045,7 +5046,7 @@ manuscript’s application of the method.</p>
 <li>Compare against a no-random-effects model via likelihood-ratio test (with the <span class="math inline">\(\chi^2_0\)</span> / <span class="math inline">\(\chi^2_1\)</span> mixture reference for the boundary null).</li>
 <li>Use <code>confint(fit, method = "profile")</code> for profile-likelihood confidence intervals on random-effect variances; Wald intervals are unreliable on the boundary.</li>
 <li>If slopes clearly vary across clusters (visible in spaghetti plots), add random slopes via <code>(1 + X | cluster)</code>; reporting only random intercepts when slopes vary biases inference.</li>
-<li>For non-Gaussian outcomes, the same syntax extends via <code>glmer()</code> with the appropriate family.</li>
+<li>For non-Gaussian outcomes, use the same syntax in <code>glmer()</code> and specify the appropriate family.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-07-regression-random-intercepts-r-packages-used" number="7.40.9">
@@ -5062,9 +5063,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-random-intercepts-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-random-intercepts-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-random-intercepts-see-also-labs-in-this-chapter" number="7.40.11">
@@ -5167,7 +5168,7 @@ manuscript’s application of the method.</p>
 <li>Centring the predictor (<code>X - mean(X)</code>) often reduces intercept-slope correlation that arises mechanically from the parameterisation rather than the data.</li>
 <li>Check the random-effects variance-covariance with <code>VarCorr(fit)</code>; correlation estimates near <span class="math inline">\(\pm 1\)</span> are a red flag for over-fitting.</li>
 <li>Use parametric bootstrap (<code>pbkrtest::PBmodcomp</code>) for small-sample LRTs on random-slope variance; the asymptotic <span class="math inline">\(\chi^2\)</span> mixture can be unreliable.</li>
-<li>For non-Gaussian outcomes, the same syntax extends via <code>glmer()</code> with the appropriate family.</li>
+<li>For non-Gaussian outcomes, use the same syntax in <code>glmer()</code> and specify the appropriate family.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-07-regression-random-slopes-r-packages-used" number="7.41.9">
@@ -5184,9 +5185,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-random-slopes-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-random-slopes-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-random-slopes-see-also-labs-in-this-chapter" number="7.41.11">
@@ -5320,9 +5321,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-regression-assumptions-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-regression-assumptions-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-regression-assumptions-see-also-labs-in-this-chapter" number="7.42.11">
@@ -5424,7 +5425,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">7.43.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-residual-diagnostics-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always plot residuals; summary statistics do not catch the patterns that visual diagnostics reveal.</li>
+<li>Always plot residuals, as summary statistics fail to capture patterns apparent on visual inspection.</li>
 <li>Use studentised residuals (<code>rstudent</code>) for outlier checks; they correct for leverage and have a standard <span class="math inline">\(t\)</span> reference distribution.</li>
 <li>Funnel-shaped residuals-vs-fitted indicate heteroscedasticity; remedies include log-transforming the response, weighted least squares, or robust HC3 standard errors.</li>
 <li>U-shape in residuals-vs-fitted indicates missed non-linearity; add polynomial terms, splines, or interactions.</li>
@@ -5446,9 +5447,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-residual-diagnostics-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-residual-diagnostics-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-residual-diagnostics-see-also-labs-in-this-chapter" number="7.43.11">
@@ -5545,7 +5546,7 @@ manuscript’s application of the method.</p>
 <li>Always standardise predictors before ridge; <code>glmnet</code> does this internally with <code>standardize = TRUE</code> (default).</li>
 <li>Use <span class="math inline">\(\lambda_{1\mathrm{se}}\)</span> for more shrinkage than <span class="math inline">\(\lambda_{\min}\)</span>; the parsimonious choice typically generalises better.</li>
 <li>For variable selection rather than pure shrinkage, switch to lasso (<code>alpha = 1</code>) or elastic net (<code>0 &lt; alpha &lt; 1</code>); ridge keeps every predictor.</li>
-<li>For non-Gaussian outcomes, set <code>family = "binomial"</code>, <code>"poisson"</code>, etc.; the ridge penalty extends naturally.</li>
+<li>For non-Gaussian outcomes, specify <code>family = "binomial"</code>, <code>"poisson"</code>, etc. The ridge penalty extends naturally to these settings.</li>
 <li>Set the random seed before <code>cv.glmnet()</code> to ensure reproducible <span class="math inline">\(\lambda\)</span> selection.</li>
 <li>Compare ridge against lasso and elastic net on the same cross-validation folds when the right level of sparsity is unclear; modern penalised regression workflows benchmark all three.</li>
 </ul>
@@ -5564,9 +5565,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-ridge-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-ridge-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-ridge-regression-see-also-labs-in-this-chapter" number="7.44.11">
@@ -5666,7 +5667,7 @@ manuscript’s application of the method.</p>
 <li>Robust regression is a fix for outlier influence, not a substitute for understanding why outliers occurred — investigate first, robustify second.</li>
 <li>For outliers in predictor space (high-leverage points), the MM-estimator still resists but the safeguard is reduced; combine with leverage-aware diagnostics.</li>
 <li>Robust SEs (sandwich variance) address heteroscedasticity, not outliers; the two are distinct problems requiring distinct fixes.</li>
-<li>For GLMs, <code>robustbase::glmrob()</code> provides analogous robust estimators for binomial, Poisson, and gamma regression.</li>
+<li>For GLMs, <code>robustbase::glmrob()</code> provides the corresponding robust estimators for binomial, Poisson, and gamma regression.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-07-regression-robust-regression-r-packages-used" number="7.45.9">
@@ -5683,9 +5684,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-robust-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-robust-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-robust-regression-see-also-labs-in-this-chapter" number="7.45.11">
@@ -5782,7 +5783,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">7.46.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-roc-auc-for-logistic-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always report AUC with its 95 % confidence interval; the point estimate alone is uninterpretable for assessing precision.</li>
+<li>Always report the AUC together with its 95 % confidence interval. The point estimate alone does not permit an assessment of precision.</li>
 <li>For honest internal validation, use bootstrap with the <code>0.632+</code> correction for optimism; the package <code>rms::validate</code> automates this.</li>
 <li>In severe class imbalance, precision-recall curves communicate operating-point trade-offs better than ROC; report both when positives are rare.</li>
 <li>AUC is independent of prevalence; calibration and predictive values (PPV, NPV) are not. Report calibration alongside AUC for any clinical prediction tool.</li>
@@ -5804,9 +5805,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-roc-auc-for-logistic-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-roc-auc-for-logistic-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-roc-auc-for-logistic-see-also-labs-in-this-chapter" number="7.46.11">
@@ -5964,7 +5965,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">7.47.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-simple-linear-regression-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always plot the data and the fitted line; numbers alone can hide gross misfit.</li>
+<li>Always plot the observed data together with the fitted line. Numerical summaries alone may conceal substantial lack of fit.</li>
 <li>Residuals-vs-fitted and Q-Q plots are the two diagnostics you should reflexively inspect.</li>
 <li>An <span class="math inline">\(R^2\)</span> of 0.9 is stellar in physics, mediocre in psychology, and suspect in epidemiology – interpret it in context.</li>
 <li>The confidence interval is for the <em>mean</em> response at a given <span class="math inline">\(x\)</span>; the prediction interval, which is wider, is for a <em>new individual</em> observation.</li>
@@ -5979,9 +5980,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-simple-linear-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-simple-linear-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-simple-linear-regression-see-also-labs-in-this-chapter" number="7.47.10">
@@ -6082,7 +6083,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">7.48.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-spline-regression-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Use 3–5 knots for most applications; more risks overfitting and hard-to-interpret partial effects.</li>
+<li>Use 3–5 knots in most applications. Additional knots increase the risk of overfitting and can complicate the interpretation of partial effects.</li>
 <li>Restricted cubic splines (<code>rms::rcs</code>) constrain the tails to be linear, avoiding the wild extrapolation that natural cubic splines can produce when knots are sparse.</li>
 <li>Test for non-linearity with a likelihood-ratio test of the spline model against a linear-only specification; report the test result alongside any non-linear visualisation.</li>
 <li>Spline coefficients are not individually interpretable; communicate results via <code>Predict()</code> plots or <code>ggeffects::ggpredict()</code>.</li>
@@ -6104,9 +6105,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-spline-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-spline-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-spline-regression-see-also-labs-in-this-chapter" number="7.48.11">
@@ -6213,7 +6214,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Avoid reporting naive <span class="math inline">\(t\)</span>-statistics and <span class="math inline">\(p\)</span>-values from stepwise-selected models; they are biased and miscalibrated.</li>
-<li>Use stepwise procedures only for exploratory purposes, never for confirmatory inference.</li>
+<li>Restrict stepwise procedures to exploratory analyses. Never use them for confirmatory inference.</li>
 <li>Pre-specify the predictor set based on substantive theory; this is the strongest defence against selection-on-significance.</li>
 <li>For high-dimensional or correlated predictors, ridge, lasso, and elastic net handle the variable-selection problem with proper regularisation; cross-validate to choose the penalty.</li>
 <li>The TRIPOD reporting guideline for clinical prediction models specifically discourages stepwise selection; reviewers in clinical journals increasingly enforce this.</li>
@@ -6234,9 +6235,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-stepwise-regression-pitfalls-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-stepwise-regression-pitfalls-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-stepwise-regression-pitfalls-see-also-labs-in-this-chapter" number="7.49.11">
@@ -6331,7 +6332,7 @@ manuscript’s application of the method.</p>
 <li>Use Efron’s tie-handling method (<code>ties = "efron"</code>) for tied event times; the default in older software is Breslow’s, which is less accurate.</li>
 <li>Report HRs with 95 % CIs alongside <span class="math inline">\(p\)</span>-values; a CI that includes 1.0 is more informative than a marginal <span class="math inline">\(p\)</span>-value alone.</li>
 <li>For time-varying covariates, use counting-process format (<code>Surv(tstart, tstop, event)</code>) and cluster standard errors on subject id.</li>
-<li>For continuous covariates with non-linear effects, add restricted cubic splines (<code>rms::rcs(x, 4)</code>) rather than dichotomising.</li>
+<li>For continuous covariates with non-linear effects, use restricted cubic splines (<code>rms::rcs(x, 4)</code>) in place of dichotomisation.</li>
 <li>See the Survival Analysis section’s dedicated Cox tutorial for extended coverage of residuals, stratification, and influence diagnostics.</li>
 </ul>
 </div>
@@ -6349,9 +6350,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-survival-regression-cox-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-survival-regression-cox-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-survival-regression-cox-see-also-labs-in-this-chapter" number="7.50.11">
@@ -6446,7 +6447,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Tobit assumes the same coefficients govern both the censoring and observed values; if these processes differ (some observations are structurally at the boundary, others are observed because of underlying behaviour), use a two-part / hurdle model instead.</li>
-<li>For right-censored time-to-event data, use survival regression (Cox, parametric AFT), not Tobit; the censoring mechanism differs.</li>
+<li>For right-censored time-to-event data, use survival regression (Cox, parametric AFT) in place of Tobit, as the censoring mechanism differs.</li>
 <li>Check Normality of the latent residuals via quantile residuals (<code>fitdistrplus</code> for diagnostics); Tobit is sensitive to non-Normal latent errors.</li>
 <li>Tobit is common in economics (income, expenditure); biomedicine more often uses two-part models for detection-limit data because the “below LOD” decision is biologically distinct from the actual concentration.</li>
 <li>For mixed-effects censored outcomes, <code>survreg(... , dist = "gaussian")</code> extended with random effects via <code>survival</code> workarounds, or <code>crch</code> for heteroscedastic censored regression.</li>
@@ -6467,9 +6468,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-tobit-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-tobit-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-tobit-regression-see-also-labs-in-this-chapter" number="7.51.11">
@@ -6568,7 +6569,7 @@ manuscript’s application of the method.</p>
 <li>For covariate-dependent truncation rules, Heckman two-step or <code>sampleSelection::selection()</code> jointly models the selection and outcome equations.</li>
 <li>Truncated regression is sensitive to the Normality assumption; check residuals on the truncated scale and consider semi-parametric alternatives if Normality fails.</li>
 <li>For heavily truncated samples (most of the latent distribution unobserved), inference becomes fragile; report the proportion of latent observations retained.</li>
-<li>Bayesian alternatives with informative priors stabilise truncated fits when the data alone are weak.</li>
+<li>When the data alone provide limited information, Bayesian alternatives with informative priors stabilise truncated fits.</li>
 <li>Confirm the truncation point (often a study design parameter) before fitting; misstating <span class="math inline">\(L\)</span> produces systematically biased estimates.</li>
 </ul>
 </div>
@@ -6586,9 +6587,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-truncated-regression-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-truncated-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-truncated-regression-see-also-labs-in-this-chapter" number="7.52.11">
@@ -6694,7 +6695,7 @@ manuscript’s application of the method.</p>
 <li>The Vuong test (<code>pscl::vuong</code>) compares zero-inflated to regular Poisson/NB but is often inconclusive; AIC and BIC are more reliable.</li>
 <li>Different covariates can drive the count and zero-inflation components; use <code>y ~ x_count | x_zero</code> to specify them separately.</li>
 <li>Hurdle models (<code>pscl::hurdle</code>) are an alternative when the scientific story is “did anything happen, and if so how much”; ZIP/ZINB fits “are some zeros structural while others are sampling”.</li>
-<li>Overdispersed counts plus excess zeros typically warrant ZINB; pure overdispersion without structural zeros is just NB.</li>
+<li>Overdispersed counts with excess zeros typically warrant ZINB. For overdispersion alone, in the absence of structural zeros, NB suffices.</li>
 <li>Interpretation is cleaner in hurdle models when the two-stage scientific story is clear; ZIP/ZINB is preferable when zeros come from a genuine mixture.</li>
 <li>For random-effects extensions, <code>glmmTMB(..., ziformula = ~ ...)</code> adds clustered or hierarchical structure to either component.</li>
 </ul>
@@ -6713,9 +6714,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-zero-inflated-models-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-zero-inflated-models-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-zero-inflated-models-see-also-labs-in-this-chapter" number="7.53.11">
@@ -7106,7 +7107,7 @@ Hypothesis → Visualise → Assumptions → Conduct → Conclude.</p>
 <span class="header-section-number">7.56.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-correlation-vs-regression-model-i-ii-regression-learning-objectives"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Distinguish correlation from regression and say when each is appropriate.</li>
+<li>Differentiate between correlation and regression and identify when each is appropriate.</li>
 <li>Fit Model-I (OLS) and Model-II (major-axis / SMA) lines and interpret
 the difference.</li>
 <li>Report an association with a slope, interval, and <em>p</em>-value rather
@@ -10875,7 +10876,7 @@ unbalanced designs; the output depends on the contrast coding.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

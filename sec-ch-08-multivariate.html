@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 8 Multivariate Methods | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  Methods for high-dimensional data without an outcome variable: principal components, factor analysis, canonical correlation, linear..." name="description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Methods for high-dimensional data without an outcome variable: principal components, factor analysis, canonical correlation, linear..." name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="Chapter 8 Multivariate Methods | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/sec-ch-08-multivariate.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  Methods for high-dimensional data without an outcome variable: principal components, factor analysis, canonical correlation, linear..." property="og:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Methods for high-dimensional data without an outcome variable: principal components, factor analysis, canonical correlation, linear..." property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="Chapter 8 Multivariate Methods | Methods in R" name="twitter:title">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10  Methods for high-dimensional data without an outcome variable: principal components, factor analysis, canonical correlation, linear..." name="twitter:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Methods for high-dimensional data without an outcome variable: principal components, factor analysis, canonical correlation, linear..." name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -130,7 +130,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-08-multivariate.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-08-multivariate.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (33)</summary><ol><li><a href="read-08-multivariate-bray-curtis.html">8.3 Bray-Curtis Dissimilarity</a></li><li><a href="read-08-multivariate-canonical-correlation.html">8.4 Canonical Correlation Analysis</a></li><li><a href="read-08-multivariate-cluster-validation-silhouette.html">8.5 Cluster Validation: Silhouette</a></li><li><a href="read-08-multivariate-correspondence-analysis.html">8.6 Correspondence Analysis</a></li><li><a href="read-08-multivariate-dbscan-clustering.html">8.7 DBSCAN Clustering</a></li><li><a href="read-08-multivariate-distance-measures.html">8.8 Distance and Dissimilarity Measures</a></li><li><a href="read-08-multivariate-elbow-method.html">8.9 The Elbow Method</a></li><li><a href="read-08-multivariate-factor-analysis-confirmatory.html">8.10 Confirmatory Factor Analysis</a></li><li><a href="read-08-multivariate-factor-analysis-exploratory.html">8.11 Exploratory Factor Analysis</a></li><li><a href="read-08-multivariate-factor-rotation.html">8.12 Factor Rotation</a></li><li><a href="read-08-multivariate-gap-statistic.html">8.13 The Gap Statistic</a></li><li><a href="read-08-multivariate-gaussian-mixture-models.html">8.14 Gaussian Mixture Models</a></li><li><a href="read-08-multivariate-hierarchical-clustering.html">8.15 Hierarchical Clustering</a></li><li><a href="read-08-multivariate-ica-independent-component-analysis.html">8.16 Independent Component Analysis</a></li><li><a href="read-08-multivariate-jaccard-dissimilarity.html">8.17 Jaccard and Dice Dissimilarity</a></li><li><a href="read-08-multivariate-kernel-pca.html">8.18 Kernel PCA</a></li><li><a href="read-08-multivariate-kmeans-clustering.html">8.19 k-Means Clustering</a></li><li><a href="read-08-multivariate-linear-discriminant-analysis.html">8.20 Linear Discriminant Analysis</a></li><li><a href="read-08-multivariate-mahalanobis-distance.html">8.21 Mahalanobis Distance</a></li><li><a href="read-08-multivariate-manova.html">8.22 MANOVA</a></li><li><a href="read-08-multivariate-mds-metric.html">8.23 Metric Multidimensional Scaling</a></li><li><a href="read-08-multivariate-mds-nonmetric.html">8.24 Non-Metric Multidimensional Scaling</a></li><li><a href="read-08-multivariate-multiple-correspondence-analysis.html">8.25 Multiple Correspondence Analysis</a></li><li><a href="read-08-multivariate-pam-kmedoids.html">8.26 Partitioning Around Medoids</a></li><li><a href="read-08-multivariate-pls-da.html">8.27 PLS Discriminant Analysis</a></li><li><a href="read-08-multivariate-pls-regression.html">8.28 Partial Least Squares Regression</a></li><li><a href="read-08-multivariate-principal-component-analysis.html">8.29 Principal Component Analysis</a></li><li><a href="read-08-multivariate-quadratic-discriminant-analysis.html">8.30 Quadratic Discriminant Analysis</a></li><li><a href="read-08-multivariate-structural-equation-models.html">8.31 Structural Equation Models</a></li><li><a href="read-08-multivariate-umap-tsne-overview.html">8.32 UMAP and t-SNE: Overview</a></li><li><a href="read-08-multivariate-labs-lab-clustering-k-means-hierarchical-model-based.html">8.33 Week 1, Session 4 — Clustering: k-means, hierarchical, model-based</a></li><li><a href="read-08-multivariate-labs-lab-pca-factor-analysis-cca-lda.html">8.34 Week 1, Session 3 — PCA, factor analysis, CCA, LDA</a></li><li><a href="read-08-multivariate-labs-lab-umap-and-t-sne.html">8.35 Week 1, Session 5 — UMAP and t-SNE</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-11-10</em></p>
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <p>Methods for high-dimensional data without an outcome variable: principal components, factor analysis, canonical correlation, linear discriminant analysis, hierarchical and partition clustering, UMAP, and t-SNE. Both the variance-explained and the visual-projection use cases are covered.</p>
@@ -364,7 +364,7 @@
 <li>For phylogenetic-aware distances on microbial communities, use UniFrac (<code>GUniFrac::GUniFrac</code>) instead; it accounts for evolutionary relationships among taxa.</li>
 <li>Pair NMDS with PERMANOVA (<code>adonis2</code>) for group comparison and PERMDISP (<code>betadisper</code>) to check homogeneity of multivariate dispersion; significant PERMDISP can confound PERMANOVA conclusions.</li>
 <li>
-<code>vegdist()</code> supports many alternatives — Jaccard, Manhattan, Euclidean, Canberra, Gower, Hellinger — change <code>method</code> to switch.</li>
+<code>vegdist()</code> supports several alternatives, including Jaccard, Manhattan, Euclidean, Canberra, Gower and Hellinger. Specify the choice via <code>method</code>.</li>
 <li>For very large community matrices, sparse implementations in <code>parallelDist</code> scale Bray-Curtis computation across cores without code changes.</li>
 </ul>
 </div>
@@ -382,9 +382,9 @@
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-bray-curtis-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-bray-curtis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-bray-curtis-see-also-labs-in-this-chapter" number="8.3.11">
@@ -465,7 +465,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">8.4.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-08-multivariate-canonical-correlation-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Interpret only the first few canonical correlations; later pairs typically capture little signal.</li>
+<li>Restrict interpretation to the first few canonical correlations, as later pairs typically capture little signal.</li>
 <li>For high-dimensional settings (<span class="math inline">\(p + q\)</span> approaching or exceeding <span class="math inline">\(n\)</span>), use regularised CCA (<code>CCA::rcc</code>); standard CCA breaks down with rank-deficient covariance matrices.</li>
 <li>Partial CCA (<code>CCA::pcc</code> or <code>CCP::p.asym</code>) controls for covariates that should be removed before testing the canonical structure.</li>
 <li>For predictive use, partial least squares (<code>pls::plsr</code> or <code>mixOmics::spls</code>) is often preferable; PLS optimises predictive covariance rather than mutual correlation.</li>
@@ -487,9 +487,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-canonical-correlation-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-canonical-correlation-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-canonical-correlation-see-also-labs-in-this-chapter" number="8.4.11">
@@ -579,7 +579,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Use silhouette to choose <span class="math inline">\(k\)</span> alongside the elbow method and gap statistic; concordance across all three is the strongest argument for a chosen partition.</li>
 <li>Negative silhouettes flag misassigned observations; investigate whether they represent genuine intermediate cases, data errors, or an inadequate <span class="math inline">\(k\)</span>.</li>
-<li>Silhouette is misleading for non-convex clusters (rings, manifolds); for density-based methods (DBSCAN, OPTICS), prefer density-aware validation indices.</li>
+<li>The silhouette is misleading for non-convex clusters (rings, manifolds). For density-based methods (DBSCAN, OPTICS), prefer density-aware validation indices.</li>
 <li>Plot silhouette per cluster and compare cluster-level means; a single low-silhouette cluster pulls the overall mean down without a per-cluster breakdown making it visible.</li>
 <li>Alternative internal indices (Davies-Bouldin, Calinski-Harabasz, Dunn) capture different aspects of cluster quality; <code>NbClust</code> computes 30+ and reports the consensus optimum.</li>
 <li>Silhouette computation is <span class="math inline">\(O(n^2)\)</span> in distance evaluations; for very large <span class="math inline">\(n\)</span>, use sub-sample-based silhouette via <code><a href="https://rdrr.io/pkg/cluster/man/silhouette.html">cluster::silhouette()</a></code> on a random subset.</li>
@@ -599,9 +599,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-cluster-validation-silhouette-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-cluster-validation-silhouette-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-cluster-validation-silhouette-see-also-labs-in-this-chapter" number="8.5.11">
@@ -682,7 +682,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Report the proportion of inertia retained in the displayed dimensions; if the first two axes capture less than 70 %, much of the structure is not visible in the biplot.</li>
 <li>For more than two categorical variables, switch to multiple correspondence analysis (MCA, <code>FactoMineR::MCA</code>); supplementary continuous covariates can be projected on top.</li>
-<li>Remove or merge zero-count rows or columns before fitting; they break the chi-squared transformation and produce undefined coordinates.</li>
+<li>Before fitting, remove or merge rows or columns with zero counts. These prevent the chi-squared transformation and produce undefined coordinates.</li>
 <li>The symmetric biplot scales rows and columns comparably; the row-principal or column-principal alternatives are useful when one dimension is the focus but distort the joint geometry.</li>
 <li>Pair CA with a chi-squared test on the original table; the inertia decomposition shows where the association concentrates, while the test quantifies whether it exceeds chance.</li>
 <li>For supplementary categories that should not influence the axes (e.g. demographic markers on the original survey items), pass them through the <code>quali.sup</code> argument; they are projected after fitting but do not affect axis estimation.</li>
@@ -702,9 +702,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-correspondence-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-correspondence-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-correspondence-analysis-see-also-labs-in-this-chapter" number="8.6.11">
@@ -791,7 +791,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Use the <span class="math inline">\(k\)</span>-distance plot (<code>kNNdistplot()</code>) to select <span class="math inline">\(\epsilon\)</span>; a clear knee in the sorted distance curve marks a sensible threshold.</li>
 <li>DBSCAN is sensitive to <span class="math inline">\(\epsilon\)</span>, especially with clusters of widely different densities; use OPTICS (<code>dbscan::optics()</code>) or HDBSCAN (<code>dbscan::hdbscan()</code>) when density varies across clusters.</li>
-<li>Standardise variables before clustering; distance-based methods misbehave when scales differ across columns.</li>
+<li>Standardise variables before clustering. Differences in scale across columns adversely affect distance-based methods.</li>
 <li>Treat noise points explicitly in downstream analysis; do not force them into the nearest cluster, as that defeats DBSCAN’s main advantage over <span class="math inline">\(k\)</span>-means.</li>
 <li>For high-dimensional data, distances concentrate (the “curse of dimensionality”) and DBSCAN loses discriminating power; reduce dimensionality first via PCA or UMAP.</li>
 <li>HDBSCAN is generally more robust than DBSCAN — it avoids the <span class="math inline">\(\epsilon\)</span> choice and handles varying densities — and is increasingly preferred for new applications.</li>
@@ -811,9 +811,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-dbscan-clustering-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-dbscan-clustering-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-dbscan-clustering-see-also-labs-in-this-chapter" number="8.7.11">
@@ -908,7 +908,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Standardise variables (<code><a href="https://rdrr.io/r/base/scale.html">scale()</a></code>) before Euclidean distance whenever scales differ across columns; otherwise large-variance variables dominate the distance and bias every downstream method.</li>
 <li>For mixed numeric and categorical data, Gower is the standard; it scales each variable to <span class="math inline">\([0, 1]\)</span> via type-specific rules and combines them as a weighted average.</li>
-<li>For binary presence/absence, prefer Jaccard or Sørensen-Dice (which ignore joint absences) over Hamming (which counts all matches).</li>
+<li>For binary presence/absence data, give preference to Jaccard or Sørensen-Dice, which ignore joint absences, over Hamming, which counts all matches.</li>
 <li>For sparse high-dimensional data (text, gene expression), cosine distance is often more meaningful than Euclidean because magnitudes vary widely while direction encodes the signal.</li>
 <li>Mahalanobis is essential when predictor correlations matter; it underlies the discriminant function in LDA and Hotelling’s <span class="math inline">\(T^2\)</span>.</li>
 <li>Always match the metric to the data type and downstream method; Euclidean on mixed scales or on presence/absence data is a frequent mistake that invalidates clustering results.</li>
@@ -928,9 +928,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-distance-measures-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-distance-measures-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-distance-measures-see-also-labs-in-this-chapter" number="8.8.11">
@@ -1012,7 +1012,7 @@ manuscript’s application of the method.</p>
 <li>Pair the elbow with the silhouette method (<code>fviz_nbclust(..., method = "silhouette")</code>) and the gap statistic (<code>method = "gap_stat"</code>); concordance across all three increases confidence in the chosen <span class="math inline">\(k\)</span>.</li>
 <li>If no clear elbow appears, the data may not have a natural cluster structure; do not force a <span class="math inline">\(k\)</span> where the WSS curve is smooth.</li>
 <li>Standardise variables before clustering; variables with larger variance dominate WSS without standardisation and distort the elbow.</li>
-<li>Use <code>nstart = 25</code> or higher when computing WSS; multiple random starts avoid local minima that produce noisy WSS curves.</li>
+<li>When calculating WSS, use <code>nstart = 25</code> or higher. Multiple random starts avoid local minima that produce noisy WSS curves.</li>
 <li>The Kneedle algorithm (R package <code>kneedle</code>) automates elbow detection by finding the point of maximum curvature; useful for batch processing many datasets.</li>
 <li>Elbow alone is insufficient justification for a chosen <span class="math inline">\(k\)</span> in publications; report it alongside silhouette and gap-statistic results.</li>
 </ul>
@@ -1031,9 +1031,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-elbow-method-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-elbow-method-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-elbow-method-see-also-labs-in-this-chapter" number="8.9.11">
@@ -1127,7 +1127,7 @@ manuscript’s application of the method.</p>
 <li>For ordinal Likert items, use diagonally-weighted least squares (<code>cfa(..., estimator = "DWLS")</code> or <code>"WLSMV"</code>); ordinary ML on Likert items violates Normality assumptions.</li>
 <li>For non-Normal continuous data, use robust ML (<code>estimator = "MLR"</code>); standard errors and chi-squared are corrected for non-Normality.</li>
 <li>Measurement-invariance testing across groups (configural, metric, scalar invariance) is a standard follow-up before comparing latent means; use <code>semTools::measurementInvariance()</code>.</li>
-<li>Report chi-squared with degrees of freedom and the full set of fit indices; never report a single index alone.</li>
+<li>Report the chi-squared statistic with its degrees of freedom and the full set of fit indices. Never report a single index in isolation.</li>
 <li>Standardised loadings (factor-loading correlations) communicate effect size more clearly than unstandardised; always include them.</li>
 </ul>
 </div>
@@ -1145,9 +1145,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-factor-analysis-confirmatory-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-factor-analysis-confirmatory-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-factor-analysis-confirmatory-see-also-labs-in-this-chapter" number="8.10.11">
@@ -1243,7 +1243,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Use parallel analysis (<code>fa.parallel</code>) for the number-of-factors decision; avoid the obsolete “eigenvalue &gt; 1” Kaiser rule which over-extracts in most settings.</li>
-<li>Prefer oblique rotation (oblimin, promax) by default; uncorrelated factors are rare in real psychological or biological data.</li>
+<li>Prefer oblique rotation (oblimin, promax) by default, as uncorrelated factors are rare in observed psychological or biological data.</li>
 <li>Watch for Heywood cases — loadings above 1 or communalities above 1 — which indicate over-extraction or model misspecification.</li>
 <li>For ordinal Likert items, use polychoric correlations (<code>fa(..., cor = "poly")</code>); Pearson correlations on Likert items underestimate the true factor structure.</li>
 <li>For confirmatory tests of the resulting structure, run a separate CFA (<code>lavaan::cfa</code>) on a held-out sample; never confirm on the data used to extract.</li>
@@ -1264,9 +1264,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-factor-analysis-exploratory-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-factor-analysis-exploratory-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-factor-analysis-exploratory-see-also-labs-in-this-chapter" number="8.11.11">
@@ -1363,7 +1363,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Oblique rotation (oblimin or promax) is the default in modern psychometrics; orthogonal rotation should be justified by genuine reason to expect uncorrelated factors.</li>
-<li>Report factor correlations from the Phi matrix; if all are below 0.20, an orthogonal solution may be acceptable.</li>
+<li>Report the factor correlations from the Phi matrix. If all correlations are below 0.20, an orthogonal solution may be acceptable.</li>
 <li>Varimax produces simpler-looking loading structures but can be misleading when factors truly correlate; the apparent simplicity may hide systematic cross-loadings.</li>
 <li>Quartimax tends to produce a strong general factor; useful when a hierarchical structure is expected (Spearman’s <span class="math inline">\(g\)</span>, hierarchical personality models).</li>
 <li>Rotation is a numerical optimisation; start from multiple random initialisations to confirm the solution is stable.</li>
@@ -1385,9 +1385,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-factor-rotation-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-factor-rotation-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-factor-rotation-see-also-labs-in-this-chapter" number="8.12.11">
@@ -1468,7 +1468,7 @@ manuscript’s application of the method.</p>
 <li>The default uniform-bounding-box reference works well in low dimensions; in high dimensions, switch to a PC-aligned reference (<code>spaceH0 = "scaledPCA"</code>).</li>
 <li>Combine the gap statistic with elbow and silhouette methods; concordance across all three is the strongest argument for a chosen <span class="math inline">\(k\)</span>.</li>
 <li>Gap performs best on well-separated clusters; for overlapping or hierarchical structures it can favour very large <span class="math inline">\(k\)</span> or fail to find a clear optimum.</li>
-<li>For very large datasets, subsample before applying the gap statistic; the bootstrap step otherwise dominates runtime.</li>
+<li>For very large datasets, apply the gap statistic to a subsample. Otherwise, the bootstrap step accounts for most of the computation time.</li>
 <li>Selection criteria differ: <code>firstSEmax</code> (Tibshirani’s parsimonious choice), <code>globalmax</code> (the absolute maximum, often larger), and <code>Tibs2001SEmax</code> (the original 2001 rule). Quote the criterion in any report.</li>
 </ul>
 </div>
@@ -1486,9 +1486,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-gap-statistic-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-gap-statistic-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-gap-statistic-see-also-labs-in-this-chapter" number="8.13.11">
@@ -1574,7 +1574,7 @@ manuscript’s application of the method.</p>
 <li>Soft assignments (<code>fit$z</code>) are useful for downstream uncertainty propagation; rather than committing to one cluster label, propagate the posterior probabilities into subsequent analyses.</li>
 <li>For high-dimensional data (<span class="math inline">\(p &gt; n\)</span>), regularised mixture models (<code>HDclassif</code>, <code>pgmm</code>) or variational EM are needed; standard <code>mclust</code> is unstable when <span class="math inline">\(\Sigma_k\)</span> has more parameters than observations.</li>
 <li>Outliers can distort the Normal components; consider <span class="math inline">\(t\)</span>-mixture models (<code>teigen::teigen</code>) for heavier-tailed components, or trimmed EM (<code>tclust</code>) for robustness.</li>
-<li>Log-likelihood can become unbounded for unconstrained covariances when a component covers a single observation; <code>mclust</code> adds a small prior to prevent this, but watch for warnings.</li>
+<li>With unconstrained covariances, the log-likelihood can become unbounded if a component covers a single observation. <code>mclust</code> adds a small prior to prevent this, but watch for warnings.</li>
 <li>For very large <span class="math inline">\(n\)</span>, mini-batch EM and online variants scale to millions of observations, but the <code>mclust</code> defaults handle up to a few thousand comfortably.</li>
 </ul>
 </div>
@@ -1592,9 +1592,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-gaussian-mixture-models-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-gaussian-mixture-models-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-gaussian-mixture-models-see-also-labs-in-this-chapter" number="8.14.11">
@@ -1691,7 +1691,7 @@ manuscript’s application of the method.</p>
 <li>Single linkage often produces stringy chains; reach for it only when chain-like structures are substantively meaningful (e.g. minimum spanning trees in network analysis).</li>
 <li>Visualise the dendrogram before choosing <span class="math inline">\(k\)</span>; the height of merges above the cut suggests meaningful versus arbitrary splits.</li>
 <li>For very large datasets, hierarchical clustering is <span class="math inline">\(O(n^2)\)</span> in memory and time; switch to <span class="math inline">\(k\)</span>-means or DBSCAN above tens of thousands of observations.</li>
-<li>For mixed numeric-categorical data, compute Gower distance with <code><a href="https://rdrr.io/pkg/cluster/man/daisy.html">cluster::daisy()</a></code> and feed it to <code><a href="https://rdrr.io/r/stats/hclust.html">hclust()</a></code>; Ward’s then needs <code>method = "ward.D"</code> (not D2).</li>
+<li>For data comprising numeric and categorical variables, calculate the Gower distance with <code><a href="https://rdrr.io/pkg/cluster/man/daisy.html">cluster::daisy()</a></code> and pass the result to <code><a href="https://rdrr.io/r/stats/hclust.html">hclust()</a></code>. In this case, Ward’s method requires <code>method = "ward.D"</code> (not D2).</li>
 <li>Consider <code><a href="https://rdrr.io/pkg/cluster/man/agnes.html">cluster::agnes()</a></code> over <code><a href="https://rdrr.io/r/stats/hclust.html">hclust()</a></code> for an agglomerative coefficient that quantifies the strength of the clustering structure (close to 1 = strong structure).</li>
 </ul>
 </div>
@@ -1709,9 +1709,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-hierarchical-clustering-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-hierarchical-clustering-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-hierarchical-clustering-see-also-labs-in-this-chapter" number="8.15.11">
@@ -1809,7 +1809,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Pre-whiten the data (PCA-based decorrelation followed by unit-variance scaling) before FastICA; the <code>fastICA</code> package does this automatically.</li>
 <li>ICA is essentially a rotation of whitened data — order and sign of components are arbitrary; do not interpret component indices as meaningful.</li>
-<li>At most one Gaussian source can be recovered; if all sources are Gaussian, ICA cannot separate them.</li>
+<li>At most one Gaussian source can be recovered. If all sources are Gaussian, separation by ICA is not possible.</li>
 <li>For fMRI and EEG, specialised implementations (MELODIC in FSL, runica in EEGLAB) handle the domain-specific challenges of large channel counts and physiological artefacts.</li>
 <li>For non-square mixing problems (more sources than channels), compressive ICA and multi-modal extensions exist but require specialised tools.</li>
 <li>ICA is unsupervised; evaluating the result requires interpreting the recovered signals substantively, often through expert judgement.</li>
@@ -1829,9 +1829,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-ica-independent-component-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-ica-independent-component-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-ica-independent-component-analysis-see-also-labs-in-this-chapter" number="8.16.11">
@@ -1924,7 +1924,7 @@ manuscript’s application of the method.</p>
 <li>For microbiome data with phylogenetic information, UniFrac (<code>GUniFrac::GUniFrac</code>) is preferable because it weights distances by evolutionary relationships, not just shared OTUs.</li>
 <li>For binary medical data where joint absences are meaningful (neither patient has the condition), use simple matching (<code>dist(x, method = "binary")</code> for Hamming-style) rather than Jaccard.</li>
 <li>For very large sparse binary matrices (text, single-cell sparse counts), use the sparse-matrix-aware implementations in <code>proxy</code> or <code>parallelDist</code> to avoid memory blow-up.</li>
-<li>Pair dissimilarity matrices with NMDS or PCoA for visualisation; both ordinations consume Jaccard or Dice matrices directly.</li>
+<li>Visualise dissimilarity matrices using NMDS or PCoA. Both ordination methods accept Jaccard or Dice matrices directly.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-jaccard-dissimilarity-r-packages-used" number="8.17.9">
@@ -1941,9 +1941,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-jaccard-dissimilarity-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-jaccard-dissimilarity-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-jaccard-dissimilarity-see-also-labs-in-this-chapter" number="8.17.11">
@@ -2037,7 +2037,7 @@ manuscript’s application of the method.</p>
 <li>Kernel choice and hyperparameters matter; RBF with median-heuristic bandwidth is a reasonable default, then tune by cross-validation on a downstream supervised task.</li>
 <li>Kernel PCA components are not directly interpretable in the original feature space; they are weighted sums of kernel evaluations against training points.</li>
 <li>Computation scales as <span class="math inline">\(O(n^2)\)</span> space and <span class="math inline">\(O(n^3)\)</span> time for the eigendecomposition; for <span class="math inline">\(n &gt; 10{,}000\)</span>, use Nyström approximation (<code>kernlab::kha</code>, <code>RSpectra</code> for partial eigendecomposition).</li>
-<li>Modern alternatives for non-linear visualisation — UMAP, t-SNE, autoencoders — often outperform kernel PCA for cluster separation in two dimensions.</li>
+<li>Contemporary alternatives for non-linear visualisation, including UMAP, t-SNE and autoencoders, often outperform kernel PCA for cluster separation in two dimensions.</li>
 <li>Kernel PCA is most useful as a feature engineering step for downstream supervised learning when <span class="math inline">\(p\)</span> is very small; in <span class="math inline">\(p \gg n\)</span> regimes, sparse linear methods (PLS, lasso) are typically more efficient.</li>
 <li>For preserving local geometry, prefer Laplacian eigenmaps or diffusion maps; kernel PCA preserves variance in the implicit feature space, not local distances.</li>
 </ul>
@@ -2056,9 +2056,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-kernel-pca-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-kernel-pca-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-kernel-pca-see-also-labs-in-this-chapter" number="8.18.11">
@@ -2153,7 +2153,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Always standardise predictors before <span class="math inline">\(k\)</span>-means; variables with larger variance dominate Euclidean distance and bias the partition.</li>
-<li>Use <code>nstart = 25</code> or higher to avoid poor local optima; the algorithm is non-convex and a single random start can converge to a sub-optimal solution.</li>
+<li>Specify <code>nstart = 25</code> or higher to avoid poor local optima. The algorithm is non-convex and a single random start can converge to a sub-optimal solution.</li>
 <li>For non-spherical clusters, switch to hierarchical clustering, DBSCAN (density-based), or Gaussian mixture models (model-based with elliptical clusters).</li>
 <li>For categorical data, <span class="math inline">\(k\)</span>-means does not apply directly; use <span class="math inline">\(k\)</span>-modes (<code>klaR::kmodes</code>) or PAM with Gower distance.</li>
 <li>Cross-validate the chosen <span class="math inline">\(k\)</span> via stability measures (<code>fpc::clusterboot</code>); clusters that recur under bootstrapping are more trustworthy than those that change with each resample.</li>
@@ -2174,9 +2174,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-kmeans-clustering-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-kmeans-clustering-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-kmeans-clustering-see-also-labs-in-this-chapter" number="8.19.11">
@@ -2258,7 +2258,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>For class-specific covariance differences, switch to quadratic discriminant analysis (QDA); Box’s M test (<code>biotools::boxM</code>) provides a formal check, but it is sensitive to non-Normality.</li>
-<li>LDA is sensitive to outliers; screen for them or use robust variants such as <code>MASS::lda(... , method = "mve")</code> or <code>rrcov::Linda()</code>.</li>
+<li>Given the sensitivity of LDA to outliers, screen for these observations or use robust variants such as <code>MASS::lda(... , method = "mve")</code> or <code>rrcov::Linda()</code>.</li>
 <li>Prior class probabilities affect the decision boundary; specify them via <code>prior = c(...)</code> when training-set proportions differ from population proportions.</li>
 <li>For high-dimensional data with <span class="math inline">\(p\)</span> approaching or exceeding <span class="math inline">\(n\)</span>, regularise via <code>klaR::rda()</code> (regularised discriminant analysis) or sparse LDA (<code><a href="https://rdrr.io/pkg/MASS/man/lda.html">MASS::lda</a></code> with PCA pre-step, or <code>sparseLDA</code>).</li>
 <li>Multiclass alternatives include multinomial logistic regression (<code><a href="https://rdrr.io/pkg/nnet/man/multinom.html">nnet::multinom</a></code>) and random forests; LDA remains competitive in low-dimensional problems with Gaussian-like classes.</li>
@@ -2279,9 +2279,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-linear-discriminant-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-linear-discriminant-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-linear-discriminant-analysis-see-also-labs-in-this-chapter" number="8.20.11">
@@ -2366,7 +2366,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Classical Mahalanobis suffers from masking — outliers distort the very covariance used to detect them. Always pair with MCD or MVE for any non-trivial outlier-detection task.</li>
 <li>For high-dimensional data (<span class="math inline">\(p \gg n\)</span>), covariance is rank-deficient; use regularised estimators (<code>corpcor::cov.shrink</code>) or first reduce dimensionality.</li>
-<li>Mahalanobis distance underlies LDA and QDA: the discriminant function is the Mahalanobis distance to each class centre, weighted by class priors.</li>
+<li>Mahalanobis distance underlies both LDA and QDA. The discriminant function is the Mahalanobis distance to each class centre, weighted by class priors.</li>
 <li>For multivariate Normality assessment, plot ordered Mahalanobis distances against chi-squared quantiles; deviations from the diagonal indicate non-Normality or outliers.</li>
 <li>The cutoff <span class="math inline">\(\chi^2_p\)</span> assumes Normality; for non-Normal data, calibrate the cutoff via simulation or use a robust universal cutoff.</li>
 <li>Use the squared form <span class="math inline">\(D_M^2\)</span> in reporting; it has the chi-squared reference distribution and avoids the square-root computation.</li>
@@ -2386,9 +2386,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-mahalanobis-distance-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-mahalanobis-distance-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-mahalanobis-distance-see-also-labs-in-this-chapter" number="8.21.11">
@@ -2477,7 +2477,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">8.22.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-08-multivariate-manova-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Pillai’s trace is the recommended default — it is the most robust to covariance heterogeneity and unequal sample sizes.</li>
+<li>Pillai’s trace is recommended as the default because it is the most robust to heterogeneity of covariance and unequal sample sizes.</li>
 <li>For a significant MANOVA, follow up with univariate ANOVAs on each outcome to identify which dimensions drive the effect; corrected <span class="math inline">\(p\)</span>-values (Bonferroni or Holm) are appropriate at this stage.</li>
 <li>Test homogeneity of covariance with Box’s M (<code>biotools::boxM</code>) before relying on Wilks; a significant Box’s M motivates Pillai.</li>
 <li>For unequal sample sizes and multifactorial designs, use <code>car::Manova()</code> with explicit Type II or Type III sums of squares; base R’s <code>summary.manova</code> defaults to sequential (Type I).</li>
@@ -2499,9 +2499,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-manova-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-manova-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-manova-see-also-labs-in-this-chapter" number="8.22.11">
@@ -2583,7 +2583,7 @@ manuscript’s application of the method.</p>
 <li>For non-Euclidean distances (Bray-Curtis, Jaccard, network distances), check the eigenvalue structure — large negative eigenvalues indicate a non-Euclidean metric and motivate non-metric MDS instead.</li>
 <li>In ecology and microbiome research, this method is called principal coordinates analysis (PCoA); the algorithm is identical.</li>
 <li>Add Procrustes analysis (<code>vegan::procrustes</code>) when comparing MDS solutions across related datasets; it aligns configurations up to rotation, reflection, and scaling.</li>
-<li>For configurations beyond two dimensions, plot pairs of axes; <code>factoextra::fviz_mds()</code> provides a ggplot-style alternative.</li>
+<li>For configurations with more than two dimensions, plot the axes in pairs. <code>factoextra::fviz_mds()</code> provides a ggplot-style alternative.</li>
 <li>Pair the configuration with a stress measure or the proportion of variance retained to communicate fit quality alongside the visual.</li>
 </ul>
 </div>
@@ -2601,9 +2601,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-mds-metric-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-mds-metric-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-mds-metric-see-also-labs-in-this-chapter" number="8.23.11">
@@ -2689,7 +2689,7 @@ manuscript’s application of the method.</p>
 <li>NMDS is the standard for non-Euclidean ecological dissimilarities; metric MDS forces a Euclidean embedding that may not respect the underlying geometry.</li>
 <li>Procrustes-align configurations across related datasets (<code>vegan::procrustes</code>); NMDS solutions are defined up to rotation, reflection, and uniform scaling.</li>
 <li>Pair NMDS with <code>vegan::envfit()</code> or <code>ordisurf()</code> to overlay environmental covariates as arrows or contours, exposing the gradients the ordination has captured.</li>
-<li>Interpret relative positions only; absolute distances in the NMDS plot do not have a single fixed scale.</li>
+<li>Restrict interpretation to relative positions, as absolute distances in the NMDS plot have no single fixed scale.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-mds-nonmetric-r-packages-used" number="8.24.9">
@@ -2706,9 +2706,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-mds-nonmetric-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-mds-nonmetric-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-mds-nonmetric-see-also-labs-in-this-chapter" number="8.24.11">
@@ -2793,7 +2793,7 @@ manuscript’s application of the method.</p>
 <li>Supplementary categorical variables (<code>quali.sup</code>) project onto the axes without affecting their estimation; useful for adding demographic markers post-hoc.</li>
 <li>For mixed continuous-categorical data, switch to factor analysis of mixed data (FAMD); it generalises PCA and MCA jointly.</li>
 <li>Visualise the category cloud separately from the individual cloud when the latter is dense; <code>fviz_mca_var()</code> gives a cleaner view of category geometry.</li>
-<li>For ordinal categorical data, MCA loses the ordering — consider polychoric PCA or graded-response IRT models instead.</li>
+<li>MCA does not preserve the ordering of ordinal categorical data. Consider polychoric PCA or graded-response IRT models.</li>
 <li>Pair MCA with hierarchical clustering on the principal component scores (<code>HCPC()</code>) for a single workflow that combines exploration and partitioning.</li>
 </ul>
 </div>
@@ -2811,9 +2811,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-multiple-correspondence-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-multiple-correspondence-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-multiple-correspondence-analysis-see-also-labs-in-this-chapter" number="8.25.11">
@@ -2903,7 +2903,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Choose PAM over <span class="math inline">\(k\)</span>-means when outliers are likely or when the data are mixed-type or genuinely non-Euclidean; the medoid is robust where the mean is not.</li>
 <li>
-<code><a href="https://rdrr.io/pkg/cluster/man/pam.html">cluster::pam()</a></code> accepts either a data matrix (computing Euclidean distance internally) or a pre-computed <code>dist</code> object via the <code>diss = TRUE</code> argument.</li>
+<code><a href="https://rdrr.io/pkg/cluster/man/pam.html">cluster::pam()</a></code> accepts either a data matrix (with Euclidean distance calculated internally) or a previously computed <code>dist</code> object via the <code>diss = TRUE</code> argument.</li>
 <li>For large datasets (<span class="math inline">\(n &gt; 1{,}000\)</span>), <code><a href="https://rdrr.io/pkg/cluster/man/clara.html">cluster::clara()</a></code> runs PAM on sub-samples and combines results, scaling to tens of thousands of observations.</li>
 <li>Use <code>fpc::pamk()</code> to automatically select <span class="math inline">\(k\)</span> via the silhouette method; it returns the optimal <span class="math inline">\(k\)</span> along with the fit.</li>
 <li>For Gower distances on mixed numeric and categorical data, <code>cluster::daisy(metric = "gower")</code> is the standard input; categorical variables become indicator distances, numeric ones become Manhattan after range normalisation.</li>
@@ -2924,9 +2924,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-pam-kmedoids-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-pam-kmedoids-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-pam-kmedoids-see-also-labs-in-this-chapter" number="8.26.11">
@@ -3009,7 +3009,7 @@ manuscript’s application of the method.</p>
 <li>Use <code>mixOmics::perf()</code> with cross-validation to select <code>ncomp</code> and <code>keepX</code>; a fixed choice without tuning over-fits in high-dimensional omics.</li>
 <li>For two-class problems, logistic regression with elastic net regularisation often performs comparably and is more familiar; reserve sPLS-DA for multi-class or when the covariance structure is strongly multivariate.</li>
 <li>Sparse PLS-DA can produce unstable variable selections in the presence of highly correlated predictors; report selection stability via bootstrap resampling (<code>mixOmics::perf()</code> with <code>nrepeat = 50</code>).</li>
-<li>The selected signature is the headline result for biological audiences; pair it with pathway-enrichment analysis to interpret functionally.</li>
+<li>For readers interested in the biological interpretation, the selected signature is the principal result. Combine it with pathway-enrichment analysis to facilitate functional interpretation.</li>
 <li>Compare against alternative classifiers (random forest, elastic-net logistic, sPLS-DA) on identical CV folds; modern omics papers typically report multiple methods.</li>
 <li>For very imbalanced classes, use <code>near.zero.var = TRUE</code> and balanced cross-validation to prevent the majority class from dominating component construction.</li>
 </ul>
@@ -3028,9 +3028,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-pls-da-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-pls-da-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-pls-da-see-also-labs-in-this-chapter" number="8.27.11">
@@ -3113,7 +3113,7 @@ manuscript’s application of the method.</p>
 <li>Sparse PLS (<code>mixOmics::spls()</code>) adds variable selection at each component, useful when interpretability of individual predictors matters.</li>
 <li>For truly wide data (<span class="math inline">\(p \gg n\)</span>), PLS and sparse PLS are core tools alongside ridge, lasso, and elastic net; cross-validate all four for benchmarking.</li>
 <li>Interpret latent components cautiously; they are linear combinations of all (or many) predictors and rarely have direct biological interpretations.</li>
-<li>For non-linear extensions, kernel PLS and PLS with spline-transformed predictors generalise to non-linear response surfaces.</li>
+<li>Both kernel PLS and PLS with spline-transformed predictors extend the analysis to non-linear response surfaces.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-pls-regression-r-packages-used" number="8.28.9">
@@ -3130,9 +3130,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-pls-regression-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-pls-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-pls-regression-see-also-labs-in-this-chapter" number="8.28.11">
@@ -3229,7 +3229,7 @@ manuscript’s application of the method.</p>
 <li>Inspect the scree plot and keep components up to an elbow, or enough for 80-90% cumulative variance, or until an interpretable pattern emerges. There is no universal rule.</li>
 <li>The sign of each component is arbitrary (eigenvectors are unique up to sign), so “PC1 goes up” and “PC1 goes down” are equivalent representations; do not over-interpret the direction.</li>
 <li>For high-dimensional sparse data (e.g., scRNA-seq), use randomised SVD (<code>irlba</code>, <code>rsvd</code>) or the PCA implementations in <code>Seurat</code> or <code>scran</code> rather than dense eigendecomposition.</li>
-<li>PCA is sensitive to outliers; robust variants (ROBPCA, projection pursuit PCA) are available in the <code>rrcov</code> package.</li>
+<li>PCA is sensitive to outliers. Robust alternatives (ROBPCA, projection pursuit PCA) are available in the <code>rrcov</code> package.</li>
 </ul>
 <!-- BEGIN for-reviewers (auto-inserted skeleton) -->
 </div>
@@ -3240,9 +3240,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-principal-component-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-principal-component-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-principal-component-analysis-see-also-labs-in-this-chapter" number="8.29.10">
@@ -3322,7 +3322,7 @@ manuscript’s application of the method.</p>
 <li>Prefer QDA when within-class covariance structures clearly differ in scale or orientation; if pooled covariance is a good approximation, LDA generalises better.</li>
 <li>QDA requires more training data than LDA because of the per-class covariance estimation; in high dimensions or with small classes, LDA or regularised discriminant analysis (RDA) is more reliable.</li>
 <li>RDA (<code>klaR::rda</code>) interpolates between LDA and QDA via shrinkage parameters; cross-validate the shrinkage to find the data’s preferred point on the spectrum.</li>
-<li>QDA decision boundaries are conic — ellipses, parabolas, or hyperbolas; visualise on a 2D projection (<code>klaR::partimat</code>) to see the curvature.</li>
+<li>The decision boundaries in QDA are conic sections (ellipses, parabolas, or hyperbolas). Use a 2D projection (<code>klaR::partimat</code>) to see the curvature.</li>
 <li>For high-dimensional or non-Gaussian data, compare against flexible classifiers (random forests, SVMs with RBF kernels); QDA’s quadratic boundary may not match the true structure.</li>
 <li>Diagnose the equal-covariance assumption with Box’s M test (<code>biotools::boxM</code>); a significant test motivates QDA over LDA, but the test is itself sensitive to non-Normality.</li>
 </ul>
@@ -3341,9 +3341,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-quadratic-discriminant-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-quadratic-discriminant-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-quadratic-discriminant-analysis-see-also-labs-in-this-chapter" number="8.30.11">
@@ -3444,7 +3444,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Check the measurement model in isolation (run a CFA) before adding structural paths; weak factors produce uninterpretable structural relationships.</li>
-<li>Use <code>modificationIndices()</code> cautiously; data-driven modifications blur the confirmatory status of the analysis and inflate Type I error.</li>
+<li>Interpret <code>modificationIndices()</code> with caution. Data-driven modifications compromise the confirmatory nature of the analysis and inflate Type I error.</li>
 <li>For mediation analysis, define indirect effects with <code>:=</code> and request bootstrap CIs (<code>sem(..., se = "bootstrap")</code>); the indirect effect is a product of coefficients with non-Normal sampling distribution.</li>
 <li>For ordinal indicators, switch to weighted least squares (<code>estimator = "WLSMV"</code>); ordinary ML on Likert items violates Normality assumptions.</li>
 <li>Very complex models need very large samples; if <span class="math inline">\(n &lt; 5\)</span> per estimated parameter, results are unstable and a simpler path model may be more robust.</li>
@@ -3465,9 +3465,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-structural-equation-models-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-structural-equation-models-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-structural-equation-models-see-also-labs-in-this-chapter" number="8.31.11">
@@ -3558,7 +3558,7 @@ manuscript’s application of the method.</p>
 <li>t-SNE’s <code>perplexity</code> parameter (typically 5–50) sets the effective neighbourhood scale; vary it across at least three values to confirm the structure is robust.</li>
 <li>UMAP’s <code>n_neighbors</code> and <code>min_dist</code> control the same trade-offs; defaults work for most data but should be tuned for very small or very large <span class="math inline">\(n\)</span>.</li>
 <li>For very high-dimensional input, run PCA first to reduce noise to the top 50 components, then UMAP/t-SNE on the PCA scores; this is the standard pipeline in single-cell analysis.</li>
-<li>Cluster sizes in the embedding are meaningless; do not interpret a “small cluster” or “large cluster” as biologically real.</li>
+<li>Cluster sizes in the embedding have no intrinsic meaning. A “small cluster” or “large cluster” should not be interpreted as a biological finding.</li>
 <li>Reproducibility requires a fixed seed <em>and</em> fixed software versions; UMAP results in particular can shift between releases.</li>
 </ul>
 </div>
@@ -3576,9 +3576,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-umap-tsne-overview-assumptions">assumptions</a> and
 <a href="sec-ch-08-multivariate.html#sec-chapters-08-multivariate-umap-tsne-overview-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-08-multivariate-umap-tsne-overview-see-also-labs-in-this-chapter" number="8.32.11">
@@ -3779,8 +3779,8 @@ Goal → Approach → Execution → Check → Report.</p>
 <span class="header-section-number">8.34.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#sec-chapters-08-multivariate-labs-lab-pca-factor-analysis-cca-lda-learning-objectives"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Compute a PCA, read a biplot, and explain loadings and scores without
-resorting to magical reasoning about “directions of variance”.</li>
+<li>Perform a PCA, interpret a biplot, and explain loadings and scores without relying on an unexplained appeal
+to “directions of variance”.</li>
 <li>Distinguish PCA, factor analysis, canonical correlation analysis,
 and linear discriminant analysis by the question each answers.</li>
 <li>Fit an LDA classifier and interpret the discriminant coefficients.</li>
@@ -4805,7 +4805,7 @@ transcriptomics</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

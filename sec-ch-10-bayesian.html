@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 10 Bayesian Statistics | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Posterior inference via brms and Stan: priors, hierarchical models, posterior predictive checks, leave-one-out cross-validation, and Bayes..." name="description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Posterior inference via brms and Stan: priors, hierarchical models, posterior predictive checks, leave-one-out cross-validation, and Bayes..." name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="Chapter 10 Bayesian Statistics | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/sec-ch-10-bayesian.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Posterior inference via brms and Stan: priors, hierarchical models, posterior predictive checks, leave-one-out cross-validation, and Bayes..." property="og:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Posterior inference via brms and Stan: priors, hierarchical models, posterior predictive checks, leave-one-out cross-validation, and Bayes..." property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="Chapter 10 Bayesian Statistics | Methods in R" name="twitter:title">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Posterior inference via brms and Stan: priors, hierarchical models, posterior predictive checks, leave-one-out cross-validation, and Bayes..." name="twitter:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Posterior inference via brms and Stan: priors, hierarchical models, posterior predictive checks, leave-one-out cross-validation, and Bayes..." name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -130,7 +130,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-10-bayesian.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-10-bayesian.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (37)</summary><ol><li><a href="read-10-bayesian-bayes-factors.html">10.3 Bayes Factors</a></li><li><a href="read-10-bayesian-bayes-hypothesis-testing.html">10.4 Bayesian Hypothesis Testing</a></li><li><a href="read-10-bayesian-bayes-theorem-for-parameters.html">10.5 Bayes’ Theorem for Parameters</a></li><li><a href="read-10-bayesian-bayesian-anova.html">10.6 Bayesian ANOVA</a></li><li><a href="read-10-bayesian-bayesian-hierarchical-intro.html">10.7 Bayesian Hierarchical Models</a></li><li><a href="read-10-bayesian-bayesian-mediation.html">10.8 Bayesian Mediation Analysis</a></li><li><a href="read-10-bayesian-bayesian-meta-analysis.html">10.9 Bayesian Meta-Analysis</a></li><li><a href="read-10-bayesian-bayesian-mixed-models.html">10.10 Bayesian Mixed Models</a></li><li><a href="read-10-bayesian-beta-binomial-model.html">10.11 The Beta-Binomial Model</a></li><li><a href="read-10-bayesian-brms-basics.html">10.12 brms Basics</a></li><li><a href="read-10-bayesian-conjugate-priors.html">10.13 Conjugate Priors</a></li><li><a href="read-10-bayesian-credible-intervals.html">10.14 Credible Intervals</a></li><li><a href="read-10-bayesian-divergences-pairs-plots.html">10.15 Divergences and Pairs Plots</a></li><li><a href="read-10-bayesian-gamma-poisson-model.html">10.16 The Gamma-Poisson Model</a></li><li><a href="read-10-bayesian-gibbs-sampling.html">10.17 Gibbs Sampling</a></li><li><a href="read-10-bayesian-hamiltonian-monte-carlo.html">10.18 Hamiltonian Monte Carlo</a></li><li><a href="read-10-bayesian-hpd-interval.html">10.19 Highest Posterior Density Interval</a></li><li><a href="read-10-bayesian-informative-priors.html">10.20 Informative Priors</a></li><li><a href="read-10-bayesian-jeffreys-prior.html">10.21 Jeffreys’ Prior</a></li><li><a href="read-10-bayesian-linear-regression-bayes.html">10.22 Bayesian Linear Regression</a></li><li><a href="read-10-bayesian-logistic-regression-bayes.html">10.23 Bayesian Logistic Regression</a></li><li><a href="read-10-bayesian-loo-cv.html">10.24 Leave-One-Out Cross-Validation</a></li><li><a href="read-10-bayesian-metropolis-hastings.html">10.25 Metropolis-Hastings</a></li><li><a href="read-10-bayesian-normal-normal-model.html">10.26 The Normal-Normal Model</a></li><li><a href="read-10-bayesian-posterior-mean-variance.html">10.27 Posterior Mean and Variance</a></li><li><a href="read-10-bayesian-posterior-predictive-checks.html">10.28 Posterior Predictive Checks</a></li><li><a href="read-10-bayesian-posterior-predictive-distribution.html">10.29 The Posterior Predictive Distribution</a></li><li><a href="read-10-bayesian-prior-specification.html">10.30 Prior Specification</a></li><li><a href="read-10-bayesian-rhat-ess-diagnostics.html">10.31 R-hat and ESS Diagnostics</a></li><li><a href="read-10-bayesian-rstanarm.html">10.32 rstanarm</a></li><li><a href="read-10-bayesian-savage-dickey-ratio.html">10.33 The Savage-Dickey Density Ratio</a></li><li><a href="read-10-bayesian-stan-introduction.html">10.34 Stan: Introduction</a></li><li><a href="read-10-bayesian-tidybayes-workflow.html">10.35 tidybayes Workflow</a></li><li><a href="read-10-bayesian-waic.html">10.36 WAIC</a></li><li><a href="read-10-bayesian-weakly-informative-priors.html">10.37 Weakly Informative Priors</a></li><li><a href="read-10-bayesian-labs-lab-bayesian-thinking-control-vs-decision-error.html">10.38 Week 3, Session 1 — Bayesian thinking; α control vs decision error</a></li><li><a href="read-10-bayesian-labs-lab-brms-stan-loo-hierarchical-models.html">10.39 Week 3, Session 2 — brms / Stan, LOO, hierarchical models</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <p>Posterior inference via <code>brms</code> and Stan: priors, hierarchical models, posterior predictive checks, leave-one-out cross-validation, and Bayes factors. The chapter is opinionated: it treats Bayesian inference as a default, not an alternative.</p>
@@ -378,7 +378,7 @@
 <li>Wider priors mechanically shift Bayes factors toward the null (Lindley–Bartlett paradox); a sensitivity analysis across at least two prior scales is mandatory for any Bayes-factor conclusion.</li>
 <li>
 <code>bridgesampling::bridge_sampler()</code> works directly with <code>brms</code> and Stan fits; it is the most general way to compute marginal likelihoods for non-trivial models.</li>
-<li>For nested null hypotheses, the Savage-Dickey density ratio is faster, more stable, and avoids marginal-likelihood estimation entirely.</li>
+<li>For nested null hypotheses, the Savage-Dickey density ratio provides a faster and more stable approach that avoids marginal-likelihood estimation entirely.</li>
 <li>Bayes factors near 1 are genuinely inconclusive; resist the temptation to declare evidence with <span class="math inline">\(\mathrm{BF} = 1.5\)</span> in either direction.</li>
 <li>Bayes factors are not a substitute for predictive performance; pair them with <code>loo()</code> when comparing models for prediction, since the two answer different questions.</li>
 </ul>
@@ -397,9 +397,9 @@
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayes-factors-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayes-factors-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-bayes-factors-see-also-labs-in-this-chapter" number="10.3.11">
@@ -475,7 +475,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Pre-register the ROPE based on what is practically relevant in your field; for standardised effects, <span class="math inline">\(\pm 0.1\)</span> is a common default but is arbitrary in absolute terms.</li>
-<li>For ROPE on raw scales, work out the smallest effect that would change clinical or business behaviour and use that as the half-width.</li>
+<li>For ROPE on the original scales, determine the smallest effect that would alter clinical or business behaviour and use that as the half-width.</li>
 <li>Bayes factors are sensitive to the prior under the alternative (Lindley–Bartlett paradox); always run a sensitivity analysis with at least two prior scales.</li>
 <li>Use <code>bayestestR::describe_posterior()</code> to deliver a single block of summaries that includes credible intervals, ROPE, Bayes factors, and probability of direction; consistent reporting reduces ambiguity.</li>
 <li>ROPE is easier to communicate to non-statistical audiences (“most of the posterior is outside the negligible-effect range”) than Bayes factors are; choose the framing that fits your reader.</li>
@@ -495,9 +495,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayes-hypothesis-testing-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayes-hypothesis-testing-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-bayes-hypothesis-testing-see-also-labs-in-this-chapter" number="10.4.11">
@@ -584,7 +584,7 @@ manuscript’s application of the method.</p>
 <li>For conjugate setups (Beta–Binomial, Normal–Normal, Gamma–Poisson, Dirichlet–Multinomial), the posterior is closed-form and arithmetic alone suffices; reach for MCMC only when conjugacy fails.</li>
 <li>Always report a posterior summary that includes both a central tendency and an uncertainty measure; a posterior mean alone is no more informative than a frequentist point estimate.</li>
 <li>Sensitivity to the prior matters most in small samples; if your conclusion changes with a wider or narrower prior, the data are weak and the analysis is genuinely prior-driven.</li>
-<li>Posterior predictive draws (<code>rbeta(M, post_a, post_b)</code> followed by <code>rbinom(M, n_new, theta)</code>) deliver direct uncertainty intervals for future outcomes.</li>
+<li>Posterior predictive draws (<code>rbeta(M, post_a, post_b)</code> followed by <code>rbinom(M, n_new, theta)</code>) provide uncertainty intervals for future outcomes directly.</li>
 <li>Visualising prior, likelihood, and posterior on the same plot is the single most useful pedagogical artefact when explaining Bayesian inference to non-statistical readers.</li>
 </ul>
 </div>
@@ -602,9 +602,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayes-theorem-for-parameters-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayes-theorem-for-parameters-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-bayes-theorem-for-parameters-see-also-labs-in-this-chapter" number="10.5.11">
@@ -685,7 +685,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>For more than five or six groups, switch to a hierarchical <span class="math inline">\((1 \mid \mathrm{group})\)</span> random-effects parameterisation; shrinkage stabilises small-group estimates and gives a principled population-level summary.</li>
 <li>
-<code>emmeans()</code> works directly on <code>brms</code> fits and integrates with <code><a href="https://rdrr.io/r/graphics/pairs.html">pairs()</a></code>, <code>contrast()</code>, and <code><a href="https://rdrr.io/r/stats/confint.html">confint()</a></code> to produce posterior contrasts on whatever scale you need.</li>
+<code>emmeans()</code> works directly on <code>brms</code> fits and integrates with <code><a href="https://rdrr.io/r/graphics/pairs.html">pairs()</a></code>, <code>contrast()</code>, and <code><a href="https://rdrr.io/r/stats/confint.html">confint()</a></code> to obtain posterior contrasts on the required scale.</li>
 <li>Credible intervals already adjust for the joint posterior; multiple-comparison corrections in the frequentist sense are unnecessary, but you can still apply a region-of-practical-equivalence (ROPE) test if you want a decision rule.</li>
 <li>For unequal variances, fit <code>bf(weight ~ group, sigma ~ group)</code> so the residual scale is also estimated per group; the contrast machinery generalises without changes.</li>
 <li>Report posteriors graphically (<code>mcmc_areas</code>, <code>stat_halfeye</code>) alongside the numeric summaries; readers absorb the joint structure faster from a plot than from a contrast table.</li>
@@ -705,9 +705,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayesian-anova-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayesian-anova-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-bayesian-anova-see-also-labs-in-this-chapter" number="10.6.11">
@@ -794,7 +794,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">10.7.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-bayesian-hierarchical-intro-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Partial pooling is the headline benefit: do not throw it away by switching to a fixed-effects fit just because cluster counts are large.</li>
+<li>Partial pooling is the principal advantage. Retain this benefit by avoiding a switch to a fixed-effects model solely on the basis of large cluster counts.</li>
 <li>For divergent transitions, switch to non-centred parameterisation; <code>brms</code> does this automatically when you specify <code>prior(... , class = "sd", ...)</code>.</li>
 <li>The prior on <span class="math inline">\(\tau\)</span> matters enormously when the number of clusters is small; report a sensitivity analysis with at least one wider and one tighter prior.</li>
 <li>For more than two levels (e.g. patient <span class="math inline">\(\subset\)</span> hospital <span class="math inline">\(\subset\)</span> region), nest random effects: <code>(1 | region/hospital)</code>. The same shrinkage logic applies at each level.</li>
@@ -815,9 +815,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayesian-hierarchical-intro-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayesian-hierarchical-intro-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-bayesian-hierarchical-intro-see-also-labs-in-this-chapter" number="10.7.11">
@@ -905,7 +905,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Use multivariate <code>brms</code> formulas (<code>bf(M ~ X) + bf(Y ~ X + M) + set_rescor(FALSE)</code>) so that the two regressions are fitted jointly and the joint posterior is preserved; running them separately throws away the cross-equation correlation needed for honest indirect-effect intervals.</li>
 <li>Place priors on each regression’s coefficients individually; weakly informative defaults (<span class="math inline">\(\mathcal N(0, 2.5)\)</span> on standardised scales) are usually appropriate.</li>
-<li>Sensitivity analysis to unmeasured confounding is more important than the choice of estimator; consider <code>causalsens</code> or Bayesian instrumental-variable extensions when the assumption is weak.</li>
+<li>Assessing sensitivity to unmeasured confounding is more important than the choice of estimator. Consider <code>causalsens</code> or Bayesian instrumental-variable extensions when the assumption is weak.</li>
 <li>For binary or count mediators / outcomes, change the family in the corresponding <code>bf()</code> and the indirect-effect computation generalises; just use <code>posterior_epred()</code> to translate to the natural-effects scale.</li>
 <li>Reporting the proportion mediated (<span class="math inline">\(a_1 b_2 / (b_1 + a_1 b_2)\)</span>) requires care because the denominator can be small or change sign across draws; truncate or report the indirect and total effects separately when the proportion is unstable.</li>
 </ul>
@@ -924,9 +924,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayesian-mediation-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayesian-mediation-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-bayesian-mediation-see-also-labs-in-this-chapter" number="10.8.11">
@@ -1010,7 +1010,7 @@ manuscript’s application of the method.</p>
 <li>With <span class="math inline">\(k &lt; 10\)</span> studies, the prior on <span class="math inline">\(\tau\)</span> matters substantially; a half-<span class="math inline">\(t(3, 0, 1)\)</span> or half-Normal(0, 0.5) is a reasonable compromise between letting the data speak and avoiding implausible values.</li>
 <li>Always report the prior in the methods section and conduct a sensitivity analysis with at least one wider and one tighter prior on <span class="math inline">\(\tau\)</span>.</li>
 <li>For binary outcomes, fit on the log-odds-ratio or risk-ratio scale rather than risk differences; the Normal-Normal hierarchy is more reasonable on the log scale.</li>
-<li>The <code>bayesmeta</code> package provides closed-form computations for simple models and is faster than MCMC when the prior is conjugate.</li>
+<li>The <code>bayesmeta</code> package permits closed-form calculations for simple models and is faster than MCMC for a conjugate prior.</li>
 <li>For network meta-analysis with multiple treatments, switch to <code>gemtc</code> or <code>multinma</code>; the random-effects machinery generalises but the implementation is non-trivial.</li>
 </ul>
 </div>
@@ -1028,9 +1028,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayesian-meta-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayesian-meta-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-bayesian-meta-analysis-see-also-labs-in-this-chapter" number="10.9.11">
@@ -1114,7 +1114,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Use <code>LKJ(2)</code> for correlation priors as a sensible default; tighten to <code>LKJ(4)</code> only when you have strong reason to expect weak correlations.</li>
 <li>For divergent transitions in hierarchical models, switch to non-centred parameterisation (<code>brms</code> does this automatically when you set <code>prior(... , class = "sd", ...)</code>).</li>
-<li>Standardise continuous predictors before fitting; weakly informative priors are then meaningful across columns.</li>
+<li>Standardise continuous predictors before fitting so that weakly informative priors are meaningful across columns.</li>
 <li>Compare nested random-effect structures with <code>loo_compare()</code> rather than likelihood-ratio tests; LOO works correctly when ML-LRT statistics are on the boundary of the parameter space.</li>
 <li>For very small <span class="math inline">\(n_{\text{cluster}}\)</span> (under 5), report a sensitivity analysis across at least two priors on the random-effect SD; the choice can dominate the posterior.</li>
 <li>
@@ -1135,9 +1135,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayesian-mixed-models-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-bayesian-mixed-models-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-bayesian-mixed-models-see-also-labs-in-this-chapter" number="10.10.11">
@@ -1225,7 +1225,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>
 <span class="math inline">\(\mathrm{Beta}(1, 1)\)</span> is the uniform reference prior; <span class="math inline">\(\mathrm{Beta}(0.5, 0.5)\)</span> is Jeffreys; both keep posterior inference data-driven.</li>
-<li>For genuinely informative priors, set <span class="math inline">\(a + b\)</span> equal to the prior effective sample size you can defend (e.g. results from a prior trial of size 20 with proportion 0.7 give <span class="math inline">\(\mathrm{Beta}(14, 6)\)</span>).</li>
+<li>For genuinely informative priors, set <span class="math inline">\(a + b\)</span> equal to a justifiable prior effective sample size (e.g. results from a prior trial of size 20 with proportion 0.7 give <span class="math inline">\(\mathrm{Beta}(14, 6)\)</span>).</li>
 <li>Use <code><a href="https://rdrr.io/r/stats/Beta.html">qbeta()</a></code> for credible intervals and <code><a href="https://rdrr.io/r/stats/Beta.html">pbeta()</a></code> for posterior tail probabilities; HPD intervals come from <code>HDInterval::hdi(qbeta(p, post_a, post_b))</code> evaluated on a grid.</li>
 <li>For multi-category outcomes, generalise to the Dirichlet–multinomial, which inherits the conjugate structure on a probability simplex.</li>
 <li>When the prior is contested, report a sensitivity analysis across at least <span class="math inline">\(\mathrm{Beta}(1, 1)\)</span>, <span class="math inline">\(\mathrm{Beta}(2, 2)\)</span>, and one informative pair; if the conclusion holds across all three, the result is robust to prior choice.</li>
@@ -1245,9 +1245,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-beta-binomial-model-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-beta-binomial-model-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-beta-binomial-model-see-also-labs-in-this-chapter" number="10.11.11">
@@ -1333,7 +1333,7 @@ manuscript’s application of the method.</p>
 <code>conditional_effects()</code> produces marginal effect plots with credible bands and is the fastest way to communicate non-linear or interaction effects to non-Bayesian audiences.</li>
 <li>Use <code>add_criterion(fit, "loo")</code> to attach LOO-CV for later model comparison; storing it on the object avoids re-fitting.</li>
 <li>For very large datasets, switch to <code>backend = "cmdstanr"</code> and <code>threads_per_chain = 2</code> to exploit within-chain parallelism.</li>
-<li>When defaults yield divergent transitions, increase <code>adapt_delta</code> to 0.95 or 0.99 before reaching for stronger priors.</li>
+<li>When defaults result in divergent transitions, increase <code>adapt_delta</code> to 0.95 or 0.99 before reaching for stronger priors.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-brms-basics-r-packages-used" number="10.12.9">
@@ -1350,9 +1350,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-brms-basics-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-brms-basics-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-brms-basics-see-also-labs-in-this-chapter" number="10.12.11">
@@ -1475,7 +1475,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">10.13.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-conjugate-priors-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Report the prior explicitly so readers can judge its influence.</li>
+<li>Specify the prior explicitly so that readers can assess its influence.</li>
 <li>Use informative priors when justified by domain knowledge; use weakly informative priors as the default for exploratory analyses.</li>
 <li>Conjugate updating extends to multi-parameter cases (normal-inverse-gamma for <span class="math inline">\((\mu, \sigma^2)\)</span>, Dirichlet-multinomial for categorical probabilities), but outside the exponential family it usually does not hold.</li>
 <li>For small-sample binomial problems the beta-binomial is particularly useful: it avoids the ad-hoc continuity corrections of frequentist proportion tests and gives natural credible intervals.</li>
@@ -1490,9 +1490,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-conjugate-priors-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-conjugate-priors-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-conjugate-priors-see-also-labs-in-this-chapter" number="10.13.10">
@@ -1575,7 +1575,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Report ETIs for symmetric or near-symmetric posteriors; they are more familiar and reparameterisation-invariant.</li>
-<li>Report HPDs for skewed posteriors when the additional precision matters and the density estimate is stable.</li>
+<li>For skewed posteriors, report HPDs when the additional precision is relevant and the density estimate is stable.</li>
 <li>HPD intervals can be disjoint under multimodal posteriors; set <code>allowSplit = TRUE</code> in <code>HDInterval::hdi()</code> so the structure is preserved.</li>
 <li>Disclose the prior in any reporting sentence; the credible interval is not a property of the data alone.</li>
 <li>Use post-warm-up MCMC draws and check ESS in the tails — credible-interval endpoints depend on quantile estimation, which needs more effective draws than the mean.</li>
@@ -1595,9 +1595,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-credible-intervals-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-credible-intervals-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-credible-intervals-see-also-labs-in-this-chapter" number="10.14.11">
@@ -1677,7 +1677,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">10.15.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-divergences-pairs-plots-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Any divergence is worth investigating; even a single one signals a region of the posterior the sampler did not explore correctly.</li>
+<li>Investigate every divergence. Even a single divergence indicates a region of the posterior the sampler did not explore correctly.</li>
 <li>The classic funnel — variance parameter near zero with correlated dependent effects — is the most common offender; non-centred parameterisation is almost always the right fix.</li>
 <li>Increasing <code>adapt_delta</code> to 0.95 or 0.99 reduces step size and eliminates marginal divergences, but it is a band-aid: if the geometry is genuinely difficult, reparameterise.</li>
 <li>
@@ -1699,9 +1699,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-divergences-pairs-plots-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-divergences-pairs-plots-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-divergences-pairs-plots-see-also-labs-in-this-chapter" number="10.15.11">
@@ -1784,7 +1784,7 @@ manuscript’s application of the method.</p>
 <li>For Poisson regression, place priors on regression coefficients on the log-rate scale (typically <span class="math inline">\(\mathcal N(0, 1)\)</span> or <span class="math inline">\(\mathcal N(0, 2.5)\)</span>) rather than on the rate itself; the linear predictor is more naturally constrained.</li>
 <li>The posterior predictive distribution is a Negative-Binomial: <span class="math inline">\(\tilde y \mid y \sim \mathrm{NegBinom}\bigl(\alpha_n, t_{\text{new}} / (\beta_n + t_{\text{new}})\bigr)\)</span>, so prediction intervals come for free without simulation.</li>
 <li>Persistent overdispersion after fitting motivates a Negative-Binomial likelihood with a separate dispersion parameter; the Gamma–Poisson is its conjugate root.</li>
-<li>For zero-inflation (more zeros than the Poisson predicts), augment with a zero-inflation component rather than tightening the prior.</li>
+<li>For zero-inflation (more zeros than predicted by the Poisson distribution), add a zero-inflation component rather than tightening the prior.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-gamma-poisson-model-r-packages-used" number="10.16.9">
@@ -1801,9 +1801,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-gamma-poisson-model-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-gamma-poisson-model-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-gamma-poisson-model-see-also-labs-in-this-chapter" number="10.16.11">
@@ -1900,7 +1900,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Block-update correlated parameters jointly when the conditional is available in closed form; this reduces autocorrelation dramatically compared with coordinate-wise updates.</li>
-<li>For non-conjugate components, embed a Metropolis step (Metropolis-within-Gibbs); JAGS does this automatically when it cannot resolve a node analytically.</li>
+<li>For non-conjugate components, include a Metropolis step (Metropolis-within-Gibbs). JAGS does this automatically when it cannot resolve a node analytically.</li>
 <li>Check convergence with <span class="math inline">\(\hat R\)</span> across multiple chains and trace plots; a single chain cannot reveal mode-trapping.</li>
 <li>For continuous, smooth posteriors of moderate-to-high dimension, HMC (Stan) typically mixes far better than Gibbs because it follows the gradient instead of cycling through coordinates.</li>
 <li>Gibbs remains the algorithm of choice for discrete-state-space models, latent-allocation samplers, and any setting where conjugacy makes a single sweep almost free.</li>
@@ -1920,9 +1920,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-gibbs-sampling-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-gibbs-sampling-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-gibbs-sampling-see-also-labs-in-this-chapter" number="10.17.11">
@@ -2001,7 +2001,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>For hierarchical models with funnel geometry, switch to non-centred parameterisation; <code>brms</code> does this automatically when you specify <code>prior(... , class = "sd", ...)</code>.</li>
-<li>Raising <code>adapt_delta</code> to 0.95 or 0.99 reduces divergences at the cost of smaller step sizes and slower sampling; reparameterisation is usually a better fix.</li>
+<li>Raising <code>adapt_delta</code> to 0.95 or 0.99 reduces the number of divergences at the expense of smaller step sizes and slower sampling. Thus, reparameterisation is usually a better fix.</li>
 <li>Tree-depth saturation (<code>treedepth__</code> hitting <code>max_treedepth</code>) signals that NUTS could not turn around within the budget — increase <code>max_treedepth</code> or simplify the model.</li>
 <li>Reparameterise constrained variables onto unconstrained scales when you can: <code>log(sigma)</code> rather than <code>sigma &gt; 0</code> keeps the leapfrog integrator stable.</li>
 <li>HMC scales to thousands of parameters where Gibbs or random-walk MH would be unworkable, but it cannot rescue an ill-conditioned posterior; geometry matters more than algorithm.</li>
@@ -2021,9 +2021,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-hamiltonian-monte-carlo-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-hamiltonian-monte-carlo-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-hamiltonian-monte-carlo-see-also-labs-in-this-chapter" number="10.18.11">
@@ -2100,7 +2100,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">10.19.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-hpd-interval-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Set <code>allowSplit = TRUE</code> whenever multimodality is plausible; a single interval reported across modes can be misleading.</li>
+<li>Set <code>allowSplit = TRUE</code> whenever multimodality is plausible. Reporting a single interval across modes can be misleading.</li>
 <li>HPD is <em>not</em> invariant under non-linear reparameterisation: the HPD for <span class="math inline">\(\sigma^2\)</span> is not in general the square of the HPD for <span class="math inline">\(\sigma\)</span>, while the ETI quantile-based interval is. Decide on the reporting scale before computing the interval.</li>
 <li>For bounded parameters (probabilities, variances) the HPD often touches the boundary; report this explicitly so readers know the posterior is not symmetric there.</li>
 <li>Use post-warm-up MCMC draws and check that the chains have mixed; HPD endpoints are noisier than means, so bigger effective sample sizes help.</li>
@@ -2122,9 +2122,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-hpd-interval-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-hpd-interval-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-hpd-interval-see-also-labs-in-this-chapter" number="10.19.11">
@@ -2220,7 +2220,7 @@ manuscript’s application of the method.</p>
 <li>Sensitivity analyses are mandatory whenever an informative prior is used; report the posterior under at least one weakly informative alternative.</li>
 <li>Power priors with discount factor <span class="math inline">\(a_0 \in [0, 1]\)</span> scale the prior likelihood and let the analyst choose how strongly historical data should influence the current analysis.</li>
 <li>Commensurate priors borrow more aggressively when historical and current studies are similar and back off when they conflict; they are particularly useful in regulatory submissions.</li>
-<li>For elicited priors, use formal tools such as the SHELF protocol; ad-hoc elicitation tends to underestimate uncertainty and overstate consensus.</li>
+<li>For elicited priors, use formal methods such as the SHELF protocol. Ad hoc elicitation tends to underestimate uncertainty and overstate consensus.</li>
 <li>In regulatory contexts (FDA, EMA), prior choice often requires pre-specification and agency agreement; budget time for that conversation before running the analysis.</li>
 </ul>
 </div>
@@ -2238,9 +2238,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-informative-priors-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-informative-priors-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-informative-priors-see-also-labs-in-this-chapter" number="10.20.11">
@@ -2326,7 +2326,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">10.21.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-jeffreys-prior-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>The invariance property is mathematically attractive but in practice rarely affects applied conclusions; weakly informative priors are a more flexible default in modern workflows.</li>
+<li>Although mathematically attractive, the invariance property rarely influences the conclusions of applied analyses. In practice, weakly informative priors are a more flexible default in modern workflows.</li>
 <li>Jeffreys priors can behave badly in hierarchical models — the multivariate version often produces improper posteriors when variance components are at the boundary. Reach for weakly informative half-Cauchy or half-Normal priors instead.</li>
 <li>Always check that the resulting posterior is proper, especially when the prior itself is improper; a back-of-the-envelope check is to confirm that the posterior integrates to a finite quantity.</li>
 <li>Reference priors (Bernardo) generalise Jeffreys’ rule for ordered parameters of interest and nuisance components; they are the modern theoretical successor when an objective prior is genuinely required.</li>
@@ -2347,9 +2347,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-jeffreys-prior-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-jeffreys-prior-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-jeffreys-prior-see-also-labs-in-this-chapter" number="10.21.11">
@@ -2432,7 +2432,7 @@ manuscript’s application of the method.</p>
 <li>Standardise predictors before fitting so a single <span class="math inline">\(\mathcal N(0, 2.5)\)</span> prior on slopes is sensible across columns.</li>
 <li>Run a prior predictive check (<code>sample_prior = "only"</code>) and look at the implied range of <code>y</code>; if it spans implausible values, tighten the prior before fitting to the data.</li>
 <li>For interactions or polynomials, use <code><a href="https://rdrr.io/r/splines/bs.html">bs()</a></code> or <code><a href="https://rdrr.io/r/stats/poly.html">poly()</a></code> inside the formula but check that the prior scale still makes sense after the transformation.</li>
-<li>Use <code>bayesplot::pp_check(fit)</code> to overlay replicated datasets on the observed outcome; systematic deviation in the tails signals the wrong family.</li>
+<li>Use <code>bayesplot::pp_check(fit)</code> to superimpose replicated datasets on the observed outcome. Systematic deviation in the tails signals the wrong family.</li>
 <li>Compare nested models with <code>loo_compare(loo(fit1), loo(fit2))</code> rather than <span class="math inline">\(F\)</span>-tests; the difference in expected log predictive density and its standard error is a richer summary than a <span class="math inline">\(p\)</span>-value.</li>
 <li>For non-Gaussian outcomes, change <code>family = gaussian</code> to <code>bernoulli()</code>, <code><a href="https://rdrr.io/r/stats/family.html">poisson()</a></code>, <code>student()</code>, or any other supported family — the prior structure carries over unchanged.</li>
 </ul>
@@ -2451,9 +2451,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-linear-regression-bayes-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-linear-regression-bayes-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-linear-regression-bayes-see-also-labs-in-this-chapter" number="10.22.11">
@@ -2538,7 +2538,7 @@ manuscript’s application of the method.</p>
 <li>Compare predictive performance with <code>loo()</code> rather than likelihood-ratio tests; LOO is well-defined under proper priors and gives Pareto-<span class="math inline">\(k\)</span> diagnostics for influential points.</li>
 <li>Hierarchical extensions are a one-line addition: <code>y ~ x + (1 | site)</code> lets baseline log-odds vary across sites and shrinks small-cluster estimates toward the population mean.</li>
 <li>For severe separation, fit with <code>prior(normal(0, 1.5), class = "b")</code> rather than ML’s Firth correction; the Bayesian solution is a single line of code and propagates uncertainty consistently.</li>
-<li>Always inspect <code>pp_check(fit, type = "bars")</code> for binary outcomes; deviations between observed and replicated proportions reveal calibration problems that summary tables hide.</li>
+<li>Always inspect <code>pp_check(fit, type = "bars")</code> for binary outcomes. Differences between the observed and replicated proportions reveal calibration problems that summary tables hide.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-logistic-regression-bayes-r-packages-used" number="10.23.9">
@@ -2555,9 +2555,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-logistic-regression-bayes-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-logistic-regression-bayes-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-logistic-regression-bayes-see-also-labs-in-this-chapter" number="10.23.11">
@@ -2637,7 +2637,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">10.24.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-loo-cv-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Check <span class="math inline">\(\hat k\)</span> values <em>before</em> interpreting an elpd comparison; a single high-leverage observation can dominate the ranking.</li>
+<li>Examine the <span class="math inline">\(\hat k\)</span> values <em>before</em> interpreting an elpd comparison. A single high-leverage observation can dominate the ranking.</li>
 <li>For time-series, use leave-future-out CV via <code>loo::loo_subsample()</code> or <code>loo_moment_match()</code>; standard LOO leaks future information into past folds and biases elpd downward.</li>
 <li>For hierarchical models with few clusters, leave-one-cluster-out CV is the appropriate generalisation: it answers the prediction question that matters in practice (“how would the model perform on a new cluster?”).</li>
 <li>Differences in elpd are interpretable in absolute terms: <span class="math inline">\(\Delta\mathrm{elpd} &gt; 4 \times \mathrm{SE}\)</span> is decisive; <span class="math inline">\(|\Delta\mathrm{elpd}| &lt; 2 \times \mathrm{SE}\)</span> is inconclusive.</li>
@@ -2658,9 +2658,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-loo-cv-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-loo-cv-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-loo-cv-see-also-labs-in-this-chapter" number="10.24.11">
@@ -2760,7 +2760,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Tune the proposal scale for an acceptance rate near 25–40 % for one-dimensional random walks (Roberts–Gelman–Gilks rule); for higher dimensions, lower rates are optimal.</li>
-<li>Discard a burn-in of 1,000–5,000 iterations and inspect the trace plot for visible drift before computing summaries.</li>
+<li>After discarding a burn-in of 1,000–5,000 iterations, examine the trace plot for visible drift before calculating summaries.</li>
 <li>When parameters are correlated, a coordinate-wise random walk has poor mixing; switch to block updates with a multivariate Normal proposal whose covariance approximates the posterior, or move to HMC.</li>
 <li>Use <span class="math inline">\(\hat R\)</span> across multiple chains rather than relying on a single trace; a single chain cannot reveal mode-trapping.</li>
 <li>For tall posteriors with many parameters, modern HMC samplers (Stan, NUTS) almost always mix dramatically better than basic MH; reach for MH only when the target is hard to differentiate or has discrete components.</li>
@@ -2780,9 +2780,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-metropolis-hastings-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-metropolis-hastings-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-metropolis-hastings-see-also-labs-in-this-chapter" number="10.25.11">
@@ -2868,7 +2868,7 @@ manuscript’s application of the method.</p>
 <li>When <span class="math inline">\(\sigma\)</span> is unknown, switch to the Normal–Inverse-Gamma conjugate pair; the marginal posterior on <span class="math inline">\(\mu\)</span> then has <span class="math inline">\(t\)</span> tails.</li>
 <li>The precision-form update generalises directly to multivariate Normals with covariance matrices in place of variances; everything that was scalar becomes matrix.</li>
 <li>Use this model as a sanity check for software: any general-purpose Bayesian engine (Stan, JAGS, <code>brms</code>) should reproduce the closed-form posterior to within Monte Carlo error.</li>
-<li>Hierarchical mean structures are built from this update at every level, which is why understanding it deeply pays dividends in mixed models and meta-analysis.</li>
+<li>This update is applied at each level of a hierarchical mean structure. A detailed understanding of the update is therefore useful in mixed models and meta-analysis.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-normal-normal-model-r-packages-used" number="10.26.9">
@@ -2885,9 +2885,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-normal-normal-model-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-normal-normal-model-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-normal-normal-model-see-also-labs-in-this-chapter" number="10.26.11">
@@ -2976,7 +2976,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">10.27.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-posterior-mean-variance-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>For symmetric posteriors, mean and median are essentially equal; choose whichever is conventional in your field.</li>
+<li>For symmetric posteriors, the mean and median are essentially equal. Follow the reporting convention of the discipline.</li>
 <li>For posteriors over bounded parameters (probabilities, variances, <span class="math inline">\(r\)</span>-coefficients), the mode can fall on the boundary; the mean stays in the interior and is a safer default.</li>
 <li>Posterior standard deviation is <em>not</em> the same as Monte Carlo standard error — the former is genuine uncertainty in <span class="math inline">\(\theta\)</span>, the latter is sampling noise from finite MCMC iterations. Report MCSE separately when it is appreciable relative to the posterior SD.</li>
 <li>Avoid reporting a “Bayesian point estimate” without specifying which one; default conventions differ across software and journals.</li>
@@ -2997,9 +2997,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-posterior-mean-variance-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-posterior-mean-variance-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-posterior-mean-variance-see-also-labs-in-this-chapter" number="10.27.11">
@@ -3085,7 +3085,7 @@ manuscript’s application of the method.</p>
 <li>A density overlay is the broadest check; supplement it with tests on specific statistics (skew, kurtosis, proportion of zeros) that target likely misspecifications.</li>
 <li>Group-wise PPCs (<code>pp_check(fit, type = "stat_grouped", group = "site")</code>) catch problems concentrated in specific subgroups that pooled checks would mask.</li>
 <li>For count outcomes, <code>type = "rootogram"</code> is more informative than density overlays because it highlights overdispersion and zero-inflation directly.</li>
-<li>A passing PPC does not guarantee good predictions on new data; pair PPCs with <code>loo()</code> or held-out evaluation when generalisation matters.</li>
+<li>A satisfactory PPC does not guarantee good predictive performance on new data. Combine PPCs with <code>loo()</code> or held-out evaluation when generalisation matters.</li>
 <li>When PPCs reveal misspecification, the fix is almost always a richer family (heavy tails, dispersion, mixtures) before a richer mean structure.</li>
 </ul>
 </div>
@@ -3103,9 +3103,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-posterior-predictive-checks-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-posterior-predictive-checks-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-posterior-predictive-checks-see-also-labs-in-this-chapter" number="10.28.11">
@@ -3186,7 +3186,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Use <code>posterior_epred()</code> for the conditional-mean credible interval (no residual variability), <code>posterior_predict()</code> for the full predictive distribution including residual variation, and <code>posterior_linpred()</code> if you need the linear predictor before any link transformation.</li>
 <li>Pair PPD draws with <code>pp_check(fit)</code> to confirm that the model captures the marginal distribution of the data; a misspecified family will produce predictive intervals that are too tight or too wide where they matter.</li>
-<li>For binary, count, or ordinal outcomes, the PPD is a discrete distribution; visualise with rootograms or bar charts rather than density curves.</li>
+<li>For binary, count, or ordinal outcomes, the PPD is discrete. Visualise it using rootograms or bar charts rather than density curves.</li>
 <li>When predicting beyond the observed predictor range, report posterior predictive intervals separately for in-sample and out-of-sample <span class="math inline">\(x\)</span>; readers should see where extrapolation begins.</li>
 <li>Always summarise the PPD on the original scale of the outcome; transforming a credible interval on the linear predictor and adding back-of-the-envelope residual SD is rarely correct.</li>
 </ul>
@@ -3205,9 +3205,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-posterior-predictive-distribution-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-posterior-predictive-distribution-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-posterior-predictive-distribution-see-also-labs-in-this-chapter" number="10.29.11">
@@ -3286,7 +3286,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Defaults from <code>brms</code> and <code>rstanarm</code> are weakly informative and well-engineered; override them only when you have a reason.</li>
-<li>Flat priors are not “neutral”; they can dominate hierarchical posteriors at the boundary and make sampling unstable.</li>
+<li>Flat priors are not “neutral”. At the boundary, they can dominate hierarchical posteriors and make sampling unstable.</li>
 <li>For variance components, use half-Cauchy or half-Normal priors with scales matched to the natural variability of the data; never use a flat prior on a SD.</li>
 <li>For unstandardised predictors, multiply prior scales by the empirical SD of the predictor so that the implied effect range is plausible.</li>
 <li>Run prior predictive simulations (<code>sample_prior = "only"</code> in <code>brms</code>) before fitting; the implied range of <code>y</code> is the simplest check that the prior is not absurd.</li>
@@ -3307,9 +3307,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-prior-specification-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-prior-specification-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-prior-specification-see-also-labs-in-this-chapter" number="10.30.11">
@@ -3387,7 +3387,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>If <span class="math inline">\(\hat R\)</span> exceeds 1.01, double the iteration count first; if the problem persists, reparameterise (e.g. non-centred random effects) rather than throwing more iterations at it.</li>
-<li>Low ESS relative to total draws (ratios under 0.1) signals strong autocorrelation; raise <code>adapt_delta</code> or examine the model for funnel-shaped geometry.</li>
+<li>A low ESS relative to the total number of draws (ratios under 0.1) indicates strong autocorrelation. Increase <code>adapt_delta</code> or examine the model for funnel-shaped geometry.</li>
 <li>Divergent transitions in HMC are a separate, more serious diagnostic — they indicate that the sampler missed regions of the posterior, not just that it explored slowly. Always inspect them with <code>bayesplot::mcmc_parcoord()</code> or <code><a href="https://rdrr.io/r/graphics/pairs.html">pairs()</a></code>.</li>
 <li>Trace plots remain a useful supplement: a “hairy caterpillar” with chains overlapping is what convergence looks like; a chain wandering away or stuck in a valley is visible long before <span class="math inline">\(\hat R\)</span> catches it for short runs.</li>
 <li>For very high-dimensional models, monitor <span class="math inline">\(\hat R\)</span> and ESS for <em>derived</em> quantities of interest (e.g. predictions, contrasts), not just raw parameters; convergence of one does not imply the other.</li>
@@ -3407,9 +3407,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-rhat-ess-diagnostics-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-rhat-ess-diagnostics-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-rhat-ess-diagnostics-see-also-labs-in-this-chapter" number="10.31.11">
@@ -3488,7 +3488,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Use <code>prior_summary(fit)</code> to verify exactly which priors were applied — the auto-scaling can surprise you when predictors are on unusual scales.</li>
-<li>For mixed models, <code>stan_glmer()</code> mirrors <code>lme4::glmer()</code> syntax including correlated random slopes.</li>
+<li>For mixed models, <code>stan_glmer()</code> follows the syntax of <code>lme4::glmer()</code>, including the specification of correlated random slopes.</li>
 <li>
 <code>pp_check(fit)</code> provides graphical posterior predictive checks; <code>bayes_R2()</code> returns the Bayesian counterpart of <span class="math inline">\(R^2\)</span> as a posterior distribution.</li>
 <li>
@@ -3511,9 +3511,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-rstanarm-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-rstanarm-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-rstanarm-see-also-labs-in-this-chapter" number="10.32.11">
@@ -3597,7 +3597,7 @@ manuscript’s application of the method.</p>
 <li>Use a logspline or kernel density estimate that is robust at the boundary — naive Gaussian approximations break down when the posterior is skewed.</li>
 <li>Confirm enough posterior draws fall near <span class="math inline">\(\theta_0\)</span> for the density estimate to be stable; if the data strongly support <span class="math inline">\(H_1\)</span>, the posterior density at the null is small and noisy. Increase chain length when reporting strong evidence against <span class="math inline">\(H_0\)</span>.</li>
 <li>For interval nulls or composite hypotheses, the Savage-Dickey identity does not apply; use bridge sampling (<code>bridgesampling::bridge_sampler()</code>) instead.</li>
-<li>Prefer a sensitivity analysis: report the Bayes factor under at least two prior scales, so readers can judge how prior-driven the conclusion is.</li>
+<li>Prefer a sensitivity analysis in which the Bayes factor is reported for at least two prior scales, so that readers can judge how prior-driven the conclusion is.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-savage-dickey-ratio-r-packages-used" number="10.33.9">
@@ -3614,9 +3614,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-savage-dickey-ratio-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-savage-dickey-ratio-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-savage-dickey-ratio-see-also-labs-in-this-chapter" number="10.33.11">
@@ -3724,7 +3724,7 @@ manuscript’s application of the method.</p>
 <li>Use <code>brms::stancode()</code> or <code>rstanarm::stan_glm</code> source as templates — they are well-engineered models you can copy and modify.</li>
 <li>Reparameterise hierarchical models in non-centred form (<span class="math inline">\(\theta_j = \mu + \tau \cdot \tilde\theta_j\)</span> with <span class="math inline">\(\tilde\theta_j \sim \mathcal N(0,1)\)</span>) to eliminate funnel-shaped divergences.</li>
 <li>Prefer <code>cmdstanr</code> over <code>rstan</code> for new projects: it tracks upstream Stan releases, has a cleaner API, and avoids the binary-compatibility surprises that plague R-package builds.</li>
-<li>Vectorise statements (<code>y ~ normal(mu, sigma)</code> over <code>for</code> loops); the compiler optimises vectorised forms more aggressively.</li>
+<li>Vectorise statements by using <code>y ~ normal(mu, sigma)</code> in place of <code>for</code> loops. The compiler optimises vectorised expressions more aggressively.</li>
 <li>Place posterior predictive draws in <code>generated quantities</code>, not the <code>model</code> block, so they do not enter the log-density evaluation and slow sampling.</li>
 </ul>
 </div>
@@ -3742,9 +3742,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-stan-introduction-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-stan-introduction-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-stan-introduction-see-also-labs-in-this-chapter" number="10.34.11">
@@ -3839,7 +3839,7 @@ manuscript’s application of the method.</p>
 <code>add_epred_draws()</code> and <code>add_predicted_draws()</code> attach predictive draws directly to a <code>newdata</code> frame, which is convenient when overlaying credible bands on observed points.</li>
 <li>Use <code>mean_qi()</code>, <code>median_qi()</code>, or <code>mode_hdi()</code> to collapse draws into interval summaries; <code>point_interval = mean_qi</code> is the default in most geoms but is worth setting explicitly for reproducibility.</li>
 <li>The package is engine-agnostic: the same code path supports <code>rstan</code>, <code>cmdstanr</code>, <code>rstanarm</code>, and <code>brms</code>, so refactoring between them rarely affects downstream plotting code.</li>
-<li>Avoid coercing draws to wide format prematurely; <code>ggplot2</code> is happiest with the long tibble that <code>tidybayes</code> returns.</li>
+<li>Avoid converting draws to wide format prematurely, as <code>ggplot2</code> works best with the long tibble returned by <code>tidybayes</code>.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-tidybayes-workflow-r-packages-used" number="10.35.9">
@@ -3856,9 +3856,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-tidybayes-workflow-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-tidybayes-workflow-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-tidybayes-workflow-see-also-labs-in-this-chapter" number="10.35.11">
@@ -3939,7 +3939,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Use PSIS-LOO from the <code>loo</code> package whenever possible; it is more numerically stable than WAIC and provides Pareto-<span class="math inline">\(k\)</span> diagnostics that flag influential observations one at a time.</li>
 <li>WAIC can be unstable when a single observation contributes a large fraction of the variance of the log-likelihood; if you see <span class="math inline">\(p_{\text{waic}}\)</span> comparable to the number of observations, do not trust the criterion and switch to LOO.</li>
-<li>Differences in WAIC are noisy; only invest belief in differences that exceed 2 standard errors.</li>
+<li>Given the uncertainty in WAIC differences, attach weight only to differences exceeding 2 standard errors.</li>
 <li>WAIC is well-defined for non-nested models, unlike the likelihood-ratio test, which makes it natural for comparing models with different families or link functions.</li>
 <li>For hierarchical models, choose the leave-out unit deliberately: leaving out a single observation may understate predictive uncertainty if all other observations from the same cluster remain in the training fold.</li>
 </ul>
@@ -3958,9 +3958,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-waic-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-waic-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-waic-see-also-labs-in-this-chapter" number="10.36.11">
@@ -4047,7 +4047,7 @@ manuscript’s application of the method.</p>
 <li>Gelman’s heuristic: half-Cauchy with scale 2.5–5 for variance components — heavy enough to allow large variances when warranted, regularising enough to prevent boundary-zero estimates.</li>
 <li>For unstandardised predictors, multiply the prior scale by the predictor’s empirical SD to keep the implied effect range plausible.</li>
 <li>LKJ(2) for correlation matrices is a sensible default; tighten only when you have reason to expect weak correlations.</li>
-<li>Always run prior predictive checks (<code>sample_prior = "only"</code>); they reveal absurd implied ranges before the data can mask them.</li>
+<li>Always perform prior predictive checks (<code>sample_prior = "only"</code>) to identify implausible implied ranges before the data can obscure them.</li>
 <li>For non-standardised log-odds problems where the baseline log-odds is far from zero, widen the prior on the intercept (e.g. <span class="math inline">\(\mathcal N(0, 10)\)</span>) so the prior mode does not exclude the data-implied baseline.</li>
 </ul>
 </div>
@@ -4065,9 +4065,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-weakly-informative-priors-assumptions">assumptions</a> and
 <a href="sec-ch-10-bayesian.html#sec-chapters-10-bayesian-weakly-informative-priors-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-10-bayesian-weakly-informative-priors-see-also-labs-in-this-chapter" number="10.37.11">
@@ -5208,7 +5208,7 @@ evaluation using leave-one-out cross-validation</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

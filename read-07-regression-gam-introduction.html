@@ -128,7 +128,7 @@
 <h1>7.13 GAMs: Introduction</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-07-regression.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-07-regression.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <nav aria-label="Article navigation"><a href="sec-ch-07-regression.html">7 Regression &amp; Modelling</a> · <a href="read-07-regression-elastic-net.html">Previous article</a> · <a href="read-07-regression-gamm-additive-mixed.html">Next article</a></nav><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-07-regression-gam-introduction" number="7.13">
@@ -201,7 +201,7 @@
 <code>s(x)</code> uses thin-plate regression splines by default; <code>s(x, bs = "cr")</code> for cubic regression splines (faster for one-dimensional smooths); <code>te(x, z)</code> for tensor product interactions between two continuous predictors.</li>
 <li>The basis dimension <code>k</code> defaults work for most smooth functions; raise it if <code><a href="https://rdrr.io/pkg/mgcv/man/gam.check.html">gam.check()</a></code> reports a low k-index, lower it for parsimony.</li>
 <li>Use <code>method = "REML"</code> for smoothing-parameter selection; it is more reliable than the default GCV for finite samples.</li>
-<li>For non-Gaussian outcomes, switch the family: <code>gam(y ~ s(x), family = binomial)</code>, <code>family = poisson</code>, etc.</li>
+<li>For non-Gaussian outcomes, select the corresponding family, e.g. <code>gam(y ~ s(x), family = binomial)</code>, <code>family = poisson</code>, etc.</li>
 <li>
 <code>gratia::draw(fit)</code> produces ggplot-style smooth-effect plots with cleaner formatting than base <code><a href="https://rdrr.io/pkg/mgcv/man/plot.gam.html">plot.gam()</a></code>.</li>
 <li>For very large datasets, use <code><a href="https://rdrr.io/pkg/mgcv/man/bam.html">mgcv::bam()</a></code> with <code>discrete = TRUE</code> for substantial speed-ups; the API is otherwise identical.</li>
@@ -221,9 +221,9 @@
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-07-regression.html#sec-chapters-07-regression-gam-introduction-assumptions">assumptions</a> and
 <a href="sec-ch-07-regression.html#sec-chapters-07-regression-gam-introduction-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-07-regression-gam-introduction-see-also-labs-in-this-chapter" number="7.13.11">
@@ -447,7 +447,7 @@ manuscript’s application of the method.</p>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

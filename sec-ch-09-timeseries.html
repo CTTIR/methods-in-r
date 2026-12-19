@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 9 Time-Series Analysis | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Stationarity, ARIMA, exponential smoothing, state-space models, spectral analysis, and forecasting evaluation. Examples use biomedical..." name="description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Stationarity, ARIMA, exponential smoothing, state-space models, spectral analysis, and forecasting evaluation. Examples use biomedical..." name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="Chapter 9 Time-Series Analysis | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/sec-ch-09-timeseries.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Stationarity, ARIMA, exponential smoothing, state-space models, spectral analysis, and forecasting evaluation. Examples use biomedical..." property="og:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Stationarity, ARIMA, exponential smoothing, state-space models, spectral analysis, and forecasting evaluation. Examples use biomedical..." property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="Chapter 9 Time-Series Analysis | Methods in R" name="twitter:title">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Stationarity, ARIMA, exponential smoothing, state-space models, spectral analysis, and forecasting evaluation. Examples use biomedical..." name="twitter:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Stationarity, ARIMA, exponential smoothing, state-space models, spectral analysis, and forecasting evaluation. Examples use biomedical..." name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -130,7 +130,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-09-timeseries.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-09-timeseries.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (31)</summary><ol><li><a href="read-09-timeseries-acf-pacf-interpretation.html">9.3 Interpreting ACF and PACF</a></li><li><a href="read-09-timeseries-adf-test.html">9.4 Augmented Dickey-Fuller Test</a></li><li><a href="read-09-timeseries-arima-models.html">9.5 ARIMA Models</a></li><li><a href="read-09-timeseries-bcp-bayesian-changepoint.html">9.6 Bayesian Changepoint Detection</a></li><li><a href="read-09-timeseries-changepoint-detection.html">9.7 Changepoint Detection</a></li><li><a href="read-09-timeseries-diebold-mariano.html">9.8 Diebold-Mariano Test</a></li><li><a href="read-09-timeseries-differencing.html">9.9 Differencing a Time Series</a></li><li><a href="read-09-timeseries-ets-models.html">9.10 ETS Models</a></li><li><a href="read-09-timeseries-exponential-smoothing.html">9.11 Exponential Smoothing</a></li><li><a href="read-09-timeseries-forecast-accuracy-metrics.html">9.12 Forecast Accuracy Metrics</a></li><li><a href="read-09-timeseries-garch-volatility.html">9.13 GARCH Models</a></li><li><a href="read-09-timeseries-granger-causality.html">9.14 Granger Causality</a></li><li><a href="read-09-timeseries-holt-winters.html">9.15 Holt-Winters Method</a></li><li><a href="read-09-timeseries-kalman-filter.html">9.16 The Kalman Filter</a></li><li><a href="read-09-timeseries-kpss-test.html">9.17 KPSS Test</a></li><li><a href="read-09-timeseries-ljung-box.html">9.18 The Ljung-Box Test</a></li><li><a href="read-09-timeseries-moving-averages.html">9.19 Moving Averages</a></li><li><a href="read-09-timeseries-multivariate-var.html">9.20 Vector Autoregression (VAR)</a></li><li><a href="read-09-timeseries-phillips-perron.html">9.21 Phillips-Perron Test</a></li><li><a href="read-09-timeseries-rolling-origin-cv.html">9.22 Rolling-Origin Cross-Validation</a></li><li><a href="read-09-timeseries-seasonal-arima.html">9.23 Seasonal ARIMA (SARIMA)</a></li><li><a href="read-09-timeseries-seasonal-decomposition-stl.html">9.24 Seasonal Decomposition (STL)</a></li><li><a href="read-09-timeseries-spectral-analysis.html">9.25 Spectral Analysis</a></li><li><a href="read-09-timeseries-state-space-models.html">9.26 State-Space Models</a></li><li><a href="read-09-timeseries-stationarity-tests.html">9.27 Stationarity Tests</a></li><li><a href="read-09-timeseries-time-series-introduction.html">9.28 Time Series: Introduction</a></li><li><a href="read-09-timeseries-vecm-cointegration.html">9.29 VECM and Cointegration</a></li><li><a href="read-09-timeseries-wavelet-analysis.html">9.30 Wavelet Analysis</a></li><li><a href="read-09-timeseries-white-noise-tests.html">9.31 White Noise Tests</a></li><li><a href="read-09-timeseries-x13-decomposition.html">9.32 X-13ARIMA-SEATS Decomposition</a></li><li><a href="read-09-timeseries-labs-lab-time-series-basics.html">9.33 Week 2, Session 5 — Time series basics</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <p>Stationarity, ARIMA, exponential smoothing, state-space models, spectral analysis, and forecasting evaluation. Examples use biomedical signals — heart rate, glucose, EEG — rather than macroeconomic data.</p>
@@ -380,7 +380,7 @@
 </h3>
 <ul>
 <li>Always difference the series until stationary before reading ACF / PACF on the levels; non-stationary series produce decaying ACFs that mimic AR.</li>
-<li>Use <code>forecast::ggtsdisplay()</code> for a combined time-series + ACF + PACF view; faster than three separate plots.</li>
+<li>Use <code>forecast::ggtsdisplay()</code> to display the time series, ACF and PACF together. This is faster than producing three separate plots.</li>
 <li>Significance bands assume a white-noise null; after model fitting, the residual ACF is the key diagnostic and should be approximately within bands.</li>
 <li>Seasonal patterns appear at lags equal to the seasonal period; spikes at <span class="math inline">\(s, 2s, 3s\)</span> on the ACF indicate seasonal AR/MA structure.</li>
 <li>Complex ACF / PACF patterns (mixed ARMA, seasonal-plus-non-seasonal) are difficult to identify by eye; reach for <code>auto.arima</code> and verify the chosen orders against the ACF.</li>
@@ -401,9 +401,9 @@
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-acf-pacf-interpretation-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-acf-pacf-interpretation-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-acf-pacf-interpretation-see-also-labs-in-this-chapter" number="9.3.11">
@@ -484,7 +484,7 @@ manuscript’s application of the method.</p>
 <li>Structural breaks invalidate ADF; if a break is plausible, use Zivot-Andrews (<code>urca::ur.za()</code>) which extends the test to allow one endogenous break.</li>
 <li>Pair with KPSS for the complementary perspective: agreement (ADF rejects, KPSS does not) confirms stationarity; the reverse confirms a unit root.</li>
 <li>Results are sensitive to specification; try several deterministic options and lag orders, and report a robust summary if conclusions hold across them.</li>
-<li>For multi-series unit-root testing on panel data, use Im-Pesaran-Shin (<code>plm::purtest</code>) or Levin-Lin-Chu.</li>
+<li>To test for unit roots across several series in panel data, use Im-Pesaran-Shin (<code>plm::purtest</code>) or Levin-Lin-Chu.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-adf-test-r-packages-used" number="9.4.9">
@@ -501,9 +501,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-adf-test-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-adf-test-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-adf-test-see-also-labs-in-this-chapter" number="9.4.11">
@@ -601,7 +601,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Always inspect the series visually before and after differencing; automated tools can miss obvious issues like level shifts or outlier clusters.</li>
-<li>Use information criteria (AICc preferred for small samples) for model comparison, not p-values.</li>
+<li>Compare models using information criteria (preferably AICc for small samples) in place of p-values.</li>
 <li>Validate forecasts on a held-out tail of the series (train/test split in time), not by in-sample fit.</li>
 <li>If the series shows clear seasonality, try both SARIMA and ETS (<code>ets()</code>) and let cross-validated accuracy choose.</li>
 <li>For very long series with complex seasonality, consider <code>prophet</code>, <code>fable::fable</code>, or structural time-series models instead of ARIMA.</li>
@@ -615,9 +615,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-arima-models-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-arima-models-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-arima-models-see-also-labs-in-this-chapter" number="9.5.10">
@@ -690,7 +690,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">9.6.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-bcp-bayesian-changepoint-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Tune the hyperparameter <code>w0</code> (prior on between-changepoint variance) for stability; larger values favour fewer, sharper changepoints.</li>
+<li>Tune the hyperparameter <code>w0</code> (prior on between-changepoint variance) for stability. Larger values favour fewer, sharper changepoints.</li>
 <li>Online variants (<code>ocp</code> package) implement BOCD for real-time detection; useful in monitoring applications where decisions must be made as data arrive.</li>
 <li>Visualise the posterior probability time series rather than extracting hard changepoints by thresholding; thresholding throws away the uncertainty information that motivates the Bayesian approach.</li>
 <li>Small samples give diffuse posteriors; in tight cases, the posterior probability at the true changepoint may peak at only 0.5 to 0.7. More data sharpens the posterior.</li>
@@ -712,9 +712,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-bcp-bayesian-changepoint-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-bcp-bayesian-changepoint-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-bcp-bayesian-changepoint-see-also-labs-in-this-chapter" number="9.6.11">
@@ -801,7 +801,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Choose the right change type: <code>cpt.mean</code> for mean shifts, <code>cpt.var</code> for variance shifts, <code>cpt.meanvar</code> for both, regression-based methods for coefficient breaks.</li>
-<li>The penalty controls false positives; try several (BIC, MBIC, Hannan-Quinn) and check that conclusions are robust.</li>
+<li>The penalty controls false positives. Assess the robustness of the conclusions using several penalties (BIC, MBIC, Hannan-Quinn).</li>
 <li>For non-stationary noise within segments, model the noise (ARIMA) first and apply changepoint detection to the residuals.</li>
 <li>Bayesian alternatives (<code>bcp::bcp</code>) give per-time changepoint posterior probabilities, which are more informative than a hard list of detected changepoints.</li>
 <li>PELT is offline — it requires the full series. For online (real-time) detection, use CUSUM, Page-Hinkley, or Bayesian online methods.</li>
@@ -822,9 +822,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-changepoint-detection-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-changepoint-detection-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-changepoint-detection-see-also-labs-in-this-chapter" number="9.7.11">
@@ -900,7 +900,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Use <code>power = 2</code> for squared-error loss (default), <code>power = 1</code> for absolute error; choose based on the substantive forecasting cost function.</li>
 <li>For multi-step-ahead horizons, set <code>h</code> to the forecast horizon; the long-run variance uses <span class="math inline">\(h\)</span> to determine the truncation lag for autocovariance estimation.</li>
-<li>Report the test window length, forecast horizon, and chosen loss; results depend on all three.</li>
+<li>The results depend on the length of the test window, the forecast horizon and the chosen loss. Report all three.</li>
 <li>For model selection across many candidate models, the DM test is pairwise; the model-confidence-set approach (<code>MCS::mcsTest</code>) extends to many models with multiple-comparison correction.</li>
 <li>The DM test compares forecast methods, not models per se; methods that produce the same point forecast (different prediction-interval widths) may be DM-equivalent despite different underlying assumptions.</li>
 <li>For nested models, the conventional DM test under-covers; use Clark-West or West tests instead.</li>
@@ -920,9 +920,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-diebold-mariano-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-diebold-mariano-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-diebold-mariano-see-also-labs-in-this-chapter" number="9.8.11">
@@ -1014,7 +1014,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">9.9.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-differencing-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Log-transform first for series with variance that grows with the level; the log scale is then additive and the differencing is well-behaved.</li>
+<li>For series in which variance increases with the level, first apply a logarithmic transformation. The log scale is then additive and the differencing is well-behaved.</li>
 <li>ARIMA<span class="math inline">\((p, d, q)\)</span> encodes the differencing order <span class="math inline">\(d\)</span>; the corresponding <code>Arima()</code> call automatically applies the difference and works with the original series for prediction.</li>
 <li>
 <code>forecast::ndiffs()</code> and <code>nsdiffs()</code> automate the choice of regular and seasonal differencing orders; useful as a starting point for <code>auto.arima</code>.</li>
@@ -1037,9 +1037,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-differencing-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-differencing-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-differencing-see-also-labs-in-this-chapter" number="9.9.11">
@@ -1128,7 +1128,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>
 <code>ets()</code> automatically selects the optimal ETS variant by AIC; override with <code>model = "AAA"</code> etc. when a specific form is required for replication.</li>
-<li>Multiplicative components require strictly positive data; AIC-based selection avoids invalid choices automatically.</li>
+<li>Multiplicative components require strictly positive data. Selection based on AIC automatically excludes invalid choices.</li>
 <li>For complex multi-seasonality (e.g. weekly + yearly), TBATS (<code>forecast::tbats()</code>) extends ETS with multiple seasonal layers and Box-Cox transformation.</li>
 <li>ETS prediction intervals can be very wide at long horizons because the multiplicative variance compounds; for a more nuanced view, simulate many sample paths via <code>forecast(fit, simulate = TRUE, npaths = 1000)</code>.</li>
 <li>Compare ETS against ARIMA via rolling-origin cross-validation; both are strong baseline forecasters and the better choice depends on the series.</li>
@@ -1149,9 +1149,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-ets-models-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-ets-models-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-ets-models-see-also-labs-in-this-chapter" number="9.10.11">
@@ -1236,7 +1236,7 @@ manuscript’s application of the method.</p>
 <code>ets()</code> automatically selects the ETS family by AIC; specify <code>model</code> argument explicitly to force a specific structure.</li>
 <li>For multiplicative seasonality, either fit ETS(…,M) directly or log-transform the series and fit ETS(…,A); both approaches give equivalent forecasts.</li>
 <li>Exponential smoothing is competitive with ARIMA for short horizons (1–4 periods); ARIMA tends to win at longer horizons.</li>
-<li>Prediction intervals from <code>forecast()</code> assume Normal innovations; check residuals for skewness and heavy tails.</li>
+<li>Prediction intervals obtained from <code>forecast()</code> assume Normal innovations. Examine the residuals for skewness and heavy tails.</li>
 <li>For short series (<span class="math inline">\(T &lt; 30\)</span>), simple SES or Holt often beats Holt-Winters because parameter estimation is unstable for the more complex models.</li>
 <li>The damped-trend ETS(…,Ad) variant is a sensible default when the trend is plausibly slowing in the forecast horizon; pure additive trends extrapolate forever.</li>
 </ul>
@@ -1255,9 +1255,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-exponential-smoothing-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-exponential-smoothing-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-exponential-smoothing-see-also-labs-in-this-chapter" number="9.11.11">
@@ -1341,7 +1341,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">9.12.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-forecast-accuracy-metrics-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Report multiple metrics; they reward different error properties and a model can dominate on one while losing on another.</li>
+<li>Report several metrics, as each emphasises different properties of the errors. A model may perform best on one metric and worse on another.</li>
 <li>MAPE is popular in business reporting but misleading for series with values near zero or with negative values; use sMAPE or MASE instead.</li>
 <li>MASE is the recommended scale-free metric in academic forecasting evaluation; it is symmetric, defined for zeros, and benchmarked against a meaningful baseline.</li>
 <li>Evaluate on a held-out tail (chronological train/test split), never in-sample; in-sample errors are systematically optimistic.</li>
@@ -1363,9 +1363,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-forecast-accuracy-metrics-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-forecast-accuracy-metrics-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-forecast-accuracy-metrics-see-also-labs-in-this-chapter" number="9.12.11">
@@ -1455,7 +1455,7 @@ manuscript’s application of the method.</p>
 <li>Check standardised residuals (<code>residuals(fit, standardize = TRUE)</code>); they should be approximately iid and often heavier-tailed than Normal, motivating <span class="math inline">\(t\)</span> or skewed-<span class="math inline">\(t\)</span> innovations.</li>
 <li>For asymmetric responses to positive vs negative shocks (the leverage effect in equity returns), use EGARCH or TGARCH; standard GARCH is symmetric and misses this.</li>
 <li>
-<code>rugarch</code> is the industry standard for univariate GARCH; for multivariate volatility (covariance matrices), <code>rmgarch</code> extends to DCC, BEKK, and copula-GARCH.</li>
+<code>rugarch</code> is the industry standard for univariate GARCH. For multivariate volatility (covariance matrices), <code>rmgarch</code> extends to DCC, BEKK, and copula-GARCH.</li>
 <li>Value-at-Risk forecasts come from the conditional-variance forecast plus a quantile of the innovation distribution; <code>ugarchforecast()</code> and <code>ugarchroll()</code> support rolling VaR estimation.</li>
 <li>GARCH on returns is conventional, but the framework applies to any series with volatility clustering — physiological signals, atmospheric data, traffic counts.</li>
 <li>For very long series, the parameter estimates can be stable but the conditional-volatility series may need recursive re-estimation; use <code>ugarchroll()</code> for genuine out-of-sample evaluation.</li>
@@ -1475,9 +1475,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-garch-volatility-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-garch-volatility-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-garch-volatility-see-also-labs-in-this-chapter" number="9.13.11">
@@ -1554,7 +1554,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">9.14.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-granger-causality-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Granger causality requires stationarity; difference or detrend first using KPSS / ADF guidance.</li>
+<li>Granger causality requires stationarity. First difference or detrend the series, guided by KPSS / ADF results.</li>
 <li>Results are sensitive to lag order; try several plausible lags and report the chosen value with justification.</li>
 <li>Granger causality does not imply causation; a common confounder produces apparent bidirectional Granger causality between two effects.</li>
 <li>For more than two series, use the VAR-based <code>vars::causality()</code> rather than pairwise <code>grangertest()</code>; the joint estimation handles cross-series correlations.</li>
@@ -1576,9 +1576,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-granger-causality-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-granger-causality-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-granger-causality-see-also-labs-in-this-chapter" number="9.14.11">
@@ -1659,7 +1659,7 @@ S_t &amp;= \gamma (y_t - L_t) + (1 - \gamma) S_{t-s}.
 <span class="header-section-number">9.15.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-holt-winters-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Use additive Holt-Winters for stable seasonal amplitude; multiplicative when seasonal amplitude scales with the level.</li>
+<li>Use the additive Holt-Winters model for a stable seasonal amplitude and the multiplicative model when the amplitude scales with the level.</li>
 <li>Log-transforming the series often allows additive Holt-Winters to substitute for multiplicative; both produce essentially equivalent forecasts.</li>
 <li>Parameters <span class="math inline">\(\alpha, \beta, \gamma\)</span> near 0 give slow updates (highly smoothed); near 1 give fast adaptation (responsive but noisy).</li>
 <li>For complex seasonality (multiple periods, irregular spacing), the older Holt-Winters fails; use BATS or TBATS (<code>forecast::bats()</code>, <code>tbats()</code>) which handle these cases.</li>
@@ -1682,9 +1682,9 @@ S_t &amp;= \gamma (y_t - L_t) + (1 - \gamma) S_{t-s}.
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-holt-winters-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-holt-winters-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-holt-winters-see-also-labs-in-this-chapter" number="9.15.11">
@@ -1767,7 +1767,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>For non-linear models, use the extended Kalman filter (<code>KFAS::EKF</code> or hand-coded) for mild non-linearity, the unscented Kalman filter for stronger non-linearity, or particle filters (<code>SMCSamplers</code>, <code>SMC2</code>) for arbitrary non-linear / non-Gaussian models.</li>
-<li>Uncertainty propagates naturally through both predict and update steps; report state estimates with their estimated standard errors.</li>
+<li>Uncertainty propagates naturally through the prediction and update steps. Report the state estimates together with their estimated standard errors.</li>
 <li>The log-likelihood of the model can be computed from the innovations (<code>dlmLL</code> in <code>dlm</code>) and used for MLE-based parameter estimation; the Kalman filter is the engine, MLE is the parameter-fitting wrapper.</li>
 <li>The choice of initial state <span class="math inline">\(x_{0 \mid 0}\)</span> and initial variance <span class="math inline">\(P_{0 \mid 0}\)</span> matters for the first few time steps; diffuse initialisation (<span class="math inline">\(P_{0 \mid 0}\)</span> very large) is the standard choice when no prior information is available.</li>
 <li>For extremely high-dimensional state spaces (large meteorological models), the ensemble Kalman filter approximates the covariance with a low-rank ensemble; standard Kalman fails in that setting.</li>
@@ -1788,9 +1788,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-kalman-filter-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-kalman-filter-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-kalman-filter-see-also-labs-in-this-chapter" number="9.16.11">
@@ -1873,7 +1873,7 @@ manuscript’s application of the method.</p>
 <li>Bandwidth (lag-truncation) choice affects test size; the default is adequate for most series. For long-memory or strongly autocorrelated series, increase the truncation manually.</li>
 <li>Combine with the ADF test: if both agree (ADF rejects unit root, KPSS fails to reject stationarity), stationarity is well-supported; if both disagree (ADF fails, KPSS rejects), a unit root is well-supported.</li>
 <li>If both tests give ambiguous answers (ADF fails, KPSS fails), the series is borderline and additional diagnostics (autocorrelation structure, Phillips-Perron, fractional integration) help.</li>
-<li>For multivariate or panel data, use Im-Pesaran-Shin or Levin-Lin-Chu tests; KPSS is univariate.</li>
+<li>For multivariate or panel data, use the Im-Pesaran-Shin or Levin-Lin-Chu tests, as KPSS is univariate.</li>
 <li>Differencing the series and re-testing is the standard workflow if a unit root is detected; the differenced series should pass both KPSS and ADF.</li>
 </ul>
 </div>
@@ -1891,9 +1891,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-kpss-test-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-kpss-test-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-kpss-test-see-also-labs-in-this-chapter" number="9.17.11">
@@ -1971,7 +1971,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Choose the maximum lag <span class="math inline">\(h\)</span> around <span class="math inline">\(\min(10, n/5)\)</span> or based on domain knowledge; for monthly data with annual seasonality, <span class="math inline">\(h \ge 24\)</span> is sensible.</li>
 <li>Use <code>fitdf = p + q</code> for ARMA(<span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span>) fitted models; the test ignores the parameter cost otherwise and is anti-conservative.</li>
-<li>For seasonal models, set the maximum lag to at least one full seasonal period to detect missed seasonal autocorrelation.</li>
+<li>To detect residual seasonal autocorrelation in seasonal models, set the maximum lag to at least one complete seasonal period.</li>
 <li>Rejection at any lag indicates missed dynamics; re-examine the model order, add seasonal terms, or consider a different family (state-space, GARCH).</li>
 <li>
 <code>forecast::checkresiduals()</code> shows the Ljung-Box result alongside ACF and time-series plots, integrating numerical and visual diagnostics.</li>
@@ -1992,9 +1992,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-ljung-box-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-ljung-box-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-ljung-box-see-also-labs-in-this-chapter" number="9.18.11">
@@ -2086,7 +2086,7 @@ manuscript’s application of the method.</p>
 <li>For smoother curves with minimal lag, exponential smoothing, LOESS, or spline smoothers are often preferable to wide moving averages.</li>
 <li>Centred MA is undefined at the start and end of the series; for the boundary, use one-sided MA, asymmetric weights, or an end-effects correction.</li>
 <li>Weighted MAs with carefully chosen kernels (Spencer’s 15-term, Henderson’s filters) are used in official-statistics seasonal adjustment because they preserve cubic polynomial trends while suppressing irregular components.</li>
-<li>Pair MA smoothing with the original series on the same plot; the gap between them is the seasonal-plus-irregular component.</li>
+<li>Plot the MA smooth together with the original series. The difference between the two represents the seasonal-plus-irregular component.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-moving-averages-r-packages-used" number="9.19.9">
@@ -2103,9 +2103,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-moving-averages-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-moving-averages-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-moving-averages-see-also-labs-in-this-chapter" number="9.19.11">
@@ -2184,7 +2184,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Select lag order by AIC, BIC, or HQ information criteria; differing recommendations are common, and the conservative HQ or BIC choice is usually preferable for forecasting.</li>
-<li>Check residual cross-correlations with <code>serial.test(fit)</code>; significant off-diagonals indicate missed cross-series dynamics.</li>
+<li>Examine residual cross-correlations using <code>serial.test(fit)</code>. Significant off-diagonal entries indicate cross-series dynamics not captured by the model.</li>
 <li>For cointegrated I(1) series, use VECM (<code>urca::ca.jo()</code>) on the levels rather than VAR on differences; differencing throws away the long-run equilibrium relationship.</li>
 <li>Structural VARs impose identifying restrictions (Cholesky, sign, long-run) on <span class="math inline">\(\Sigma_u\)</span> to give impulse responses a causal interpretation; the standard reduced-form VAR does not.</li>
 <li>Forecast-error variance decompositions (<code>fevd(fit)</code>) partition forecast uncertainty across innovations; useful for understanding which variables drive forecast errors at each horizon.</li>
@@ -2205,9 +2205,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-multivariate-var-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-multivariate-var-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-multivariate-var-see-also-labs-in-this-chapter" number="9.20.11">
@@ -2286,7 +2286,7 @@ manuscript’s application of the method.</p>
 <li>PP’s non-parametric correction avoids the ADF lag-order sensitivity but introduces a bandwidth choice; the default Newey-West truncation is usually fine.</li>
 <li>Both PP and ADF have low power against near-unit-root stationary processes (e.g., AR(1) with coefficient 0.95); for borderline series, no test gives a confident answer.</li>
 <li>Combine PP with KPSS for the two-sided perspective: PP / ADF test the unit-root null while KPSS tests the stationarity null.</li>
-<li>For series with structural breaks, PP is invalid; use Zivot-Andrews (<code>urca::ur.za()</code>) instead.</li>
+<li>For series with structural breaks, PP is invalid. Use Zivot-Andrews (<code>urca::ur.za()</code>) instead.</li>
 <li>For panel data, panel unit-root tests (Im-Pesaran-Shin, Levin-Lin-Chu) extend the framework to multiple series simultaneously.</li>
 </ul>
 </div>
@@ -2304,9 +2304,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-phillips-perron-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-phillips-perron-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-phillips-perron-see-also-labs-in-this-chapter" number="9.21.11">
@@ -2398,7 +2398,7 @@ manuscript’s application of the method.</p>
 <li>Always report horizon-specific errors; a single averaged RMSE hides the structure that determines which model wins at which horizon.</li>
 <li>Refitting the model at every cutoff is expensive; for ARIMA, fixed-parameter updates (<code>forecast(Arima(y, model = fit), h = h)</code>) are faster but ignore changing dynamics.</li>
 <li>
-<code>fable::stretch_tsibble()</code> provides tidy rolling-CV splits that integrate with the modern tidyverts forecasting workflow.</li>
+<code>fable::stretch_tsibble()</code> provides tidy rolling-CV splits compatible with the current tidyverts forecasting workflow.</li>
 <li>For nested or hierarchical forecasts, run rolling-origin CV at the bottom level and aggregate; never CV at the aggregated level alone.</li>
 </ul>
 </div>
@@ -2416,9 +2416,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-rolling-origin-cv-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-rolling-origin-cv-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-rolling-origin-cv-see-also-labs-in-this-chapter" number="9.22.11">
@@ -2496,7 +2496,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">9.23.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-seasonal-arima-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Use <code>auto.arima()</code> for automatic order selection; double-check the result against ACF/PACF inspection of the differenced series.</li>
+<li>Use <code>auto.arima()</code> for automatic order selection. Verify the result by inspecting the ACF/PACF of the differenced series.</li>
 <li>Log-transform for multiplicative seasonality (where seasonal amplitude grows with the level); SARIMA on the log scale is then additive and well-behaved.</li>
 <li>For very long seasonal periods (<span class="math inline">\(s \ge 52\)</span>), SARIMA becomes computationally heavy; consider regression with Fourier seasonal terms (<code>forecast::tslm</code> with <code>fourier()</code>) instead.</li>
 <li>Always use chronological train/test splits; random CV is invalid for time series because it leaks future information into past folds.</li>
@@ -2518,9 +2518,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-seasonal-arima-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-seasonal-arima-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-seasonal-arima-see-also-labs-in-this-chapter" number="9.23.11">
@@ -2609,7 +2609,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>
 <code>s.window = "periodic"</code> forces a constant seasonal pattern across the series; integer values (7, 11) allow the seasonal pattern to evolve. Use the integer when seasonality has visibly shifted over the series.</li>
-<li>Set <code>robust = TRUE</code> for outlier-resistant fitting; the standard STL is sensitive to single extreme observations.</li>
+<li>Standard STL is sensitive to individual extreme observations. For outlier-resistant fitting, specify <code>robust = TRUE</code>.</li>
 <li>For forecasting, <code>stlf()</code> is a one-call wrapper that applies STL + an automatic ETS or ARIMA forecast on the seasonally adjusted series.</li>
 <li>STL handles any seasonal period; for multiple seasonalities (e.g. weekly and yearly), use <code>forecast::mstl()</code> which decomposes into multiple seasonal layers.</li>
 <li>Residuals (remainder) should look like white noise; systematic structure indicates the trend or seasonal windows need tuning.</li>
@@ -2630,9 +2630,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-seasonal-decomposition-stl-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-seasonal-decomposition-stl-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-seasonal-decomposition-stl-see-also-labs-in-this-chapter" number="9.24.11">
@@ -2715,7 +2715,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Smoothing (<code>spans = c(5, 5)</code> or similar) trades variance for bias; tune to balance peak detection against resolution.</li>
 <li>Frequency resolution is <span class="math inline">\(1/n\)</span>; for closely spaced periodicities, longer series are essential.</li>
-<li>Use a log-log plot of frequency vs spectral density to expose power-law behaviour and broadband features.</li>
+<li>Plot frequency against spectral density on logarithmic axes to identify power-law behaviour and broadband features.</li>
 <li>Multi-taper estimation (<code>multitaper::spec.mtm</code>) provides better bias-variance trade-off than spans-based smoothing for short series.</li>
 <li>Spectral analysis complements ACF / PACF; use both, especially when looking for cyclic versus trend structure.</li>
 <li>For non-stationary series, time-frequency methods (short-time Fourier, wavelets) generalise the stationary spectral framework.</li>
@@ -2735,9 +2735,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-spectral-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-spectral-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-spectral-analysis-see-also-labs-in-this-chapter" number="9.25.11">
@@ -2822,7 +2822,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">9.26.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-state-space-models-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>ARIMA and ETS have exact state-space representations; <code>forecast::Arima()</code> and <code>ets()</code> use them internally.</li>
+<li>Both ARIMA and ETS have exact state-space representations, which <code>forecast::Arima()</code> and <code>ets()</code> use internally.</li>
 <li>Unknown latent states are estimated automatically by the Kalman filter; the user typically only specifies the model structure and estimates variance components by MLE.</li>
 <li>For non-linear or non-Gaussian models, use extended Kalman, unscented Kalman, or particle filters; <code>bayesforecast</code> and <code>bsts</code> provide Bayesian alternatives.</li>
 <li>Parameter estimation by MLE (<code>dlmMLE</code>) or Bayesian MCMC (<code>bsts</code>); for Bayesian setups, weakly informative priors on variance components stabilise inference when data are weak.</li>
@@ -2844,9 +2844,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-state-space-models-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-state-space-models-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-state-space-models-see-also-labs-in-this-chapter" number="9.26.11">
@@ -2937,7 +2937,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Run ADF and KPSS together; their conclusions should agree, and disagreement is itself diagnostic information.</li>
 <li>For series with a clear trend, test trend-stationarity explicitly (<code>kpss.test(x, null = "Trend")</code> and <code>adf.test</code> with trend specification).</li>
-<li>Structural breaks invalidate standard tests; use Zivot-Andrews (<code>urca::ur.za()</code>) when a break is plausible.</li>
+<li>Structural breaks invalidate standard tests. Where a break is plausible, use Zivot-Andrews (<code>urca::ur.za()</code>).</li>
 <li>
 <code>forecast::ndiffs()</code> and <code>nsdiffs()</code> automate the choice of regular and seasonal differencing orders for ARIMA model preparation.</li>
 <li>Visual inspection of the series — plotting it and looking for trends, level shifts, or changing variance — usually suggests the right transformation before any test is run.</li>
@@ -2958,9 +2958,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-stationarity-tests-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-stationarity-tests-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-stationarity-tests-see-also-labs-in-this-chapter" number="9.27.11">
@@ -3043,7 +3043,7 @@ manuscript’s application of the method.</p>
 <li>STL (<code><a href="https://rdrr.io/r/stats/stl.html">stl()</a></code>) is more robust than classical <code><a href="https://rdrr.io/r/stats/decompose.html">decompose()</a></code>; the latter is sensitive to outliers and assumes fixed seasonal patterns.</li>
 <li>After decomposition, examine the remainder series with ACF / PACF plots and Ljung-Box; substantial autocorrelation indicates missed structure.</li>
 <li>The modern tidy workflow uses <code>tsibble</code> for time-aware tibbles, <code>feasts</code> for decomposition and diagnostics, and <code>fable</code> for forecasting; together they replace much of the older <code>forecast</code> workflow.</li>
-<li>For irregular sampling intervals, use <code>zoo</code> or <code>xts</code> time series; classical decomposition assumes regular sampling.</li>
+<li>For irregular sampling intervals, use <code>zoo</code> or <code>xts</code> time series, as classical decomposition assumes regular sampling.</li>
 <li>For multiple seasonalities (e.g. weekly + yearly in retail data), <code>forecast::mstl()</code> produces a multi-layer decomposition that single-seasonal STL cannot.</li>
 </ul>
 </div>
@@ -3061,9 +3061,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-time-series-introduction-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-time-series-introduction-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-time-series-introduction-see-also-labs-in-this-chapter" number="9.28.11">
@@ -3148,7 +3148,7 @@ manuscript’s application of the method.</p>
 <li>Confirm each series is I(1) via ADF / KPSS before cointegration testing; cointegration is meaningful only between integrated series.</li>
 <li>The <code>ecdet</code> argument specifies whether deterministic terms (constant, trend) enter inside the cointegrating relation; choose based on visible long-run drift.</li>
 <li>Engle-Granger two-step is simpler for two series and gives essentially equivalent conclusions; Johansen generalises to <span class="math inline">\(k\)</span> variables.</li>
-<li>Report both trace and max-eigenvalue tests; they typically agree but can disagree when one or two cointegrating relations are weak.</li>
+<li>Report both the trace and max-eigenvalue tests. Their results usually agree but may differ when one or two cointegrating relations are weak.</li>
 <li>For short samples (under 100 observations) and many variables, Johansen loses power; reduce the dimension or use bias-corrected critical values.</li>
 <li>Once the VECM is fitted, impulse-response functions and forecast-error variance decompositions on <code>vec2var(vecm)</code> extend the standard VAR diagnostic toolkit.</li>
 </ul>
@@ -3167,9 +3167,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-vecm-cointegration-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-vecm-cointegration-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-vecm-cointegration-see-also-labs-in-this-chapter" number="9.29.11">
@@ -3250,7 +3250,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Choose the wavelet to suit the signal: Morlet for oscillatory components, Mexican-hat for localised peaks, Daubechies for compression and denoising.</li>
-<li>Power outside the cone of influence is unreliable; mask it or interpret with caution.</li>
+<li>Power outside the cone of influence is unreliable and should be masked or interpreted with caution.</li>
 <li>Statistical significance via red-noise surrogates (<code>make.pval = TRUE</code> in <code>WaveletComp</code>) tests power against an AR(1) null at each scale and time.</li>
 <li>The discrete wavelet transform (DWT, in <code>wavethresh</code>) supports compression and denoising; CWT is for visualisation and analysis.</li>
 <li>For EEG, fMRI, and other neurophysiological data, wavelets are the standard time-frequency tool; specialised packages (<code>eegkit</code>, <code>fmri.wavelets</code>) extend the framework.</li>
@@ -3271,9 +3271,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-wavelet-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-wavelet-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-wavelet-analysis-see-also-labs-in-this-chapter" number="9.30.11">
@@ -3380,9 +3380,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-white-noise-tests-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-white-noise-tests-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-white-noise-tests-see-also-labs-in-this-chapter" number="9.31.11">
@@ -3461,7 +3461,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">9.32.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-09-timeseries-x13-decomposition-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>The <code>seasonal</code> package automatically installs the X-13 binary on first use; verify with <code>seasonal::checkX13()</code>.</li>
+<li>On first use, the <code>seasonal</code> package automatically installs the X-13 binary. Verify the installation with <code>seasonal::checkX13()</code>.</li>
 <li>X-13 is the official standard for seasonal adjustment of economic series; required by some regulators and statistical agencies.</li>
 <li>
 <code>view(m)</code> opens an interactive HTML dashboard with all diagnostics — extremely useful for exploring complex decompositions.</li>
@@ -3484,9 +3484,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-x13-decomposition-assumptions">assumptions</a> and
 <a href="sec-ch-09-timeseries.html#sec-chapters-09-timeseries-x13-decomposition-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-09-timeseries-x13-decomposition-see-also-labs-in-this-chapter" number="9.32.11">
@@ -4338,7 +4338,7 @@ Control</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 5 Sample Size &amp; Power | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Sample-size and power calculations for the designs covered in the rest of the book — t-tests, ANOVA, regression, survival, diagnostic..." name="description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Sample-size and power calculations for the designs covered in the rest of the book — t-tests, ANOVA, regression, survival, diagnostic..." name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="Chapter 5 Sample Size &amp; Power | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/sec-ch-05-power.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Sample-size and power calculations for the designs covered in the rest of the book — t-tests, ANOVA, regression, survival, diagnostic..." property="og:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Sample-size and power calculations for the designs covered in the rest of the book — t-tests, ANOVA, regression, survival, diagnostic..." property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="Chapter 5 Sample Size &amp; Power | Methods in R" name="twitter:title">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Sample-size and power calculations for the designs covered in the rest of the book — t-tests, ANOVA, regression, survival, diagnostic..." name="twitter:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Sample-size and power calculations for the designs covered in the rest of the book — t-tests, ANOVA, regression, survival, diagnostic..." name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -130,7 +130,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-05-power.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-05-power.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (32)</summary><ol><li><a href="read-05-power-effect-size-cohens-d.html">5.3 Effect Size: Cohen’s d</a></li><li><a href="read-05-power-effect-size-cohens-h.html">5.4 Effect Size: Cohen’s h</a></li><li><a href="read-05-power-effect-size-eta-squared.html">5.5 Effect Size: Eta-Squared</a></li><li><a href="read-05-power-minimum-detectable-effect.html">5.6 Minimum Detectable Effect</a></li><li><a href="read-05-power-post-hoc-power-controversy.html">5.7 Post-Hoc Power: A Controversy</a></li><li><a href="read-05-power-power-agreement-kappa.html">5.8 Power for Agreement (Kappa)</a></li><li><a href="read-05-power-power-analysis-introduction.html">5.9 Power Analysis: Introduction</a></li><li><a href="read-05-power-power-anova.html">5.10 Power for One-Way ANOVA</a></li><li><a href="read-05-power-power-bland-altman.html">5.11 Power for Bland-Altman Studies</a></li><li><a href="read-05-power-power-chi-squared.html">5.12 Power for Chi-Squared Tests</a></li><li><a href="read-05-power-power-cluster-rct.html">5.13 Power for Cluster-RCT</a></li><li><a href="read-05-power-power-correlation.html">5.14 Power for Correlation Tests</a></li><li><a href="read-05-power-power-cox-regression.html">5.15 Power for Cox Regression</a></li><li><a href="read-05-power-power-crossover.html">5.16 Power for Crossover Trials</a></li><li><a href="read-05-power-power-diagnostic-accuracy.html">5.17 Power for Diagnostic Accuracy</a></li><li><a href="read-05-power-power-equivalence-tost.html">5.18 Power for Equivalence (TOST)</a></li><li><a href="read-05-power-power-icc.html">5.19 Power for ICC</a></li><li><a href="read-05-power-power-linear-regression.html">5.20 Power for Linear Regression</a></li><li><a href="read-05-power-power-logistic-regression.html">5.21 Power for Logistic Regression</a></li><li><a href="read-05-power-power-logrank-test.html">5.22 Power for the Log-Rank Test</a></li><li><a href="read-05-power-power-mcnemar.html">5.23 Power for McNemar’s Test</a></li><li><a href="read-05-power-power-non-inferiority.html">5.24 Power for Non-Inferiority Trials</a></li><li><a href="read-05-power-power-one-proportion.html">5.25 Power for One-Proportion Test</a></li><li><a href="read-05-power-power-one-sample-t.html">5.26 Power for One-Sample t-Test</a></li><li><a href="read-05-power-power-paired-t.html">5.27 Power for Paired t-Test</a></li><li><a href="read-05-power-power-repeated-measures.html">5.28 Power for Repeated-Measures ANOVA</a></li><li><a href="read-05-power-power-stepped-wedge.html">5.29 Power for Stepped-Wedge Trials</a></li><li><a href="read-05-power-power-two-proportions.html">5.30 Power for Two-Proportion Test</a></li><li><a href="read-05-power-power-two-sample-t.html">5.31 Sample Size for a Two-Sample t-Test</a></li><li><a href="read-05-power-sensitivity-analysis-sample-size.html">5.32 Sample Size Sensitivity Analysis</a></li><li><a href="read-05-power-labs-lab-power-closed-form-and-simulation.html">5.33 Week 1, Session 5 — Power: closed-form and simulation</a></li><li><a href="read-05-power-labs-lab-sample-size-power-and-quarto-reporting.html">5.34 Week 4, Session 5 — Sample size, power, and Quarto reporting</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <p>Sample-size and power calculations for the designs covered in the rest of the book — t-tests, ANOVA, regression, survival, diagnostic accuracy, equivalence and non-inferiority, sequential designs. Each method page includes the exact <code>pwr</code> or simulation call.</p>
@@ -380,7 +380,7 @@
 <ul>
 <li>Use Hedges’ <span class="math inline">\(g\)</span> in meta-analysis; it’s the small-sample-corrected version that combines across studies fairly.</li>
 <li>Paired designs should use <span class="math inline">\(d_z\)</span>, not two-sample <span class="math inline">\(d\)</span>; the two are not interchangeable.</li>
-<li>Report both the standardised effect and the raw effect in units that matter clinically.</li>
+<li>Report the standardised effect together with the raw effect expressed in clinically relevant units.</li>
 <li>Cohen’s thresholds vary across fields; cite a field-appropriate reference.</li>
 <li>Confidence intervals for <span class="math inline">\(d\)</span> (e.g., from <code>effectsize</code>) are asymmetric; do not assume symmetric.</li>
 </ul>
@@ -393,9 +393,9 @@
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-effect-size-cohens-d-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-effect-size-cohens-d-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-effect-size-cohens-d-see-also-labs-in-this-chapter" number="5.3.10">
@@ -470,7 +470,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">5.4.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-effect-size-cohens-h-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Prefer Cohen’s <span class="math inline">\(h\)</span> over the raw risk difference for sample-size and power calculations because <span class="math inline">\(h\)</span> is the natural input to the Normal-approximation formulas and accounts for the non-constant variance of a proportion across the 0-to-1 scale.</li>
+<li>For sample-size and power calculations, prefer Cohen’s <span class="math inline">\(h\)</span> to the raw risk difference because <span class="math inline">\(h\)</span> is the natural input to the Normal-approximation formulas and accounts for the non-constant variance of a proportion across the 0-to-1 scale.</li>
 <li>For rare events (near 0) or common events (near 1), even small raw differences correspond to relatively large <span class="math inline">\(h\)</span> values and are detectable with fewer subjects than mid-range proportions; this counterintuitive property is a consequence of the variance-stabilising transformation and explains why screening trials of rare conditions can detect small absolute increases efficiently.</li>
 <li>Cohen’s <span class="math inline">\(h\)</span> is symmetric: <span class="math inline">\(h(p_1, p_2) = -h(p_2, p_1)\)</span>, and the sign carries the direction of the comparison; always report the sign and the directional interpretation.</li>
 <li>In reporting and interpretation, translate <span class="math inline">\(h\)</span> back to the raw proportions used as inputs; an <span class="math inline">\(h\)</span> of 0.28 means little to a clinical reader without the corresponding “from 10 % to 20 %” framing.</li>
@@ -492,9 +492,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-effect-size-cohens-h-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-effect-size-cohens-h-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-effect-size-cohens-h-see-also-labs-in-this-chapter" number="5.4.11">
@@ -586,7 +586,7 @@ manuscript’s application of the method.</p>
 <li>Use generalised <span class="math inline">\(\eta_G^2\)</span> (Bakeman, 2005) for mixed designs that combine within-subjects and between-subjects factors; it gives effect sizes that are directly comparable across the two types of factor, where partial <span class="math inline">\(\eta_p^2\)</span> is not.</li>
 <li>Prefer omega-squared <span class="math inline">\(\omega^2\)</span> in small samples (typically <span class="math inline">\(n &lt; 30\)</span> per cell); <span class="math inline">\(\eta^2\)</span> is upward-biased in small samples and <span class="math inline">\(\omega^2\)</span> corrects this. Report both when feasible.</li>
 <li>Always report a confidence interval on the effect size, not just the point estimate; CIs on <span class="math inline">\(\eta^2\)</span> are non-central-<span class="math inline">\(F\)</span>-based and are reported by <code>effectsize::eta_squared()</code> directly.</li>
-<li>Cohen’s thresholds (0.01 / 0.06 / 0.14) come from behavioural research and may not be appropriate benchmarks in biomedical or physical-science contexts where larger effects are routinely expected; interpret thresholds in light of substantive expectations rather than treating them as universal.</li>
+<li>Cohen’s thresholds (0.01 / 0.06 / 0.14) originate in behavioural research. They may be inappropriate for biomedical or physical-science applications in which larger effects are routinely expected. Interpret these thresholds in the context of the expected effects, as they are not universal.</li>
 <li>For the related <span class="math inline">\(f^2 = \eta^2/(1 - \eta^2)\)</span> effect size used in regression power analysis, the conversion is direct and useful when designing follow-up studies based on existing ANOVA results.</li>
 </ul>
 </div>
@@ -604,9 +604,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-effect-size-eta-squared-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-effect-size-eta-squared-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-effect-size-eta-squared-see-also-labs-in-this-chapter" number="5.5.11">
@@ -687,7 +687,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Report the minimum detectable effect explicitly when sample size is constrained; this prevents inflated claims of null effects (“no significant difference”) when the study was simply too small to detect a clinically meaningful effect, a recurring problem in the literature.</li>
 <li>Couple MDE reporting with explicit discussion of whether the MDE is clinically or scientifically meaningful; an MDE that exceeds the smallest meaningful effect tells readers the study could not have detected the truth even if it were present.</li>
-<li>For exploratory pilot studies, report MDE in place of formal hypothesis testing; pilot studies are not powered for inference and the MDE conveys the design’s sensitivity honestly.</li>
+<li>For exploratory pilot studies, report the MDE in place of formal hypothesis testing. These studies are not powered for inference, and the MDE describes the sensitivity of the design explicitly.</li>
 <li>MDE inflates rapidly for sub-group analyses (smaller <span class="math inline">\(n\)</span> per cell), cluster-adjusted analyses (larger effective standard errors), repeated-measures designs with low correlation, and any setting where the effective sample size is reduced from the nominal <span class="math inline">\(n\)</span>. Account for these factors in the MDE calculation, not just the headline figure.</li>
 <li>Simulation-based MDE estimation is recommended for complex designs (mixed-effects models, longitudinal data with informative dropout, generalised linear models with heavy-tailed outcomes) where the standard non-central-distribution formulas do not apply directly.</li>
 <li>Pre-register the MDE in the protocol or analysis plan; reporting MDE only after the fact when results turn out non-significant is methodologically suspect, while a pre-registered MDE protects against that interpretation.</li>
@@ -707,9 +707,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-minimum-detectable-effect-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-minimum-detectable-effect-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-minimum-detectable-effect-see-also-labs-in-this-chapter" number="5.6.11">
@@ -825,9 +825,9 @@ MDE at n = 30: d = 0.52  # effect &gt;= this detectable with 80% power</code></p
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-post-hoc-power-controversy-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-post-hoc-power-controversy-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-post-hoc-power-controversy-see-also-labs-in-this-chapter" number="5.7.10">
@@ -907,7 +907,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Kappa’s variance depends substantially on the marginal prevalences; very imbalanced marginals (e.g., one category at 5 % prevalence) inflate the variance and require more subjects than balanced marginals at the same expected kappa value.</li>
 <li>Weighted kappa for ordinal categories has smaller standard error than unweighted kappa for nominal categories with the same number of categories; adjust the sample-size calculation accordingly using the weighted-kappa variance formula.</li>
-<li>Multi-rater kappa (Fleiss’s kappa) requires a different sample-size calculation than two-rater Cohen’s kappa; use <code>samplesize::kappa.sample.size()</code> or simulation-based approaches for the multi-rater design.</li>
+<li>The sample-size calculation for multi-rater kappa (Fleiss’s kappa) differs from that for two-rater Cohen’s kappa. Use <code>samplesize::kappa.sample.size()</code> or simulation-based approaches for the multi-rater design.</li>
 <li>Always report the marginal prevalences and the assumed agreement matrix in the protocol, not just the expected kappa estimate; reviewers cannot reproduce the calculation without them, and the marginals materially affect the variance.</li>
 <li>For continuous ratings, the appropriate reliability statistic is the intraclass correlation coefficient (ICC), and a separate sample-size calculation applies; do not dichotomise continuous ratings to compute kappa.</li>
 <li>For the kappa-paradox situation where high observed agreement coincides with low kappa due to imbalanced marginals, consider reporting both kappa and the prevalence- and bias-adjusted kappa (PABAK) for a fuller picture of reliability.</li>
@@ -927,9 +927,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-agreement-kappa-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-agreement-kappa-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-agreement-kappa-see-also-labs-in-this-chapter" number="5.8.11">
@@ -1063,9 +1063,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-analysis-introduction-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-analysis-introduction-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-analysis-introduction-see-also-labs-in-this-chapter" number="5.9.10">
@@ -1150,7 +1150,7 @@ manuscript’s application of the method.</p>
 <li>Unbalanced designs have lower power than balanced designs at the same total <span class="math inline">\(N\)</span>; the loss is small for modest imbalances but grows quickly for ratios more extreme than 2:1. Plan for balance whenever feasible.</li>
 <li>For many groups with a single pre-specified contrast of primary interest (e.g., linear trend across ordered groups, treatment-vs-control contrast), pre-specified contrast tests have higher power than the omnibus <span class="math inline">\(F\)</span>-test and should be used in preference.</li>
 <li>Simulation-based power (<code>simr</code>, <code>Superpower</code>, <code>faux</code>) is more flexible for complex designs — unbalanced cells, heterogeneous variances, non-Normal outcomes, mixed-effects structures — and is increasingly the default approach in modern protocol development.</li>
-<li>For factorial ANOVA (two or more between-subjects factors), the calculation extends naturally with effect sizes for each main effect and interaction; <code>Superpower::ANOVA_power()</code> is the standard tool.</li>
+<li>For factorial ANOVA (two or more between-subjects factors), the calculation extends naturally to include an effect size for each main effect and interaction. <code>Superpower::ANOVA_power()</code> is the standard tool.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-anova-r-packages-used" number="5.10.9">
@@ -1167,9 +1167,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-anova-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-anova-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-anova-see-also-labs-in-this-chapter" number="5.10.11">
@@ -1257,7 +1257,7 @@ manuscript’s application of the method.</p>
 <li>Non-constant bias across the measurement range (proportional bias) invalidates simple LoA reporting; regress differences on means to detect proportional bias, and if present, compute LoA conditional on the measurement value.</li>
 <li>For one-sided clinical-acceptance criteria (e.g., upper LoA must be below a tolerance threshold), adjust the calculation to target a one-sided 95 % CI upper bound; the sample-size factor changes correspondingly and is well-documented in the precision-based literature.</li>
 <li>Report the target LoA half-width explicitly in the methods section; vague phrases like “adequate precision” are no longer acceptable in regulatory submissions or method-comparison publications, where reviewers expect explicit precision targets.</li>
-<li>For ratio-scale outcomes with proportional measurement error, log-transform before computing LoA; the LoA on the log scale back-transforms to a multiplicative LoA that is more interpretable.</li>
+<li>For ratio-scale outcomes with proportional measurement error, perform a logarithmic transformation before calculating the LoA. Back-transformation of the limits gives multiplicative LoA that are easier to interpret.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-bland-altman-r-packages-used" number="5.11.9">
@@ -1274,9 +1274,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-bland-altman-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-bland-altman-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-bland-altman-see-also-labs-in-this-chapter" number="5.11.11">
@@ -1355,7 +1355,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Convert real-world quantities — relative risks, odds ratios, differences in proportions — to Cohen’s <span class="math inline">\(w\)</span> via the contingency-table formula rather than guessing; using a generic “medium” benchmark when the underlying scientific question implies a different magnitude is a recurring source of mis-powered studies.</li>
-<li>Required sample size grows roughly linearly with degrees of freedom at fixed <span class="math inline">\(w\)</span>; spreading effects across more cells (e.g., 5×5 vs 2×2) reduces the per-cell signal and inflates the sample-size requirement.</li>
+<li>At a fixed <span class="math inline">\(w\)</span>, the required sample size increases approximately linearly with the degrees of freedom. Thus, spreading effects across more cells (e.g., 5×5 vs 2×2) reduces the per-cell signal and inflates the sample-size requirement.</li>
 <li>For small expected cell counts that would invalidate the chi-squared approximation, plan to use Fisher’s exact test and estimate power by Monte Carlo simulation; the asymptotic chi-squared power calculation is unreliable in the small-sample regime where exact tests are needed.</li>
 <li>If the alternative-hypothesis cell proportions are themselves uncertain, pre-specify a sensitivity range and report power across the range; this is increasingly expected by reviewers and protects against under-powering when the assumed proportions turn out to be optimistic.</li>
 <li>Chi-squared power calculations are approximate (the non-central chi-squared assumes large samples); simulation-based power is safer for complex designs, sparse-data scenarios, or when the test statistic deviates from the standard Pearson form.</li>
@@ -1376,9 +1376,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-chi-squared-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-chi-squared-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-chi-squared-see-also-labs-in-this-chapter" number="5.12.11">
@@ -1484,9 +1484,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-cluster-rct-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-cluster-rct-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-cluster-rct-see-also-labs-in-this-chapter" number="5.13.10">
@@ -1564,7 +1564,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">5.14.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-correlation-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Testing <span class="math inline">\(\rho\)</span> against a non-zero reference value requires a modified Fisher-<span class="math inline">\(z\)</span> formula that accounts for the difference between <span class="math inline">\(\mathrm{atanh}(\rho_0)\)</span> and <span class="math inline">\(\mathrm{atanh}(\rho_1)\)</span>; use <code>pwrss::pwrss.z.corr()</code> or compute manually rather than relying on the standard <code>pwr.r.test()</code> which assumes <span class="math inline">\(\rho_0 = 0\)</span>.</li>
+<li>To test <span class="math inline">\(\rho\)</span> against a non-zero reference value, use a modified Fisher-<span class="math inline">\(z\)</span> formula that accounts for the difference between <span class="math inline">\(\mathrm{atanh}(\rho_0)\)</span> and <span class="math inline">\(\mathrm{atanh}(\rho_1)\)</span>; use <code>pwrss::pwrss.z.corr()</code> or compute manually rather than relying on the standard <code>pwr.r.test()</code> which assumes <span class="math inline">\(\rho_0 = 0\)</span>.</li>
 <li>For Spearman correlations, inflate the Pearson-based <span class="math inline">\(n\)</span> by approximately 9 % to reflect the slight efficiency loss of the rank-based test under bivariate Normality; for non-Normal underlying data the rank-based test can actually be more efficient.</li>
 <li>Correlations near <span class="math inline">\(\pm 1\)</span> have lower sampling variance than correlations near zero (a consequence of the bounded support); Fisher’s <span class="math inline">\(z\)</span>-transformation handles this automatically by mapping <span class="math inline">\(r\)</span> to a scale where the variance is approximately constant.</li>
 <li>When many correlations are tested simultaneously (e.g., a correlation matrix of 10 variables yields 45 pairs), adjust <span class="math inline">\(\alpha\)</span> for multiplicity using Bonferroni or false-discovery-rate procedures, and recompute power against the adjusted threshold.</li>
@@ -1586,9 +1586,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-correlation-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-correlation-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-correlation-see-also-labs-in-this-chapter" number="5.14.11">
@@ -1687,9 +1687,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-cox-regression-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-cox-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-cox-regression-see-also-labs-in-this-chapter" number="5.15.10">
@@ -1789,9 +1789,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-crossover-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-crossover-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-crossover-see-also-labs-in-this-chapter" number="5.16.10">
@@ -1891,9 +1891,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-diagnostic-accuracy-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-diagnostic-accuracy-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-diagnostic-accuracy-see-also-labs-in-this-chapter" number="5.17.10">
@@ -1969,7 +1969,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>The equivalence margin is a substantive and regulatory choice, not a statistical one; set it based on clinical or regulatory conventions (e.g., the 80–125 % bioequivalence margin) or on a pre-specified clinical-acceptance criterion, and justify the choice in the protocol.</li>
-<li>Power drops sharply as the anticipated true effect approaches the equivalence margin; always include sensitivity analysis over a plausible range of true effects to demonstrate that the design is robust to mild deviations from the central assumption.</li>
+<li>Power decreases markedly as the anticipated true effect approaches the equivalence margin. Always include a sensitivity analysis over a plausible range of true effects to demonstrate that the design is robust to mild deviations from the central assumption.</li>
 <li>Crossover bioequivalence trials use within-subject variance (<span class="math inline">\(\mathrm{CV}_w\)</span>), which is typically smaller than between-subject variance; plan accordingly with the appropriate within-subject CV from pilot or literature.</li>
 <li>Asymmetric equivalence margins are supported by most TOST tools (<code>low_eqbound</code> ≠ <code>high_eqbound</code>) and are useful when only one direction of effect carries a clinical penalty; for example, a drug that is allowed to be more effective but not less effective than the reference.</li>
 <li>Non-inferiority testing is mathematically a one-sided TOST against a single non-inferiority margin; the required sample size is roughly half of a two-sided equivalence test for the same margin and assumptions, reflecting the simpler hypothesis.</li>
@@ -1990,9 +1990,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-equivalence-tost-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-equivalence-tost-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-equivalence-tost-see-also-labs-in-this-chapter" number="5.18.11">
@@ -2072,7 +2072,7 @@ manuscript’s application of the method.</p>
 <li>Small <span class="math inline">\(n\)</span> produces wide ICC confidence intervals; for reliability claims supporting clinical use, aim for a 95 % CI lower bound above 0.75 (good) or 0.90 (excellent), per Koo and Li (2016) recommendations.</li>
 <li>Sensitivity analysis varying the expected <span class="math inline">\(\rho\)</span> across a realistic range is standard practice; protocols with a single point estimate of <span class="math inline">\(\rho\)</span> are increasingly flagged by reviewers, who expect an honest acknowledgement of uncertainty.</li>
 <li>Published reliability studies historically have small samples and produce poorly characterised ICC estimates; planning conservatively (assuming <span class="math inline">\(\rho\)</span> at the lower end of pilot CIs) protects against under-powered ICC validation.</li>
-<li>For agreement on categorical ratings, use Cohen’s or Fleiss’s kappa rather than ICC; the sample-size frameworks differ but the planning principles are analogous.</li>
+<li>For agreement on categorical ratings, use Cohen’s or Fleiss’s kappa in place of the ICC. The sample-size calculations differ, although the principles of planning are analogous.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-icc-r-packages-used" number="5.19.9">
@@ -2089,9 +2089,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-icc-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-icc-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-icc-see-also-labs-in-this-chapter" number="5.19.11">
@@ -2165,7 +2165,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">5.20.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-power-linear-regression-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Convert anticipated <span class="math inline">\(R^2\)</span> expectations to <span class="math inline">\(f^2\)</span> using the formulas above; the conversion is non-linear and a “small <span class="math inline">\(R^2\)</span>” of 0.05 corresponds to <span class="math inline">\(f^2 \approx 0.053\)</span>, while a “medium <span class="math inline">\(R^2\)</span>” of 0.13 corresponds to <span class="math inline">\(f^2 \approx 0.15\)</span>.</li>
+<li>Use the preceding formulas to convert the anticipated <span class="math inline">\(R^2\)</span> to <span class="math inline">\(f^2\)</span>. The conversion is non-linear, and a “small <span class="math inline">\(R^2\)</span>” of 0.05 corresponds to <span class="math inline">\(f^2 \approx 0.053\)</span>, while a “medium <span class="math inline">\(R^2\)</span>” of 0.13 corresponds to <span class="math inline">\(f^2 \approx 0.15\)</span>.</li>
 <li>Small incremental effects (<span class="math inline">\(f^2 &lt; 0.05\)</span>) require very large samples to detect; weigh the cost-benefit honestly and consider whether a smaller incremental effect is genuinely scientifically interesting.</li>
 <li>Interactions, polynomial terms, and dummy-coded categorical variables each add to the predictor count <span class="math inline">\(u\)</span> and inflate the standard errors of individual coefficients; the sample-size calculation must reflect the actual model structure.</li>
 <li>Pre-specify the minimum detectable incremental effect of interest in the protocol; avoid post-hoc rationalisation of the chosen <span class="math inline">\(f^2\)</span> to match the achieved power, which is a form of HARKing.</li>
@@ -2187,9 +2187,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-linear-regression-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-linear-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-linear-regression-see-also-labs-in-this-chapter" number="5.20.11">
@@ -2293,9 +2293,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-logistic-regression-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-logistic-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-logistic-regression-see-also-labs-in-this-chapter" number="5.21.10">
@@ -2378,7 +2378,7 @@ manuscript’s application of the method.</p>
 <li>For interim monitoring, use alpha-spending group-sequential designs (<code>gsDesign</code>, <code>rpact</code>) with information-fraction-based analysis timing — typically every <span class="math inline">\(D/4\)</span> events for a four-stage design — rather than fixed calendar-time analyses.</li>
 <li>Report the assumed accrual pattern and expected follow-up duration explicitly; they determine the event yield from a given enrolment target, and trial outcomes vary substantially when these assumptions are wrong.</li>
 <li>For competing risks, the log-rank test is not the appropriate inferential tool; use the Fine-Gray subdistribution-hazard test and its corresponding power-analysis tools (<code>cmprsk</code>, <code>crrSC::power.crr()</code>).</li>
-<li>Sensitivity analysis over a range of plausible hazard ratios is standard; protocols with a single point HR are increasingly flagged by reviewers, who expect a defensible bracket.</li>
+<li>Sensitivity analysis across a range of plausible hazard ratios is standard. Reviewers increasingly question protocols specifying a single HR and expect a justified range.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-logrank-test-r-packages-used" number="5.22.9">
@@ -2395,9 +2395,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-logrank-test-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-logrank-test-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-logrank-test-see-also-labs-in-this-chapter" number="5.22.11">
@@ -2501,9 +2501,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-mcnemar-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-mcnemar-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-mcnemar-see-also-labs-in-this-chapter" number="5.23.11">
@@ -2610,9 +2610,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-non-inferiority-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-non-inferiority-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-non-inferiority-see-also-labs-in-this-chapter" number="5.24.10">
@@ -2700,7 +2700,7 @@ manuscript’s application of the method.</p>
 <li>One-sided tests require less sample size than two-sided tests if the direction of effect is pre-specified and scientifically justified; the trade-off is that a result in the unexpected direction cannot be reported as significant.</li>
 <li>Sensitivity analysis over a range of plausible <span class="math inline">\(p_1\)</span> values is standard; protocols with a single point estimate of <span class="math inline">\(p_1\)</span> are increasingly flagged by reviewers, who expect a defensible bracket and a justification of the lower bound used for the sample-size determination.</li>
 <li>For <span class="math inline">\(p_0\)</span> near 0.5, the test is approximately symmetric and the variance is maximised, so power per unit of <span class="math inline">\(n\)</span> is at its maximum; for <span class="math inline">\(p_0\)</span> near 0 or 1 the variance is small and the test can be very efficient at detecting small absolute differences.</li>
-<li>Continuity-correction options (Yates correction) marginally affect Normal-approximation power calculations; modern software defaults vary, so check what your sample-size tool is computing.</li>
+<li>The choice of continuity correction (Yates correction) has a marginal effect on power calculations based on the Normal approximation. As software defaults vary, verify the calculation performed by the sample-size tool.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-one-proportion-r-packages-used" number="5.25.9">
@@ -2717,9 +2717,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-one-proportion-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-one-proportion-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-one-proportion-see-also-labs-in-this-chapter" number="5.25.11">
@@ -2802,7 +2802,7 @@ manuscript’s application of the method.</p>
 <li>For very small effect sizes, sample sizes grow rapidly: halving <span class="math inline">\(d\)</span> quadruples the required <span class="math inline">\(n\)</span> because power scales with <span class="math inline">\(d \sqrt n\)</span>. A clear-headed choice of the smallest clinically meaningful <span class="math inline">\(d\)</span> is therefore essential, and pilot-data <span class="math inline">\(d\)</span> estimates should be treated with appropriate uncertainty.</li>
 <li>One-sided power at <span class="math inline">\(\alpha\)</span> approximately equals two-sided power at <span class="math inline">\(2\alpha\)</span> when the true effect is in the hypothesised direction; the rule of thumb is useful for quick comparisons but exact non-central <span class="math inline">\(t\)</span> computation is preferred for the protocol calculation.</li>
 <li>Choose <span class="math inline">\(d\)</span> on the basis of the minimum clinically important difference (MCID) or smallest scientifically meaningful effect, not the expected effect from pilot data; powering for the expected effect leads to under-powered trials when the truth is more modest.</li>
-<li>Inflate the calculated sample size for expected attrition, dropout, or non-evaluable observations; a 15–20 % inflation is typical for clinical studies, with field-specific norms varying.</li>
+<li>Increase the calculated sample size to account for expected attrition, dropout, or non-evaluable observations. An increase of 15–20 % is typical in clinical studies, although conventions vary between fields.</li>
 <li>Distinguish achievable power (post-hoc, computed from observed effect size) from planned power (a priori); only planned power is methodologically valid, and “post-hoc power” calculations are widely discouraged because they are mathematically determined by the observed <span class="math inline">\(p\)</span>-value.</li>
 </ul>
 </div>
@@ -2820,9 +2820,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-one-sample-t-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-one-sample-t-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-one-sample-t-see-also-labs-in-this-chapter" number="5.26.11">
@@ -2905,7 +2905,7 @@ manuscript’s application of the method.</p>
 <li>Pre-specify the expected within-subject correlation <span class="math inline">\(\rho\)</span> from pilot data or published literature, and conduct a sensitivity analysis over a plausible range — typically <span class="math inline">\(\rho \in [0.3, 0.8]\)</span>. The sample-size calculation is sensitive to this assumption, and protocols should defend the chosen value.</li>
 <li>When <span class="math inline">\(\rho = 0\)</span> the paired design reduces to the independent-groups case at half the per-condition sample size; the paired design is genuinely advantageous only when within-subject correlation is meaningfully positive, which is almost always the case in repeated-measures contexts.</li>
 <li>Report the effect size in paired <span class="math inline">\(d_z\)</span> form (where the denominator is the difference SD) rather than two-sample <span class="math inline">\(d\)</span> form (where the denominator is the within-group SD); the two are commonly confused and lead to apparent disagreements in power calculations across software packages.</li>
-<li>Missing one member of a pair drops the entire pair from the analysis; this attrition pattern is more wasteful than in independent-groups designs and should be reflected in the sample-size inflation factor.</li>
+<li>If one member of a pair is missing, the entire pair is excluded from the analysis. The resulting loss is greater than in independent-groups designs and should be accounted for in the sample-size inflation factor.</li>
 <li>For more than two repeated measures (three time points, multiple conditions per subject), use repeated-measures ANOVA or mixed-effects power calculations rather than treating the design as a series of pairwise paired tests; the multi-condition analysis is more efficient and avoids multiplicity adjustments.</li>
 <li>Pilot estimates of <span class="math inline">\(\rho\)</span> have substantial uncertainty in small samples; using the lower end of a CI on <span class="math inline">\(\rho\)</span> for power planning is a conservative approach that protects against an over-optimistic point estimate.</li>
 </ul>
@@ -2924,9 +2924,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-paired-t-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-paired-t-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-paired-t-see-also-labs-in-this-chapter" number="5.27.11">
@@ -3008,7 +3008,7 @@ manuscript’s application of the method.</p>
 <li>For mixed designs combining between-subjects and within-subjects factors, use <code>wp.rmanova(type = 2)</code> or <code>type = 3</code> for the appropriate stratum, or use simulation for non-standard designs; classical formulas can be brittle in mixed designs with complex interaction structures.</li>
 <li>Higher numbers of repeated measurements per subject inflate power dramatically because each subject contributes more information; planners often face a trade-off between recruiting more subjects (expensive, slow) and measuring each subject more times (cheap, fast).</li>
 <li>When the primary scientific question is a specific contrast (a linear trend over time, a difference between two conditions), a contrast-specific power calculation typically yields more power than the omnibus <span class="math inline">\(F\)</span>-test and should be used in preference; the omnibus test diffuses power across all interactions.</li>
-<li>For non-Normal outcomes, unbalanced data, or designs with informative dropout, simulation via a linear mixed-effects model (using <code>simr::powerSim()</code>) is the gold-standard approach; classical formulas assume a balanced complete-data design and Normality.</li>
+<li>For non-Normal outcomes, unbalanced data, or designs with informative dropout, simulation via a linear mixed-effects model (using <code>simr::powerSim()</code>) is the gold-standard approach; the classical formulas assume a balanced design, complete data and Normality.</li>
 <li>Pilot estimates of <span class="math inline">\(\rho\)</span> have substantial uncertainty in small samples; use the lower end of a reasonable CI on <span class="math inline">\(\rho\)</span> for protective sample-size planning rather than the point estimate.</li>
 </ul>
 </div>
@@ -3026,9 +3026,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-repeated-measures-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-repeated-measures-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-repeated-measures-see-also-labs-in-this-chapter" number="5.28.11">
@@ -3128,9 +3128,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-stepped-wedge-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-stepped-wedge-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-stepped-wedge-see-also-labs-in-this-chapter" number="5.29.10">
@@ -3212,7 +3212,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Equal allocation (1:1) is most efficient for detecting a difference between two proportions; unequal allocation (2:1, 3:1) costs 10–30 % more total <span class="math inline">\(n\)</span> for the same power and is justified only when the cost or feasibility of the two arms differs substantially.</li>
-<li>For rare events (<span class="math inline">\(p &lt; 0.01\)</span> in either arm), the Normal-approximation formulas are unreliable; use exact Fisher’s-test-based power calculations or simulation, available in <code>Exact::power.exact.test()</code> or via Monte Carlo enumeration.</li>
+<li>The Normal-approximation formulas are unreliable for rare events (<span class="math inline">\(p &lt; 0.01\)</span> in either arm). Use exact Fisher’s-test-based power calculations or simulation, available in <code>Exact::power.exact.test()</code> or via Monte Carlo enumeration.</li>
 <li>Continuity correction (Yates) inflates the required sample size slightly and is the historical default for <span class="math inline">\(2 \times 2\)</span> chi-squared tests; modern practice often omits it for likelihood-ratio or score tests, so verify what your software is computing.</li>
 <li>For cluster-randomised designs, inflate the calculated <span class="math inline">\(n\)</span> by the design effect <span class="math inline">\(1 + (\bar m - 1) \mathrm{ICC}\)</span>, where <span class="math inline">\(\bar m\)</span> is the average cluster size and ICC is the intraclass correlation; ignoring clustering grossly under-powers cluster trials.</li>
 <li>Cohen’s <span class="math inline">\(h\)</span> benchmarks (0.20 / 0.50 / 0.80) are useful for translating effect-size language into sample-size expectations, but tying the calculation to the actual expected proportions via <code>ES.h(p1, p2)</code> is more defensible than invoking the benchmarks directly.</li>
@@ -3233,9 +3233,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-two-proportions-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-two-proportions-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-two-proportions-see-also-labs-in-this-chapter" number="5.30.11">
@@ -3336,7 +3336,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Base your effect size on published data or a pilot, not on a convention like <span class="math inline">\(d = 0.5\)</span>. If the published effect is <span class="math inline">\(d = 0.3\)</span>, planning for <span class="math inline">\(d = 0.5\)</span> will leave you underpowered.</li>
-<li>Use Welch’s sample size for unequal variances (<code>pwr.t2n.test()</code> or <code>pwrss.t.2means()</code> with <code>sd1 != sd2</code>). It is slightly more conservative, which is what you want at the planning stage.</li>
+<li>Use Welch’s sample size for unequal variances (<code>pwr.t2n.test()</code> or <code>pwrss.t.2means()</code> with <code>sd1 != sd2</code>). The slightly more conservative estimate is desirable at the planning stage.</li>
 <li>Plan for loss to follow-up, noncompliance, and data exclusion by inflating the computed <span class="math inline">\(n\)</span> by a realistic percentage (typically 10-25%).</li>
 <li>If the minimum clinically important difference (MCID) is known in raw units, use that directly rather than translating to <span class="math inline">\(d\)</span>. It is more interpretable to clinicians.</li>
 <li>Always produce a sensitivity analysis: a curve of power against <span class="math inline">\(n\)</span>, or a tornado plot of sample size against plausible values of effect size and SD.</li>
@@ -3350,9 +3350,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-power-two-sample-t-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-power-two-sample-t-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-power-two-sample-t-see-also-labs-in-this-chapter" number="5.31.10">
@@ -3463,9 +3463,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-05-power.html#sec-chapters-05-power-sensitivity-analysis-sample-size-assumptions">assumptions</a> and
 <a href="sec-ch-05-power.html#sec-chapters-05-power-sensitivity-analysis-sample-size-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-05-power-sensitivity-analysis-sample-size-see-also-labs-in-this-chapter" number="5.32.11">
@@ -3677,7 +3677,7 @@ analysis of generalized linear mixed models</em>.</li>
 <span class="header-section-number">5.34.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#sec-chapters-05-power-labs-lab-sample-size-power-and-quarto-reporting-learning-objectives"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Compute analytic sample size for the core inferential designs.</li>
+<li>Calculate the sample size analytically for the principal inferential designs.</li>
 <li>Produce the same answer by simulation and understand when each
 approach is preferable.</li>
 <li>Assemble a short Quarto report whose numbers, tables, and figures all
@@ -4543,7 +4543,7 @@ the render trail will eventually break the numbers.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

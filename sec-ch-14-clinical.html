@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 14 Clinical Biostatistics | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Diagnostic test accuracy, agreement (Bland-Altman, kappa, ICC), biomarker development, prediction-model reporting under TRIPOD-AI, and..." name="description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Diagnostic test accuracy, agreement (Bland-Altman, kappa, ICC), biomarker development, prediction-model reporting under TRIPOD-AI, and..." name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="Chapter 14 Clinical Biostatistics | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/sec-ch-14-clinical.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Diagnostic test accuracy, agreement (Bland-Altman, kappa, ICC), biomarker development, prediction-model reporting under TRIPOD-AI, and..." property="og:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Diagnostic test accuracy, agreement (Bland-Altman, kappa, ICC), biomarker development, prediction-model reporting under TRIPOD-AI, and..." property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="Chapter 14 Clinical Biostatistics | Methods in R" name="twitter:title">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Diagnostic test accuracy, agreement (Bland-Altman, kappa, ICC), biomarker development, prediction-model reporting under TRIPOD-AI, and..." name="twitter:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Diagnostic test accuracy, agreement (Bland-Altman, kappa, ICC), biomarker development, prediction-model reporting under TRIPOD-AI, and..." name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -130,7 +130,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-14-clinical.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-14-clinical.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (40)</summary><ol><li><a href="read-14-clinical-adaptive-design.html">14.3 Adaptive Trial Designs</a></li><li><a href="read-14-clinical-alpha-spending.html">14.4 Alpha-Spending Functions</a></li><li><a href="read-14-clinical-baseline-adjustment-ancova.html">14.5 Baseline Adjustment with ANCOVA</a></li><li><a href="read-14-clinical-bland-altman-analysis.html">14.6 Bland-Altman Limits of Agreement</a></li><li><a href="read-14-clinical-blinding-procedures.html">14.7 Blinding Procedures</a></li><li><a href="read-14-clinical-block-randomization.html">14.8 Block Randomisation</a></li><li><a href="read-14-clinical-cluster-rct.html">14.9 Cluster-Randomised Trials</a></li><li><a href="read-14-clinical-cohens-kappa.html">14.10 Cohen’s Kappa</a></li><li><a href="read-14-clinical-conditional-power.html">14.11 Conditional Power</a></li><li><a href="read-14-clinical-cutpoint-selection.html">14.12 Cutpoint Selection</a></li><li><a href="read-14-clinical-diagnostic-accuracy.html">14.13 Diagnostic Test Accuracy</a></li><li><a href="read-14-clinical-equivalence-clinical.html">14.14 Clinical Equivalence Trials</a></li><li><a href="read-14-clinical-factorial-trial.html">14.15 Factorial Trials</a></li><li><a href="read-14-clinical-forest-plot-subgroup.html">14.16 Subgroup Forest Plots</a></li><li><a href="read-14-clinical-icc-continuous-agreement.html">14.17 Intraclass Correlation Coefficient (ICC)</a></li><li><a href="read-14-clinical-interim-analysis-group-sequential.html">14.18 Interim Analyses and Group Sequential Designs</a></li><li><a href="read-14-clinical-itt-vs-pp-analysis.html">14.19 ITT vs Per-Protocol Analysis</a></li><li><a href="read-14-clinical-likelihood-ratios.html">14.20 Likelihood Ratios</a></li><li><a href="read-14-clinical-minimization-algorithm.html">14.21 Minimisation Algorithm</a></li><li><a href="read-14-clinical-missing-data-rct.html">14.22 Missing Data in RCTs</a></li><li><a href="read-14-clinical-multiple-imputation.html">14.23 Multiple Imputation</a></li><li><a href="read-14-clinical-non-inferiority-margin.html">14.24 Non-Inferiority Margin Selection</a></li><li><a href="read-14-clinical-obrien-fleming-boundary.html">14.25 O’Brien-Fleming Boundary</a></li><li><a href="read-14-clinical-pocock-boundary.html">14.26 Pocock Boundary</a></li><li><a href="read-14-clinical-predictive-values-prevalence.html">14.27 Predictive Values and Prevalence</a></li><li><a href="read-14-clinical-randomization-methods.html">14.28 Randomisation Methods</a></li><li><a href="read-14-clinical-rct-design-crossover.html">14.29 Crossover RCT Design</a></li><li><a href="read-14-clinical-rct-design-parallel.html">14.30 Parallel-Group RCT Design</a></li><li><a href="read-14-clinical-reliability-cronbach-alpha.html">14.31 Reliability and Cronbach’s Alpha</a></li><li><a href="read-14-clinical-roc-analysis.html">14.32 ROC Analysis</a></li><li><a href="read-14-clinical-sample-size-reestimation.html">14.33 Sample Size Re-Estimation</a></li><li><a href="read-14-clinical-sensitivity-analysis-clinical.html">14.34 Sensitivity Analyses in Clinical Trials</a></li><li><a href="read-14-clinical-stepped-wedge-trial.html">14.35 Stepped-Wedge Trial</a></li><li><a href="read-14-clinical-stratified-randomization.html">14.36 Stratified Randomisation</a></li><li><a href="read-14-clinical-subgroup-analysis.html">14.37 Subgroup Analyses</a></li><li><a href="read-14-clinical-weighted-kappa.html">14.38 Weighted Kappa</a></li><li><a href="read-14-clinical-labs-lab-biomarker-statistics-youden-nri-decision-curves.html">14.39 Week 3, Session 3 — Biomarker statistics (Youden, NRI, decision curves)</a></li><li><a href="read-14-clinical-labs-lab-diagnostic-testing-se-sp-ppv-npv-lr.html">14.40 Week 2, Session 3 — Diagnostic testing: Se, Sp, PPV, NPV, LR</a></li><li><a href="read-14-clinical-labs-lab-kappa-icc-bland-altman.html">14.41 Week 4, Session 2 — Kappa, ICC, Bland–Altman</a></li><li><a href="read-14-clinical-labs-lab-tripod-ai-fairness-auditing-reproducibility-at-scale.html">14.42 Week 4, Session 5 — TRIPOD-AI, fairness auditing, reproducibility at scale</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <p>Diagnostic test accuracy, agreement (Bland-Altman, kappa, ICC), biomarker development, prediction-model reporting under TRIPOD-AI, and fairness audits. The chapter sits at the intersection of ML and biostatistics for a reason: that is where most regulatory submissions live.</p>
@@ -408,9 +408,9 @@
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-adaptive-design-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-adaptive-design-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-adaptive-design-see-also-labs-in-this-chapter" number="14.3.10">
@@ -518,9 +518,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-alpha-spending-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-alpha-spending-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-alpha-spending-see-also-labs-in-this-chapter" number="14.4.10">
@@ -623,9 +623,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-baseline-adjustment-ancova-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-baseline-adjustment-ancova-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-baseline-adjustment-ancova-see-also-labs-in-this-chapter" number="14.5.10">
@@ -720,7 +720,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">14.6.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-14-clinical-bland-altman-analysis-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always show both bias and LoA; correlation alone does not reveal systematic bias.</li>
+<li>Always report both bias and LoA. Correlation alone does not identify systematic bias.</li>
 <li>Check for proportional bias by regressing differences on means; a non-zero slope indicates non-constant bias.</li>
 <li>For replicated measurements per subject, adjust the LoA calculation (Bland-Altman 1999 extension).</li>
 <li>Report the clinical acceptance criterion <strong>before</strong> calculating LoA; otherwise post-hoc thresholding biases conclusions.</li>
@@ -735,9 +735,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-bland-altman-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-bland-altman-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-bland-altman-analysis-see-also-labs-in-this-chapter" number="14.6.10">
@@ -844,9 +844,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-blinding-procedures-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-blinding-procedures-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-blinding-procedures-see-also-labs-in-this-chapter" number="14.7.10">
@@ -932,7 +932,7 @@ manuscript’s application of the method.</p>
 <li>Document the block-size distribution in the SAP but withhold the actual block sequence from enrolling investigators; sharing the block sequence (even informally) compromises allocation concealment and is a recurring cause of CONSORT-cited methodological flaws.</li>
 <li>For stratified designs (by site, disease severity, age category), nest blocks within strata so that each stratum maintains independent arm balance; this is standard practice in multicentre trials and prevents centre-by-treatment confounding.</li>
 <li>Very large blocks reduce guessability further but also relax the boundary-balance guarantee at any given moment in enrolment; small to moderate blocks (2 to 6 in two-arm trials) are the standard compromise and adequately balance most trials.</li>
-<li>Commercial randomisation services (IWRS / IRT) manage the list, preserve concealment, and provide a tamper-proof audit trail; for sponsor-led trials the cost is justified by the regulatory protection.</li>
+<li>Commercial randomisation services (IWRS / IRT) maintain the list, preserve concealment and provide a tamper-proof audit trail. For sponsor-led trials, the cost is justified by the regulatory protection.</li>
 <li>For trials with more than two arms, use stratified blocked randomisation with appropriately sized blocks; permuted-block randomisation extends naturally to any number of arms with equal or unequal allocation ratios.</li>
 </ul>
 </div>
@@ -950,9 +950,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-block-randomization-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-block-randomization-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-block-randomization-see-also-labs-in-this-chapter" number="14.8.11">
@@ -1044,7 +1044,7 @@ manuscript’s application of the method.</p>
 <li>Even a small ICC (0.01) inflates required sample size substantially; budget accordingly.</li>
 <li>Pilot data or literature usually provides ICC; report both the planning value and the observed value.</li>
 <li>For few clusters (<span class="math inline">\(&lt; 30\)</span>), mixed-effects SE underestimates; use Kenward-Roger or Satterthwaite DF.</li>
-<li>Report per CONSORT extension for cluster trials; include number of clusters, cluster sizes, ICC.</li>
+<li>Follow the CONSORT extension for cluster trials and report the number of clusters, cluster sizes and ICC.</li>
 <li>Stratified or matched-pair cluster designs improve balance when cluster count is small.</li>
 </ul>
 </div>
@@ -1062,9 +1062,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-cluster-rct-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-cluster-rct-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-cluster-rct-see-also-labs-in-this-chapter" number="14.9.11">
@@ -1153,7 +1153,7 @@ manuscript’s application of the method.</p>
 <li>For more than two raters, use Fleiss’s kappa (a generalisation of Cohen’s kappa) or, when the rating is on an interval-like scale, the intraclass correlation coefficient (ICC); these handle multi-rater designs that Cohen’s kappa cannot.</li>
 <li>Confidence intervals on kappa via the delta method are routinely reported by <code>psych::cohen.kappa()</code>; bootstrap CIs are preferable for small samples or when the marginal distributions are very imbalanced.</li>
 <li>Distinguish inter-rater reliability (different raters on the same subjects) from intra-rater reliability (the same rater on different occasions); both can be assessed by kappa, but the design and inferential implications differ.</li>
-<li>For continuous outcomes use a Bland-Altman analysis or the ICC; kappa is appropriate only for categorical scales and is misleading when applied to continuous data after dichotomisation.</li>
+<li>For continuous outcomes, use a Bland-Altman analysis or the ICC. Kappa is appropriate only for categorical scales and is misleading when applied to continuous data after dichotomisation.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-cohens-kappa-r-packages-used" number="14.10.9">
@@ -1170,9 +1170,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-cohens-kappa-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-cohens-kappa-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-cohens-kappa-see-also-labs-in-this-chapter" number="14.10.11">
@@ -1285,9 +1285,9 @@ where <span class="math inline">\(Z_t\)</span> is the observed interim statistic
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-conditional-power-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-conditional-power-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-conditional-power-see-also-labs-in-this-chapter" number="14.11.11">
@@ -1378,7 +1378,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Internal cutpoints overfit the training data; cross-validate or use a separate holdout set.</li>
 <li>Clinical cutpoints should be stable, rounded to a meaningful precision, and validated prospectively.</li>
-<li>For screening tests, favour sensitivity; for confirmatory tests, favour specificity.</li>
+<li>Give priority to sensitivity in screening tests and to specificity in confirmatory tests.</li>
 <li>Report both the cutpoint and its downstream metrics (Sens, Spec, PPV, NPV, LR+, LR-).</li>
 <li>Decision-curve analysis (Vickers-Elkin) incorporates clinical utility across a range of threshold probabilities.</li>
 </ul>
@@ -1391,9 +1391,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-cutpoint-selection-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-cutpoint-selection-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-cutpoint-selection-see-also-labs-in-this-chapter" number="14.12.10">
@@ -1531,7 +1531,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">14.13.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-14-clinical-diagnostic-accuracy-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always report the reference standard explicitly and justify it as a gold standard.</li>
+<li>Always specify the reference standard explicitly and justify its use as a gold standard.</li>
 <li>Report sensitivity and specificity <em>with</em> predictive values, not instead of them. Predictive values are what the clinician uses; sensitivity and specificity are what the test provides.</li>
 <li>Use 95% Wilson or Clopper-Pearson intervals for proportions, not the Wald interval, which can extend outside <span class="math inline">\([0, 1]\)</span> or have poor coverage near 0 and 1.</li>
 <li>Avoid choosing a threshold from the same data that will report its performance; hold out a validation set or use cross-validation.</li>
@@ -1546,9 +1546,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-diagnostic-accuracy-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-diagnostic-accuracy-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-diagnostic-accuracy-see-also-labs-in-this-chapter" number="14.13.10">
@@ -1640,7 +1640,7 @@ manuscript’s application of the method.</p>
 <li>The bioequivalence margin (0.80 to 1.25) is fixed by FDA and EMA regulation; clinical equivalence margins for non-PK outcomes must be pre-specified and justified clinically, because the equivalence claim hinges entirely on the margin width.</li>
 <li>Reference-scaled bioequivalence (RSABE) is used for highly variable drugs with within-subject CV above 30 %; the equivalence margin is then widened proportionally to the reference-product variability, preserving statistical feasibility for inherently variable products.</li>
 <li>Replicate crossover designs (each subject receives test and reference twice) reduce within-subject variance and improve efficiency; they are the standard for highly variable drugs and increasingly the default in modern bioequivalence trials.</li>
-<li>Pre-specify the equivalence margin, washout period, and analysis model in the protocol; FDA and EMA scrutinise these choices closely, and post-hoc margin selection is grounds for rejection.</li>
+<li>Specify the equivalence margin, washout period and analysis model in advance in the protocol. FDA and EMA scrutinise these choices closely, and post-hoc margin selection is grounds for rejection.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-equivalence-clinical-r-packages-used" number="14.14.9">
@@ -1657,9 +1657,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-equivalence-clinical-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-equivalence-clinical-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-equivalence-clinical-see-also-labs-in-this-chapter" number="14.14.11">
@@ -1756,9 +1756,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-factorial-trial-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-factorial-trial-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-factorial-trial-see-also-labs-in-this-chapter" number="14.15.10">
@@ -1853,7 +1853,7 @@ manuscript’s application of the method.</p>
 <li>Show the overall trial effect prominently, at the top or bottom of the plot, as the reference against which subgroup deviations are read; subgroup forest plots without an overall reference line are difficult to interpret.</li>
 <li>For odds ratios, hazard ratios, or risk ratios, use a logarithmic scale on the horizontal axis; on the linear scale, ratios appear asymmetric and visual judgements of “large” vs “small” effects become misleading.</li>
 <li>Include the formal interaction <span class="math inline">\(p\)</span>-value in the figure or directly beside it; this discourages the well-known fallacy of comparing within-subgroup <span class="math inline">\(p\)</span>-values, which are always under-powered and routinely yield “significant in one subgroup, not the other” patterns by chance alone.</li>
-<li>Keep the number of subgroups manageable (typically 5–10); too many subgroups crowd the plot and create false-positive risk through multiple comparisons even with correct interaction-test reporting.</li>
+<li>Limit the number of subgroups to a manageable range (typically 5–10). Too many subgroups crowd the plot and create false-positive risk through multiple comparisons even with correct interaction-test reporting.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-forest-plot-subgroup-r-packages-used" number="14.16.9">
@@ -1870,9 +1870,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-forest-plot-subgroup-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-forest-plot-subgroup-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-forest-plot-subgroup-see-also-labs-in-this-chapter" number="14.16.11">
@@ -1980,9 +1980,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-icc-continuous-agreement-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-icc-continuous-agreement-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-icc-continuous-agreement-see-also-labs-in-this-chapter" number="14.17.10">
@@ -2082,9 +2082,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-interim-analysis-group-sequential-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-interim-analysis-group-sequential-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-interim-analysis-group-sequential-see-also-labs-in-this-chapter" number="14.18.10">
@@ -2190,9 +2190,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-itt-vs-pp-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-itt-vs-pp-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-itt-vs-pp-analysis-see-also-labs-in-this-chapter" number="14.19.10">
@@ -2280,7 +2280,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Report likelihood ratios with their 95 % confidence intervals; wide CIs indicate fragile diagnostic estimates and should temper interpretation, especially when small sample sizes or rare disease drive uncertainty in sensitivity or specificity.</li>
-<li>For multi-category or ordinal tests (rating scales, semi-quantitative biomarker results), compute stratum-specific LRs for each score level rather than collapsing to a single binary LR; this preserves the information content of the gradation.</li>
+<li>For tests with several categories or ordinal results (rating scales, semi-quantitative biomarker results), calculate stratum-specific LRs for each score level in place of a single binary LR. This preserves the information provided by the gradation.</li>
 <li>Likelihood ratios generalise across populations as long as the test characteristics (sensitivity, specificity) hold in the new population; this is their primary advantage over predictive values, which depend on local prevalence and do not transfer.</li>
 <li>Clinical decision thresholds are often pre-specified in terms of required LR (e.g., LR+ ≥ 10 to justify initiating treatment, LR- ≤ 0.1 to confidently rule out disease); building these thresholds into the diagnostic pathway is the operational analogue of Bayesian reasoning at the bedside.</li>
 <li>Chain multiple test results by multiplying their LRs only if the tests are conditionally independent given disease status; in practice this assumption is often violated (a second test of the same type is correlated with the first), and joint LRs from a multivariable predictor are often more honest.</li>
@@ -2301,9 +2301,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-likelihood-ratios-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-likelihood-ratios-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-likelihood-ratios-see-also-labs-in-this-chapter" number="14.20.11">
@@ -2393,7 +2393,7 @@ manuscript’s application of the method.</p>
 <li>Always analyse the trial with the minimisation covariates as fixed-effect adjustments in the primary analysis model; omitting them violates the randomisation-inference framework that minimisation relies on, and the resulting standard errors are typically too small.</li>
 <li>Pre-specify the covariates, their weights, and the random-component probability <span class="math inline">\(p\)</span> in the protocol and SAP; adding covariates post hoc defeats minimisation’s protective role and is disallowed by most regulators.</li>
 <li>Commercial IWRS systems are required for robust minimisation in any non-trivial trial; manual implementation is error-prone, especially as the trial grows, and a single manual error can compromise allocation concealment for the entire study.</li>
-<li>FDA and EMA accept minimisation when the method, covariates, and analysis model are pre-specified; the regulatory concern about covariate-adaptive allocation is largely addressed by transparent documentation and analysis-model adjustment.</li>
+<li>FDA and EMA accept minimisation when the method, covariates and analysis model are specified in advance, and the regulatory concern about covariate-adaptive allocation is largely addressed by transparent documentation and analysis-model adjustment.</li>
 <li>Minimisation is less transparent than stratified block randomisation — investigators cannot reproduce the allocation list from a simple description — so the protocol should describe the algorithm carefully, including the balance metric, weights, and probability parameter.</li>
 <li>For trials with very few prognostic covariates and moderate sample size, stratified block randomisation is often preferable because of its operational simplicity; minimisation’s advantage grows with the number of covariates and with smaller per-stratum sample sizes.</li>
 </ul>
@@ -2412,9 +2412,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-minimization-algorithm-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-minimization-algorithm-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-minimization-algorithm-see-also-labs-in-this-chapter" number="14.21.11">
@@ -2524,9 +2524,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-missing-data-rct-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-missing-data-rct-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-missing-data-rct-see-also-labs-in-this-chapter" number="14.22.10">
@@ -2633,9 +2633,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-multiple-imputation-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-multiple-imputation-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-multiple-imputation-see-also-labs-in-this-chapter" number="14.23.10">
@@ -2732,9 +2732,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-non-inferiority-margin-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-non-inferiority-margin-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-non-inferiority-margin-see-also-labs-in-this-chapter" number="14.24.10">
@@ -2816,7 +2816,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>O’Brien-Fleming is the default efficacy boundary in confirmatory phase-3 trials and is virtually always the regulatory expectation; deviations should be justified in the protocol with explicit reasoning about why a different boundary (Pocock, Hwang-Shih-DeCani, custom) is preferred.</li>
 <li>Pair O’Brien-Fleming efficacy boundaries with a non-binding futility boundary (gamma-spending or beta-spending) to detect hopeless trials early; this combination preserves the type-I error of the efficacy analysis while allowing the trial to stop for futility when the conditional power is low.</li>
-<li>Alpha-spending implementations of O’Brien-Fleming (Lan-DeMets with the OF-shape spending function) preserve the OF behaviour under irregular interim timing and are the modern default for handling unscheduled looks.</li>
+<li>Implementations of O’Brien-Fleming based on alpha spending (Lan-DeMets with the OF-shape spending function) preserve the OF behaviour under irregular interim timing and are the modern default for handling unscheduled looks.</li>
 <li>Post-stopping treatment-effect point estimates are upwardly biased — the trial stopped early precisely because the random fluctuation of the effect was large. Report repeated confidence intervals (Jennison-Turnbull) or median-unbiased estimates rather than the naive maximum-likelihood estimate when stopping for efficacy.</li>
 <li>Compared with the Pocock boundary, OF makes early stopping substantially harder but preserves near-nominal final-analysis alpha and a smaller maximum sample size; Pocock makes early stopping easier but at higher final-analysis cost. Choice should reflect the trial’s ethical and practical priorities.</li>
 <li>Stage-specific information fractions need not be equally spaced; alpha-spending OF accommodates whatever schedule the data-monitoring committee prefers, but the schedule should be pre-specified or generated from a pre-specified spending function.</li>
@@ -2836,9 +2836,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-obrien-fleming-boundary-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-obrien-fleming-boundary-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-obrien-fleming-boundary-see-also-labs-in-this-chapter" number="14.25.11">
@@ -2936,7 +2936,7 @@ manuscript’s application of the method.</p>
 <li>Alpha-spending implementations (Lan-DeMets with the Pocock-shape spending function <span class="math inline">\(\alpha t\)</span> or related linear forms) approximate Pocock behaviour under irregular interim timing and are the modern default in regulatory submissions.</li>
 <li>Pocock boundaries are now rarely the primary choice in confirmatory phase-3 trials; O’Brien-Fleming has become the regulatory default. Pocock remains useful in phase-2 trials and futility-stopping contexts where early termination is a stronger priority.</li>
 <li>A hybrid Hwang-Shih-DeCani family interpolates between Pocock and O’Brien-Fleming behaviour via a single shape parameter <span class="math inline">\(\gamma\)</span>, allowing trial designers to dial the trade-off explicitly.</li>
-<li>Pre-specify the boundary type, the spending function, and any contingency for unscheduled interims in the protocol; ad hoc adjustments after data inspection inflate type-I error and are increasingly flagged by regulators.</li>
+<li>Specify in advance the type of boundary, the spending function and any contingency for unscheduled interim analyses in the protocol. Ad hoc adjustments after data inspection inflate type-I error and are increasingly flagged by regulators.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-pocock-boundary-r-packages-used" number="14.26.9">
@@ -2953,9 +2953,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-pocock-boundary-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-pocock-boundary-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-pocock-boundary-see-also-labs-in-this-chapter" number="14.26.11">
@@ -3042,7 +3042,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">14.27.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-14-clinical-predictive-values-prevalence-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always report PPV and NPV at the <strong>target</strong> population’s prevalence, not the study sample’s.</li>
+<li>Always report PPV and NPV at the prevalence in the <strong>target</strong> population rather than at the prevalence in the study sample.</li>
 <li>For low-prevalence settings, confirmatory testing after a positive screen is usually essential.</li>
 <li>Likelihood ratios avoid dependence on prevalence and combine multiplicatively with prior odds.</li>
 <li>Bayes’ post-test probability: <span class="math inline">\(P(D \mid +) = \text{LR}(+) \cdot \text{Prev} / (1 + \text{LR}(+) \cdot \text{Prev})\)</span> using prior odds.</li>
@@ -3057,9 +3057,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-predictive-values-prevalence-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-predictive-values-prevalence-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-predictive-values-prevalence-see-also-labs-in-this-chapter" number="14.27.10">
@@ -3159,9 +3159,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-randomization-methods-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-randomization-methods-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-randomization-methods-see-also-labs-in-this-chapter" number="14.28.10">
@@ -3255,7 +3255,7 @@ manuscript’s application of the method.</p>
 <li>Unbalanced sequences (very different counts of AB and BA participants) reduce design efficiency and complicate analysis; aim for sequence balance via stratified randomisation on sequence.</li>
 <li>More than two periods (Latin-square or Williams designs) improve power and allow comparison of more than two treatments, at the cost of complexity, longer trial duration, and more potential for dropout — which crossover designs handle poorly because dropouts lose paired information.</li>
 <li>If the underlying condition evolves substantially within the trial timeframe (progressive disease, recovery, growth), the crossover design is inappropriate; the stability assumption is hard to defend and biases the estimate.</li>
-<li>Report per the CONSORT extension for crossover trials, including the trial flow diagram (per period), the sequence allocation, washout duration, and the carryover diagnostic.</li>
+<li>Follow the CONSORT extension for crossover trials and include the trial flow diagram (per period), the sequence allocation, washout duration, and the carryover diagnostic.</li>
 <li>For ordinal or binary outcomes in a crossover design, generalised mixed-effects models (<code>glmer</code>) or paired analyses on the within-subject contingency table (McNemar) are the appropriate analysis approaches.</li>
 </ul>
 </div>
@@ -3273,9 +3273,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-rct-design-crossover-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-rct-design-crossover-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-rct-design-crossover-see-also-labs-in-this-chapter" number="14.29.11">
@@ -3382,9 +3382,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-rct-design-parallel-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-rct-design-parallel-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-rct-design-parallel-see-also-labs-in-this-chapter" number="14.30.10">
@@ -3468,7 +3468,7 @@ manuscript’s application of the method.</p>
 <li>Low alpha (&lt; 0.70) may reflect a multi-dimensional scale rather than unreliable items. Always check the factor structure with exploratory or confirmatory factor analysis before concluding that items are unreliable.</li>
 <li>Very high alpha (&gt; 0.95) suggests redundant items measuring essentially the same content; consider trimming the scale by removing the most redundant items, which improves administrative efficiency without sacrificing reliability.</li>
 <li>For ordinal items with fewer than five categories, the standard Pearson-correlation-based alpha is biased downward; use ordinal alpha (computed from polychoric correlations) or McDonald’s omega instead.</li>
-<li>Pair Cronbach’s alpha with confirmatory factor analysis (CFA) to verify the assumed unidimensional structure; alpha computed on a multidimensional scale is uninterpretable as a reliability statistic.</li>
+<li>Use Cronbach’s alpha together with confirmatory factor analysis (CFA) to verify the assumed unidimensional structure; alpha computed on a multidimensional scale is uninterpretable as a reliability statistic.</li>
 <li>For test-retest reliability and inter-rater reliability, the appropriate statistics are the intraclass correlation coefficient (ICC) and Cohen’s or Fleiss’s kappa, respectively; alpha measures only internal consistency, not stability or agreement.</li>
 </ul>
 </div>
@@ -3486,9 +3486,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-reliability-cronbach-alpha-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-reliability-cronbach-alpha-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-reliability-cronbach-alpha-see-also-labs-in-this-chapter" number="14.31.11">
@@ -3575,7 +3575,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Report AUC with a 95 % confidence interval — DeLong’s non-parametric method is the standard for paired comparisons and bootstrap is preferable for very small or imbalanced samples; AUC without uncertainty bounds is uninterpretable.</li>
-<li>Test AUC against 0.5 (chance) using <code>pROC::roc.test()</code>; compare two AUCs from the same cases using a paired DeLong test, which respects the correlation induced by shared subjects.</li>
+<li>Test the AUC against 0.5 (chance) using <code>pROC::roc.test()</code>. Compare two AUCs from the same cases using a paired DeLong test, which respects the correlation induced by shared subjects.</li>
 <li>Partial AUC over a clinically relevant region — for example, AUC restricted to specificity above 0.9 in a screening context — is often more informative than full AUC, because clinical use rarely spans the full operating range.</li>
 <li>AUC is threshold-independent; combine it with a calibration analysis (Hosmer-Lemeshow, calibration intercept and slope, calibration plot) or a decision-curve analysis when threshold-dependent decisions matter for the clinical context.</li>
 <li>For heavily imbalanced data (rare disease, screening contexts), precision-recall AUC is often more informative than ROC AUC because the ROC can look deceptively good when most subjects are non-diseased; PRAUC focuses on the positive class.</li>
@@ -3596,9 +3596,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-roc-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-roc-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-roc-analysis-see-also-labs-in-this-chapter" number="14.32.11">
@@ -3683,7 +3683,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">14.33.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-14-clinical-sample-size-reestimation-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Use blinded SSR whenever possible; it is operationally simpler, less controversial with regulators, and adequate for the most common SSR application (revising the within-group SD or pooled event rate).</li>
+<li>Use blinded SSR whenever possible. It is simpler to implement, less controversial with regulators, and adequate for the most common SSR application (revising the within-group SD or pooled event rate).</li>
 <li>Unblinded SSR requires a statistical method that explicitly preserves the type-I error rate — typically a combination-test design (Cui-Hung-Wang or Mehta-Pocock promising-zone) that weights the interim and final test statistics in a pre-specified way.</li>
 <li>Pre-specify the SSR trigger condition, the re-estimation rule, and the maximum sample-size cap in the protocol and SAP; unlimited re-estimation without a cap is not acceptable to regulators and creates an open-ended commitment that sponsors rarely want to make.</li>
 <li>Document the SSR decision rationale in the final trial report — whether the SSR triggered, what the interim nuisance-parameter estimate was, and what the revised sample size became — so reviewers can assess the decision.</li>
@@ -3705,9 +3705,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-sample-size-reestimation-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-sample-size-reestimation-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-sample-size-reestimation-see-also-labs-in-this-chapter" number="14.33.11">
@@ -3818,9 +3818,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-sensitivity-analysis-clinical-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-sensitivity-analysis-clinical-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-sensitivity-analysis-clinical-see-also-labs-in-this-chapter" number="14.34.10">
@@ -3912,7 +3912,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Always adjust for time period in the analysis; an unadjusted analysis confounds treatment with secular trend, and the bias can be substantial in any health-system setting where outcomes are improving (or worsening) over time independent of the intervention.</li>
-<li>Report per the CONSORT extension for stepped-wedge cluster-randomised trials (Hemming et al., 2018), which specifies the trial design figure, time-by-cluster matrix, and standard reporting requirements.</li>
+<li>Follow the CONSORT extension for reporting stepped-wedge cluster-randomised trials (Hemming et al., 2018), which specifies the trial design figure, time-by-cluster matrix, and standard reporting requirements.</li>
 <li>Consider modelling time-varying treatment effects (a ramp-up over a few periods after the switch) for interventions that take time to implement fully; assuming an immediate stable effect when the intervention requires phased rollout biases the estimate downward.</li>
 <li>Sample-size calculation for stepped-wedge designs is intrinsically more complex than for parallel CRTs because it depends on the design matrix, the within-cluster correlation, and the number of steps; use <code>swCRTdesign::swPwr()</code> or the Hussey-Hughes (2007) closed-form formula, and avoid naive parallel-CRT power approximations.</li>
 <li>The ethical advantage — all clusters eventually receive the intervention — is real but does not eliminate the need for equipoise; if investigators are confident the intervention works, the trial is arguably unnecessary regardless of design.</li>
@@ -3933,9 +3933,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-stepped-wedge-trial-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-stepped-wedge-trial-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-stepped-wedge-trial-see-also-labs-in-this-chapter" number="14.35.11">
@@ -4018,7 +4018,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Stratify on the one to three strongest prognostic variables, and not more; more strata mean smaller stratum sizes, more empty cells (especially in small trials), and progressively diminishing protection against the very imbalance the stratification was meant to prevent.</li>
-<li>Centre is the standard stratification variable for multi-centre trials and is virtually always recommended; centre-specific outcome differences are common and centre-by-treatment confounding can substantially bias the overall estimate.</li>
+<li>In multi-centre trials, centre is the standard stratification variable and is virtually always recommended; centre-specific outcome differences are common and centre-by-treatment confounding can substantially bias the overall estimate.</li>
 <li>Always analyse with the stratification variables as covariates in the analysis model; stratified randomisation by itself does not produce the correct standard error if the analysis ignores the stratification — analysing as if the trial were simple-randomised understates the precision of the estimate.</li>
 <li>Do not stratify on a variable you intend to adjust for analytically without that variable being prognostic — redundant stratification dilutes randomisation entropy without analytic benefit. Conversely, every variable used for stratification should also enter the analysis as a covariate.</li>
 <li>For small trials (typically fewer than 100 subjects total) where stratification on multiple factors would create empty strata, minimisation (Pocock-Simon) is a compromise that balances multiple covariates without forcing strict block structure.</li>
@@ -4039,9 +4039,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-stratified-randomization-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-stratified-randomization-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-stratified-randomization-see-also-labs-in-this-chapter" number="14.36.11">
@@ -4126,7 +4126,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Pre-specify all subgroup analyses in the protocol and SAP; post-hoc subgroups are exploratory at best and should be flagged as such in any reporting, ideally in a separate section labelled “exploratory.”</li>
 <li>Always interpret the interaction <span class="math inline">\(p\)</span>-value as the test of heterogeneity, not the per-subgroup <span class="math inline">\(p\)</span>-values; the per-subgroup tests are nearly always under-powered, and comparing their significance across subgroups is a well-known statistical fallacy.</li>
-<li>Forest plots are the standard way to communicate subgroup effects visually; they make magnitudes and uncertainties immediately legible and are now expected by most clinical-trial reporting guidelines.</li>
+<li>Forest plots are the standard graphical representation of subgroup effects. They make magnitudes and uncertainties immediately legible and are now expected by most clinical-trial reporting guidelines.</li>
 <li>Limit pre-specified subgroups to four to six biologically motivated factors; a list of 20+ subgroups is a fishing expedition that nearly guarantees at least one false-positive interaction by chance, and reviewers will flag it.</li>
 <li>Heterogeneity-of-treatment-effect (HTE) methods — causal forests, BART, model-based recursive partitioning, the SIDES algorithm — are emerging for principled data-driven subgroup discovery, with appropriate multiplicity control built in. They are increasingly accepted as exploratory complements to traditional pre-specified subgroup analyses.</li>
 <li>For survival or time-to-event subgroup analyses, fit a Cox model with treatment, subgroup, and treatment × subgroup terms; the per-subgroup hazard ratios should be reported with 95 % CIs alongside the joint interaction test.</li>
@@ -4146,9 +4146,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-subgroup-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-subgroup-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-subgroup-analysis-see-also-labs-in-this-chapter" number="14.37.11">
@@ -4239,7 +4239,7 @@ where <span class="math inline">\(w_{ij}\)</span> is the disagreement weight bet
 <ul>
 <li>Use quadratic weights for most clinical ordinal scales; they reflect that 1-step disagreements matter far less than 3-step.</li>
 <li>Linear weights are appropriate when category spacing is more uniform-linear.</li>
-<li>Always specify the weight scheme when reporting weighted kappa.</li>
+<li>When reporting weighted kappa, always specify the weighting scheme.</li>
 <li>For continuous data with measurement error, use the intraclass correlation coefficient (ICC) instead.</li>
 <li>Quadratic-weighted kappa equals ICC(3, 1) under certain assumptions – the two methods converge for ordinal Likert scales.</li>
 </ul>
@@ -4252,9 +4252,9 @@ where <span class="math inline">\(w_{ij}\)</span> is the disagreement weight bet
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-weighted-kappa-assumptions">assumptions</a> and
 <a href="sec-ch-14-clinical.html#sec-chapters-14-clinical-weighted-kappa-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-14-clinical-weighted-kappa-see-also-labs-in-this-chapter" number="14.38.10">
@@ -5851,7 +5851,7 @@ make-like function-oriented pipeline toolkit</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

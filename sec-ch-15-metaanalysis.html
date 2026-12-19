@@ -5,16 +5,16 @@
 <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <title>Chapter 15 Meta-Analysis | Methods in R</title>
 <meta content="R. Heller" name="author">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Pairwise random- and fixed-effects meta-analysis, network meta-analysis, individual-patient-data meta-analysis, and PRISMA-aligned..." name="description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Pairwise random- and fixed-effects meta-analysis, network meta-analysis, individual-patient-data meta-analysis, and PRISMA-aligned..." name="description">
 <meta content="bookdown 0.48 with bs4_book()" name="generator">
 <meta content="Chapter 15 Meta-Analysis | Methods in R" property="og:title">
 <meta content="book" property="og:type">
 <meta content="https://cttir.github.io/methods-in-r/sec-ch-15-metaanalysis.html" property="og:url">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" property="og:image">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Pairwise random- and fixed-effects meta-analysis, network meta-analysis, individual-patient-data meta-analysis, and PRISMA-aligned..." property="og:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Pairwise random- and fixed-effects meta-analysis, network meta-analysis, individual-patient-data meta-analysis, and PRISMA-aligned..." property="og:description">
 <meta content="summary" name="twitter:card">
 <meta content="Chapter 15 Meta-Analysis | Methods in R" name="twitter:title">
-<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30  Pairwise random- and fixed-effects meta-analysis, network meta-analysis, individual-patient-data meta-analysis, and PRISMA-aligned..." name="twitter:description">
+<meta content="R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19  Pairwise random- and fixed-effects meta-analysis, network meta-analysis, individual-patient-data meta-analysis, and PRISMA-aligned..." name="twitter:description">
 <meta content="https://cttir.github.io/methods-in-r/images/cover.png" name="twitter:image">
 <!-- JS --><script crossorigin="anonymous" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js"></script><script crossorigin="anonymous" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -130,7 +130,7 @@
 </h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-15-metaanalysis.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-15-metaanalysis.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <details class="reading-list" data-exclude-editorial="true"><summary>Read as individual articles (28)</summary><ol><li><a href="read-15-metaanalysis-bivariate-sroc.html">15.3 Bivariate SROC Curves</a></li><li><a href="read-15-metaanalysis-correlation-pooling.html">15.4 Pooling Correlation Coefficients</a></li><li><a href="read-15-metaanalysis-cumulative-meta-analysis.html">15.5 Cumulative Meta-Analysis</a></li><li><a href="read-15-metaanalysis-diagnostic-test-meta.html">15.6 Meta-Analysis of Diagnostic Accuracy</a></li><li><a href="read-15-metaanalysis-effect-size-conversion.html">15.7 Converting Between Effect Sizes</a></li><li><a href="read-15-metaanalysis-egger-test.html">15.8 Egger’s Test for Funnel Asymmetry</a></li><li><a href="read-15-metaanalysis-fixed-vs-random-effects.html">15.9 Fixed-Effect vs. Random-Effects Meta-Analysis</a></li><li><a href="read-15-metaanalysis-forest-plot-meta.html">15.10 Forest Plots in Meta-Analysis</a></li><li><a href="read-15-metaanalysis-funnel-plot-meta.html">15.11 Funnel Plots</a></li><li><a href="read-15-metaanalysis-heterogeneity-q-i2.html">15.12 Quantifying Heterogeneity: Q and I^2</a></li><li><a href="read-15-metaanalysis-ipd-meta-analysis.html">15.13 Individual Participant Data Meta-Analysis</a></li><li><a href="read-15-metaanalysis-leave-one-out.html">15.14 Leave-One-Out Meta-Analysis</a></li><li><a href="read-15-metaanalysis-log-odds-ratio-pooling.html">15.15 Pooling Log-Odds Ratios</a></li><li><a href="read-15-metaanalysis-meta-regression.html">15.16 Meta-Regression</a></li><li><a href="read-15-metaanalysis-network-meta-analysis-intro.html">15.17 Network Meta-Analysis: Introduction</a></li><li><a href="read-15-metaanalysis-nma-consistency.html">15.18 NMA Consistency and Inconsistency</a></li><li><a href="read-15-metaanalysis-nma-league-tables.html">15.19 NMA League Tables</a></li><li><a href="read-15-metaanalysis-nma-sucra.html">15.20 SUCRA Rankings</a></li><li><a href="read-15-metaanalysis-prediction-interval-meta.html">15.21 Prediction Intervals in Meta-Analysis</a></li><li><a href="read-15-metaanalysis-risk-ratio-pooling.html">15.22 Pooling Risk Ratios</a></li><li><a href="read-15-metaanalysis-selection-models-bias.html">15.23 Selection Models for Publication Bias</a></li><li><a href="read-15-metaanalysis-smd-hedges-g.html">15.24 Standardised Mean Difference: Hedges’ g</a></li><li><a href="read-15-metaanalysis-subgroup-meta-analysis.html">15.25 Subgroup Meta-Analysis</a></li><li><a href="read-15-metaanalysis-tau-squared-estimation.html">15.26 Tau-Squared Estimation</a></li><li><a href="read-15-metaanalysis-trim-and-fill.html">15.27 Trim-and-Fill</a></li><li><a href="read-15-metaanalysis-labs-lab-meta-analysis-basics.html">15.28 Week 4, Session 2 — Meta-analysis basics</a></li><li><a href="read-15-metaanalysis-labs-lab-network-meta-analysis.html">15.29 Week 4, Session 3 — Network meta-analysis</a></li><li><a href="read-15-metaanalysis-labs-lab-systematic-reviews-and-prisma.html">15.30 Week 4, Session 1 — Systematic reviews and PRISMA</a></li></ol></details><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-10-30</em></p>
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19</em></p>
 </div>
 <!-- page-provenance:end -->
 <p>Pairwise random- and fixed-effects meta-analysis, network meta-analysis, individual-patient-data meta-analysis, and PRISMA-aligned reporting. Heterogeneity is treated as the main result, not a nuisance.</p>
@@ -350,7 +350,7 @@
 <li>Individual study points should lie close to the curve; large off-curve outliers indicate effect modifiers.</li>
 <li>Do not average sensitivity and specificity independently – their correlation matters.</li>
 <li>For partial-threshold studies (e.g., only low-Sens/high-Spec), restrict the SROC to the covered threshold range.</li>
-<li>Report per PRISMA-DTA with a clear operating-point recommendation.</li>
+<li>Follow PRISMA-DTA and provide a clear recommendation concerning the operating point.</li>
 </ul>
 <!-- BEGIN for-reviewers (auto-inserted skeleton) -->
 </div>
@@ -361,9 +361,9 @@
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-bivariate-sroc-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-bivariate-sroc-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-bivariate-sroc-see-also-labs-in-this-chapter" number="15.3.10">
@@ -456,7 +456,7 @@ manuscript’s application of the method.</p>
 <li>Always pool on the Fisher z scale; pooling raw <span class="math inline">\(r\)</span> biases estimates for high correlations and produces incorrect coverage.</li>
 <li>
 <code>metafor::escalc(measure = "ZCOR")</code> handles the Fisher z transformation and variance computation in a single call.</li>
-<li>Report both z (with SE) and back-transformed r (with CI); r is more interpretable for substantive readers.</li>
+<li>Report both z (with SE) and the back-transformed r (with CI). The latter is more readily interpreted by readers concerned with the substantive question.</li>
 <li>For partial correlations, apply the same approach with the degrees-of-freedom-adjusted sample size <span class="math inline">\(n - p\)</span> where <span class="math inline">\(p\)</span> is the number of partialled-out variables.</li>
 <li>Hartung-Knapp small-sample adjustment (<code>rma(..., test = "knha")</code>) is especially important when studies are few or unevenly sized; standard inverse-variance gives over-confident intervals in those settings.</li>
 <li>For meta-analysis of intraclass correlations or other correlation-like statistics, the same Fisher z framework applies with appropriate variance formulae.</li>
@@ -476,9 +476,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-correlation-pooling-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-correlation-pooling-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-correlation-pooling-see-also-labs-in-this-chapter" number="15.4.11">
@@ -564,7 +564,7 @@ manuscript’s application of the method.</p>
 <li>Cumulative meta-analysis is descriptive — for inferential stopping rules under repeated looks, use trial-sequential analysis (TSA) with appropriate alpha-spending.</li>
 <li>Convergence to stability after the first few studies often reveals research waste: many subsequent trials confirmed what was already known.</li>
 <li>Combine with meta-regression on year to formally test whether effect sizes drifted with time, e.g. as practice patterns or populations changed.</li>
-<li>Plot both point estimate and confidence interval; a shrinking CI without estimate movement is a different signal from a moving estimate.</li>
+<li>Plot the point estimate together with the confidence interval. A narrowing CI without estimate movement is a different signal from a moving estimate.</li>
 <li>Use cumulative meta-analysis to motivate living-systematic-review infrastructure: continuous evidence updating prevents the “many years late” problem that retrospective cumulative plots so often expose.</li>
 </ul>
 </div>
@@ -582,9 +582,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-cumulative-meta-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-cumulative-meta-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-cumulative-meta-analysis-see-also-labs-in-this-chapter" number="15.5.11">
@@ -666,7 +666,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Always use bivariate or HSROC models; separate univariate pooling of sensitivity and specificity is statistically incorrect because it ignores the threshold-induced correlation between the two.</li>
-<li>Report the pooled point estimate, the 95 % confidence ellipse on the ROC plane, and the summary curve — together they convey both central performance and uncertainty.</li>
+<li>Report the pooled point estimate, the 95 % confidence ellipse on the ROC plane and the summary curve. Together, they convey both central performance and uncertainty.</li>
 <li>Threshold variability is a major source of heterogeneity in DTA meta-analyses; subgroup analyses by pre-specified threshold or by clinical setting are often more interpretable than a single overall pool.</li>
 <li>For studies with zero counts in any cell, <code>mada</code> applies a 0.5 continuity correction by default; sparse-data settings may benefit from Bayesian DTA-NMA models in <code>bamdit</code> or <code>INLA</code>.</li>
 <li>PRISMA-DTA is the reporting standard for diagnostic-accuracy systematic reviews; QUADAS-2 is the standard risk-of-bias assessment tool for individual primary studies.</li>
@@ -687,9 +687,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-diagnostic-test-meta-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-diagnostic-test-meta-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-diagnostic-test-meta-see-also-labs-in-this-chapter" number="15.6.11">
@@ -774,7 +774,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">15.7.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-15-metaanalysis-effect-size-conversion-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Use validated conversion functions from <code>esc</code>, <code>compute.es</code>, or <code>metafor::escalc()</code>; manual arithmetic with these formulas is highly error-prone, especially for variance propagation.</li>
+<li>Use the validated functions for conversion provided by <code>esc</code>, <code>compute.es</code>, or <code>metafor::escalc()</code>; manual arithmetic with these formulas is highly error-prone, especially for variance propagation.</li>
 <li>Always propagate variance through the conversion using the delta-method-derived formulas; using the original metric’s variance produces falsely narrow confidence intervals on the converted scale.</li>
 <li>Converting between binary and continuous metrics assumes a logistic-Normal latent-variable structure; for outcomes that obviously violate this — categorical with more than two levels treated as binary, very skewed continuous variables — the conversion is approximate at best.</li>
 <li>For highly skewed continuous outcomes (e.g., counts, costs, biomarkers with long tails), <span class="math inline">\(d\)</span>-based conversions may misrepresent the substantive effect; consider rank-based effect sizes or per-domain pooling instead.</li>
@@ -796,9 +796,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-effect-size-conversion-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-effect-size-conversion-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-effect-size-conversion-see-also-labs-in-this-chapter" number="15.7.11">
@@ -885,7 +885,7 @@ manuscript’s application of the method.</p>
 <li>For binary outcomes, prefer Harbord’s modified test (continuous data) or Peters’s test (rare events); the standard Egger test inflates the type-I error rate when the effect measure is a log-OR or log-RR.</li>
 <li>A significant intercept is not synonymous with publication bias — true between-study heterogeneity correlated with study size (small studies systematically using different populations or methods) can produce the same signal.</li>
 <li>Sensitivity-analyse with trim-and-fill and PET-PEESE; both adjust the pooled estimate for apparent asymmetry and should be reported alongside the unadjusted estimate when Egger’s test is significant.</li>
-<li>For low-prevalence binary outcomes, asymmetry can arise from continuity-correction artefacts rather than genuine bias; Mantel–Haenszel without correction is a useful diagnostic alternative.</li>
+<li>For binary outcomes with low prevalence, asymmetry can result from artefacts of the continuity correction rather than genuine bias; Mantel–Haenszel without correction is a useful diagnostic alternative.</li>
 <li>Report the intercept estimate with its CI, not only its <span class="math inline">\(p\)</span>-value; the magnitude of asymmetry conveys more than dichotomous significance.</li>
 </ul>
 </div>
@@ -903,9 +903,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-egger-test-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-egger-test-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-egger-test-see-also-labs-in-this-chapter" number="15.8.11">
@@ -1036,7 +1036,7 @@ Test of heterogeneity:
 <li>Report the prediction interval alongside the pooled estimate; it is the honest summary of what the pooled result implies for a new study.</li>
 <li>Use REML or Paule-Mandel for <span class="math inline">\(\tau^2\)</span>; DerSimonian-Laird is the historical default but understates <span class="math inline">\(\tau^2\)</span> with few studies.</li>
 <li>Never pool fewer than 3 studies without explicit caveat; with 5 or fewer, consider narrative synthesis rather than meta-analysis.</li>
-<li>When heterogeneity is high, investigate it with subgroup analysis and meta-regression before pooling.</li>
+<li>Investigate substantial heterogeneity by subgroup analysis and meta-regression before pooling the results.</li>
 </ul>
 <!-- BEGIN for-reviewers (auto-inserted skeleton) -->
 </div>
@@ -1047,9 +1047,9 @@ Test of heterogeneity:
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-fixed-vs-random-effects-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-fixed-vs-random-effects-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-fixed-vs-random-effects-see-also-labs-in-this-chapter" number="15.9.10">
@@ -1135,7 +1135,7 @@ manuscript’s application of the method.</p>
 <li>Always include heterogeneity statistics (<span class="math inline">\(I^2\)</span>, <span class="math inline">\(\tau^2\)</span>, <span class="math inline">\(Q\)</span>) in the figure footer; readers cannot judge “is this pool reasonable?” without them.</li>
 <li>Overlay the prediction interval (<code>addpred = TRUE</code> in <code>metafor</code>); a CI describes uncertainty about the mean, but the prediction interval is what readers actually want to know about future studies.</li>
 <li>For complex layouts — multiple subgroups, side-by-side outcomes, risk-of-bias columns — <code>forestplot</code>, <code>forester</code>, or <code>metafor::forest()</code> with custom <code>ilab</code> arguments give finer control than the default <code>meta::forest()</code>.</li>
-<li>Always include a clear directional legend (“favours intervention ← → favours control”); ambiguity here is the most common cause of reader misinterpretation.</li>
+<li>Always specify the direction of the effect in the legend (“favours intervention ← → favours control”); ambiguity here is the most common cause of reader misinterpretation.</li>
 <li>Round to a sensible number of digits (typically 2 for SMDs, 2 for log-ratios back-transformed); excessive precision suggests false confidence and clutters the plot.</li>
 </ul>
 </div>
@@ -1153,9 +1153,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-forest-plot-meta-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-forest-plot-meta-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-forest-plot-meta-see-also-labs-in-this-chapter" number="15.10.11">
@@ -1239,7 +1239,7 @@ manuscript’s application of the method.</p>
 <li>Funnel plots require at least ten studies for meaningful interpretation; with fewer studies, the visual is dominated by sampling noise and asymmetry impressions are unreliable.</li>
 <li>Asymmetry has many possible causes besides publication bias: true between-study heterogeneity correlated with size, selective outcome reporting, methodological quality differences, or chance with small <span class="math inline">\(k\)</span>. Discuss each explicitly when reporting an asymmetric funnel.</li>
 <li>Combine visual inspection with at least one formal test: Egger’s regression for continuous outcomes, Harbord’s modification for binary outcomes (log-OR), and Peters’s test for rare events.</li>
-<li>For binary outcomes, plot log(OR) versus standard error on the log scale; raw OR funnels are intrinsically asymmetric for mathematical reasons unrelated to bias.</li>
+<li>For binary outcomes, plot log(OR) against its standard error on the log scale. Funnel plots of raw ORs are intrinsically asymmetric for mathematical reasons unrelated to bias.</li>
 <li>Include sensitivity analyses — trim-and-fill, PET-PEESE, or Vevea–Hedges weight-function selection models — when asymmetry is detected; the difference between adjusted and unadjusted estimates is what readers actually need.</li>
 <li>Contour-enhanced funnel plots (Peters et al., 2008) overlay significance contours and help distinguish missingness near the null (suggestive of publication bias) from missingness elsewhere (suggestive of other explanations).</li>
 </ul>
@@ -1258,9 +1258,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-funnel-plot-meta-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-funnel-plot-meta-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-funnel-plot-meta-see-also-labs-in-this-chapter" number="15.11.11">
@@ -1347,7 +1347,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Do not rely on <span class="math inline">\(Q\)</span>’s <span class="math inline">\(p\)</span>-value alone; it is underpowered when <span class="math inline">\(k\)</span> is small and over-powered when individual studies are very precise. Always interpret it alongside <span class="math inline">\(I^2\)</span> and <span class="math inline">\(\tau^2\)</span>.</li>
 <li>Report <span class="math inline">\(Q\)</span>, <span class="math inline">\(I^2\)</span>, <span class="math inline">\(\tau^2\)</span>, and the 95 % prediction interval together; each tells a different and complementary story about heterogeneity.</li>
-<li>Substantial heterogeneity should prompt follow-up analyses: pre-specified meta-regression for continuous moderators, subgroup analysis for categorical ones, and explicit reporting of prediction intervals to communicate the practical range of true effects.</li>
+<li>Substantial heterogeneity warrants further analyses, including pre-specified meta-regression for continuous moderators, subgroup analysis for categorical ones, and explicit reporting of prediction intervals to communicate the practical range of true effects.</li>
 <li>
 <span class="math inline">\(I^2\)</span> depends on the precision of individual studies as well as on <span class="math inline">\(\tau^2\)</span>: large, precise studies inflate <span class="math inline">\(I^2\)</span> for the same true heterogeneity. The variance component <span class="math inline">\(\tau^2\)</span> is therefore more directly comparable across meta-analyses than <span class="math inline">\(I^2\)</span>.</li>
 <li>Confidence intervals on <span class="math inline">\(I^2\)</span> and <span class="math inline">\(\tau^2\)</span> via <code><a href="https://rdrr.io/r/stats/confint.html">confint()</a></code> in <code>metafor</code> are routinely reported; a wide CI on <span class="math inline">\(I^2\)</span> should temper interpretation of any single point estimate.</li>
@@ -1368,9 +1368,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-heterogeneity-q-i2-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-heterogeneity-q-i2-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-heterogeneity-q-i2-see-also-labs-in-this-chapter" number="15.12.11">
@@ -1486,9 +1486,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-ipd-meta-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-ipd-meta-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-ipd-meta-analysis-see-also-labs-in-this-chapter" number="15.13.10">
@@ -1571,7 +1571,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Pair LOO with Cook’s distance and DFBETAS from <code>metafor::influence()</code>; the combination flags both effect-size influence and overall fit influence.</li>
-<li>If removing any single study crosses the significance line, the conclusion is fragile and should be reported as such.</li>
+<li>If excluding a single study changes the conclusion regarding statistical significance, report the fragility of the conclusion.</li>
 <li>LOO is descriptive — it does not correct any bias. Use it to inform readers about robustness, not to “clean up” the meta-analysis post-hoc.</li>
 <li>Report LOO results only if at least one study is markedly influential; otherwise the table conveys no useful information beyond the headline pooled estimate.</li>
 <li>Combine with Baujat plots (<code>metafor::baujat()</code>) for a richer visualisation: studies in the upper-right corner contribute disproportionately to both heterogeneity and effect.</li>
@@ -1592,9 +1592,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-leave-one-out-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-leave-one-out-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-leave-one-out-see-also-labs-in-this-chapter" number="15.14.11">
@@ -1681,7 +1681,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">15.15.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-15-metaanalysis-log-odds-ratio-pooling-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always pool on the log scale; ORs are multiplicative and pooling on the natural scale produces biased and asymmetrically distributed estimates.</li>
+<li>Always pool on the logarithmic scale. ORs are multiplicative and pooling on the natural scale produces biased and asymmetrically distributed estimates.</li>
 <li>Apply a continuity correction (typically add 0.5 to every cell of a study with any zero cell) for studies with zero events; <code>metafor::escalc()</code> handles this automatically by default.</li>
 <li>Choose between fixed-effect and random-effects models based on the substantive research question and expected sources of heterogeneity, not on the <span class="math inline">\(Q\)</span>-test <span class="math inline">\(p\)</span>-value alone — <span class="math inline">\(I^2\)</span> and <span class="math inline">\(\tau^2\)</span> are more informative about the magnitude of heterogeneity.</li>
 <li>Always report heterogeneity statistics (<span class="math inline">\(\tau^2\)</span>, <span class="math inline">\(I^2\)</span>, and the prediction interval) alongside the pooled point estimate.</li>
@@ -1703,9 +1703,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-log-odds-ratio-pooling-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-log-odds-ratio-pooling-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-log-odds-ratio-pooling-see-also-labs-in-this-chapter" number="15.15.11">
@@ -1793,7 +1793,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Restrict to roughly one moderator per ten studies; meta-regression overfits aggressively because between-study sample sizes are tiny by regression standards.</li>
-<li>Pre-specify all moderators in the PROSPERO protocol; post-hoc moderators are at best exploratory and should be flagged as such in reporting.</li>
+<li>Specify all moderators in advance in the PROSPERO protocol. Post-hoc moderators are at best exploratory and should be flagged as such in reporting.</li>
 <li>Centre continuous moderators (e.g., year minus mean year) so the intercept has a meaningful interpretation as the effect at the mean moderator value.</li>
 <li>For small <span class="math inline">\(k\)</span>, permutation tests via <code>permutest()</code> provide more conservative inference than the Wald-based default and are widely recommended.</li>
 <li>Beware ecological fallacy: a study-level moderator effect does not imply the same effect at the individual-participant level; that requires IPD meta-analysis.</li>
@@ -1814,9 +1814,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-meta-regression-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-meta-regression-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-meta-regression-see-also-labs-in-this-chapter" number="15.16.11">
@@ -1901,7 +1901,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">15.17.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-15-metaanalysis-network-meta-analysis-intro-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always produce a network graph first; disconnected components cannot be compared.</li>
+<li>Always begin by plotting the network, as disconnected components cannot be compared.</li>
 <li>Check transitivity via study characteristics (populations, doses, outcomes).</li>
 <li>Use SUCRA to rank treatments by their probability of being best.</li>
 <li>Report PRISMA-NMA checklist; network meta-analyses are complex and demand transparency.</li>
@@ -1916,9 +1916,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-network-meta-analysis-intro-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-network-meta-analysis-intro-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-network-meta-analysis-intro-see-also-labs-in-this-chapter" number="15.17.10">
@@ -2004,7 +2004,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">15.18.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-15-metaanalysis-nma-consistency-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Always test consistency; reporting an NMA without any consistency check is no longer acceptable in major journals or HTA submissions.</li>
+<li>Always assess consistency. Reporting an NMA without any consistency check is no longer acceptable in major journals or HTA submissions.</li>
 <li>If inconsistency is detected, investigate study-level effect modifiers (population age, baseline severity, dose, year, risk of bias) that differ across designs; meta-regression within the NMA framework can then partially resolve the inconsistency.</li>
 <li>
 <code>netsplit</code> provides per-comparison tests (high resolution, low power per test); <code>decomp.design</code> provides the global test (low resolution, higher power overall) — they are complementary, not redundant.</li>
@@ -2027,9 +2027,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-nma-consistency-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-nma-consistency-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-nma-consistency-see-also-labs-in-this-chapter" number="15.18.11">
@@ -2118,7 +2118,7 @@ manuscript’s application of the method.</p>
 <ul>
 <li>Order treatments by their NMA-derived ranking (e.g., SUCRA from highest to lowest); the best-vs-worst contrast then sits in one corner and visual scanning becomes intuitive.</li>
 <li>Report both the point estimate and the CI; a significant contrast is one whose CI excludes the null on the analysis scale, but readers benefit from seeing the magnitude as well.</li>
-<li>For binary outcomes, exponentiate to OR or RR for clinical interpretation; on the multiplicative scale, a CI excluding 1 is the significance criterion.</li>
+<li>For binary outcomes, exponentiate to obtain the OR or RR for clinical interpretation. On the multiplicative scale, a CI excluding 1 is the significance criterion.</li>
 <li>Complement the league table with a forest plot of contrasts versus a clinically meaningful reference treatment; the two views together communicate more than either alone.</li>
 <li>For networks with more than ten treatments, a full league table becomes unwieldy; consider a heatmap visualisation or restrict the table to clinically relevant pairs.</li>
 <li>Always cite the consistency assumption in the caption and report a node-splitting or design-by-treatment interaction check elsewhere in the manuscript.</li>
@@ -2138,9 +2138,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-nma-league-tables-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-nma-league-tables-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-nma-league-tables-see-also-labs-in-this-chapter" number="15.19.11">
@@ -2231,7 +2231,7 @@ manuscript’s application of the method.</p>
 <li>Always report SUCRA or P-score alongside the pairwise effect estimates and their CIs; rankings alone can exaggerate small differences and obscure clinically irrelevant gaps.</li>
 <li>Treatments with similar point estimates can show very different SUCRA values when uncertainty differs; the more precise treatment will rank higher even if its mean effect is no better. This is a feature, not a bug — but it must be interpreted carefully.</li>
 <li>Use rankograms (bar plots of <span class="math inline">\(P(\mathrm{rank} = k)\)</span> for each <span class="math inline">\(k\)</span>) to visualise the entire rank distribution; they convey the uncertainty that the single SUCRA number compresses.</li>
-<li>Frequentist P-scores and Bayesian SUCRA values typically agree to within rounding error on connected networks; the choice between them is mainly methodological preference.</li>
+<li>Frequentist P-scores and Bayesian SUCRA values generally agree within rounding error for connected networks. The choice between the two largely reflects methodological preferences.</li>
 <li>For regulatory and reimbursement decisions, the absolute pairwise effect and its CI matter more than the ranking; SUCRA is a clinical-communication tool, not a decision rule.</li>
 <li>Check <code>small.values</code> carefully: misspecifying whether small effect sizes are “good” (e.g., for a harm outcome) or “bad” inverts the entire ranking and is one of the most common analytic errors in published NMAs.</li>
 </ul>
@@ -2250,9 +2250,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-nma-sucra-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-nma-sucra-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-nma-sucra-see-also-labs-in-this-chapter" number="15.20.11">
@@ -2337,7 +2337,7 @@ manuscript’s application of the method.</p>
 <li>For meta-analyses with very few studies (typically <span class="math inline">\(k &lt; 5\)</span>), the PI is unstable and very wide because <span class="math inline">\(\tau^2\)</span> is poorly estimated; report it but interpret with caution and consider Hartung–Knapp adjustment.</li>
 <li>A PI that crosses the null while the CI does not is a common and important pattern: it means the pooled mean is “significant” but a meaningful proportion of future studies might find no effect at all. This finding typically reshapes interpretation and should be highlighted, not buried.</li>
 <li>The Hartung–Knapp–Sidik–Jonkman adjustment widens the CI in small samples and modestly affects the PI; for <span class="math inline">\(k \leq 20\)</span>, it is the recommended default.</li>
-<li>Display the PI graphically on the forest plot as a dashed bar around the pooled diamond (<code>addpred = TRUE</code> in <code>metafor::forest()</code>); seeing it visually conveys more than reporting it numerically.</li>
+<li>In the forest plot, represent the PI as a dashed bar around the pooled diamond (<code>addpred = TRUE</code> in <code>metafor::forest()</code>). The graphical representation conveys more information than the numerical report alone.</li>
 </ul>
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-prediction-interval-meta-r-packages-used" number="15.21.9">
@@ -2354,9 +2354,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-prediction-interval-meta-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-prediction-interval-meta-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-prediction-interval-meta-see-also-labs-in-this-chapter" number="15.21.11">
@@ -2442,7 +2442,7 @@ manuscript’s application of the method.</p>
 </h3>
 <ul>
 <li>Use RR for cohort studies and randomised controlled trials, where baseline risk is meaningful; use OR for case-control studies, where RR is not estimable from the design.</li>
-<li>For rare events (event rate below 10 %), RR ≈ OR; for common events, the two diverge and the choice matters substantively.</li>
+<li>For rare events (event rate below 10 %), RR ≈ OR. For common events, the two measures diverge and the choice has substantive implications.</li>
 <li>Zero-event studies require a continuity correction (<code>escalc(..., add = 0.5)</code>) or a rare-events method (Peto OR, Mantel-Haenszel without correction); standard log-RR is undefined when any cell is zero.</li>
 <li>Present forest plots and reports on the natural scale (RR), not the log scale; readers reason multiplicatively about ratios.</li>
 <li>Mantel-Haenszel pooling (<code>metafor::rma.mh()</code>) is a common alternative for sparse-data settings; it does not require log-transformation and handles zero events more gracefully.</li>
@@ -2463,9 +2463,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-risk-ratio-pooling-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-risk-ratio-pooling-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-risk-ratio-pooling-see-also-labs-in-this-chapter" number="15.22.11">
@@ -2550,7 +2550,7 @@ manuscript’s application of the method.</p>
 <li>Try several weight-function structures (different step thresholds, smooth-monotone forms) as sensitivity analyses; the bias-adjusted estimate can be quite sensitive to the assumed selection mechanism, and convergent results across forms are reassuring.</li>
 <li>Always report both the unadjusted and the selection-adjusted estimates, plus the LR test for selection; the unadjusted estimate remains the primary, and the selection-adjusted estimate is sensitivity.</li>
 <li>Modern alternatives — PET-PEESE regression-based correction, <span class="math inline">\(p\)</span>-uniform and <span class="math inline">\(p\)</span>-curve, and Vevea–Hedges weight-function models — are useful when standard step-function selection models fit poorly or fail to converge.</li>
-<li>Bayesian selection models with informative priors on the weight parameters (e.g., in <code>RoBMA</code> and related packages) are a stable alternative when frequentist MLE is unstable.</li>
+<li>Bayesian selection models with informative priors on the weight parameters (e.g., in <code>RoBMA</code> and related packages) provide a stable alternative when frequentist MLE is unstable.</li>
 <li>Selection models adjust only for the selection mechanism they are told to assume; other forms of bias (selective outcome reporting, dependent effect-size selection) require separate handling.</li>
 </ul>
 </div>
@@ -2568,9 +2568,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-selection-models-bias-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-selection-models-bias-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-selection-models-bias-see-also-labs-in-this-chapter" number="15.23.11">
@@ -2680,9 +2680,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-smd-hedges-g-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-smd-hedges-g-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-smd-hedges-g-see-also-labs-in-this-chapter" number="15.24.11">
@@ -2767,7 +2767,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">15.25.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-15-metaanalysis-subgroup-meta-analysis-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Pre-specify all subgroup analyses in the PROSPERO protocol; post-hoc subgrouping is exploratory and should be flagged as such — never as primary inference.</li>
+<li>Specify all subgroup analyses in advance in the PROSPERO protocol. Post-hoc subgrouping is exploratory and should be flagged as such — never as primary inference.</li>
 <li>Small per-subgroup study counts produce unstable pooled estimates; the Cochrane Handbook recommends at least 10 studies per subgroup before drawing conclusions, and warns explicitly against single-stratum subgroup pools.</li>
 <li>Prefer meta-regression over subgroup analysis whenever the moderator is continuous (age, dose, year); dichotomising loses information and depends on an arbitrary cutpoint.</li>
 <li>Report the between-subgroup <span class="math inline">\(Q_M\)</span> or <span class="math inline">\(Q_B\)</span> <span class="math inline">\(p\)</span>-value as the primary inference; comparing within-subgroup <span class="math inline">\(p\)</span>-values across strata (“significant in one, not the other”) is a well-known statistical fallacy because tests in small subgroups are underpowered.</li>
@@ -2789,9 +2789,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-subgroup-meta-analysis-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-subgroup-meta-analysis-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-subgroup-meta-analysis-see-also-labs-in-this-chapter" number="15.25.11">
@@ -2877,7 +2877,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">15.26.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-15-metaanalysis-tau-squared-estimation-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Use REML by default; it is less biased than DL under most conditions.</li>
+<li>Use REML by default, as it is less biased than DL under most conditions.</li>
 <li>Hartung-Knapp adjustment (<code>test = "knha"</code> in metafor) improves CI coverage, especially with few studies.</li>
 <li>Compare multiple estimators as sensitivity; if DL and REML disagree substantially, heterogeneity is likely real.</li>
 <li>Report 95 % CI on <span class="math inline">\(\tau^2\)</span> (profile likelihood or Q-profile methods) alongside the point estimate.</li>
@@ -2892,9 +2892,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-tau-squared-estimation-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-tau-squared-estimation-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-tau-squared-estimation-see-also-labs-in-this-chapter" number="15.26.10">
@@ -2986,7 +2986,7 @@ manuscript’s application of the method.</p>
 <span class="header-section-number">15.27.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-15-metaanalysis-trim-and-fill-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Trim-and-fill is a sensitivity analysis, not a proof of publication bias; report it as such, and never use the adjusted estimate as the primary effect.</li>
+<li>Report trim-and-fill as a sensitivity analysis. It does not establish publication bias. Never use the adjusted estimate as the primary effect.</li>
 <li>The method performs poorly when funnel asymmetry is driven by genuine between-study heterogeneity correlated with study size; in such settings it can spuriously imply bias.</li>
 <li>Apply alongside Egger’s regression test and PET-PEESE for triangulation; consistent signals strengthen the bias interpretation, divergent signals warn against over-interpretation.</li>
 <li>Report both original and adjusted estimates with their CIs and the count of imputed studies; an imputation count of zero indicates the funnel was already symmetric and no adjustment was needed.</li>
@@ -3008,9 +3008,9 @@ manuscript’s application of the method.</p>
 <p>Use the <a href="sec-how-to-use.html#sec-reviewer-checklist">shared reviewer checklist</a>, together with this
 method’s <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-trim-and-fill-assumptions">assumptions</a> and
 <a href="sec-ch-15-metaanalysis.html#sec-chapters-15-metaanalysis-trim-and-fill-practical-tips">practical tips</a>.</p>
-<p>Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript’s application of the method.</p>
+<p>Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.</p>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-trim-and-fill-see-also-labs-in-this-chapter" number="15.27.11">
@@ -3188,7 +3188,7 @@ package.</em> J Stat Softw.</li>
 <span class="header-section-number">15.29.1</span> Learning objectives<a aria-label="anchor" class="anchor" href="#sec-chapters-15-metaanalysis-labs-lab-network-meta-analysis-learning-objectives"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Fit a network meta-analysis (NMA) using <code>netmeta</code>.</li>
+<li>Use <code>netmeta</code> to fit a network meta-analysis (NMA).</li>
 <li>Draw and read the network graph.</li>
 <li>Derive SUCRA rankings and interpret them cautiously.</li>
 </ul>
@@ -4107,7 +4107,7 @@ meta-analysis.</p>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-18.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
