@@ -63,7 +63,7 @@ A reporting sentence: "Inverse-frequency class weighting on the 95:5 imbalanced 
 
 ### Practical Tips {#sec-chapters-13-ml-class-weights-imbalanced-practical-tips}
 
-- Always try class weights before SMOTE-style oversampling; they are deterministic, faster, and produce reproducible results.
+- Always assess class weights before applying SMOTE-style oversampling. They are deterministic, faster and yield reproducible results.
 - Tune weights by cross-validation; inverse-frequency is a sensible default but not necessarily optimal for the cost structure of every application.
 - All major classifiers support class weights natively: `glmnet(weights = ...)`, `ranger(class.weights = ...)`, `xgboost(scale_pos_weight = ...)`, `keras::compile(... loss_weights = ...)`.
 - Weighting shifts the decision boundary; inspect calibration plots and ROC curves to check probabilistic quality after weighting.
@@ -82,9 +82,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-13-ml-class-weights-imbalanced-assumptions) and
 [practical tips](#sec-chapters-13-ml-class-weights-imbalanced-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

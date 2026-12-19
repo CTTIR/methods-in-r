@@ -62,7 +62,7 @@ A reporting sentence (figure caption): "All figures use `theme_minimal(base_size
 
 - Set a global theme once at the top of your analysis script via `theme_set()`; the rest of the figures inherit it automatically and stay consistent.
 - For biomedical publications, `theme_minimal(base_size = 12)` with `panel.grid.minor = element_blank()` is a sensible default; it reads well in print and on screen.
-- Use `element_blank()` to hide an element entirely; setting `colour = NA` only makes it invisible while still occupying its space.
+- Use `element_blank()` to remove an element entirely. With `colour = NA`, the element remains in the layout and occupies space despite being invisible.
 - Keep font choices simple: `theme(text = element_text(family = "Helvetica"))` (or the corresponding sans-serif default) avoids the rendering surprises that come with fancier typefaces.
 - Always export with `ggsave()` at the final intended `width`, `height`, and `dpi` (300 for raster, 600+ for line art); judging a plot on a screen at the wrong dimensions hides legibility problems.
 - For bespoke journal styles, build a wrapper function that returns a fully configured theme and use it instead of repeating the same `theme()` overrides in every script.
@@ -78,9 +78,9 @@ A reporting sentence (figure caption): "All figures use `theme_minimal(base_size
 Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-06-visualisation-ggplot-themes-assumptions) and [practical tips](#sec-chapters-06-visualisation-ggplot-themes-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

@@ -84,7 +84,7 @@ In survival analysis, a Weibull model is often the starting parametric fit: "we 
 - R's `rweibull(n, shape, scale)` conventions differ from `survreg`, which parameterises via intercept and scale = $1/k$.
 - For right-censored data, use `survreg(..., dist = "weibull")`, not `fitdistr` on complete data.
 - Check the fit via a log-log plot: $\log(-\log S(t))$ vs $\log t$ should be approximately linear.
-- If shape estimates are very close to 1 with narrow CI, consider the simpler exponential.
+- If the shape estimates are very close to 1 and the CI is narrow, consider the simpler exponential model.
 - `flexsurv::flexsurvreg(..., dist = "weibull")` is a modern alternative with richer diagnostics.
 
 <!-- BEGIN for-reviewers (auto-inserted skeleton) -->
@@ -95,9 +95,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-03-probability-weibull-distribution-assumptions) and
 [practical tips](#sec-chapters-03-probability-weibull-distribution-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

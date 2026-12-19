@@ -63,7 +63,7 @@ A reporting sentence: "FastICA on two channels of mixed sine and sawtooth signal
 
 - Pre-whiten the data (PCA-based decorrelation followed by unit-variance scaling) before FastICA; the `fastICA` package does this automatically.
 - ICA is essentially a rotation of whitened data — order and sign of components are arbitrary; do not interpret component indices as meaningful.
-- At most one Gaussian source can be recovered; if all sources are Gaussian, ICA cannot separate them.
+- At most one Gaussian source can be recovered. If all sources are Gaussian, separation by ICA is not possible.
 - For fMRI and EEG, specialised implementations (MELODIC in FSL, runica in EEGLAB) handle the domain-specific challenges of large channel counts and physiological artefacts.
 - For non-square mixing problems (more sources than channels), compressive ICA and multi-modal extensions exist but require specialised tools.
 - ICA is unsupervised; evaluating the result requires interpreting the recovered signals substantively, often through expert judgement.
@@ -80,9 +80,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-08-multivariate-ica-independent-component-analysis-assumptions) and
 [practical tips](#sec-chapters-08-multivariate-ica-independent-component-analysis-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

@@ -57,7 +57,7 @@ A reporting sentence: "A binomial GLMM estimated the population-level slope at 0
 - Convergence warnings are common with binary data; try `glmmTMB` for a more robust optimiser, or switch to Bayesian fitting (`brms`).
 - Fixed-effect coefficients are conditional on the random effects; for marginal (population-averaged) effects, use generalised estimating equations (GEE) or post-process with `ggeffects::ggpredict()` or `marginaleffects::avg_predictions()`.
 - For overdispersed counts, `glmmTMB(family = nbinom2)` is far cleaner than the deprecated `glmer.nb()`.
-- For zero-inflated outcomes, `glmmTMB` handles the zero-inflation component natively; `lme4` does not.
+- For zero-inflated outcomes, `glmmTMB` provides native support for the zero-inflation component, whereas `lme4` does not.
 - Monitor singular fits — random-effect variances estimated near zero — and simplify the random structure when they appear.
 
 ### R Packages Used {#sec-chapters-07-regression-glmer-generalized-mixed-r-packages-used}
@@ -72,9 +72,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-07-regression-glmer-generalized-mixed-assumptions) and
 [practical tips](#sec-chapters-07-regression-glmer-generalized-mixed-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

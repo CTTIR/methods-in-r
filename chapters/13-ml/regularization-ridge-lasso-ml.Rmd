@@ -58,7 +58,7 @@ Non-zero counts: ridge retains all 50, lasso selects ~5, elastic net selects ~7.
 - Always standardise features (`glmnet` does this internally); otherwise the penalty is scale-dependent.
 - Use `lambda.1se` for a sparser, more parsimonious model within one SE of the CV minimum.
 - Lasso picks one from correlated-feature groups arbitrarily; elastic net picks all -- often more stable.
-- For classification, extend via `family = "binomial"`; same rules apply.
+- For classification, specify `family = "binomial"`. The same rules apply.
 - Gradient-boosting frameworks expose L1/L2 regularisation on leaf weights; not identical to glmnet's lasso/ridge but same motivation.
 
 <!-- BEGIN for-reviewers (auto-inserted skeleton) -->
@@ -69,9 +69,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-13-ml-regularization-ridge-lasso-ml-assumptions) and
 [practical tips](#sec-chapters-13-ml-regularization-ridge-lasso-ml-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

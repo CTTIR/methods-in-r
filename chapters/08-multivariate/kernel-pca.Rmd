@@ -56,7 +56,7 @@ A reporting sentence: "Kernel PCA with an RBF kernel ($\sigma = 0.1$) separated 
 - Kernel choice and hyperparameters matter; RBF with median-heuristic bandwidth is a reasonable default, then tune by cross-validation on a downstream supervised task.
 - Kernel PCA components are not directly interpretable in the original feature space; they are weighted sums of kernel evaluations against training points.
 - Computation scales as $O(n^2)$ space and $O(n^3)$ time for the eigendecomposition; for $n > 10{,}000$, use Nyström approximation (`kernlab::kha`, `RSpectra` for partial eigendecomposition).
-- Modern alternatives for non-linear visualisation — UMAP, t-SNE, autoencoders — often outperform kernel PCA for cluster separation in two dimensions.
+- Contemporary alternatives for non-linear visualisation, including UMAP, t-SNE and autoencoders, often outperform kernel PCA for cluster separation in two dimensions.
 - Kernel PCA is most useful as a feature engineering step for downstream supervised learning when $p$ is very small; in $p \gg n$ regimes, sparse linear methods (PLS, lasso) are typically more efficient.
 - For preserving local geometry, prefer Laplacian eigenmaps or diffusion maps; kernel PCA preserves variance in the implicit feature space, not local distances.
 
@@ -72,9 +72,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-08-multivariate-kernel-pca-assumptions) and
 [practical tips](#sec-chapters-08-multivariate-kernel-pca-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

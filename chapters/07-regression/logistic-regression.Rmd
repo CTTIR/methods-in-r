@@ -54,7 +54,7 @@ A reporting sentence: "A multivariable logistic regression of transmission type 
 - Small samples can produce complete separation, where MLE drifts to $\pm\infty$; use Firth correction (`logistf::logistf`) or weakly informative Bayesian priors (`brms`) for finite estimates.
 - Calibration matters as much as discrimination; assess with `performance::check_model()` calibration plots and the Hosmer-Lemeshow test (with caveats about its known limitations).
 - For matched case-control data, use conditional logistic regression (`survival::clogit`) which preserves the matched-pair structure.
-- For high-dimensional or correlated predictors, switch to penalised logistic regression via `glmnet(family = "binomial")`.
+- For high-dimensional or correlated predictors, use penalised logistic regression implemented in `glmnet(family = "binomial")`.
 
 ### R Packages Used {#sec-chapters-07-regression-logistic-regression-r-packages-used}
 
@@ -68,9 +68,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-07-regression-logistic-regression-assumptions) and
 [practical tips](#sec-chapters-07-regression-logistic-regression-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

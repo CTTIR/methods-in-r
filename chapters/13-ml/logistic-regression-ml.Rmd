@@ -52,7 +52,7 @@ A reporting sentence: "Lasso logistic regression with cross-validated $\lambda_{
 ### Practical Tips {#sec-chapters-13-ml-logistic-regression-ml-practical-tips}
 
 - Standardise features before regularisation; `glmnet` does this internally and back-transforms, but explicit pre-scaling makes the workflow more transparent.
-- Use `lambda.1se` for a sparser, more interpretable model; `lambda.min` is typically more accurate but less parsimonious.
+- Use `lambda.1se` for a sparser model that is easier to interpret. The alternative `lambda.min` is typically more accurate but less parsimonious.
 - Logistic regression produces well-calibrated probabilities for correctly-specified models; SVMs, trees, and neural networks typically need Platt scaling or isotonic regression to recover calibration.
 - For massively sparse data (text bags-of-words, click logs), `LiblineaR` is dramatically faster than `glmnet`; it handles millions of features routinely.
 - For multi-class problems, `family = "multinomial"` in `glmnet` extends the framework natively; alternatively, `nnet::multinom()` for unregularised multinomial regression.
@@ -70,9 +70,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-13-ml-logistic-regression-ml-assumptions) and
 [practical tips](#sec-chapters-13-ml-logistic-regression-ml-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

@@ -53,7 +53,7 @@ A reporting sentence: "`mclust` selected a VEV (varying volume, equal shape, var
 - Soft assignments (`fit$z`) are useful for downstream uncertainty propagation; rather than committing to one cluster label, propagate the posterior probabilities into subsequent analyses.
 - For high-dimensional data ($p > n$), regularised mixture models (`HDclassif`, `pgmm`) or variational EM are needed; standard `mclust` is unstable when $\Sigma_k$ has more parameters than observations.
 - Outliers can distort the Normal components; consider $t$-mixture models (`teigen::teigen`) for heavier-tailed components, or trimmed EM (`tclust`) for robustness.
-- Log-likelihood can become unbounded for unconstrained covariances when a component covers a single observation; `mclust` adds a small prior to prevent this, but watch for warnings.
+- With unconstrained covariances, the log-likelihood can become unbounded if a component covers a single observation. `mclust` adds a small prior to prevent this, but watch for warnings.
 - For very large $n$, mini-batch EM and online variants scale to millions of observations, but the `mclust` defaults handle up to a few thousand comfortably.
 
 ### R Packages Used {#sec-chapters-08-multivariate-gaussian-mixture-models-r-packages-used}
@@ -68,9 +68,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-08-multivariate-gaussian-mixture-models-assumptions) and
 [practical tips](#sec-chapters-08-multivariate-gaussian-mixture-models-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

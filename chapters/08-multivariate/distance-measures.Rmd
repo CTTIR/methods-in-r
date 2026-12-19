@@ -54,7 +54,7 @@ A reporting sentence: "Euclidean distances of 3.0 between rows 1 and 2 and 5.7 b
 
 - Standardise variables (`scale()`) before Euclidean distance whenever scales differ across columns; otherwise large-variance variables dominate the distance and bias every downstream method.
 - For mixed numeric and categorical data, Gower is the standard; it scales each variable to $[0, 1]$ via type-specific rules and combines them as a weighted average.
-- For binary presence/absence, prefer Jaccard or Sørensen-Dice (which ignore joint absences) over Hamming (which counts all matches).
+- For binary presence/absence data, give preference to Jaccard or Sørensen-Dice, which ignore joint absences, over Hamming, which counts all matches.
 - For sparse high-dimensional data (text, gene expression), cosine distance is often more meaningful than Euclidean because magnitudes vary widely while direction encodes the signal.
 - Mahalanobis is essential when predictor correlations matter; it underlies the discriminant function in LDA and Hotelling's $T^2$.
 - Always match the metric to the data type and downstream method; Euclidean on mixed scales or on presence/absence data is a frequent mistake that invalidates clustering results.
@@ -71,9 +71,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-08-multivariate-distance-measures-assumptions) and
 [practical tips](#sec-chapters-08-multivariate-distance-measures-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

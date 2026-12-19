@@ -57,7 +57,7 @@ A reporting sentence: "Rolling-origin CV with one-step expanding window and fore
 - For computational cost, increase the initial window and skip cutoffs (advance by more than one observation per step); this trades estimation precision for speed.
 - Always report horizon-specific errors; a single averaged RMSE hides the structure that determines which model wins at which horizon.
 - Refitting the model at every cutoff is expensive; for ARIMA, fixed-parameter updates (`forecast(Arima(y, model = fit), h = h)`) are faster but ignore changing dynamics.
-- `fable::stretch_tsibble()` provides tidy rolling-CV splits that integrate with the modern tidyverts forecasting workflow.
+- `fable::stretch_tsibble()` provides tidy rolling-CV splits compatible with the current tidyverts forecasting workflow.
 - For nested or hierarchical forecasts, run rolling-origin CV at the bottom level and aggregate; never CV at the aggregated level alone.
 
 ### R Packages Used {#sec-chapters-09-timeseries-rolling-origin-cv-r-packages-used}
@@ -72,9 +72,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-09-timeseries-rolling-origin-cv-assumptions) and
 [practical tips](#sec-chapters-09-timeseries-rolling-origin-cv-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

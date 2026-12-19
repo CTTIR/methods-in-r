@@ -60,7 +60,7 @@ A reporting sentence: "$k$-means with $K = 4$ on the standardised features reduc
 - Scale features before $k$-means; unscaled features with different units dominate the Euclidean distance and bias the partition.
 - Use `nstart = 20` or higher to escape local minima; $k$-means is non-convex and a single start often produces sub-optimal solutions.
 - $k$-means-style feature engineering works best when clusters actually exist in the data; on truly random data it adds noise features and can hurt downstream performance.
-- Distance-to-centroid features are often more informative than the raw cluster label because they capture the continuous geometry that the discrete label discards.
+- The distances to the centroids are often more informative as features than the raw cluster label because they capture the continuous geometry that the discrete label discards.
 - For high-dimensional data, reduce dimensionality with PCA before $k$-means; Euclidean distances concentrate and clusters lose meaning in high dimensions.
 - For categorical or mixed data, $k$-means does not apply directly; use $k$-modes or PAM with Gower distance instead.
 
@@ -76,9 +76,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-13-ml-clustering-kmeans-ml-assumptions) and
 [practical tips](#sec-chapters-13-ml-clustering-kmeans-ml-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

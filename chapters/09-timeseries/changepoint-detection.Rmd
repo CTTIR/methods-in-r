@@ -51,7 +51,7 @@ A reporting sentence: "PELT with BIC penalty detected two changepoints at times 
 ### Practical Tips {#sec-chapters-09-timeseries-changepoint-detection-practical-tips}
 
 - Choose the right change type: `cpt.mean` for mean shifts, `cpt.var` for variance shifts, `cpt.meanvar` for both, regression-based methods for coefficient breaks.
-- The penalty controls false positives; try several (BIC, MBIC, Hannan-Quinn) and check that conclusions are robust.
+- The penalty controls false positives. Assess the robustness of the conclusions using several penalties (BIC, MBIC, Hannan-Quinn).
 - For non-stationary noise within segments, model the noise (ARIMA) first and apply changepoint detection to the residuals.
 - Bayesian alternatives (`bcp::bcp`) give per-time changepoint posterior probabilities, which are more informative than a hard list of detected changepoints.
 - PELT is offline — it requires the full series. For online (real-time) detection, use CUSUM, Page-Hinkley, or Bayesian online methods.
@@ -69,9 +69,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-09-timeseries-changepoint-detection-assumptions) and
 [practical tips](#sec-chapters-09-timeseries-changepoint-detection-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

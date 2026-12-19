@@ -45,7 +45,7 @@ A reporting sentence: "HMC/NUTS produced 4,000 post-warm-up draws across four ch
 ### Practical Tips {#sec-chapters-10-bayesian-hamiltonian-monte-carlo-practical-tips}
 
 - For hierarchical models with funnel geometry, switch to non-centred parameterisation; `brms` does this automatically when you specify `prior(... , class = "sd", ...)`.
-- Raising `adapt_delta` to 0.95 or 0.99 reduces divergences at the cost of smaller step sizes and slower sampling; reparameterisation is usually a better fix.
+- Raising `adapt_delta` to 0.95 or 0.99 reduces the number of divergences at the expense of smaller step sizes and slower sampling. Thus, reparameterisation is usually a better fix.
 - Tree-depth saturation (`treedepth__` hitting `max_treedepth`) signals that NUTS could not turn around within the budget — increase `max_treedepth` or simplify the model.
 - Reparameterise constrained variables onto unconstrained scales when you can: `log(sigma)` rather than `sigma > 0` keeps the leapfrog integrator stable.
 - HMC scales to thousands of parameters where Gibbs or random-walk MH would be unworkable, but it cannot rescue an ill-conditioned posterior; geometry matters more than algorithm.
@@ -62,9 +62,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-10-bayesian-hamiltonian-monte-carlo-assumptions) and
 [practical tips](#sec-chapters-10-bayesian-hamiltonian-monte-carlo-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

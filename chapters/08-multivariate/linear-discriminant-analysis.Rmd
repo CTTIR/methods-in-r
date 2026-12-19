@@ -50,7 +50,7 @@ A reporting sentence: "Linear discriminant analysis on the iris training set cla
 ### Practical Tips {#sec-chapters-08-multivariate-linear-discriminant-analysis-practical-tips}
 
 - For class-specific covariance differences, switch to quadratic discriminant analysis (QDA); Box's M test (`biotools::boxM`) provides a formal check, but it is sensitive to non-Normality.
-- LDA is sensitive to outliers; screen for them or use robust variants such as `MASS::lda(... , method = "mve")` or `rrcov::Linda()`.
+- Given the sensitivity of LDA to outliers, screen for these observations or use robust variants such as `MASS::lda(... , method = "mve")` or `rrcov::Linda()`.
 - Prior class probabilities affect the decision boundary; specify them via `prior = c(...)` when training-set proportions differ from population proportions.
 - For high-dimensional data with $p$ approaching or exceeding $n$, regularise via `klaR::rda()` (regularised discriminant analysis) or sparse LDA (`MASS::lda` with PCA pre-step, or `sparseLDA`).
 - Multiclass alternatives include multinomial logistic regression (`nnet::multinom`) and random forests; LDA remains competitive in low-dimensional problems with Gaussian-like classes.
@@ -68,9 +68,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-08-multivariate-linear-discriminant-analysis-assumptions) and
 [practical tips](#sec-chapters-08-multivariate-linear-discriminant-analysis-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

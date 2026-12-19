@@ -59,7 +59,7 @@ A reporting sentence: "After adjusting for age (rate ratio 1.02 per year, 95 % C
 
 - Check the dispersion statistic immediately after fitting; if $\gg 1$, switch to quasi-Poisson (`family = quasipoisson`) for inflated SEs or to negative binomial (`MASS::glm.nb`) for explicit overdispersion modelling.
 - Include an offset whenever exposure varies across observations; without it, coefficients absorb the exposure variation and are biased.
-- Coefficients are on the log-rate scale; exponentiate for rate ratios in publication-friendly units.
+- Exponentiate the coefficients on the log-rate scale to obtain rate ratios in units suitable for publication.
 - For excessive zero counts beyond what Poisson predicts, fit a zero-inflated or hurdle model (`pscl::zeroinfl`, `glmmTMB`).
 - For count data with hierarchical structure (repeated measures, clustered observations), use Poisson mixed models (`glmer(family = poisson)` or `glmmTMB(family = poisson)`).
 - Pearson residuals should look approximately uniformly scattered; systematic patterns suggest model misspecification (missing covariates, non-linear effects, overdispersion).
@@ -76,9 +76,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-07-regression-poisson-regression-assumptions) and
 [practical tips](#sec-chapters-07-regression-poisson-regression-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

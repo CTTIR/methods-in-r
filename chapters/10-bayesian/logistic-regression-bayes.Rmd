@@ -53,7 +53,7 @@ A reporting sentence: "A Bayesian logistic regression with weakly informative $\
 - Compare predictive performance with `loo()` rather than likelihood-ratio tests; LOO is well-defined under proper priors and gives Pareto-$k$ diagnostics for influential points.
 - Hierarchical extensions are a one-line addition: `y ~ x + (1 | site)` lets baseline log-odds vary across sites and shrinks small-cluster estimates toward the population mean.
 - For severe separation, fit with `prior(normal(0, 1.5), class = "b")` rather than ML's Firth correction; the Bayesian solution is a single line of code and propagates uncertainty consistently.
-- Always inspect `pp_check(fit, type = "bars")` for binary outcomes; deviations between observed and replicated proportions reveal calibration problems that summary tables hide.
+- Always inspect `pp_check(fit, type = "bars")` for binary outcomes. Differences between the observed and replicated proportions reveal calibration problems that summary tables hide.
 
 ### R Packages Used {#sec-chapters-10-bayesian-logistic-regression-bayes-r-packages-used}
 
@@ -67,9 +67,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-10-bayesian-logistic-regression-bayes-assumptions) and
 [practical tips](#sec-chapters-10-bayesian-logistic-regression-bayes-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

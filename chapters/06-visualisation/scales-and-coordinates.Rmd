@@ -77,7 +77,7 @@ A reporting sentence: "Price is shown on a base-10 log scale (`scale_y_log10`); 
 
 - Reach for `scale_y_log10()` whenever the y-axis spans orders of magnitude; constant-rate growth then reads as a straight line.
 - Use `coord_cartesian()` to zoom — `scale_x_continuous(limits = ...)` *removes* the filtered data and recomputes any smoother or summary, which can mislead.
-- Always label axis units; "Weight" alone is ambiguous, "Weight (1000 lbs)" is informative.
+- Always include the units in axis labels. The label "Weight" is ambiguous, whereas "Weight (1000 lbs)" specifies the unit.
 - For date axes, use `scale_x_date(date_breaks = "1 year", date_labels = "%Y")` and pick break frequencies that match the publication width.
 - Reverse a scale with `scale_x_reverse()` (continuous) or `scale_x_discrete(limits = rev)` (categorical); avoid hand-flipping data frames.
 - For diverging numeric scales centred at zero, combine `scale_fill_gradient2()` with explicit `low`, `mid`, `high` colours; avoid one-sided palettes that misrepresent symmetry.
@@ -93,9 +93,9 @@ A reporting sentence: "Price is shown on a base-10 log scale (`scale_y_log10`); 
 Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-06-visualisation-scales-and-coordinates-assumptions) and [practical tips](#sec-chapters-06-visualisation-scales-and-coordinates-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

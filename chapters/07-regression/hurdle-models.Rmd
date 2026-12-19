@@ -51,7 +51,7 @@ A reporting sentence: "A hurdle model decomposed the data into a binomial hurdle
 ### Practical Tips {#sec-chapters-07-regression-hurdle-models-practical-tips}
 
 - Hurdle is cleaner than zero-inflated when the scientific story has a clear two-stage interpretation; mixing the two approaches without justification confuses readers.
-- For overdispersed positive counts, use `dist = "negbin"` in the count part; this is essential for most real count data.
+- For overdispersed positive counts, specify `dist = "negbin"` in the count component. This is essential for most observed count data.
 - Different covariates can drive the two parts; use `y ~ x_count | x_zero` to specify them separately.
 - Zero-inflated assumes some zeros are structural and could not have been any other value; hurdle assumes all zeros come from one decision process.
 - AIC and BIC compare hurdle and zero-inflated objectively when both are well-fitted; do not rely on visual inspection alone.
@@ -69,9 +69,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-07-regression-hurdle-models-assumptions) and
 [practical tips](#sec-chapters-07-regression-hurdle-models-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

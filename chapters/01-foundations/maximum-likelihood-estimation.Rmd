@@ -75,7 +75,7 @@ For a manuscript, the MLE is typically reported as "parameters were estimated by
 
 ### Practical Tips {#sec-chapters-01-foundations-maximum-likelihood-estimation-practical-tips}
 
-- Always work on the log scale for numerical stability; products of densities underflow quickly.
+- As products of densities rapidly underflow, always perform calculations on the log scale for numerical stability.
 - Start the optimiser at sensible initial values -- method-of-moments estimates are a good default.
 - Parameterise so that the parameter space is unbounded (log-variance instead of variance, logit-probability instead of probability); this makes `optim()` easier and avoids boundary issues.
 - For models with many parameters, use `nlm()`, `optim(..., method = "BFGS")`, or specialised packages (`bbmle`, `maxLik`, or model-specific tools like `glm()`).
@@ -89,9 +89,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-01-foundations-maximum-likelihood-estimation-assumptions) and
 [practical tips](#sec-chapters-01-foundations-maximum-likelihood-estimation-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

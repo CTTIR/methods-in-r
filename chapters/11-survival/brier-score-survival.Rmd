@@ -49,7 +49,7 @@ A reporting sentence: "The Cox model achieved an integrated Brier score of 0.16 
 
 - Compare the model to the null KM at every time point you report; without that reference, an absolute Brier score is hard to interpret.
 - Time-dependent Brier curves reveal when the model is most and least informative; this often identifies follow-up windows where extra covariates would help.
-- For honest assessment, use cross-validation: `pec(..., splitMethod = "cv10")` performs 10-fold CV and adjusts for optimism.
+- For an honest assessment, use cross-validation. The call `pec(..., splitMethod = "cv10")` performs 10-fold CV and adjusts for optimism.
 - Integrated Brier (IBS) is a single-number summary suited to model ranking; report it alongside per-time-point Brier curves for transparency.
 - Complement with calibration plots (predicted vs observed survival probabilities at $t$) and the C-index; the three together give a full predictive-performance picture.
 - Brier-score weights depend on a censoring model; if censoring depends on covariates, fit a Cox model for the censoring time and use it instead of the marginal KM.
@@ -65,9 +65,9 @@ A reporting sentence: "The Cox model achieved an integrated Brier score of 0.16 
 Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-11-survival-brier-score-survival-assumptions) and [practical tips](#sec-chapters-11-survival-brier-score-survival-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

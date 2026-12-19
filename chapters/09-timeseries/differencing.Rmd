@@ -55,7 +55,7 @@ A reporting sentence: "Monthly air-passenger counts on the log scale required on
 
 ### Practical Tips {#sec-chapters-09-timeseries-differencing-practical-tips}
 
-- Log-transform first for series with variance that grows with the level; the log scale is then additive and the differencing is well-behaved.
+- For series in which variance increases with the level, first apply a logarithmic transformation. The log scale is then additive and the differencing is well-behaved.
 - ARIMA$(p, d, q)$ encodes the differencing order $d$; the corresponding `Arima()` call automatically applies the difference and works with the original series for prediction.
 - `forecast::ndiffs()` and `nsdiffs()` automate the choice of regular and seasonal differencing orders; useful as a starting point for `auto.arima`.
 - Over-differencing inflates residual variance and introduces a strong negative MA(1) coefficient; if you see $\theta_1$ near $-0.95$ in a differenced model, consider whether the differencing was excessive.
@@ -74,9 +74,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-09-timeseries-differencing-assumptions) and
 [practical tips](#sec-chapters-09-timeseries-differencing-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

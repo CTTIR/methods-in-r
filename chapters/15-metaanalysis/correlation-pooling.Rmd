@@ -60,7 +60,7 @@ A reporting sentence: "Random-effects meta-analysis of 10 studies (REML, n total
 
 - Always pool on the Fisher z scale; pooling raw $r$ biases estimates for high correlations and produces incorrect coverage.
 - `metafor::escalc(measure = "ZCOR")` handles the Fisher z transformation and variance computation in a single call.
-- Report both z (with SE) and back-transformed r (with CI); r is more interpretable for substantive readers.
+- Report both z (with SE) and the back-transformed r (with CI). The latter is more readily interpreted by readers concerned with the substantive question.
 - For partial correlations, apply the same approach with the degrees-of-freedom-adjusted sample size $n - p$ where $p$ is the number of partialled-out variables.
 - Hartung-Knapp small-sample adjustment (`rma(..., test = "knha")`) is especially important when studies are few or unevenly sized; standard inverse-variance gives over-confident intervals in those settings.
 - For meta-analysis of intraclass correlations or other correlation-like statistics, the same Fisher z framework applies with appropriate variance formulae.
@@ -77,9 +77,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-15-metaanalysis-correlation-pooling-assumptions) and
 [practical tips](#sec-chapters-15-metaanalysis-correlation-pooling-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

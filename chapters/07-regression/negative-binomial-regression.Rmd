@@ -48,7 +48,7 @@ A reporting sentence: "Negative binomial regression with estimated dispersion $\
 ### Practical Tips {#sec-chapters-07-regression-negative-binomial-regression-practical-tips}
 
 - Compare NB and Poisson by AIC or likelihood-ratio test (`lmtest::lrtest`); the NB additional parameter $\theta$ has well-defined inference.
-- For zero-inflation in addition to overdispersion, use `pscl::zeroinfl(..., dist = "negbin")` or `glmmTMB(family = nbinom2(), ziformula = ...)`.
+- If both zero-inflation and overdispersion are present, use `pscl::zeroinfl(..., dist = "negbin")` or `glmmTMB(family = nbinom2(), ziformula = ...)`.
 - For count data with hierarchical structure, `glmmTMB(family = nbinom2())` adds random effects on top of the NB likelihood; `lme4::glmer.nb()` is the older, less reliable alternative.
 - Very large $\hat\theta$ ($> 100$) suggests Poisson would suffice and the NB extension is unnecessary; very small values ($< 1$) indicate severe overdispersion that may signal mis-specification rather than just Poisson failure.
 - The NB1 parameterisation (`glmmTMB(family = nbinom1())`) gives variance proportional to the mean (linear); NB2 (the default in `MASS::glm.nb`) gives quadratic variance. Choose based on the variance-mean relationship in residual plots.
@@ -66,9 +66,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-07-regression-negative-binomial-regression-assumptions) and
 [practical tips](#sec-chapters-07-regression-negative-binomial-regression-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

@@ -52,7 +52,7 @@ A reporting sentence: "DBSCAN with $\epsilon = 0.7$ and $\mathrm{minPts} = 5$ id
 
 - Use the $k$-distance plot (`kNNdistplot()`) to select $\epsilon$; a clear knee in the sorted distance curve marks a sensible threshold.
 - DBSCAN is sensitive to $\epsilon$, especially with clusters of widely different densities; use OPTICS (`dbscan::optics()`) or HDBSCAN (`dbscan::hdbscan()`) when density varies across clusters.
-- Standardise variables before clustering; distance-based methods misbehave when scales differ across columns.
+- Standardise variables before clustering. Differences in scale across columns adversely affect distance-based methods.
 - Treat noise points explicitly in downstream analysis; do not force them into the nearest cluster, as that defeats DBSCAN's main advantage over $k$-means.
 - For high-dimensional data, distances concentrate (the "curse of dimensionality") and DBSCAN loses discriminating power; reduce dimensionality first via PCA or UMAP.
 - HDBSCAN is generally more robust than DBSCAN — it avoids the $\epsilon$ choice and handles varying densities — and is increasingly preferred for new applications.
@@ -69,9 +69,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-08-multivariate-dbscan-clustering-assumptions) and
 [practical tips](#sec-chapters-08-multivariate-dbscan-clustering-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

@@ -52,7 +52,7 @@ A reporting sentence: "Partitioning around medoids on Gower-distance dissimilari
 ### Practical Tips {#sec-chapters-08-multivariate-pam-kmedoids-practical-tips}
 
 - Choose PAM over $k$-means when outliers are likely or when the data are mixed-type or genuinely non-Euclidean; the medoid is robust where the mean is not.
-- `cluster::pam()` accepts either a data matrix (computing Euclidean distance internally) or a pre-computed `dist` object via the `diss = TRUE` argument.
+- `cluster::pam()` accepts either a data matrix (with Euclidean distance calculated internally) or a previously computed `dist` object via the `diss = TRUE` argument.
 - For large datasets ($n > 1{,}000$), `cluster::clara()` runs PAM on sub-samples and combines results, scaling to tens of thousands of observations.
 - Use `fpc::pamk()` to automatically select $k$ via the silhouette method; it returns the optimal $k$ along with the fit.
 - For Gower distances on mixed numeric and categorical data, `cluster::daisy(metric = "gower")` is the standard input; categorical variables become indicator distances, numeric ones become Manhattan after range normalisation.
@@ -70,9 +70,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-08-multivariate-pam-kmedoids-assumptions) and
 [practical tips](#sec-chapters-08-multivariate-pam-kmedoids-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

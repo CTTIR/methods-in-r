@@ -49,7 +49,7 @@ A reporting sentence: "VARselect identified $p = 2$ as the AIC- and HQ-optimal l
 ### Practical Tips {#sec-chapters-09-timeseries-multivariate-var-practical-tips}
 
 - Select lag order by AIC, BIC, or HQ information criteria; differing recommendations are common, and the conservative HQ or BIC choice is usually preferable for forecasting.
-- Check residual cross-correlations with `serial.test(fit)`; significant off-diagonals indicate missed cross-series dynamics.
+- Examine residual cross-correlations using `serial.test(fit)`. Significant off-diagonal entries indicate cross-series dynamics not captured by the model.
 - For cointegrated I(1) series, use VECM (`urca::ca.jo()`) on the levels rather than VAR on differences; differencing throws away the long-run equilibrium relationship.
 - Structural VARs impose identifying restrictions (Cholesky, sign, long-run) on $\Sigma_u$ to give impulse responses a causal interpretation; the standard reduced-form VAR does not.
 - Forecast-error variance decompositions (`fevd(fit)`) partition forecast uncertainty across innovations; useful for understanding which variables drive forecast errors at each horizon.
@@ -67,9 +67,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-09-timeseries-multivariate-var-assumptions) and
 [practical tips](#sec-chapters-09-timeseries-multivariate-var-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

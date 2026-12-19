@@ -51,7 +51,7 @@ A reporting sentence: "Lasso regression with cross-validation-selected $\lambda_
 - Report the selected subset and the cross-validated fit, but never report naive $p$-values after lasso selection; they are invalid.
 - For inference on selected coefficients, use `selectiveInference::fixedLassoInf()` for properly adjusted confidence intervals; alternatively, debias the lasso with `hdi::lasso.proj()`.
 - For binary or count outcomes, switch the family: `cv.glmnet(X, y, family = "binomial")` for logistic lasso, `family = "poisson"` for Poisson lasso.
-- The relaxed lasso (re-fitting OLS on the selected variables) often improves predictive performance; available via `glmnet`'s `relax = TRUE`.
+- The relaxed lasso (re-fitting OLS on the selected variables) often improves predictive performance. The procedure is available via `glmnet`'s `relax = TRUE`.
 - Always set the random seed before `cv.glmnet()`; the cross-validation folds affect the chosen $\lambda$ and reproducibility requires a fixed seed.
 
 ### R Packages Used {#sec-chapters-07-regression-lasso-regression-r-packages-used}
@@ -66,9 +66,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-07-regression-lasso-regression-assumptions) and
 [practical tips](#sec-chapters-07-regression-lasso-regression-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

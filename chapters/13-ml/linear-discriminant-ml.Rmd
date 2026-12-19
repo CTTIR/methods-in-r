@@ -59,7 +59,7 @@ A reporting sentence: "LDA achieved 89 % test accuracy on the two-class Gaussian
 
 - When classes are clearly Gaussian with similar covariances, LDA is nearly Bayes-optimal and outperforms logistic regression in finite samples because of its stronger model.
 - For $p$ approaching $n$, use shrinkage LDA (`klaR::rda()` or the `sda` package); unregularised LDA has unstable covariance estimates with poor predictions.
-- LDA's posterior probabilities are well-calibrated by construction when the model holds; no Platt scaling is typically needed.
+- When the model holds, the posterior probabilities of LDA are well calibrated by construction. No Platt scaling is typically needed.
 - QDA relaxes the shared-covariance assumption but needs more data per class; use it when class covariances differ visibly (Box's M test gives a formal check).
 - LDA also serves as a supervised dimensionality-reduction tool: project onto the top $K - 1$ discriminants for a low-dimensional class-aware visualisation.
 - For high-dimensional sparse data (text, genomics), regularised LDA (`sparseLDA`, `penalizedLDA`) handles $p \gg n$ via L1 or grouped penalties.
@@ -76,9 +76,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-13-ml-linear-discriminant-ml-assumptions) and
 [practical tips](#sec-chapters-13-ml-linear-discriminant-ml-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

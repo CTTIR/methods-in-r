@@ -52,7 +52,7 @@ A reporting sentence: "A GAM with a smooth function of $x$ (edf 8.5, $F = 22.4$,
 - `s(x)` uses thin-plate regression splines by default; `s(x, bs = "cr")` for cubic regression splines (faster for one-dimensional smooths); `te(x, z)` for tensor product interactions between two continuous predictors.
 - The basis dimension `k` defaults work for most smooth functions; raise it if `gam.check()` reports a low k-index, lower it for parsimony.
 - Use `method = "REML"` for smoothing-parameter selection; it is more reliable than the default GCV for finite samples.
-- For non-Gaussian outcomes, switch the family: `gam(y ~ s(x), family = binomial)`, `family = poisson`, etc.
+- For non-Gaussian outcomes, select the corresponding family, e.g. `gam(y ~ s(x), family = binomial)`, `family = poisson`, etc.
 - `gratia::draw(fit)` produces ggplot-style smooth-effect plots with cleaner formatting than base `plot.gam()`.
 - For very large datasets, use `mgcv::bam()` with `discrete = TRUE` for substantial speed-ups; the API is otherwise identical.
 
@@ -68,9 +68,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-07-regression-gam-introduction-assumptions) and
 [practical tips](#sec-chapters-07-regression-gam-introduction-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

@@ -44,7 +44,7 @@ A reporting sentence: "The Cox model achieved a Harrell's C-index of 0.63 (95 % 
 
 - $C > 0.7$ is conventionally considered acceptable for clinical use, $C > 0.8$ good; thresholds depend on the application and on what alternative classifiers achieve.
 - Use Uno's C-statistic (`survAUC::UnoC()`) when censoring is heavy or non-uniform; Harrell's C can be biased upward in those settings.
-- Report bootstrap confidence intervals via `survcomp::concordance.index()`; the analytical SE in `coxph` output is conservative.
+- Report bootstrap confidence intervals obtained with `survcomp::concordance.index()`, as the analytical SE in the `coxph` output is conservative.
 - Time-dependent AUCs (`timeROC::timeROC()`) complement the overall C-index by showing when discrimination is highest and lowest across follow-up.
 - For external validation, compute the C-index on an independent dataset; a development-set C without validation should never be the only discrimination measure reported.
 - Pair discrimination (C-index) with calibration (calibration-in-the-large, calibration slope, Brier score); a model can rank well but predict poorly calibrated absolute probabilities.
@@ -60,9 +60,9 @@ A reporting sentence: "The Cox model achieved a Harrell's C-index of 0.63 (95 % 
 Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-11-survival-concordance-c-index-assumptions) and [practical tips](#sec-chapters-11-survival-concordance-c-index-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

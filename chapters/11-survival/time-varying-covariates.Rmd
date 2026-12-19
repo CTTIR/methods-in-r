@@ -49,7 +49,7 @@ A reporting sentence: "After accounting for the time-varying treatment status ac
 
 - Use `survSplit()` (or `tmerge()` for multi-event data) to convert wide-format clinical data into the counting-process layout; doing this by hand is error-prone.
 - Always specify `cluster = id` (or `cluster(id)` in the formula) so robust standard errors account for multiple rows per subject; ignoring clustering produces SEs that are too small.
-- Check for overlapping intervals: the same subject should never have two rows whose intervals share any time.
+- Check for overlapping intervals. For any one subject, the time intervals represented by two rows should never overlap.
 - For external time-varying covariates (treatment delivered at fixed planned times), landmark analysis is a cleaner alternative that avoids the data-management overhead.
 - For internal time-varying covariates (biomarkers that respond to the disease course), joint longitudinal-survival models (`JM`, `joineRML`) are preferable because they correctly handle the feedback loop.
 - Be explicit in the methods section about which covariates were treated as time-varying and how often they were updated; readers cannot reproduce the analysis without this information.
@@ -65,9 +65,9 @@ A reporting sentence: "After accounting for the time-varying treatment status ac
 Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-11-survival-time-varying-covariates-assumptions) and [practical tips](#sec-chapters-11-survival-time-varying-covariates-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

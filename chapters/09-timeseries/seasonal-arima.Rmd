@@ -48,7 +48,7 @@ A reporting sentence: "`auto.arima` on log-transformed AirPassengers selected an
 
 ### Practical Tips {#sec-chapters-09-timeseries-seasonal-arima-practical-tips}
 
-- Use `auto.arima()` for automatic order selection; double-check the result against ACF/PACF inspection of the differenced series.
+- Use `auto.arima()` for automatic order selection. Verify the result by inspecting the ACF/PACF of the differenced series.
 - Log-transform for multiplicative seasonality (where seasonal amplitude grows with the level); SARIMA on the log scale is then additive and well-behaved.
 - For very long seasonal periods ($s \ge 52$), SARIMA becomes computationally heavy; consider regression with Fourier seasonal terms (`forecast::tslm` with `fourier()`) instead.
 - Always use chronological train/test splits; random CV is invalid for time series because it leaks future information into past folds.
@@ -67,9 +67,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-09-timeseries-seasonal-arima-assumptions) and
 [practical tips](#sec-chapters-09-timeseries-seasonal-arima-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

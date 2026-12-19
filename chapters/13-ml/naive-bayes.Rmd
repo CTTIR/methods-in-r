@@ -66,7 +66,7 @@ A reporting sentence: "Gaussian Naive Bayes (with Laplace smoothing for the cate
 - Apply Laplace smoothing (`laplace = 1`) for categorical features to avoid zero-probability cases that would otherwise propagate to make the entire posterior zero.
 - Probability calibration is often poor (the independence assumption produces overconfident predictions); apply Platt scaling or isotonic regression if calibrated probabilities are needed.
 - For continuous features that are not Gaussian, transform (log, Box-Cox) or bin to ordinal before fitting; alternatively, use a kernel-density NB variant.
-- The `naivebayes` package provides faster implementations and supports kernel density estimation for non-Gaussian continuous features.
+- The `naivebayes` package provides faster implementations and supports kernel density estimation for continuous features with non-Gaussian distributions.
 - For text classification specifically, multinomial NB on TF-IDF features remains a strong baseline; only neural methods reliably beat it on large enough corpora.
 
 ### R Packages Used {#sec-chapters-13-ml-naive-bayes-r-packages-used}
@@ -81,9 +81,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-13-ml-naive-bayes-assumptions) and
 [practical tips](#sec-chapters-13-ml-naive-bayes-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

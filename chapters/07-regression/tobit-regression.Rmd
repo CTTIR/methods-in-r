@@ -48,7 +48,7 @@ A reporting sentence: "Tobit regression with left-censoring at 0 estimated the l
 ### Practical Tips {#sec-chapters-07-regression-tobit-regression-practical-tips}
 
 - Tobit assumes the same coefficients govern both the censoring and observed values; if these processes differ (some observations are structurally at the boundary, others are observed because of underlying behaviour), use a two-part / hurdle model instead.
-- For right-censored time-to-event data, use survival regression (Cox, parametric AFT), not Tobit; the censoring mechanism differs.
+- For right-censored time-to-event data, use survival regression (Cox, parametric AFT) in place of Tobit, as the censoring mechanism differs.
 - Check Normality of the latent residuals via quantile residuals (`fitdistrplus` for diagnostics); Tobit is sensitive to non-Normal latent errors.
 - Tobit is common in economics (income, expenditure); biomedicine more often uses two-part models for detection-limit data because the "below LOD" decision is biologically distinct from the actual concentration.
 - For mixed-effects censored outcomes, `survreg(... , dist = "gaussian")` extended with random effects via `survival` workarounds, or `crch` for heteroscedastic censored regression.
@@ -66,9 +66,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-07-regression-tobit-regression-assumptions) and
 [practical tips](#sec-chapters-07-regression-tobit-regression-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

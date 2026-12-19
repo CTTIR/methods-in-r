@@ -91,7 +91,7 @@ The 10-fold cross-validated accuracy is 0.981 (SE 0.008), and the ROC AUC is 0.9
 ### Practical Tips {#sec-chapters-13-ml-cross-validation-practical-tips}
 
 - Preprocessing (scaling, imputation, encoding) must go *inside* the resampling loop to prevent leakage. `recipes` with `workflow()` does this correctly by default.
-- Report both the mean and the standard error across folds so readers know how confident the estimate is.
+- Report the mean and standard error across folds to indicate the uncertainty of the estimate.
 - For hyperparameter tuning, use nested CV (or a train/validation/test split) -- tuning on the same CV you report is biased.
 - For time series, use `rolling_origin()` or `sliding_window()` in `rsample`; never use `vfold_cv()` on serial data.
 - Small datasets have high-variance CV estimates -- consider reporting a 95% CI across folds or using repeated CV.
@@ -104,9 +104,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-13-ml-cross-validation-assumptions) and
 [practical tips](#sec-chapters-13-ml-cross-validation-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

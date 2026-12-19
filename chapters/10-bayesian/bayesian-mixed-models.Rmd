@@ -52,7 +52,7 @@ A reporting sentence: "A Bayesian linear mixed model estimated the population-le
 
 - Use `LKJ(2)` for correlation priors as a sensible default; tighten to `LKJ(4)` only when you have strong reason to expect weak correlations.
 - For divergent transitions in hierarchical models, switch to non-centred parameterisation (`brms` does this automatically when you set `prior(... , class = "sd", ...)`).
-- Standardise continuous predictors before fitting; weakly informative priors are then meaningful across columns.
+- Standardise continuous predictors before fitting so that weakly informative priors are meaningful across columns.
 - Compare nested random-effect structures with `loo_compare()` rather than likelihood-ratio tests; LOO works correctly when ML-LRT statistics are on the boundary of the parameter space.
 - For very small $n_{\text{cluster}}$ (under 5), report a sensitivity analysis across at least two priors on the random-effect SD; the choice can dominate the posterior.
 - `rstanarm::stan_lmer()` mirrors `lme4` syntax and uses pre-compiled Stan models, useful when fit time matters and the model is standard.
@@ -69,9 +69,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-10-bayesian-bayesian-mixed-models-assumptions) and
 [practical tips](#sec-chapters-10-bayesian-bayesian-mixed-models-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

@@ -54,7 +54,7 @@ A reporting sentence: "The MA plot (Fig. X) confirms that after TMM normalisatio
 - Overlay a lowess curve (`lines(lowess(A, M))`) to diagnose intensity-dependent bias formally; visible drift signals normalisation problems.
 - For DESeq2, `plotMA(res)` produces the standard MA plot in a single call; the function automatically applies LFC shrinkage if the results object contains shrunken estimates.
 - Use shrinkage (`DESeq2::lfcShrink` with `apeglm` or `ashr`) to stabilise noisy log-fold-change estimates at low expression; the shrunken MA plot is more interpretable than the raw version.
-- Label only the top few genes (5–10); labelling all significant hits makes the plot unreadable.
+- Restrict labels to the highest-ranked genes (5–10). Labelling every significant result impairs the legibility of the plot.
 - For very large MA plots, alpha-blending or hexbin (`smoothScatter`) prevents overplotting in the dense central column.
 
 ### R Packages Used {#sec-chapters-12-bioinformatics-ma-plots-r-packages-used}
@@ -69,9 +69,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-12-bioinformatics-ma-plots-assumptions) and
 [practical tips](#sec-chapters-12-bioinformatics-ma-plots-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

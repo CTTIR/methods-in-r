@@ -77,7 +77,7 @@ A reporting sentence: "Nested 5 × 5 cross-validation estimated test RMSE of 1.0
 - `tidymodels::nested_cv()` and `mlr3::resampling_nested_cv()` formalise the structure and prevent the manual loop errors that nested CV is famous for.
 - For small datasets ($n < 200$), repeated nested CV (repeating the outer split with different random seeds and averaging) reduces the outer-fold variance that small samples introduce.
 - The final deployment model is tuned once on the *full* dataset with the chosen hyperparameter; nested CV informs uncertainty about generalisation, not the deployed model itself.
-- Parallelise the inner loop with `future` or `doParallel`; the outer loop is typically fast enough to leave serial.
+- Parallelise the inner loop using `future` or `doParallel`. The outer loop is generally fast enough to run sequentially.
 - Computational budget can be substantial: 5 × 5 nested CV with 5-point hyperparameter grid runs $5 \times 5 \times 5 = 125$ model fits; account for this when planning.
 
 ### R Packages Used {#sec-chapters-13-ml-nested-cv-r-packages-used}
@@ -92,9 +92,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-13-ml-nested-cv-assumptions) and
 [practical tips](#sec-chapters-13-ml-nested-cv-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

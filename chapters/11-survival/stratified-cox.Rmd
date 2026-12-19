@@ -46,7 +46,7 @@ A reporting sentence: "After Schoenfeld residuals indicated a PH violation for E
 - Stratify on a covariate when its PH fails and you do not need its hazard-ratio estimate; if you do need it, switch to a time-varying coefficient via `tt()` or `survSplit()` instead.
 - Many small strata reduce the effective sample size for $\hat\beta$; pool levels (e.g. ECOG 0 vs 1+) when raw stratification leaves few events per stratum.
 - Interactions between stratum and other covariates allow different $\beta$ per stratum, generalising the model toward fully separate fits per stratum at the cost of degrees of freedom.
-- Predictions and survival curves are stratum-specific; report which baseline is used for any predicted survival probability.
+- Predictions and survival curves are specific to each stratum. Specify which baseline is used for any predicted survival probability.
 - Always verify that PH still holds for the unstratified covariates after stratification; failure there motivates additional stratification or a switch to time-varying effects.
 - For continuous covariates that violate PH, stratification requires categorisation (typically into quartiles), which loses information; time-varying coefficients are usually preferable.
 
@@ -61,9 +61,9 @@ A reporting sentence: "After Schoenfeld residuals indicated a PH violation for E
 Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-11-survival-stratified-cox-assumptions) and [practical tips](#sec-chapters-11-survival-stratified-cox-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

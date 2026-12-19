@@ -58,7 +58,7 @@ A reporting sentence: "The recipe imputed missing values in `num1` with the trai
 
 ### Practical Tips {#sec-chapters-13-ml-recipes-preprocessing-practical-tips}
 
-- Place imputation steps before scaling; you cannot meaningfully standardise a column that contains NAs.
+- Perform imputation before scaling, as a column containing NAs cannot be standardised meaningfully.
 - `step_normalize()` centres and scales; `step_range()` rescales to $[0, 1]$ via min-max.
 - For tree-based models (random forest, XGBoost), skip normalisation — trees are scale-invariant — but keep imputation and one-hot encoding.
 - Use `step_zv()` and `step_nzv()` to remove zero-variance and near-zero-variance predictors before modelling; they contribute no information and can destabilise some algorithms.
@@ -77,9 +77,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-13-ml-recipes-preprocessing-assumptions) and
 [practical tips](#sec-chapters-13-ml-recipes-preprocessing-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

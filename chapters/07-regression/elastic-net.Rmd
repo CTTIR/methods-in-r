@@ -57,7 +57,7 @@ A reporting sentence: "Elastic net with $\alpha = 0.5$ and cross-validated $\lam
 
 - A common starting value is $\alpha = 0.5$; tune jointly with $\lambda$ over a grid.
 - Elastic net is the default for high-dimensional biomedical data with correlated predictors (gene expression, imaging features); rarely should pure lasso or pure ridge be chosen without trying elastic net.
-- `caret::train(method = "glmnet")` and `tidymodels` automate joint tuning across both hyperparameters.
+- `caret::train(method = "glmnet")` and `tidymodels` automate the joint tuning of both hyperparameters.
 - For mostly uncorrelated sparse predictors, pure lasso ($\alpha = 1$) may suffice and is computationally cheaper.
 - For maximum stability under severe multicollinearity, lean closer to ridge ($\alpha$ near 0); the variable-selection benefit is small when nearly every predictor matters.
 - For non-Gaussian outcomes, the family argument extends elastic net to logistic, Poisson, and Cox regression.
@@ -74,9 +74,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-07-regression-elastic-net-assumptions) and
 [practical tips](#sec-chapters-07-regression-elastic-net-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

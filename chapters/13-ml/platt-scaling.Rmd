@@ -57,7 +57,7 @@ A reporting sentence: "Platt scaling reduced the Brier score from 0.21 (naive si
 - Platt scaling works best when mis-calibration is smooth and monotone; for wiggly or non-monotone calibration curves, isotonic regression is preferred.
 - Use a separate validation set (not training data) to fit the calibration; in-sample calibration is self-reinforcing and biased.
 - Platt scaling adds only 2 parameters and is extremely data-efficient — a few hundred validation points are usually sufficient.
-- For multi-class problems, fit one-vs-rest Platt scaling per class and renormalise the resulting probabilities to sum to 1.
+- For multi-class problems, perform one-vs-rest Platt scaling separately for each class and renormalise the resulting probabilities to sum to 1.
 - Pair with a reliability diagram (`ggcalibrate` or hand-built) before and after calibration to verify the visual improvement.
 - Platt scaling cannot improve discrimination; if AUC is poor, fix the underlying classifier rather than chasing better calibration.
 
@@ -73,9 +73,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-13-ml-platt-scaling-assumptions) and
 [practical tips](#sec-chapters-13-ml-platt-scaling-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

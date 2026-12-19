@@ -44,7 +44,7 @@ A reporting sentence: "All parameters had $\hat R \le 1.00$, bulk ESS $> 2{,}000
 ### Practical Tips {#sec-chapters-10-bayesian-rhat-ess-diagnostics-practical-tips}
 
 - If $\hat R$ exceeds 1.01, double the iteration count first; if the problem persists, reparameterise (e.g. non-centred random effects) rather than throwing more iterations at it.
-- Low ESS relative to total draws (ratios under 0.1) signals strong autocorrelation; raise `adapt_delta` or examine the model for funnel-shaped geometry.
+- A low ESS relative to the total number of draws (ratios under 0.1) indicates strong autocorrelation. Increase `adapt_delta` or examine the model for funnel-shaped geometry.
 - Divergent transitions in HMC are a separate, more serious diagnostic — they indicate that the sampler missed regions of the posterior, not just that it explored slowly. Always inspect them with `bayesplot::mcmc_parcoord()` or `pairs()`.
 - Trace plots remain a useful supplement: a "hairy caterpillar" with chains overlapping is what convergence looks like; a chain wandering away or stuck in a valley is visible long before $\hat R$ catches it for short runs.
 - For very high-dimensional models, monitor $\hat R$ and ESS for *derived* quantities of interest (e.g. predictions, contrasts), not just raw parameters; convergence of one does not imply the other.
@@ -61,9 +61,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-10-bayesian-rhat-ess-diagnostics-assumptions) and
 [practical tips](#sec-chapters-10-bayesian-rhat-ess-diagnostics-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

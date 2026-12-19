@@ -60,7 +60,7 @@ A reporting sentence: "The posterior median effect of weight on miles-per-gallon
 - `add_epred_draws()` and `add_predicted_draws()` attach predictive draws directly to a `newdata` frame, which is convenient when overlaying credible bands on observed points.
 - Use `mean_qi()`, `median_qi()`, or `mode_hdi()` to collapse draws into interval summaries; `point_interval = mean_qi` is the default in most geoms but is worth setting explicitly for reproducibility.
 - The package is engine-agnostic: the same code path supports `rstan`, `cmdstanr`, `rstanarm`, and `brms`, so refactoring between them rarely affects downstream plotting code.
-- Avoid coercing draws to wide format prematurely; `ggplot2` is happiest with the long tibble that `tidybayes` returns.
+- Avoid converting draws to wide format prematurely, as `ggplot2` works best with the long tibble returned by `tidybayes`.
 
 ### R Packages Used {#sec-chapters-10-bayesian-tidybayes-workflow-r-packages-used}
 
@@ -74,9 +74,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-10-bayesian-tidybayes-workflow-assumptions) and
 [practical tips](#sec-chapters-10-bayesian-tidybayes-workflow-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

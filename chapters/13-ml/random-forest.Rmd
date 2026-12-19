@@ -55,7 +55,7 @@ A reporting sentence: "A 500-tree random forest with `mtry = 1` achieved OOB cla
 
 - Use `ranger` instead of the original `randomForest` package for new analyses; it is dramatically faster and lower-memory while producing essentially identical results.
 - Tune `mtry` on 5-fold cross-validation; the default ($\sqrt p$ for classification, $p/3$ for regression) is reasonable but not always optimal.
-- `min.node.size` controls leaf size; larger values give more bias and less variance — useful for very noisy datasets.
+- `min.node.size` determines leaf size. Larger values increase bias and reduce variance — useful for very noisy datasets.
 - For unbiased variable importance, use `importance = "permutation"` instead of `"impurity"`; it is slower but less biased toward continuous features and high-cardinality categoricals.
 - OOB error is nearly unbiased for moderate to large $n$; use it instead of cross-validation for rapid hyperparameter screening, then validate the final choice on a held-out test set.
 - For class imbalance, use `class.weights` or `case.weights` (in `ranger`); both are natively supported and more efficient than over- or under-sampling.
@@ -72,9 +72,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-13-ml-random-forest-assumptions) and
 [practical tips](#sec-chapters-13-ml-random-forest-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

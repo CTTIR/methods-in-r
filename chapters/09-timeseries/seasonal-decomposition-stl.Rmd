@@ -53,7 +53,7 @@ A reporting sentence: "STL decomposition of log-AirPassengers showed a smooth up
 ### Practical Tips {#sec-chapters-09-timeseries-seasonal-decomposition-stl-practical-tips}
 
 - `s.window = "periodic"` forces a constant seasonal pattern across the series; integer values (7, 11) allow the seasonal pattern to evolve. Use the integer when seasonality has visibly shifted over the series.
-- Set `robust = TRUE` for outlier-resistant fitting; the standard STL is sensitive to single extreme observations.
+- Standard STL is sensitive to individual extreme observations. For outlier-resistant fitting, specify `robust = TRUE`.
 - For forecasting, `stlf()` is a one-call wrapper that applies STL + an automatic ETS or ARIMA forecast on the seasonally adjusted series.
 - STL handles any seasonal period; for multiple seasonalities (e.g. weekly and yearly), use `forecast::mstl()` which decomposes into multiple seasonal layers.
 - Residuals (remainder) should look like white noise; systematic structure indicates the trend or seasonal windows need tuning.
@@ -71,9 +71,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-09-timeseries-seasonal-decomposition-stl-assumptions) and
 [practical tips](#sec-chapters-09-timeseries-seasonal-decomposition-stl-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

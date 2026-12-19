@@ -49,7 +49,7 @@ A reporting sentence: "A multivariable Cox model adjusted for age, sex, and ECOG
 - Use Efron's tie-handling method (`ties = "efron"`) for tied event times; the default in older software is Breslow's, which is less accurate.
 - Report HRs with 95 % CIs alongside $p$-values; a CI that includes 1.0 is more informative than a marginal $p$-value alone.
 - For time-varying covariates, use counting-process format (`Surv(tstart, tstop, event)`) and cluster standard errors on subject id.
-- For continuous covariates with non-linear effects, add restricted cubic splines (`rms::rcs(x, 4)`) rather than dichotomising.
+- For continuous covariates with non-linear effects, use restricted cubic splines (`rms::rcs(x, 4)`) in place of dichotomisation.
 - See the Survival Analysis section's dedicated Cox tutorial for extended coverage of residuals, stratification, and influence diagnostics.
 
 ### R Packages Used {#sec-chapters-07-regression-survival-regression-cox-r-packages-used}
@@ -64,9 +64,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-07-regression-survival-regression-cox-assumptions) and
 [practical tips](#sec-chapters-07-regression-survival-regression-cox-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

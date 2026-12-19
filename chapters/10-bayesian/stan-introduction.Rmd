@@ -71,7 +71,7 @@ Compared with `lm()` or `glmer()` style output, Stan output is more verbose but 
 - Use `brms::stancode()` or `rstanarm::stan_glm` source as templates — they are well-engineered models you can copy and modify.
 - Reparameterise hierarchical models in non-centred form ($\theta_j = \mu + \tau \cdot \tilde\theta_j$ with $\tilde\theta_j \sim \mathcal N(0,1)$) to eliminate funnel-shaped divergences.
 - Prefer `cmdstanr` over `rstan` for new projects: it tracks upstream Stan releases, has a cleaner API, and avoids the binary-compatibility surprises that plague R-package builds.
-- Vectorise statements (`y ~ normal(mu, sigma)` over `for` loops); the compiler optimises vectorised forms more aggressively.
+- Vectorise statements by using `y ~ normal(mu, sigma)` in place of `for` loops. The compiler optimises vectorised expressions more aggressively.
 - Place posterior predictive draws in `generated quantities`, not the `model` block, so they do not enter the log-density evaluation and slow sampling.
 
 ### R Packages Used {#sec-chapters-10-bayesian-stan-introduction-r-packages-used}
@@ -86,9 +86,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-10-bayesian-stan-introduction-assumptions) and
 [practical tips](#sec-chapters-10-bayesian-stan-introduction-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

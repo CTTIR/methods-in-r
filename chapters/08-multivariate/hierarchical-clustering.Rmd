@@ -58,7 +58,7 @@ A reporting sentence: "Ward-linkage agglomerative clustering on standardised iri
 - Single linkage often produces stringy chains; reach for it only when chain-like structures are substantively meaningful (e.g. minimum spanning trees in network analysis).
 - Visualise the dendrogram before choosing $k$; the height of merges above the cut suggests meaningful versus arbitrary splits.
 - For very large datasets, hierarchical clustering is $O(n^2)$ in memory and time; switch to $k$-means or DBSCAN above tens of thousands of observations.
-- For mixed numeric-categorical data, compute Gower distance with `cluster::daisy()` and feed it to `hclust()`; Ward's then needs `method = "ward.D"` (not D2).
+- For data comprising numeric and categorical variables, calculate the Gower distance with `cluster::daisy()` and pass the result to `hclust()`. In this case, Ward's method requires `method = "ward.D"` (not D2).
 - Consider `cluster::agnes()` over `hclust()` for an agglomerative coefficient that quantifies the strength of the clustering structure (close to 1 = strong structure).
 
 ### R Packages Used {#sec-chapters-08-multivariate-hierarchical-clustering-r-packages-used}
@@ -73,9 +73,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-08-multivariate-hierarchical-clustering-assumptions) and
 [practical tips](#sec-chapters-08-multivariate-hierarchical-clustering-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

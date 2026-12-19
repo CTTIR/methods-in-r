@@ -63,7 +63,7 @@ A reporting sentence: "Per-cell QC removed 4{,}166 of 12{,}400 cells (33.6 %) th
 - Use median-absolute-deviation-based thresholds (`scater::isOutlier(metric, nmads = 3)`) for reproducibility across datasets; fixed cutoffs are sample-specific.
 - Run doublet detection (`scDblFinder` is the modern recommendation, `DoubletFinder` is the older popular alternative) separately from count-based QC; doublets often pass naïve UMI thresholds.
 - Remove cells failing on multiple metrics (low UMI *and* low gene count *and* high mitochondrial percentage) rather than aggressively filtering on any single metric; combinations are more reliable than thresholds on individual metrics.
-- Document QC parameters in the methods section; results are highly sensitive to filter choice and reproducibility requires explicit thresholds.
+- Specify the QC parameters in the methods section. The results are highly sensitive to filter choice and reproducibility requires explicit thresholds.
 - For tissues where mitochondrial percentage is biologically meaningful (heart, skeletal muscle), adjust thresholds accordingly or use alternative QC metrics.
 
 ### R Packages Used {#sec-chapters-12-bioinformatics-scrna-qc-filtering-r-packages-used}
@@ -78,9 +78,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-12-bioinformatics-scrna-qc-filtering-assumptions) and
 [practical tips](#sec-chapters-12-bioinformatics-scrna-qc-filtering-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

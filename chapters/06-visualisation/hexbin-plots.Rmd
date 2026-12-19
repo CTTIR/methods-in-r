@@ -47,7 +47,7 @@ A reporting sentence (figure caption): "Hexbin density of diamond carat versus p
 ### Practical Tips {#sec-chapters-06-visualisation-hexbin-plots-practical-tips}
 
 - `bins = 30` to `bins = 60` is a sensible default for tens of thousands of observations; finer grids reveal more detail at the cost of noisier counts per cell.
-- Log-transform the fill scale when counts span orders of magnitude; otherwise the dense centre saturates the palette and the tails vanish.
+- When counts span several orders of magnitude, log-transform the fill scale to prevent saturation of the palette in the dense centre and loss of detail in the tails.
 - For square bins, use `geom_bin2d()`; the choice between hex and square is largely aesthetic, but hex bins reduce diagonal-aliasing artefacts.
 - Overlay a smoother (`geom_smooth(method = "gam")`) on top of the hexbin for a model-based summary; the bin colour shows where the smoother is well-supported.
 - For extremely large $n$ (millions of points), hexbin remains fast and effective where individual scatter would crash the renderer; the underlying counts are stored as a small array regardless of input size.
@@ -65,9 +65,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-06-visualisation-hexbin-plots-assumptions) and
 [practical tips](#sec-chapters-06-visualisation-hexbin-plots-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

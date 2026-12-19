@@ -54,7 +54,7 @@ A reporting sentence: "Holt-Winters multiplicative smoothing captured the growin
 - `ets()` automatically selects the ETS family by AIC; specify `model` argument explicitly to force a specific structure.
 - For multiplicative seasonality, either fit ETS(...,M) directly or log-transform the series and fit ETS(...,A); both approaches give equivalent forecasts.
 - Exponential smoothing is competitive with ARIMA for short horizons (1–4 periods); ARIMA tends to win at longer horizons.
-- Prediction intervals from `forecast()` assume Normal innovations; check residuals for skewness and heavy tails.
+- Prediction intervals obtained from `forecast()` assume Normal innovations. Examine the residuals for skewness and heavy tails.
 - For short series ($T < 30$), simple SES or Holt often beats Holt-Winters because parameter estimation is unstable for the more complex models.
 - The damped-trend ETS(...,Ad) variant is a sensible default when the trend is plausibly slowing in the forecast horizon; pure additive trends extrapolate forever.
 
@@ -70,9 +70,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-09-timeseries-exponential-smoothing-assumptions) and
 [practical tips](#sec-chapters-09-timeseries-exponential-smoothing-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

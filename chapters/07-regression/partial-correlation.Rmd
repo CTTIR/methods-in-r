@@ -51,7 +51,7 @@ A reporting sentence: "After adjusting for horsepower, weight and miles-per-gall
 
 - Partial correlation is the bivariate analogue of an adjusted regression coefficient; if you have already fitted a multiple regression, the corresponding partial $r$ comes for free from the $t$-statistic.
 - Semi-partial correlations describe "unique variance contribution" in multiple regression; often what is reported as $\Delta R^2$ when adding one predictor to an existing model.
-- For non-Normal or ordinal data, use partial Spearman correlation (`ppcor::pcor(method = "spearman")`); the rank-based version is more robust to outliers.
+- For non-Normal or ordinal data, calculate the partial Spearman correlation (`ppcor::pcor(method = "spearman")`). The rank-based version is more robust to outliers.
 - For graphical / network analyses, partial correlations are the natural input to Gaussian graphical models (`qgraph`, `huge`); they encode conditional dependencies in a multivariate Normal.
 - Causal interpretation of partial correlations requires that the conditioning set blocks all confounding paths; statistical independence after conditioning does not by itself imply causation.
 - For high-dimensional data ($p$ near $n$), partial correlations from the inverse covariance matrix are unstable; use regularised graphical-lasso estimators (`glasso`).
@@ -68,9 +68,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-07-regression-partial-correlation-assumptions) and
 [practical tips](#sec-chapters-07-regression-partial-correlation-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

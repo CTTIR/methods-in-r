@@ -54,7 +54,7 @@ A reporting sentence: "Standardised coefficients show that a 1-SD increase in ve
 - Centre predictors before adding interactions; this reduces the mechanical correlation between main and interaction terms and stabilises SEs.
 - Scale predictors when benchmarking importance across units; a coefficient of 0.001 on annual income looks small but might be the strongest predictor on a per-SD basis.
 - `scale()` returns a matrix with attributes; index with `[, 1]` to get a plain numeric vector.
-- Store means and SDs from training data when applying the same standardisation to test data; using the test-set mean/SD leaks information.
+- Retain the means and SDs from the training data for standardisation of the test data. Using test-set means or SDs introduces information leakage.
 - Do not centre or scale the outcome unless interpretation requires it; transformations on $Y$ change predictions and $R^2$ in ways that may be undesirable.
 - For penalised regression (lasso, ridge, elastic net), `glmnet` standardises predictors internally and returns coefficients on the original scale; do not pre-standardise.
 
@@ -70,9 +70,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-07-regression-centered-scaled-predictors-assumptions) and
 [practical tips](#sec-chapters-07-regression-centered-scaled-predictors-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

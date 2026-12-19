@@ -51,7 +51,7 @@ A reporting sentence: "Bray-Curtis dissimilarity averaged 0.55 across all pairs 
 - Bray-Curtis is the default distance in `vegan::metaMDS()`; passing the data matrix directly is equivalent to `vegdist(data, "bray")` followed by `metaMDS()` on the dist.
 - For phylogenetic-aware distances on microbial communities, use UniFrac (`GUniFrac::GUniFrac`) instead; it accounts for evolutionary relationships among taxa.
 - Pair NMDS with PERMANOVA (`adonis2`) for group comparison and PERMDISP (`betadisper`) to check homogeneity of multivariate dispersion; significant PERMDISP can confound PERMANOVA conclusions.
-- `vegdist()` supports many alternatives — Jaccard, Manhattan, Euclidean, Canberra, Gower, Hellinger — change `method` to switch.
+- `vegdist()` supports several alternatives, including Jaccard, Manhattan, Euclidean, Canberra, Gower and Hellinger. Specify the choice via `method`.
 - For very large community matrices, sparse implementations in `parallelDist` scale Bray-Curtis computation across cores without code changes.
 
 ### R Packages Used {#sec-chapters-08-multivariate-bray-curtis-r-packages-used}
@@ -66,9 +66,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-08-multivariate-bray-curtis-assumptions) and
 [practical tips](#sec-chapters-08-multivariate-bray-curtis-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

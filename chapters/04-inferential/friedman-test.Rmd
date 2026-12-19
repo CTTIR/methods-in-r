@@ -50,7 +50,7 @@ A reporting sentence: "The Friedman test showed a significant effect of time on 
 ### Practical Tips {#sec-chapters-04-inferential-friedman-test-practical-tips}
 
 - Friedman's test requires complete data across subjects: any subject missing one or more conditions is excluded by listwise deletion. For designs with non-trivial missingness, a linear mixed model with a rank-based or robust variant (`WRS2::rmmcp`) is generally preferable.
-- Kendall's $W \in [0, 1]$ measures agreement of rank orderings across subjects rather than effect magnitude on the original scale; an $W$ near 0 means subjects disagreed about which condition was best, while an $W$ near 1 means they agreed strongly.
+- Kendall's $W \in [0, 1]$ quantifies agreement in rank orderings across subjects. It does not measure the magnitude of the effect on the original scale. A value of $W$ near 0 indicates disagreement as to which condition was best, whereas a value of $W$ near 1 indicates strong agreement.
 - For exactly two paired conditions, the Friedman test reduces to (and is equivalent to) the Wilcoxon signed-rank test; the latter is more commonly used in that special case.
 - Aligned-rank transform ANOVA (`ARTool::art()`) extends rank-based inference to factorial within-subjects designs, supporting interactions and multiple within-subjects factors that Friedman's test cannot handle on its own.
 - For very small samples ($n < 10$), exact permutation-based $p$-values are preferable to the chi-squared asymptotic approximation; `rstatix::friedman_test()` handles this when an `exact` argument is supplied.
@@ -68,9 +68,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-04-inferential-friedman-test-assumptions) and
 [practical tips](#sec-chapters-04-inferential-friedman-test-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

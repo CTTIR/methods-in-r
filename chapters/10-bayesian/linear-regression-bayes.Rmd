@@ -51,7 +51,7 @@ A reporting sentence: "A Bayesian linear regression with weakly informative prio
 - Standardise predictors before fitting so a single $\mathcal N(0, 2.5)$ prior on slopes is sensible across columns.
 - Run a prior predictive check (`sample_prior = "only"`) and look at the implied range of `y`; if it spans implausible values, tighten the prior before fitting to the data.
 - For interactions or polynomials, use `bs()` or `poly()` inside the formula but check that the prior scale still makes sense after the transformation.
-- Use `bayesplot::pp_check(fit)` to overlay replicated datasets on the observed outcome; systematic deviation in the tails signals the wrong family.
+- Use `bayesplot::pp_check(fit)` to superimpose replicated datasets on the observed outcome. Systematic deviation in the tails signals the wrong family.
 - Compare nested models with `loo_compare(loo(fit1), loo(fit2))` rather than $F$-tests; the difference in expected log predictive density and its standard error is a richer summary than a $p$-value.
 - For non-Gaussian outcomes, change `family = gaussian` to `bernoulli()`, `poisson()`, `student()`, or any other supported family — the prior structure carries over unchanged.
 
@@ -67,9 +67,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-10-bayesian-linear-regression-bayes-assumptions) and
 [practical tips](#sec-chapters-10-bayesian-linear-regression-bayes-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

@@ -55,7 +55,7 @@ A reporting sentence: "$k$-means with $k = 3$ on the standardised iris data prod
 
 - Use silhouette to choose $k$ alongside the elbow method and gap statistic; concordance across all three is the strongest argument for a chosen partition.
 - Negative silhouettes flag misassigned observations; investigate whether they represent genuine intermediate cases, data errors, or an inadequate $k$.
-- Silhouette is misleading for non-convex clusters (rings, manifolds); for density-based methods (DBSCAN, OPTICS), prefer density-aware validation indices.
+- The silhouette is misleading for non-convex clusters (rings, manifolds). For density-based methods (DBSCAN, OPTICS), prefer density-aware validation indices.
 - Plot silhouette per cluster and compare cluster-level means; a single low-silhouette cluster pulls the overall mean down without a per-cluster breakdown making it visible.
 - Alternative internal indices (Davies-Bouldin, Calinski-Harabasz, Dunn) capture different aspects of cluster quality; `NbClust` computes 30+ and reports the consensus optimum.
 - Silhouette computation is $O(n^2)$ in distance evaluations; for very large $n$, use sub-sample-based silhouette via `cluster::silhouette()` on a random subset.
@@ -72,9 +72,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-08-multivariate-cluster-validation-silhouette-assumptions) and
 [practical tips](#sec-chapters-08-multivariate-cluster-validation-silhouette-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

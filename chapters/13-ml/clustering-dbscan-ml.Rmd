@@ -62,7 +62,7 @@ A reporting sentence: "DBSCAN with `eps = 0.5` and `minPts = 5` recovered the tw
 - For varying-density clusters, switch to HDBSCAN (`dbscan::hdbscan`); it adapts the density threshold per region and is more robust.
 - Use the noise label (`cluster == 0`) as a built-in outlier detector; for anomaly-detection tasks, this is often the simplest and most interpretable approach.
 - Scale features before clustering (`scale()` or `recipes::step_normalize()`); DBSCAN's Euclidean distance is sensitive to feature scales.
-- For high-dimensional data, distance concentration weakens DBSCAN; reduce dimensionality with PCA or UMAP first.
+- In high dimensions, concentration of distances impairs the performance of DBSCAN. First reduce dimensionality using PCA or UMAP.
 
 ### R Packages Used {#sec-chapters-13-ml-clustering-dbscan-ml-r-packages-used}
 
@@ -76,9 +76,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-13-ml-clustering-dbscan-ml-assumptions) and
 [practical tips](#sec-chapters-13-ml-clustering-dbscan-ml-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

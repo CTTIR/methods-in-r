@@ -53,7 +53,7 @@ A reporting sentence: "The classifier achieved an AUC of 0.85 (95 % CI 0.79 to 0
 
 ### Practical Tips {#sec-chapters-06-visualisation-roc-curves-plot-practical-tips}
 
-- Report the AUC with its 95 % CI, not just a point estimate; the bootstrap interval (`ci.auc(roc_obj)`) handles the typical correlated-sample structure.
+- Report the point estimate of the AUC together with its 95 % CI. The bootstrap interval (`ci.auc(roc_obj)`) handles the typical correlated-sample structure.
 - Compare two ROC curves with DeLong's test (`pROC::roc.test`); pairwise AUC differences with $p$-values are the standard way to claim one classifier outperforms another.
 - Avoid smoothed ROC curves (`smooth = TRUE`) for primary reporting; smoothing hides finite-sample irregularities. Show smoothed and raw side by side when smoothing aids interpretation.
 - Under severe class imbalance, precision-recall curves often communicate operating-point trade-offs better than ROC; report both when positives are rare.
@@ -72,9 +72,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-06-visualisation-roc-curves-plot-assumptions) and
 [practical tips](#sec-chapters-06-visualisation-roc-curves-plot-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

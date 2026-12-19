@@ -51,7 +51,7 @@ A reporting sentence: "Ridge regression with CV-optimal $\lambda_{1\mathrm{se}} 
 - Always standardise predictors before ridge; `glmnet` does this internally with `standardize = TRUE` (default).
 - Use $\lambda_{1\mathrm{se}}$ for more shrinkage than $\lambda_{\min}$; the parsimonious choice typically generalises better.
 - For variable selection rather than pure shrinkage, switch to lasso (`alpha = 1`) or elastic net (`0 < alpha < 1`); ridge keeps every predictor.
-- For non-Gaussian outcomes, set `family = "binomial"`, `"poisson"`, etc.; the ridge penalty extends naturally.
+- For non-Gaussian outcomes, specify `family = "binomial"`, `"poisson"`, etc. The ridge penalty extends naturally to these settings.
 - Set the random seed before `cv.glmnet()` to ensure reproducible $\lambda$ selection.
 - Compare ridge against lasso and elastic net on the same cross-validation folds when the right level of sparsity is unclear; modern penalised regression workflows benchmark all three.
 
@@ -67,9 +67,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-07-regression-ridge-regression-assumptions) and
 [practical tips](#sec-chapters-07-regression-ridge-regression-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

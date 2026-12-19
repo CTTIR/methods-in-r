@@ -53,7 +53,7 @@ A reporting sentence: "`ets()` selected ETS(M, A, M) for the airline series ($\a
 ### Practical Tips {#sec-chapters-09-timeseries-ets-models-practical-tips}
 
 - `ets()` automatically selects the optimal ETS variant by AIC; override with `model = "AAA"` etc. when a specific form is required for replication.
-- Multiplicative components require strictly positive data; AIC-based selection avoids invalid choices automatically.
+- Multiplicative components require strictly positive data. Selection based on AIC automatically excludes invalid choices.
 - For complex multi-seasonality (e.g. weekly + yearly), TBATS (`forecast::tbats()`) extends ETS with multiple seasonal layers and Box-Cox transformation.
 - ETS prediction intervals can be very wide at long horizons because the multiplicative variance compounds; for a more nuanced view, simulate many sample paths via `forecast(fit, simulate = TRUE, npaths = 1000)`.
 - Compare ETS against ARIMA via rolling-origin cross-validation; both are strong baseline forecasters and the better choice depends on the series.
@@ -71,9 +71,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-09-timeseries-ets-models-assumptions) and
 [practical tips](#sec-chapters-09-timeseries-ets-models-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

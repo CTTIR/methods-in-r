@@ -49,7 +49,7 @@ A reporting sentence: "Scores increased significantly from pre-treatment to post
 - Handle zero differences as R does by default (drop them from the analysis), or use the Pratt convention (include them in the ranking but assign sign zero); the choice can matter for small samples and should be documented.
 - For small $n$ and no ties in the absolute differences, use `exact = TRUE` to obtain exact $p$-values rather than the Normal approximation; the exact distribution is the more accurate inference at small samples.
 - The symmetry-of-differences assumption can be checked informally with a histogram of $D_i$ or a Q-Q plot of $D_i$ against the Normal; if the differences are markedly skewed, the sign test is a more assumption-light alternative.
-- For paired binary outcomes (yes/no observed twice on the same subject), McNemar's test — not the Wilcoxon signed-rank — is the appropriate paired-sample test; conflating the two is a recurring methodological error.
+- McNemar's test is appropriate for paired binary outcomes (yes/no observed twice in the same subject). Confusing this test with the Wilcoxon signed-rank test is a recurring methodological error.
 - The Wilcoxon signed-rank test is sensitive to differences in median location under the symmetry assumption; for general distributional comparisons of paired data, the paired Cliff's delta or a one-sample Kolmogorov-Smirnov test on the differences are more general alternatives.
 
 ### R Packages Used {#sec-chapters-04-inferential-wilcoxon-signed-rank-r-packages-used}
@@ -64,9 +64,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-04-inferential-wilcoxon-signed-rank-assumptions) and
 [practical tips](#sec-chapters-04-inferential-wilcoxon-signed-rank-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

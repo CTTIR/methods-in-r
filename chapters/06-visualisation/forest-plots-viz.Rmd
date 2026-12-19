@@ -58,7 +58,7 @@ A reporting sentence (figure caption): "Forest plot of hazard ratios from four t
 
 - Log-transform ratios on the x-axis so confidence-interval widths correspond to multiplicative width; otherwise small effects look disproportionately large.
 - Make marker size proportional to inverse-variance weight in meta-analysis (`size = 1/SE^2`); this is the convention readers expect.
-- Use a diamond for pooled estimates with width equal to the CI; `geom_polygon()` produces these cleanly.
+- Represent pooled estimates by a diamond with a width corresponding to the CI. Such diamonds can be drawn readily using `geom_polygon()`.
 - Order studies meaningfully — chronologically, by size, by point estimate, or by subgroup — and disclose the ordering choice in the caption.
 - Add a right-margin column with numerical effect estimates and CIs (`geom_text()` at fixed x, mapped y); readers expect both visual and numeric information.
 - For automated meta-analysis output, `metafor::forest.rma()` and `forestplot` produce publication-ready figures with weighted markers, columns, and heterogeneity annotations without hand-coding the `ggplot`.
@@ -75,9 +75,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-06-visualisation-forest-plots-viz-assumptions) and
 [practical tips](#sec-chapters-06-visualisation-forest-plots-viz-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

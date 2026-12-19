@@ -48,7 +48,7 @@ A reporting sentence: "To detect a medium correlation of $r = 0.30$ with 80 % po
 
 ### Practical Tips {#sec-chapters-05-power-power-correlation-practical-tips}
 
-- Testing $\rho$ against a non-zero reference value requires a modified Fisher-$z$ formula that accounts for the difference between $\mathrm{atanh}(\rho_0)$ and $\mathrm{atanh}(\rho_1)$; use `pwrss::pwrss.z.corr()` or compute manually rather than relying on the standard `pwr.r.test()` which assumes $\rho_0 = 0$.
+- To test $\rho$ against a non-zero reference value, use a modified Fisher-$z$ formula that accounts for the difference between $\mathrm{atanh}(\rho_0)$ and $\mathrm{atanh}(\rho_1)$; use `pwrss::pwrss.z.corr()` or compute manually rather than relying on the standard `pwr.r.test()` which assumes $\rho_0 = 0$.
 - For Spearman correlations, inflate the Pearson-based $n$ by approximately 9 % to reflect the slight efficiency loss of the rank-based test under bivariate Normality; for non-Normal underlying data the rank-based test can actually be more efficient.
 - Correlations near $\pm 1$ have lower sampling variance than correlations near zero (a consequence of the bounded support); Fisher's $z$-transformation handles this automatically by mapping $r$ to a scale where the variance is approximately constant.
 - When many correlations are tested simultaneously (e.g., a correlation matrix of 10 variables yields 45 pairs), adjust $\alpha$ for multiplicity using Bonferroni or false-discovery-rate procedures, and recompute power against the adjusted threshold.
@@ -67,9 +67,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-05-power-power-correlation-assumptions) and
 [practical tips](#sec-chapters-05-power-power-correlation-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

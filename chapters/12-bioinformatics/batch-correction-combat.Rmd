@@ -56,7 +56,7 @@ A reporting sentence: "ComBat correction with condition included as a covariate 
 - Do *not* run ComBat when condition is fully confounded with batch — the correction will remove the biological signal along with the batch effect.
 - Use `ComBat_seq()` for raw RNA-seq counts; standard ComBat is for log-normalised data.
 - For differential-expression analysis, consider including batch as a covariate in the DE design (`design = ~ batch + condition` in DESeq2/edgeR/limma) rather than running ComBat first; the model-based approach is generally preferred.
-- Always report batch-correction methods explicitly in publications; reviewers expect clarity about how batch was handled.
+- Always describe the methods of batch correction explicitly in publications. Reviewers expect clarity about how batch was handled.
 - Alternative methods include RUVSeq (latent factor extraction), svaseq (surrogate variable analysis), and `limma::removeBatchEffect()` (simple linear adjustment); the choice depends on whether batches are known.
 - Pair correction with PCA before and after as a routine QC step; visible improvement is the validation for whether the correction worked.
 
@@ -72,9 +72,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-12-bioinformatics-batch-correction-combat-assumptions) and
 [practical tips](#sec-chapters-12-bioinformatics-batch-correction-combat-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

@@ -47,7 +47,7 @@ A reporting sentence: "The elbow plot showed a clear bend at $k = 3$ (within-clu
 - Pair the elbow with the silhouette method (`fviz_nbclust(..., method = "silhouette")`) and the gap statistic (`method = "gap_stat"`); concordance across all three increases confidence in the chosen $k$.
 - If no clear elbow appears, the data may not have a natural cluster structure; do not force a $k$ where the WSS curve is smooth.
 - Standardise variables before clustering; variables with larger variance dominate WSS without standardisation and distort the elbow.
-- Use `nstart = 25` or higher when computing WSS; multiple random starts avoid local minima that produce noisy WSS curves.
+- When calculating WSS, use `nstart = 25` or higher. Multiple random starts avoid local minima that produce noisy WSS curves.
 - The Kneedle algorithm (R package `kneedle`) automates elbow detection by finding the point of maximum curvature; useful for batch processing many datasets.
 - Elbow alone is insufficient justification for a chosen $k$ in publications; report it alongside silhouette and gap-statistic results.
 
@@ -63,9 +63,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-08-multivariate-elbow-method-assumptions) and
 [practical tips](#sec-chapters-08-multivariate-elbow-method-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

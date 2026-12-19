@@ -58,7 +58,7 @@ A reporting sentence: "$k$-means with $k = 3$ and 25 random starts partitioned t
 ### Practical Tips {#sec-chapters-08-multivariate-kmeans-clustering-practical-tips}
 
 - Always standardise predictors before $k$-means; variables with larger variance dominate Euclidean distance and bias the partition.
-- Use `nstart = 25` or higher to avoid poor local optima; the algorithm is non-convex and a single random start can converge to a sub-optimal solution.
+- Specify `nstart = 25` or higher to avoid poor local optima. The algorithm is non-convex and a single random start can converge to a sub-optimal solution.
 - For non-spherical clusters, switch to hierarchical clustering, DBSCAN (density-based), or Gaussian mixture models (model-based with elliptical clusters).
 - For categorical data, $k$-means does not apply directly; use $k$-modes (`klaR::kmodes`) or PAM with Gower distance.
 - Cross-validate the chosen $k$ via stability measures (`fpc::clusterboot`); clusters that recur under bootstrapping are more trustworthy than those that change with each resample.
@@ -76,9 +76,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-08-multivariate-kmeans-clustering-assumptions) and
 [practical tips](#sec-chapters-08-multivariate-kmeans-clustering-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

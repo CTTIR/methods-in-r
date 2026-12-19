@@ -48,7 +48,7 @@ A reporting sentence: "PSIS-LOO favoured the two-predictor model with $\Delta\ma
 
 ### Practical Tips {#sec-chapters-10-bayesian-loo-cv-practical-tips}
 
-- Check $\hat k$ values *before* interpreting an elpd comparison; a single high-leverage observation can dominate the ranking.
+- Examine the $\hat k$ values *before* interpreting an elpd comparison. A single high-leverage observation can dominate the ranking.
 - For time-series, use leave-future-out CV via `loo::loo_subsample()` or `loo_moment_match()`; standard LOO leaks future information into past folds and biases elpd downward.
 - For hierarchical models with few clusters, leave-one-cluster-out CV is the appropriate generalisation: it answers the prediction question that matters in practice ("how would the model perform on a new cluster?").
 - Differences in elpd are interpretable in absolute terms: $\Delta\mathrm{elpd} > 4 \times \mathrm{SE}$ is decisive; $|\Delta\mathrm{elpd}| < 2 \times \mathrm{SE}$ is inconclusive.
@@ -66,9 +66,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-10-bayesian-loo-cv-assumptions) and
 [practical tips](#sec-chapters-10-bayesian-loo-cv-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->

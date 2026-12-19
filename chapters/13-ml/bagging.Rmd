@@ -55,7 +55,7 @@ A reporting sentence: "100 bagged trees achieved OOB misclassification rate of 0
 - OOB error is nearly unbiased for moderate to large $n$ and free to compute alongside training; prefer it to cross-validation for rapid iteration.
 - Random forests (bagging + feature subsampling) almost always outperform plain bagged trees; reach for `ranger` directly rather than tuning `ipred::bagging`.
 - For classification, average class probabilities (soft voting) rather than class labels (hard voting); soft voting is consistently more accurate.
-- Bagging extends beyond trees: any learner can be bagged via `ipred::bagging` with `bf` set to a custom training function.
+- Bagging also applies to learners other than trees. Any learner can be bagged using `ipred::bagging` with `bf` set to a custom training function.
 
 ### R Packages Used {#sec-chapters-13-ml-bagging-r-packages-used}
 
@@ -69,9 +69,9 @@ Use the [shared reviewer checklist](#sec-reviewer-checklist), together with this
 method's [assumptions](#sec-chapters-13-ml-bagging-assumptions) and
 [practical tips](#sec-chapters-13-ml-bagging-practical-tips).
 
-Method-specific reviewer notes have not yet been developed for this entry. The
-links above support a structured review; they do not certify the example or a
-manuscript's application of the method.
+Method-specific reviewer notes are not yet available for this entry. The links
+above provide a structure for the review. They do not certify the example or
+the application of the method in a manuscript.
 
 
 <!-- BEGIN see-also (auto-injected) -->
