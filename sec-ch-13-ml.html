@@ -834,82 +834,88 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">13.7.1</span> Introduction<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-catboost-introduction"><i class="fas fa-link"></i></a>
 </h3>
-<p>CatBoost (Prokhorenkova et al., 2018) focuses on principled handling of categorical features via ordered target encoding – computing target statistics only from prior rows to avoid target leakage. It also uses <strong>symmetric (oblivious) trees</strong>: trees where every split at a given depth uses the same feature and threshold, yielding fast inference and natural regularisation.</p>
+<p>Can a tree ensemble appear to learn something when the outcome is a fair coin toss? A negative control makes the answer visible. CatBoost (Prokhorenkova et al., 2018) can use categorical predictors without a separate encoding step. Here we give it two factors and two continuous variables, all independent of the label. We know the best possible probability forecast before we fit a tree.</p>
 </div>
 <div class="section level3" id="sec-chapters-13-ml-catboost-prerequisites" number="13.7.2">
 <h3>
 <span class="header-section-number">13.7.2</span> Prerequisites<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-catboost-prerequisites"><i class="fas fa-link"></i></a>
 </h3>
-<p>Gradient boosting; categorical encoding basics.</p>
+<p>The example uses R, the <a href="https://catboost.ai/docs/en/installation/r-installation-binary-installation">CatBoost R package</a> and binary log loss. The reported run used CatBoost 1.2.10 on a CPU.</p>
 </div>
 <div class="section level3" id="sec-chapters-13-ml-catboost-theory" number="13.7.3">
 <h3>
 <span class="header-section-number">13.7.3</span> Theory<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-catboost-theory"><i class="fas fa-link"></i></a>
 </h3>
-<p><strong>Ordered target encoding</strong>: for a categorical feature, the encoding of row <span class="math inline">\(i\)</span> uses target statistics computed only over rows 1..i-1 (under a random permutation). This prevents target leakage present in ordinary mean-target encoding.</p>
-<p><strong>Ordered boosting</strong>: each tree is trained on residuals computed using an independent prefix of data, reducing prediction-shift bias.</p>
-<p><strong>Symmetric trees</strong>: fixed structure across layers; inference reduces to look-up tables, making CatBoost extremely fast at inference time.</p>
+<p>A category that appears only once has a sample event rate of either zero or one. Replacing that category with its rate from the full training set would disclose the outcome of that row. Ordered target statistics use earlier observations in a permutation together with a prior. CatBoost can also use one-hot features for some categories.</p>
+<p>The split between training and evaluation solves a different problem. Even with leakage under control, a flexible model can find accidental patterns among the training labels. On fresh rows the event probability is still one half. Predicting one half for every row gives log loss equal to the natural logarithm of two, regardless of which labels occur in the test set.</p>
 </div>
 <div class="section level3" id="sec-chapters-13-ml-catboost-assumptions" number="13.7.4">
 <h3>
 <span class="header-section-number">13.7.4</span> Assumptions<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-catboost-assumptions"><i class="fas fa-link"></i></a>
 </h3>
-<p>Categorical features are correctly flagged; data are reasonably uniform (no temporal drift within a training set).</p>
+<p>The rows are independent draws, so reserving the last 150 rows gives a fresh sample from the same process. We fix the learning rate, depth and number of trees in advance and keep the test labels out of the training pool.</p>
 </div>
 <div class="section level3" id="sec-chapters-13-ml-catboost-r-implementation" number="13.7.5">
 <h3>
 <span class="header-section-number">13.7.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-catboost-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
 <div class="sourceCode" id="cb920"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># library(catboost)  # install from https://catboost.ai/en/docs/installation/r-installation-binary-installation</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">catboost</span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># Negative control with two categorical and two numeric predictors</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
-<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">500</span></span>
-<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
-<span>  cat1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>  cat2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span><span class="op">)</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>  num1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>, num2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>,</span>
-<span>  y    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"0"</span>, <span class="st">"1"</span><span class="op">)</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">500L</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  cat1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  cat2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  num1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>, num2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
+<span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html">rbinom</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">1</span>, <span class="fl">0.5</span><span class="op">)</span></span>
+<span><span class="va">train</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fl">350</span><span class="op">)</span></span>
+<span><span class="va">test</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sets.html">setdiff</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>, <span class="va">train</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># pool &lt;- catboost.load_pool(</span></span>
-<span><span class="co">#   data = df[, -5], label = as.integer(df$y) - 1,</span></span>
-<span><span class="co">#   cat_features = c(0, 1))</span></span>
-<span><span class="co">#</span></span>
-<span><span class="co"># model &lt;- catboost.train(</span></span>
-<span><span class="co">#   learn_pool = pool,</span></span>
-<span><span class="co">#   params = list(iterations = 500, learning_rate = 0.05,</span></span>
-<span><span class="co">#                 depth = 6, loss_function = "Logloss",</span></span>
-<span><span class="co">#                 verbose = 0))</span></span>
-<span><span class="co">#</span></span>
-<span><span class="co"># importance &lt;- catboost.get_feature_importance(model)</span></span>
-<span><span class="co"># importance</span></span>
-<span></span>
-<span><span class="co"># Run summary for illustration (the fit itself needs the package install)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co"># Fit to the first 350 rows and reserve the last 150 for scoring</span></span>
+<span><span class="va">learn</span> <span class="op">&lt;-</span> <span class="fu">catboost.load_pool</span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">train</span>, <span class="op">]</span>, label <span class="op">=</span> <span class="va">y</span><span class="op">[</span><span class="va">train</span><span class="op">]</span>, thread_count <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">hold</span> <span class="op">&lt;-</span> <span class="fu">catboost.load_pool</span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">test</span>, <span class="op">]</span>, thread_count <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">catboost.train</span><span class="op">(</span><span class="va">learn</span>, params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>  loss_function <span class="op">=</span> <span class="st">"Logloss"</span>, iterations <span class="op">=</span> <span class="fl">100L</span>, learning_rate <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  depth <span class="op">=</span> <span class="fl">4L</span>, random_seed <span class="op">=</span> <span class="fl">19L</span>, thread_count <span class="op">=</span> <span class="fl">1L</span>,</span>
+<span>  logging_level <span class="op">=</span> <span class="st">"Silent"</span>, allow_writing_files <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">predict_p</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">pool</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu">catboost.predict</span><span class="op">(</span><span class="va">fit</span>, <span class="va">pool</span>, prediction_type <span class="op">=</span> <span class="st">"Probability"</span>,</span>
+<span>                   thread_count <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">loss</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">actual</span>, <span class="va">p</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="va">p</span> <span class="op">&gt;</span> <span class="fl">0</span> <span class="op">&amp;</span> <span class="va">p</span> <span class="op">&lt;</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">actual</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">actual</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log1p</a></span><span class="op">(</span><span class="op">-</span><span class="va">p</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">score</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>train <span class="op">=</span> <span class="fu">loss</span><span class="op">(</span><span class="va">y</span><span class="op">[</span><span class="va">train</span><span class="op">]</span>, <span class="fu">predict_p</span><span class="op">(</span><span class="va">learn</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>           test <span class="op">=</span> <span class="fu">loss</span><span class="op">(</span><span class="va">y</span><span class="op">[</span><span class="va">test</span><span class="op">]</span>, <span class="fu">predict_p</span><span class="op">(</span><span class="va">hold</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>           fair_coin <span class="op">=</span> <span class="fu">loss</span><span class="op">(</span><span class="va">y</span><span class="op">[</span><span class="va">test</span><span class="op">]</span>, <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">score</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3" id="sec-chapters-13-ml-catboost-output-results" number="13.7.6">
 <h3>
 <span class="header-section-number">13.7.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-catboost-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<p>A trained CatBoost model with feature-importance scores; categorical features are ordered-target-encoded internally.</p>
+<p>Mean log loss was 0.6656 on the 350 training rows and 0.7068 on the 150 held-out rows. The constant probability of 0.5 scored 0.6931 on either set. Lower values are better.</p>
 </div>
 <div class="section level3" id="sec-chapters-13-ml-catboost-interpretation" number="13.7.7">
 <h3>
 <span class="header-section-number">13.7.7</span> Interpretation<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-catboost-interpretation"><i class="fas fa-link"></i></a>
 </h3>
-<p>“CatBoost achieved log-loss 0.36 on the held-out set. Feature importance ranked the categorical ‘cat1’ highest, leveraging ordered target encoding to extract signal that plain one-hot encoding misses.”</p>
+<p>The fitted trees gained about 0.028 units of log loss on the training data and lost about 0.014 on the test data compared with the fair coin forecast. The reversal is consistent with fitting chance variation. A single split can also favour the fitted model by chance. To study how often that happens, repeat the entire experiment with fresh labels and keep the scoring rule fixed.</p>
 </div>
 <div class="section level3" id="sec-chapters-13-ml-catboost-practical-tips" number="13.7.8">
 <h3>
 <span class="header-section-number">13.7.8</span> Practical Tips<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-catboost-practical-tips"><i class="fas fa-link"></i></a>
 </h3>
 <ul>
-<li>Pass categorical columns as factor or integer; flag via <code>cat_features</code>.</li>
-<li>CatBoost handles missing values natively; no imputation needed.</li>
-<li>Symmetric trees are fast at inference; useful when deployment latency matters.</li>
-<li>Default hyperparameters are already strong; tune learning rate and depth first.</li>
-<li>On small data, CatBoost generally outperforms XGBoost/LightGBM on heavily categorical datasets.</li>
+<li>Pass categorical columns as factors in the R data frame and use the same levels for training and prediction.</li>
+<li>Keep the data draw and the model seed in the record. They govern different sources of variation.</li>
+<li>Use a separate validation sample for tuning if the number of trees is allowed to change.</li>
+<li>A feature can rank first in a model trained on noise. Test its predictive value on fresh observations.</li>
 </ul>
 <!-- BEGIN for-reviewers (auto-inserted skeleton) -->
 </div>
