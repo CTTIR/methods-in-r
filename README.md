@@ -6,7 +6,7 @@
 
 *A Topic Reference for Biomedical Research and Peer Review*
 
-[Read online](https://cttir.github.io/methods-in-r/) · [PDF](https://cttir.github.io/methods-in-r/methods-in-r.pdf) · [EPUB](https://cttir.github.io/methods-in-r/methods-in-r.epub) · [All CTTIR books](https://cttir.github.io/website/books/)
+[Read online](https://cttir.github.io/methods-in-r/) · [PDF](https://cttir.github.io/methods-in-r/methods-in-r.pdf) · [EPUB](https://cttir.github.io/methods-in-r/methods-in-r.epub) · [All CTTIR books](https://cttir.github.io/website/books/) · [Public data in R](public-data/)
 
 By **Raban Heller**
 
