@@ -1,0 +1,422 @@
+## Study Planning and Power in R {#sec-study-planning-and-power-in-r}
+
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+
+How many samples should be obtained if the number of evaluable samples is itself a random variable? We consider a binary response in two independent groups. The allocation, the test and the assumed response probabilities are specified separately. All observations are synthetic. The examples require [infercalcR](https://cttir.github.io/infercalcR/) and [inferguidR](https://cttir.github.io/inferguidR/).
+
+### The unit of allocation {#sec-study-planning-and-power-in-r-1}
+
+Two preparations were compared with respect to the proportion of samples meeting a prespecified criterion. A sample was assigned to one preparation. The measurement was repeated three times on each sample. Accordingly, the number of preparations per group, the number of samples and the number of available readings describe different aspects of the experiment.
+
+For the purpose of this calculation a sample was classified as positive if at least two of the three readings were positive. The rule was specified prior to allocation. In the first group three of the six samples yielded at least one positive reading. Only two met the criterion. Using all readings as independent observations would change both the denominator and the outcome of interest.
+
+Which observations could have received a different allocation independently of the remaining observations? In a paired experiment the second preparation would have been applied to material from the same sample. The joint distribution of the paired responses would then have been required for the sample size calculation.
+
+```r
+x <- matrix(c(0,0,1, 0,1,1, 0,0,0, 1,1,1, 0,0,0, 0,0,0,
+              1,1,0, 1,1,1, 0,1,1, 0,0,0, 1,0,1, 1,1,1),
+            ncol = 3, byrow = TRUE)
+arm <- rep(1:2, each = 6)
+out <- data.frame(Arm = 1:2, Samples = as.integer(table(arm)),
+  Any = as.numeric(tapply(rowSums(x) > 0, arm, sum)),
+  Positive = as.numeric(tapply(rowSums(x) >= 2, arm, sum)))
+stopifnot(identical(out$Positive, c(2, 5)))
+print(out)
+```
+
+| Arm | Samples | Any | Positive |
+| ---: | ---: | ---: | ---: |
+| 1 | 6 | 3 | 2 |
+| 2 | 6 | 5 | 5 |
+
+Related exercise · [Principles of Blocking](https://cttir.github.io/tutorials/tutorials/experimental-design/blocking-principles.html)
+
+### Direction of the comparison {#sec-study-planning-and-power-in-r-2}
+
+The difference in response proportions was defined as the proportion in group 2 minus that in group 1. A positive estimate therefore favours group 2 if a response is desirable. Reversing the coding of the event reverses the sign of this difference. The interpretation of the event has to precede the choice of a one-sided alternative.
+
+Consider a separate set of five and seven samples. We keep the number of responses in group 2 at five and vary the number in group 1. In the first row the estimated difference amounts to 5/7. In the second row a single additional response reduces the estimate by 0.20. Both rows are compatible with the same allocation. They provide markedly different evidence against equality of the response probabilities.
+
+We use the central two-sided form of Boschloo's test throughout the planning example. For each table the group order is reversed in an independent call. The estimated difference changes sign, whereas the two-sided P value is retained. The same check would require interchanging the alternatives for a one-sided test.
+
+```r
+test <- function(a, n, b, m)
+  infercalcR::boschloo_test(a, n, b, m, variant = "central")$p_value
+a <- 0:5
+out <- data.frame(First = a, Difference = 5/7 - a/5,
+                  P = vapply(a, function(i) test(i,5,5,7), 0.0))
+reverse <- vapply(a, function(i) test(5,7,i,5), 0.0)
+stopifnot(max(abs(out$P - reverse)) < 1e-6)
+print(out)
+```
+
+| First | Difference | P |
+| ---: | ---: | ---: |
+| 0 | 0.71429 | 0.016978 |
+| 1 | 0.51429 | 0.10709 |
+| 2 | 0.31429 | 0.3541 |
+| 3 | 0.11429 | 0.79093 |
+| 4 | -0.085714 | 0.89002 |
+| 5 | -0.28571 | 0.36139 |
+
+Related exercise · [Matching the direction of two Boschloo implementations](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-boschloo-test.html)
+
+### Which tables result in rejection? {#sec-study-planning-and-power-in-r-3}
+
+For two independent binomial observations with denominators of five and seven there are 48 possible pairs of counts. The probability of each pair is given by the product of its two binomial probabilities. Under a specified alternative the sum of the probabilities of the pairs leading to rejection corresponds to the power of the test.
+
+The calculation separates two issues. First, the rule for rejecting the null hypothesis is established for each table. Second, the probability of observing these tables is calculated for several response probabilities in group 2. At 0.20 in both groups we obtain the rejection probability at one point of the null hypothesis. This value alone cannot be used to establish control of the type I error for all common response probabilities.
+
+Fisher's test conditions on the total number of responses. The unconditional calculation allows this total to vary. Consequently, an additional table in the rejection region contributes to power according to its probability under the assumed alternative. Counting additional tables without weighting them can be misleading.
+
+```r
+z <- infercalcR::boschloo_compare_fisher(5, 7, variant = "central",
+                                         p1 = .2, p2 = .7)$tables
+calc <- function(p) {
+  w <- dbinom(z$x1, 5, .2) * dbinom(z$x2, 7, p)
+  stopifnot(abs(sum(w) - 1) < 1e-10)
+  c(Fisher = sum(w[z$fisher_reject]), Boschloo = sum(w[z$boschloo_reject]))
+}
+p <- seq(.2, .8, .1)
+out <- data.frame(Second = p, t(vapply(p, calc, numeric(2))))
+stopifnot(nrow(z) == 48, out$Boschloo[1] <= .050001)
+print(out)
+```
+
+| Second | Fisher | Boschloo |
+| ---: | ---: | ---: |
+| 0.2 | 0.0016536 | 0.016387 |
+| 0.3 | 0.0019642 | 0.017565 |
+| 0.4 | 0.007075 | 0.042177 |
+| 0.5 | 0.02375 | 0.10231 |
+| 0.6 | 0.063463 | 0.20854 |
+| 0.7 | 0.14168 | 0.36387 |
+| 0.8 | 0.27488 | 0.55835 |
+
+Related exercise · [Comparing Boschloo and Fisher rejection probabilities](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-boschloo-compare-fisher.html)
+
+### Allocation for a fixed total {#sec-study-planning-and-power-in-r-4}
+
+Sixteen samples were available for the comparison. The anticipated response probabilities were set to 0.20 and 0.70, respectively. These values were chosen to illustrate the behaviour of the test with small denominators. They do not represent estimates from the twelve samples presented above.
+
+An allocation of seven and nine samples yielded a power of approximately 0.517, compared with 0.429 for eight samples per group. The corresponding maximal rejection probabilities under the null hypothesis differed as well. A change in the allocation alters the set of attainable tables and may also alter the rejection region. A smooth approximation as a function of the allocation ratio obscures this feature.
+
+The allocation associated with the highest power in this comparison is conditional on both response probabilities and on the selected test. Repeat the calculation with a smaller difference and compare the allocations. If the order changes, the uncertainty in the anticipated response probabilities should be considered when specifying the ratio.
+
+```r
+a <- inferguidR::boschloo_plotdata_allocation(.2, .7, n_total = 16,
+                   variant = "central", n1 = 4:12)$data
+out <- data.frame(First = a$n1, Second = 16 - a$n1,
+                  Size = a$size, Power = a$power)
+stopifnot(all(out$Size <= .050001), out$First[which.max(out$Power)] == 7)
+print(out)
+```
+
+| First | Second | Size | Power |
+| ---: | ---: | ---: | ---: |
+| 4 | 12 | 0.026001 | 0.33338 |
+| 5 | 11 | 0.041779 | 0.43422 |
+| 8 | 8 | 0.027894 | 0.42926 |
+| 10 | 6 | 0.03847 | 0.46368 |
+| 11 | 5 | 0.041779 | 0.41501 |
+| 12 | 4 | 0.026001 | 0.35401 |
+
+The table shows selected rows. The script prints the complete series.
+
+Related exercise · [Unequal allocation in a small exact design · inferguidR](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-boschloo-plotdata-allocation.html)
+
+### The first sample size meeting the criterion {#sec-study-planning-and-power-in-r-5}
+
+An equal allocation was selected for the main experiment to permit preparation of both groups on the same number of occasions. The design required a power of at least 0.80 at a two-sided significance level of 0.05. The probabilities of a response were again set to 0.20 and 0.70. No matching of the individual samples was assumed.
+
+The first equal allocation meeting this requirement comprised 15 observations per group. The corresponding power was 0.807. For this calculation the numerical result can be checked directly by summing the probabilities of all rejected tables at each candidate sample size. A check at the preceding sample size alone would be insufficient to exclude an earlier crossing of the specified power.
+
+The calculation applies to evaluable samples. The difference of 0.50 is substantial. Replacing the response probability of 0.70 by 0.60, whilst retaining the original number of observations, provides a useful assessment of the dependence of the result on this assumption.
+
+```r
+s <- inferguidR::boschloo_sample_size(.2, .7, power = .8,
+                                      variant = "central", n_max = 60)$first
+power.at <- function(n, p)
+  inferguidR::boschloo_power(n,n,.2,p,variant = "central")$power
+n <- 2:16
+out <- data.frame(PerGroup = n, Smaller = vapply(n,power.at,0.0,p=.6),
+                  Planned = vapply(n,power.at,0.0,p=.7))
+stopifnot(s$n1 == 15, min(n[out$Planned >= .8]) == s$n1,
+          abs(out$Planned[n == 15] - s$power) < 1e-7)
+print(out)
+```
+
+| PerGroup | Smaller | Planned |
+| ---: | ---: | ---: |
+| 2 | 0 | 0 |
+| 3 | 0.1111 | 0.17583 |
+| 9 | 0.34992 | 0.52881 |
+| 14 | 0.5436 | 0.75539 |
+| 15 | 0.59918 | 0.80656 |
+| 16 | 0.62751 | 0.82281 |
+
+The table shows selected rows. The script prints the complete series.
+
+Related exercise · [Finding the first adequate exact sample size](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-boschloo-sample-size.html)
+
+### Loss of observations and joint retention {#sec-study-planning-and-power-in-r-6}
+
+If 10% of samples are lost independently, the anticipated number of evaluable samples after recruitment of 17 per group is 15.3. The probability that at least 15 remain in both groups is appreciably lower than 1. The two quantities should be reported separately. The retention probability can be calculated before any assumption is made regarding the outcome among the retained samples.
+
+For comparison, a second planned experiment requires 50 evaluable observations in each group. Recruitment of 56 per group gives an expected number of 50.4. The probability of retaining 50 or more in both groups is 45.4%. With 60 per group the corresponding probability increases to 93.3%. Neither percentage represents the power of the test.
+
+Loss of an entire batch would introduce dependence between samples. If the loss were associated with response, increasing recruitment would also leave the resulting selection unresolved. A report should specify the anticipated frequency, the unit affected by loss and the assumptions made in the analysis of incomplete observations.
+
+```r
+joint <- function(n, target)
+  pbinom(target - 1, n, .9, lower.tail = FALSE)^2
+out <- data.frame(Enrolled = 16:21, Retain15 = joint(16:21,15),
+                  Larger = 55:60, Retain50 = joint(55:60,50))
+stopifnot(round(joint(56,50),3) == .454, round(joint(60,50),3) == .933)
+print(min(out$Enrolled[out$Retain15 >= .90]))
+print(out)
+```
+
+| Enrolled | Retain15 | Larger | Retain50 |
+| ---: | ---: | ---: | ---: |
+| 16 | 0.26494 | 55 | 0.27503 |
+| 17 | 0.58033 | 56 | 0.45406 |
+| 18 | 0.81325 | 57 | 0.62943 |
+| 19 | 0.93085 | 58 | 0.77181 |
+| 20 | 0.97762 | 59 | 0.87126 |
+| 21 | 0.99347 | 60 | 0.93275 |
+
+Related exercise · [Recruitment targets under random attrition](https://cttir.github.io/tutorials/tutorials/sample-size/attrition-risk.html)
+
+### For reviewers {#sec-study-planning-and-power-in-r-review}
+
+At 15 evaluable samples per group the calculated power decreased from 0.807 to 0.599 when the assumed response probability in group 2 decreased from 0.70 to 0.60. For the larger effect, 19 samples per group were required to retain at least 15 in both groups with a probability exceeding 0.90 under independent loss of 10%. An unconditional assessment of power with varying sample sizes would additionally require averaging the power over the distribution of retained group sizes. Check whether the analysis was conditional on the planned denominators and whether the same test and alternative were used in the protocol and the report.
+
+### Further calculations {#sec-study-planning-and-power-in-r-sources}
+
+Related tutorials are grouped by the question addressed. Each link opens the original example with its data and code.
+
+**Allocation and design**
+
+- [2^k Factorial Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/factorial-2k.html)
+- [3^k Factorial Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/factorial-3k.html)
+- [Balanced Incomplete Block Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/balanced-incomplete-block.html)
+- [Box-Behnken Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/box-behnken-design.html)
+- [Central Composite Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/central-composite-design.html)
+- [Choosing adjustment variables with causal diagrams](https://cttir.github.io/tutorials/tutorials/experimental-design/causal-adjustment.html)
+- [Completely Randomised Design](https://cttir.github.io/tutorials/tutorials/experimental-design/completely-randomized-design.html)
+- [Constrained Mixture Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/constrained-mixture.html)
+- [Crossover Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/crossover-designs.html)
+- [Desirability Functions](https://cttir.github.io/tutorials/tutorials/experimental-design/desirability-function.html)
+- [Fractional Factorial Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/fractional-factorial-design.html)
+- [Graeco-Latin Square Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/graeco-latin-square.html)
+- [Latin Square Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/latin-square.html)
+- [Method of Steepest Ascent](https://cttir.github.io/tutorials/tutorials/experimental-design/steepest-ascent.html)
+- [Optimal Designs: D, A, I](https://cttir.github.io/tutorials/tutorials/experimental-design/optimal-design-d-a-i.html)
+- [Orthogonal Arrays](https://cttir.github.io/tutorials/tutorials/experimental-design/orthogonal-arrays.html)
+- [Overlap and balance after propensity weighting](https://cttir.github.io/tutorials/tutorials/experimental-design/propensity-overlap.html)
+- [Plackett-Burman Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/plackett-burman.html)
+- [Power Analysis for DOE](https://cttir.github.io/tutorials/tutorials/experimental-design/power-in-doe.html)
+- [Principles of Blocking](https://cttir.github.io/tutorials/tutorials/experimental-design/blocking-principles.html)
+- [Pure error and lack of fit in a replicated design](https://cttir.github.io/tutorials/tutorials/experimental-design/lack-of-fit.html)
+- [Randomisation in Design](https://cttir.github.io/tutorials/tutorials/experimental-design/randomization-in-design.html)
+- [Randomised Complete Block Design](https://cttir.github.io/tutorials/tutorials/experimental-design/randomised-complete-block.html)
+- [Repeated-Measures Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/repeated-measures-design.html)
+- [Resolution and Aliasing](https://cttir.github.io/tutorials/tutorials/experimental-design/resolution-aliasing.html)
+- [Resolving aliases with a factorial foldover](https://cttir.github.io/tutorials/tutorials/experimental-design/foldover-design.html)
+- [Response Surface Methodology](https://cttir.github.io/tutorials/tutorials/experimental-design/response-surface-methodology.html)
+- [Robust Parameter Design](https://cttir.github.io/tutorials/tutorials/experimental-design/robust-parameter-design.html)
+- [Signal-to-Noise Ratios](https://cttir.github.io/tutorials/tutorials/experimental-design/signal-to-noise-ratio.html)
+- [Simplex Centroid Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/mixture-centroid.html)
+- [Simplex Lattice Mixture Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/mixture-designs-simplex.html)
+- [Split-Plot Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/split-plot-design.html)
+- [Strip-Plot Designs](https://cttir.github.io/tutorials/tutorials/experimental-design/strip-plot-design.html)
+- [Taguchi Methods](https://cttir.github.io/tutorials/tutorials/experimental-design/taguchi-methods.html)
+
+**Sample size and power**
+
+- [An exact design for one binomial proportion](https://cttir.github.io/tutorials/tutorials/sample-size/design-exact-proportion-one-sample-binomial.html)
+- [Assurance when the effect is uncertain](https://cttir.github.io/tutorials/tutorials/sample-size/assurance-uncertain-effect.html)
+- [Between-group power in repeated-measures MANOVA](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-rm-manova-between.html)
+- [Between-group power with repeated measurements](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-rm-anova-between.html)
+- [Checking a planning recommendation against its inputs](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-advisor-power-spec.html)
+- [Checking the numerical data underneath a power figure](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-power-plot-data.html)
+- [Comparing correlations from independent samples](https://cttir.github.io/tutorials/tutorials/sample-size/design-z-correlations-two-independent.html)
+- [Comparing dependent correlations without a shared variable](https://cttir.github.io/tutorials/tutorials/sample-size/design-z-correlations-two-dependent-no-common-index.html)
+- [Comparing four allocation ratios for a mean difference](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-compare-designs.html)
+- [Comparing two correlations with a shared variable](https://cttir.github.io/tutorials/tutorials/sample-size/design-z-correlations-two-dependent-common-index.html)
+- [Effect Size: Cohen's d](https://cttir.github.io/tutorials/tutorials/sample-size/effect-size-cohens-d.html)
+- [Effect Size: Cohen's h](https://cttir.github.io/tutorials/tutorials/sample-size/effect-size-cohens-h.html)
+- [Effect Size: Eta-Squared](https://cttir.github.io/tutorials/tutorials/sample-size/effect-size-eta-squared.html)
+- [Finding the first adequate exact sample size](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-boschloo-sample-size.html)
+- [From a design interview to a sample size range · inferguidR](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-advisor-recommendation.html)
+- [From two standard deviations to a planning effect](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-effect-size.html)
+- [Global power for a multivariate group comparison](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-manova-global.html)
+- [Hotelling’s one-sample multivariate design](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-hotelling-t2-one-group.html)
+- [Hotelling’s two-sample multivariate design](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-hotelling-t2-two-groups.html)
+- [How many signs are needed for a sign test?](https://cttir.github.io/tutorials/tutorials/sample-size/design-exact-proportion-sign-test.html)
+- [Minimum Detectable Effect](https://cttir.github.io/tutorials/tutorials/sample-size/minimum-detectable-effect.html)
+- [Multivariate power for changes within units](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-rm-manova-within.html)
+- [Multivariate power for differences in profiles](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-rm-manova-within-between.html)
+- [Planning a comparison with a nonzero reference difference](https://cttir.github.io/tutorials/tutorials/sample-size/design-exact-proportions-unconditional-offset.html)
+- [Planning a covariate-adjusted group comparison](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-ancova-main-interactions.html)
+- [Planning a factorial main effect or interaction](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-anova-special-main-interactions.html)
+- [Planning a one-sample signed-rank comparison](https://cttir.github.io/tutorials/tutorials/sample-size/design-t-wilcoxon-signed-rank-one-sample.html)
+- [Planning a one-sample variance test](https://cttir.github.io/tutorials/tutorials/sample-size/design-chi2-variance-one-sample.html)
+- [Planning a Poisson regression coefficient](https://cttir.github.io/tutorials/tutorials/sample-size/design-z-poisson-regression.html)
+- [Planning a single regression slope](https://cttir.github.io/tutorials/tutorials/sample-size/design-t-linreg-one-group-slope.html)
+- [Planning a tetrachoric correlation](https://cttir.github.io/tutorials/tutorials/sample-size/design-z-tetrachoric-correlation.html)
+- [Planning a two-sided central Boschloo test](https://cttir.github.io/tutorials/tutorials/sample-size/design-boschloo-proportions-two-independent.html)
+- [Planning an F test for a variance ratio](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-variances-two-groups.html)
+- [Planning for a Pearson correlation under bivariate normality](https://cttir.github.io/tutorials/tutorials/sample-size/design-exact-correlation-bivariate-normal.html)
+- [Planning for explained variation with random predictors](https://cttir.github.io/tutorials/tutorials/sample-size/design-exact-mrc-random-model.html)
+- [Planning from two binomial probabilities](https://cttir.github.io/tutorials/tutorials/sample-size/design-exact-generic-binomial.html)
+- [Planning paired binary observations for McNemar’s test](https://cttir.github.io/tutorials/tutorials/sample-size/design-exact-proportions-mcnemar.html)
+- [Planning signed ranks for matched pairs](https://cttir.github.io/tutorials/tutorials/sample-size/design-t-wilcoxon-signed-rank-matched-pairs.html)
+- [Planning the Mann–Whitney rank-sum test](https://cttir.github.io/tutorials/tutorials/sample-size/design-t-wilcoxon-mann-whitney.html)
+- [Planning two groups for Fisher’s exact test](https://cttir.github.io/tutorials/tutorials/sample-size/design-exact-proportions-fisher.html)
+- [Planning unconditional comparisons of two proportions](https://cttir.github.io/tutorials/tutorials/sample-size/design-exact-proportions-unconditional.html)
+- [Post-Hoc Power: A Controversy](https://cttir.github.io/tutorials/tutorials/sample-size/post-hoc-power-controversy.html)
+- [Power Analysis: Introduction](https://cttir.github.io/tutorials/tutorials/sample-size/power-analysis-introduction.html)
+- [Power for a group-by-time interaction](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-rm-anova-within-between.html)
+- [Power for a point-biserial correlation](https://cttir.github.io/tutorials/tutorials/sample-size/design-t-correlation-point-biserial.html)
+- [Power for a selected MANOVA term](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-manova-special.html)
+- [Power for a shifted normal statistic](https://cttir.github.io/tutorials/tutorials/sample-size/design-z-generic.html)
+- [Power for a single adjusted coefficient](https://cttir.github.io/tutorials/tutorials/sample-size/design-t-mrc-single-coefficient.html)
+- [Power for Agreement (Kappa)](https://cttir.github.io/tutorials/tutorials/sample-size/power-agreement-kappa.html)
+- [Power for an increment in regression R squared](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-mrc-r2-increase.html)
+- [Power for Bland-Altman Studies](https://cttir.github.io/tutorials/tutorials/sample-size/power-bland-altman.html)
+- [Power for Chi-Squared Tests](https://cttir.github.io/tutorials/tutorials/sample-size/power-chi-squared.html)
+- [Power for Cluster-RCT](https://cttir.github.io/tutorials/tutorials/sample-size/power-cluster-rct.html)
+- [Power for Correlation Tests](https://cttir.github.io/tutorials/tutorials/sample-size/power-correlation.html)
+- [Power for Cox Regression](https://cttir.github.io/tutorials/tutorials/sample-size/power-cox-regression.html)
+- [Power for Crossover Trials](https://cttir.github.io/tutorials/tutorials/sample-size/power-crossover.html)
+- [Power for Diagnostic Accuracy](https://cttir.github.io/tutorials/tutorials/sample-size/power-diagnostic-accuracy.html)
+- [Power for Equivalence (TOST)](https://cttir.github.io/tutorials/tutorials/sample-size/power-equivalence-tost.html)
+- [Power for ICC](https://cttir.github.io/tutorials/tutorials/sample-size/power-icc.html)
+- [Power for Linear Regression](https://cttir.github.io/tutorials/tutorials/sample-size/power-linear-regression.html)
+- [Power for Logistic Regression](https://cttir.github.io/tutorials/tutorials/sample-size/power-logistic-regression.html)
+- [Power for McNemar's Test](https://cttir.github.io/tutorials/tutorials/sample-size/power-mcnemar.html)
+- [Power for Non-Inferiority Trials](https://cttir.github.io/tutorials/tutorials/sample-size/power-non-inferiority.html)
+- [Power for One-Proportion Test](https://cttir.github.io/tutorials/tutorials/sample-size/power-one-proportion.html)
+- [Power for One-Sample t-Test](https://cttir.github.io/tutorials/tutorials/sample-size/power-one-sample-t.html)
+- [Power for One-Way ANOVA](https://cttir.github.io/tutorials/tutorials/sample-size/power-anova.html)
+- [Power for Paired t-Test](https://cttir.github.io/tutorials/tutorials/sample-size/power-paired-t.html)
+- [Power for Repeated-Measures ANOVA](https://cttir.github.io/tutorials/tutorials/sample-size/power-repeated-measures.html)
+- [Power for Stepped-Wedge Trials](https://cttir.github.io/tutorials/tutorials/sample-size/power-stepped-wedge.html)
+- [Power for the Log-Rank Test](https://cttir.github.io/tutorials/tutorials/sample-size/power-logrank-test.html)
+- [Power for the overall regression R squared](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-mrc-r2-deviation-from-zero.html)
+- [Power for Two-Proportion Test](https://cttir.github.io/tutorials/tutorials/sample-size/power-two-proportions.html)
+- [Power from a noncentral chi-squared distribution](https://cttir.github.io/tutorials/tutorials/sample-size/design-chi2-generic.html)
+- [Power from a noncentral F distribution](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-generic.html)
+- [Power from a noncentral t distribution](https://cttir.github.io/tutorials/tutorials/sample-size/design-t-generic.html)
+- [Power from replicates and repeated measurements · cellreportR](https://cttir.github.io/tutorials/tutorials/sample-size/cellreportr-cr-power-analysis.html)
+- [Power to compare regression intercepts](https://cttir.github.io/tutorials/tutorials/sample-size/design-t-linreg-two-groups-intercepts.html)
+- [Power to compare two regression slopes](https://cttir.github.io/tutorials/tutorials/sample-size/design-t-linreg-two-groups-slopes.html)
+- [Reading a power curve in total participants · inferguidR](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-plot-design-sweep.html)
+- [Reading the steps of an exact power curve](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-boschloo-plotdata-power-n.html)
+- [Recruitment targets under random attrition](https://cttir.github.io/tutorials/tutorials/sample-size/attrition-risk.html)
+- [Sample Size for a Two-Sample t-Test](https://cttir.github.io/tutorials/tutorials/sample-size/power-two-sample-t.html)
+- [Sample Size Sensitivity Analysis](https://cttir.github.io/tutorials/tutorials/sample-size/sensitivity-analysis-sample-size.html)
+- [Sweeping a standardised effect across a fixed design](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-sweep-design.html)
+- [Translating an odds ratio into planning probabilities](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-boschloo-probabilities.html)
+- [Two rounding steps in a two-group recruitment plan · cttiR](https://cttir.github.io/tutorials/tutorials/sample-size/cttir-study-two-group-power.html)
+- [Unequal allocation in a small exact design · inferguidR](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-boschloo-plotdata-allocation.html)
+- [Verifying exact power by summing rejected tables](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-boschloo-power.html)
+- [Within-unit power across repeated occasions](https://cttir.github.io/tutorials/tutorials/sample-size/design-f-rm-anova-within.html)
+- [Working with an editable power plot](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-plot-power.html)
+
+**Tests and estimation**
+
+- [Adding probability over a region of count pairs](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-binomial-region-probability.html)
+- [Anderson-Darling Test](https://cttir.github.io/tutorials/tutorials/inference/anderson-darling-test.html)
+- [Asymptotic McNemar test with continuity correction](https://cttir.github.io/tutorials/tutorials/inference/mcnemar-continuity.html)
+- [Asymptotic McNemar test without continuity correction](https://cttir.github.io/tutorials/tutorials/inference/mcnemar-uncorrected.html)
+- [Bartlett's Test](https://cttir.github.io/tutorials/tutorials/inference/bartlett-test.html)
+- [Benjamini-Hochberg FDR](https://cttir.github.io/tutorials/tutorials/inference/benjamini-hochberg-fdr.html)
+- [Benjamini-Yekutieli FDR](https://cttir.github.io/tutorials/tutorials/inference/benjamini-yekutieli.html)
+- [Bonferroni Correction](https://cttir.github.io/tutorials/tutorials/inference/bonferroni-correction.html)
+- [Bootstrap Confidence Intervals](https://cttir.github.io/tutorials/tutorials/inference/bootstrap-confidence-intervals.html)
+- [Boschloo test, one-sided](https://cttir.github.io/tutorials/tutorials/inference/boschloo-directional.html)
+- [Boschloo test, two-sided central variant](https://cttir.github.io/tutorials/tutorials/inference/boschloo-central.html)
+- [Boschloo test, two-sided minlike variant](https://cttir.github.io/tutorials/tutorials/inference/boschloo-minlike.html)
+- [Bowker test of symmetry](https://cttir.github.io/tutorials/tutorials/inference/bowker-symmetry.html)
+- [Brown-Forsythe test (median-centred Levene test)](https://cttir.github.io/tutorials/tutorials/inference/brown-forsythe.html)
+- [Brunner-Munzel test](https://cttir.github.io/tutorials/tutorials/inference/brunner-munzel.html)
+- [Chi-Squared Goodness-of-Fit Test](https://cttir.github.io/tutorials/tutorials/inference/chi-squared-goodness-of-fit.html)
+- [Chi-Squared Test of Independence](https://cttir.github.io/tutorials/tutorials/inference/chi-squared-independence.html)
+- [Chi-squared test of one variance against a known value](https://cttir.github.io/tutorials/tutorials/inference/single-variance.html)
+- [Cochran's Q test](https://cttir.github.io/tutorials/tutorials/inference/cochran-q.html)
+- [Cochran-Armitage trend test](https://cttir.github.io/tutorials/tutorials/inference/cochran-armitage.html)
+- [Cochran-Mantel-Haenszel Test](https://cttir.github.io/tutorials/tutorials/inference/cochran-mantel-haenszel.html)
+- [Compare uncertainty at two levels of aggregation · cellreportR](https://cttir.github.io/tutorials/tutorials/inference/cellreportr-cr-compare-levels.html)
+- [Comparing Boschloo and Fisher rejection probabilities](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-boschloo-compare-fisher.html)
+- [Controlling a family of eight comparisons](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-adjust-inference.html)
+- [Drawing the lattice of two binomial samples](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-boschloo-plotdata-lattice.html)
+- [Effect Sizes: Overview](https://cttir.github.io/tutorials/tutorials/inference/effect-sizes-overview.html)
+- [Enumerating two binomial samples with unequal rates · infercalcR](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-binomial-table-space.html)
+- [Equivalence Testing with TOST](https://cttir.github.io/tutorials/tutorials/inference/equivalence-tost.html)
+- [Exact binomial test of one proportion](https://cttir.github.io/tutorials/tutorials/inference/exact-binomial-one-sample.html)
+- [Exact conditional McNemar test](https://cttir.github.io/tutorials/tutorials/inference/mcnemar-exact.html)
+- [F test for two variances](https://cttir.github.io/tutorials/tutorials/inference/variance-ratio.html)
+- [Factorial ANOVA (linear model with interaction)](https://cttir.github.io/tutorials/tutorials/inference/factorial-anova-interaction.html)
+- [Fisher's Exact Test](https://cttir.github.io/tutorials/tutorials/inference/fisher-exact-test.html)
+- [Fisher-Freeman-Halton exact test (r x c)](https://cttir.github.io/tutorials/tutorials/inference/fisher-freeman-halton.html)
+- [Fligner-Killeen test of homogeneity of variances](https://cttir.github.io/tutorials/tutorials/inference/fligner-killeen.html)
+- [Friedman Test](https://cttir.github.io/tutorials/tutorials/inference/friedman-test.html)
+- [Goodness-of-fit test with Monte Carlo p-value](https://cttir.github.io/tutorials/tutorials/inference/multinomial-monte-carlo.html)
+- [Holm's Step-Down Correction](https://cttir.github.io/tutorials/tutorials/inference/holm-correction.html)
+- [Inspecting the nuisance curve of an exact test](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-boschloo-plotdata-nuisance.html)
+- [Jonckheere-Terpstra trend test](https://cttir.github.io/tutorials/tutorials/inference/jonckheere-terpstra.html)
+- [Kendall's Tau](https://cttir.github.io/tutorials/tutorials/inference/kendall-tau.html)
+- [Kolmogorov-Smirnov Test](https://cttir.github.io/tutorials/tutorials/inference/kolmogorov-smirnov-test.html)
+- [Kruskal-Wallis Test](https://cttir.github.io/tutorials/tutorials/inference/kruskal-wallis.html)
+- [Levene's Test of Variances](https://cttir.github.io/tutorials/tutorials/inference/levene-test.html)
+- [Mann-Whitney U Test](https://cttir.github.io/tutorials/tutorials/inference/mann-whitney-u.html)
+- [Matching the direction of two Boschloo implementations](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-boschloo-test.html)
+- [McNemar's Test](https://cttir.github.io/tutorials/tutorials/inference/mcnemar-test.html)
+- [Mid-p McNemar test](https://cttir.github.io/tutorials/tutorials/inference/mcnemar-mid-p.html)
+- [Mixed ANOVA](https://cttir.github.io/tutorials/tutorials/inference/mixed-anova.html)
+- [Multiple Comparisons: Overview](https://cttir.github.io/tutorials/tutorials/inference/multiple-comparisons-overview.html)
+- [Null and Alternative Hypotheses](https://cttir.github.io/tutorials/tutorials/inference/null-alternative-hypotheses.html)
+- [One-Proportion Test](https://cttir.github.io/tutorials/tutorials/inference/one-proportion-test.html)
+- [One-Sample t-Test](https://cttir.github.io/tutorials/tutorials/inference/one-sample-t-test.html)
+- [One-Sample z-Test](https://cttir.github.io/tutorials/tutorials/inference/one-sample-z-test.html)
+- [One-Way ANOVA](https://cttir.github.io/tutorials/tutorials/inference/one-way-anova.html)
+- [Ordering fixed-margin tables by a Fisher tail](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-fisher-ordering-probabilities.html)
+- [P-Values Explained](https://cttir.github.io/tutorials/tutorials/inference/p-values-explained.html)
+- [Paired t-Test](https://cttir.github.io/tutorials/tutorials/inference/paired-t-test.html)
+- [Pearson Correlation Test](https://cttir.github.io/tutorials/tutorials/inference/pearson-correlation-test.html)
+- [Permutation Tests](https://cttir.github.io/tutorials/tutorials/inference/permutation-tests.html)
+- [Pooling estimates after multiple imputation](https://cttir.github.io/tutorials/tutorials/inference/pooling-imputations.html)
+- [Post-Hoc Tests with Tukey HSD](https://cttir.github.io/tutorials/tutorials/inference/post-hoc-tests-tukey.html)
+- [Reconstruct the comparison family in a multiple-test report · cellreportR](https://cttir.github.io/tutorials/tutorials/inference/cellreportr-cr-test-all.html)
+- [Repeated-Measures ANOVA](https://cttir.github.io/tutorials/tutorials/inference/repeated-measures-anova.html)
+- [Repeated-measures ANOVA with Greenhouse-Geisser correction](https://cttir.github.io/tutorials/tutorials/inference/greenhouse-geisser.html)
+- [Reporting a signed difference beside an exact test](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-boschloo-inference.html)
+- [Resampling clusters with unequal sizes](https://cttir.github.io/tutorials/tutorials/inference/cluster-bootstrap.html)
+- [Reusing a Boschloo design kernel](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-boschloo-design-kernel.html)
+- [Selecting a Boschloo tail convention](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-boschloo-variants.html)
+- [Shapiro-Wilk Normality Test](https://cttir.github.io/tutorials/tutorials/inference/shapiro-wilk-test.html)
+- [Sign test (paired)](https://cttir.github.io/tutorials/tutorials/inference/paired-sign-test.html)
+- [Spearman Rank Correlation Test](https://cttir.github.io/tutorials/tutorials/inference/spearman-correlation-test.html)
+- [Stuart-Maxwell test of marginal homogeneity](https://cttir.github.io/tutorials/tutorials/inference/stuart-maxwell.html)
+- [Studentised permutation with unequal spread](https://cttir.github.io/tutorials/tutorials/inference/studentized-permutation.html)
+- [The Bootstrap: Introduction](https://cttir.github.io/tutorials/tutorials/inference/bootstrap-introduction.html)
+- [The Jackknife](https://cttir.github.io/tutorials/tutorials/inference/jackknife.html)
+- [The Runs Test](https://cttir.github.io/tutorials/tutorials/inference/runs-test.html)
+- [The Sign Test](https://cttir.github.io/tutorials/tutorials/inference/sign-test.html)
+- [Two-Proportion Test](https://cttir.github.io/tutorials/tutorials/inference/two-proportion-test.html)
+- [Two-Sample t-Test](https://cttir.github.io/tutorials/tutorials/inference/two-sample-t-test.html)
+- [Two-Way ANOVA](https://cttir.github.io/tutorials/tutorials/inference/two-way-anova.html)
+- [Type I and Type II Errors](https://cttir.github.io/tutorials/tutorials/inference/type-i-type-ii-errors.html)
+- [Unconditional exact test with pooled-z ordering](https://cttir.github.io/tutorials/tutorials/inference/unconditional-pooled-z.html)
+- [Weighing the rejection region under two models](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-boschloo-region.html)
+- [Welch one-way ANOVA (unequal variances)](https://cttir.github.io/tutorials/tutorials/inference/welch-one-way.html)
+- [Welch's t-Test](https://cttir.github.io/tutorials/tutorials/inference/welch-t-test.html)
+- [What makes an exact test two-sided? · infercalcR](https://cttir.github.io/tutorials/tutorials/inference/infercalcr-boschloo-variant-details.html)
+- [Which effect sizes remain compatible with an interval · cellreportR](https://cttir.github.io/tutorials/tutorials/inference/cellreportr-cr-conservative-effect.html)
+- [Which observations enter a two-group comparison · cellreportR](https://cttir.github.io/tutorials/tutorials/inference/cellreportr-cr-test.html)
+- [Wilcoxon Signed-Rank Test](https://cttir.github.io/tutorials/tutorials/inference/wilcoxon-signed-rank.html)
+- [Wilcoxon signed-rank test against a reference value (one sample)](https://cttir.github.io/tutorials/tutorials/inference/one-sample-signed-rank.html)
+- [Wild bootstrap for a regression slope](https://cttir.github.io/tutorials/tutorials/inference/wild-bootstrap.html)

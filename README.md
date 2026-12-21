@@ -165,3 +165,7 @@ and checks the chapter PDF and EPUB downloads in `docs/downloads/chapters/` with
 ## Pull-request validation
 
 The read-only `Source checks` workflow runs on pull requests and main updates. The checks validate source provenance, navigation and download fixtures, and parse every displayed lab. They do not execute or validate all statistical methods. Full book rendering and publication remain separate workflow gates.
+
+## Worked examples
+
+[Study Planning and Power in R](https://cttir.github.io/methods-in-r/sec-ch-05-power.html#sec-study-planning-and-power-in-r) examines allocation, power and loss of observations. [Evaluating Predictions in R](https://cttir.github.io/methods-in-r/sec-ch-13-ml.html#sec-evaluating-predictions-in-r) follows a prediction from the validation sample to a decision at a fixed threshold.

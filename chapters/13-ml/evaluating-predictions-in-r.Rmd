@@ -1,0 +1,278 @@
+## Evaluating Predictions in R {#sec-evaluating-predictions-in-r}
+
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+
+How many of the individuals selected for a second measurement will have the outcome of interest? We examine this question in six small, synthetic datasets. The examples address different aspects of the same decision. Their denominators differ. Only the last two calculations refer to the same pair of samples. The final comparison uses [infercalcR](https://cttir.github.io/infercalcR/).
+
+### Separating individuals before model development {#sec-evaluating-predictions-in-r-1}
+
+The intended application concerned the first measurement in a previously unobserved individual. Two measurements were available for each of 24 individuals. Retaining one measurement per individual for validation would place all 24 individuals in both samples. A model could then exploit stable differences between individuals irrespective of its ability to generalise to another individual.
+
+We assigned both observations from each individual to the same fold. The check is performed on the identifiers prior to fitting the model. In this example the four folds contain 12 observations each, corresponding to six individuals per fold. Identical numbers of observations in each fold would have been obtained with several inappropriate allocations.
+
+When the unit of interest is an individual, the choice of the measurement used for evaluation remains to be made after the split. To assess prediction at the first visit, only the first observation contributes to the validation score. A different question arises when subsequent observations in an individual already under observation are to be predicted.
+
+```r
+id <- rep(1:24, each = 2)
+visit <- rep(1:2, 24)
+fold <- (id - 1) %% 4 + 1
+shared <- function(test) length(intersect(id[test],id[!test]))
+out <- data.frame(Fold = 1:4,
+  Rows = tabulate(fold), People = tabulate(fold[visit == 1]),
+  Shared = vapply(1:4,function(i) shared(fold == i),integer(1)))
+stopifnot(all(out$Shared == 0), shared(visit == 2) == 24)
+print(out)
+```
+
+| Fold | Rows | People | Shared |
+| ---: | ---: | ---: | ---: |
+| 1 | 12 | 6 | 0 |
+| 2 | 12 | 6 | 0 |
+| 3 | 12 | 6 | 0 |
+| 4 | 12 | 6 | 0 |
+
+Related exercise · [Keeping groups together in cross-validation](https://cttir.github.io/tutorials/tutorials/machine-learning/grouped-cross-validation.html)
+
+### Comparing scores in the same individuals {#sec-evaluating-predictions-in-r-2}
+
+A pair of predictions is available for each of eight individuals. Four experienced the event. For each of these four cases the score was compared with the score of each of the four non-cases. A higher score in the case was counted as one concordant pair and a tie as one half. Division by 16 gives the area under the empirical receiver operating characteristic curve.
+
+The contribution of one case may change several pairwise comparisons simultaneously. Similarly, changing the score of a single non-case affects the comparisons with each case. The 16 pairs therefore cannot be treated as independent observations. A comparison of the two areas has to preserve the pairing of the scores within individuals.
+
+The small example permits inspection of all contributions. The calculation is repeated using ranks with average ranks assigned in the presence of ties. Neither approach assesses the agreement between predicted and observed frequencies. For example, transformation by squaring these positive scores preserves the ordering.
+
+```r
+y <- c(1,1,1,1,0,0,0,0)
+a <- c(.9,.8,.6,.4,.7,.5,.4,.1)
+b <- c(.9,.7,.5,.4,.8,.6,.3,.2)
+fraction <- function(s) {
+  d <- outer(s[y == 1], s[y == 0], "-")
+  f <- rowMeans((d > 0) + .5 * (d == 0))
+  stopifnot(mean(f) == (sum(rank(s)[y == 1]) - 10)/16)
+  f
+}
+out <- data.frame(Case = 1:4, First = fraction(a), Second = fraction(b))
+print(colMeans(out[-1]))
+stopifnot(all(fraction(a) == fraction(a^2)))
+print(out)
+```
+
+| Case | First | Second |
+| ---: | ---: | ---: |
+| 1 | 1 | 1 |
+| 2 | 1 | 0.75 |
+| 3 | 0.75 | 0.5 |
+| 4 | 0.375 | 0.5 |
+
+Related exercise · [Comparing ROC curves on the same observations](https://cttir.github.io/tutorials/tutorials/machine-learning/paired-roc-comparison.html)
+
+### Calibration in the validation sample {#sec-evaluating-predictions-in-r-3}
+
+For each of four distinct predicted probabilities, 50 individuals were observed. The lowest predicted probability amounted to 0.10. Eight of the 50 individuals experienced the event, corresponding to an observed proportion of 0.16. At the opposite end of the range the predicted probability was 0.80 and 33 events were observed.
+
+Two logistic models are fitted using the log odds of the original prediction. In the first model the coefficient of the log odds is fixed at one. Its intercept estimates calibration in the large on the log odds scale. In the second model both the intercept and the slope are estimated. The intercept of the second model refers to a predicted probability of 0.50. It generally differs from the estimate obtained with a fixed slope.
+
+The displayed proportions retain their original denominators. With individuals sharing identical predictions the binomial model for grouped counts yields the same coefficients as the model fitted to the individual outcomes. Predictions rounded for presentation should be distinguished from genuinely identical predictions.
+
+```r
+p <- c(.1,.3,.5,.8)
+events <- c(8,18,24,33)
+z <- qlogis(p)
+counts <- cbind(events, 50 - events)
+level <- glm(counts ~ offset(z), family = binomial())
+fit <- glm(counts ~ z, family = binomial())
+out <- data.frame(Predicted = p, Observed = events/50,
+                  Fitted = as.numeric(fitted(fit)))
+print(list(level = coef(level), joint = coef(fit)))
+stopifnot(abs(sum(50*fitted(fit)) - sum(events)) < 1e-5)
+print(out)
+```
+
+| Predicted | Observed | Fitted |
+| ---: | ---: | ---: |
+| 0.1 | 0.16 | 0.17897 |
+| 0.3 | 0.36 | 0.33825 |
+| 0.5 | 0.48 | 0.466 |
+| 0.8 | 0.66 | 0.67678 |
+
+Related exercise · [Calibration intercepts and slopes on a fresh sample](https://cttir.github.io/tutorials/tutorials/machine-learning/calibration-intercept-slope.html)
+
+### Prespecifying the decision threshold {#sec-evaluating-predictions-in-r-4}
+
+The action under consideration was a further measurement. A missed event was assigned four times the cost of an additional measurement in an individual without the event. For a calibrated probability p the two expected losses in this simplified setting are 4p and 1 minus p. They are equal at a probability of 0.20. At equality the protocol specified that the measurement should be obtained.
+
+The assumed relative cost determines the threshold. In the example the empirical loss can be reconstructed from the numbers of missed events and unnecessary measurements at each cut-off. The cut-off yielding the smallest observed loss in this sample need not agree with the value derived from the relative costs.
+
+Both the unit of the loss and the consequences included in the calculation should be specified. If the additional test is also burdensome for individuals with an event, the two expressions change. Re-estimation of a threshold using the validation outcomes would require further assessment in independent data.
+
+```r
+p <- c(.05,.12,.19,.20,.21,.33,.41,.62,.75,.9)
+y <- c(0,0,1,0,0,1,0,1,1,1)
+threshold <- c(.1,.2,.3,.4,.5)
+loss <- function(t) 4*sum(p < t & y == 1) + sum(p >= t & y == 0)
+out <- data.frame(Cutoff = threshold, Loss = vapply(threshold,loss,0.0),
+  Tests = vapply(threshold,function(t) sum(p >= t),integer(1)))
+stopifnot(out$Tests[2] == 7, abs(4*.2 - (1-.2)) < 1e-12)
+print(out)
+```
+
+| Cutoff | Loss | Tests |
+| ---: | ---: | ---: |
+| 0.1 | 4 | 9 |
+| 0.2 | 7 | 7 |
+| 0.3 | 5 | 5 |
+| 0.4 | 9 | 4 |
+| 0.5 | 8 | 3 |
+
+Related exercise · [Evaluation of a pre-declared cutoff rule](https://cttir.github.io/tutorials/tutorials/machine-learning/predeclared-cutoff.html)
+
+### External assessment of the fixed rule {#sec-evaluating-predictions-in-r-5}
+
+A threshold of 0.20 was subsequently applied in two independent samples. At the first site 80 of 100 events were identified. At the second site 16 of 20 were identified. Sensitivity thus amounted to 0.80 at both sites. The precision of the second estimate was lower owing to the smaller number of events.
+
+The number of individuals requiring a further measurement amounted to 170 at the first site and 114 at the second site. In the absence of the respective denominators these frequencies would provide little information regarding the performance of the rule. In particular, the number of true positive results decreased by 64, whereas the number of false positive results increased by eight.
+
+The example was constructed to keep sensitivity and specificity constant. An external assessment should, in addition, document the distribution of predictions, outcome ascertainment, exclusions and the time interval between assessment and ascertainment. The two tables alone do not allow an assessment of calibration across the range of predicted probabilities.
+
+```r
+tp <- c(80,16)
+fn <- c(20,4)
+fp <- c(90,98)
+tn <- c(810,882)
+ci <- t(vapply(1:2, function(i)
+  as.numeric(binom.test(tp[i],tp[i]+fn[i])$conf.int), numeric(2)))
+out <- data.frame(Site = 1:2, Tested = tp + fp, Sens = tp/(tp+fn),
+                  Lower = ci[,1], Upper = ci[,2])
+stopifnot(all(tp + fp + fn + tn == 1000), all(tn/(tn+fp) == .9))
+print(out)
+```
+
+| Site | Tested | Sens | Lower | Upper |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 170 | 0.8 | 0.70816 | 0.87334 |
+| 2 | 114 | 0.8 | 0.56339 | 0.94267 |
+
+Related exercise · [Held-out validation of a selected cutoff rule](https://cttir.github.io/tutorials/tutorials/machine-learning/external-cutoff-assessment.html)
+
+### Changing the proportion of events {#sec-evaluating-predictions-in-r-6}
+
+Among 170 positive results at the first site, 80 corresponded to an event. At the second site this applied to 16 of 114 positive results. The positive predictive value thus decreased from 47.1% to 14.0%, despite identical sensitivity and specificity. The proportion of events among all individuals amounted to 10% and 2%, respectively.
+
+In a population of size N with an event proportion p the expected numbers of true and false positive results are 0.80Np and 0.10N(1 minus p). Their sum constitutes the denominator of the positive predictive value. We varied p whilst retaining both conditional probabilities. Each estimate was checked against a calculation using the original contingency table in infercalcR.
+
+The calculation describes a particular change in the composition of the population. A change in the spectrum of observations within either outcome group may also affect sensitivity and specificity. Before transferring the rule, both conditional probabilities should therefore be estimated in the intended population whenever corresponding observations are available.
+
+```r
+p <- c(.01,.02,.05,.10,.20,.30)
+tab <- c(tp = 80, fn = 20, fp = 90, tn = 810)
+ppv <- function(q) {
+  z <- infercalcR::prevalence_scenario(tab, prevalence = q, n_total = 1000)
+  z$value[z$metric_id == "ppv"]
+}
+out <- data.frame(Rate = p, Correct = 800*p, False = 100*(1-p),
+                  PPV = vapply(p,ppv,0.0))
+stopifnot(max(abs(out$PPV - out$Correct/(out$Correct + out$False))) < 1e-8)
+print(out)
+```
+
+| Rate | Correct | False | PPV |
+| ---: | ---: | ---: | ---: |
+| 0.01 | 8 | 99 | 0.074766 |
+| 0.02 | 16 | 98 | 0.14035 |
+| 0.05 | 40 | 95 | 0.2963 |
+| 0.1 | 80 | 90 | 0.47059 |
+| 0.2 | 160 | 80 | 0.66667 |
+| 0.3 | 240 | 70 | 0.77419 |
+
+Related exercise · [Projecting a confusion table into a new population](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-prevalence-scenario.html)
+
+### For reviewers {#sec-evaluating-predictions-in-r-review}
+
+Request the number of independent individuals, the timing of the prediction and the number with an observed outcome. Were subsequent observations from the same individual available during model development? Check the calibration analysis for an offset before interpreting its intercept. For each threshold reconstruct all four cells in the external sample. A precise estimate of the area under the curve cannot establish how many of the positive results require follow-up.
+
+### Further calculations {#sec-evaluating-predictions-in-r-sources}
+
+Related tutorials are grouped by the question addressed. Each link opens the original example with its data and code.
+
+**Validation and threshold selection**
+
+- [Binormal theory model for cutoff scenarios](https://cttir.github.io/tutorials/tutorials/machine-learning/binormal-cutoff.html)
+- [Brier skill relative to a baseline](https://cttir.github.io/tutorials/tutorials/machine-learning/brier-skill.html)
+- [Calibration intercepts and slopes on a fresh sample](https://cttir.github.io/tutorials/tutorials/machine-learning/calibration-intercept-slope.html)
+- [Classifier cutoff exploration (descriptive)](https://cttir.github.io/tutorials/tutorials/machine-learning/exploratory-cutoff.html)
+- [Comparing ROC curves on the same observations](https://cttir.github.io/tutorials/tutorials/machine-learning/paired-roc-comparison.html)
+- [Decision curves and net benefit](https://cttir.github.io/tutorials/tutorials/machine-learning/decision-curves.html)
+- [Evaluation of a pre-declared cutoff rule](https://cttir.github.io/tutorials/tutorials/machine-learning/predeclared-cutoff.html)
+- [Held-out validation of a selected cutoff rule](https://cttir.github.io/tutorials/tutorials/machine-learning/external-cutoff-assessment.html)
+- [Keeping groups together in cross-validation](https://cttir.github.io/tutorials/tutorials/machine-learning/grouped-cross-validation.html)
+- [Linear prediction model with internal validation](https://cttir.github.io/tutorials/tutorials/machine-learning/validated-linear-prediction.html)
+- [Logistic prediction model with internal validation](https://cttir.github.io/tutorials/tutorials/machine-learning/validated-logistic-prediction.html)
+- [Precision–recall curves and average precision](https://cttir.github.io/tutorials/tutorials/machine-learning/average-precision.html)
+- [Split conformal intervals for a regression forest](https://cttir.github.io/tutorials/tutorials/machine-learning/split-conformal.html)
+
+**Classification measures**
+
+- [A paired comparison of blended probability scores](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-compare-classifiers.html)
+- [A threshold sweep with a confusion matrix at every step · cellreportR](https://cttir.github.io/tutorials/tutorials/classification-metrics/cellreportr-cr-confusion-matrix.html)
+- [Accuracy in an imbalanced sample](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-accuracy.html)
+- [Area under an empirical ROC curve](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-roc-auc.html)
+- [Balanced accuracy](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-balanced-accuracy.html)
+- [Binary Brier loss](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-brier-score.html)
+- [Calibration as a difference of means](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-calibration-in-the-large.html)
+- [Cohen’s kappa from a decision table](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-cohen-kappa.html)
+- [Comparing ordinary and balanced accuracy at a fixed cutoff](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-evaluate-cutoff.html)
+- [Comparing Wilson intervals at several confidence levels](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-classification-uncertainty.html)
+- [Connecting an ROC curve to the fraction selected · inferguidR](https://cttir.github.io/tutorials/tutorials/classification-metrics/inferguidr-plot-classification.html)
+- [Constructing score distributions for a given AUC](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-binormal-model.html)
+- [Encoding a decision boundary as a reusable rule](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-cutoff-rule.html)
+- [F one-half for precision-oriented ranking](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-f05.html)
+- [F two for recovery-oriented ranking](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-f2.html)
+- [F1 and the harmonic mean of precision and recall](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-f1.html)
+- [False negatives](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-fn.html)
+- [False positives](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-fp.html)
+- [False positives as a share of the whole sample](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-fp-share.html)
+- [False positives per thousand non-events](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-fp-per-1000-non-events.html)
+- [Finding the event rate with the largest predictive-value gain](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-ppv-gap-max-prevalence.html)
+- [From a binormal score model to operating rates](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-binormal-rates.html)
+- [How an objective moves a classification threshold · infercalcR](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-select-cutoff.html)
+- [Inspecting all attainable score thresholds](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-cutoff-sweep.html)
+- [Inspections per correct selection](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-alerts-per-tp.html)
+- [Inverting a positive predictive value requirement](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-prevalence-for-ppv-target.html)
+- [Items left outside the selection queue](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-n-non-alerts.html)
+- [Jaccard similarity for positive labels](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-jaccard.html)
+- [Markedness of a binary decision](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-markedness.html)
+- [Matthews correlation coefficient](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-mcc.html)
+- [Missed events per thousand observations](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-missed-per-1000-total.html)
+- [Negative predictive value](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-npv.html)
+- [Net benefit from a probability rule](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-net-benefit.html)
+- [Partial area under a ROC curve](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-partial-auc.html)
+- [Precision and positive predictive value](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-ppv.html)
+- [Prevalence in a labelled sample](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-prevalence.html)
+- [Projecting a confusion table into a new population](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-prevalence-scenario.html)
+- [Recalibration with a fixed offset](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-calibration-intercept.html)
+- [Reconstructing the evaluation total](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-n-total.html)
+- [Selecting named rows from a classification result](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-classification-table.html)
+- [Selection frequency](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-alert-rate.html)
+- [Sensitivity at a fixed cutoff](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-tpr.html)
+- [Specificity at a fixed cutoff](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-tnr.html)
+- [The diagnostic odds ratio](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-dor.html)
+- [The event denominator](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-n-events.html)
+- [The false discovery fraction among selections](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-fdr.html)
+- [The false omission fraction](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-for-rate.html)
+- [The false-positive rate](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-fpr.html)
+- [The Fowlkes–Mallows index](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-fowlkes-mallows.html)
+- [The fraction of events missed](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-fnr.html)
+- [The negative likelihood ratio](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-lr-neg.html)
+- [The non-event denominator](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-n-non-events.html)
+- [The positive likelihood ratio](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-lr-pos.html)
+- [The size of the selection queue](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-n-alerts.html)
+- [Tracking the positive and negative predictive values of a named score](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-classifier-model.html)
+- [Transporting predictive values across event fractions](https://cttir.github.io/tutorials/tutorials/classification-metrics/infercalcr-predictive-values-at-prevalence.html)
+- [Trapezoidal area in precision–recall space](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-pr-area-trapezoid.html)
+- [True negatives](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-tn.html)
+- [True positives](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-tp.html)
+- [True positives as a share of the whole sample](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-tp-share.html)
+- [Unnecessary inspections per correct selection](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-fp-per-tp.html)
+- [Where the precision gain over prevalence peaks](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-ppv-gap-max-prevalence.html)
+- [Why the apparent area under a fitted ROC curve can be optimistic · cellreportR](https://cttir.github.io/tutorials/tutorials/classification-metrics/cellreportr-cr-auc.html)
+- [Youden’s index](https://cttir.github.io/tutorials/tutorials/classification-metrics/measure-youden-j.html)
