@@ -1,28 +1,21 @@
-<p align="center">
-  <a href="https://cttir.github.io/methods-in-r/">
-    <img src="images/cover.png" alt="Methods in R book cover" width="280">
-  </a>
-</p>
-
 # Methods in R
 
-*A topic reference for biomedical research and peer review.*
+<p align="center">
+  <a href="https://cttir.github.io/methods-in-r/"><img src="images/cover.png" alt="Methods in R cover" width="184"></a>
+</p>
 
-A free, open-source book by **Raban Heller**.
+*A Topic Reference for Biomedical Research and Peer Review*
 
-## Read it online
+[Read online](https://cttir.github.io/methods-in-r/) · [PDF](https://cttir.github.io/methods-in-r/methods-in-r.pdf) · [EPUB](https://cttir.github.io/methods-in-r/methods-in-r.epub) · [All CTTIR books](https://cttir.github.io/website/books/)
 
-📖 **<https://cttir.github.io/methods-in-r/>**
-
-## Download
-
-Check the reading site for available PDF and EPUB downloads.
-
-Download links in a built site appear only for files that build produced. PDF and
-EPUB generation are separate from the HTML build; failed optional formats are
-not advertised as available.
+By **Raban Heller**
 
 ## What this book covers
+
+[Study planning and power](https://cttir.github.io/methods-in-r/sec-ch-05-power.html#sec-study-planning-and-power-in-r)
+examines the number of evaluable observations.
+[Evaluating predictions](https://cttir.github.io/methods-in-r/sec-ch-13-ml.html#sec-evaluating-predictions-in-r)
+follows a fixed decision rule into a separate sample.
 
 The R/biostatistics shelf has plenty of linear textbooks. This one is shaped
 for two readers it expects to serve in the same week: the **author** who has
@@ -113,7 +106,9 @@ authoring environment, install its Chromium browser, and run
 `node scripts/render-decision-tree.cjs /path/to/quarto/share/formats/html/mermaid/mermaid.min.js`
 with that environment on `NODE_PATH`. Normal book builds do not need Node or a browser.
 
-## Sibling volume
+## Other books in the series
+
+The [CTTIR catalogue](https://cttir.github.io/website/books/) links the books on imaging, movement, pressure measurement and clinical data science.
 
 This is the second book in the *…in R* series. The first is
 [`CTTIR/strategy-in-r`](https://github.com/CTTIR/strategy-in-r) —
