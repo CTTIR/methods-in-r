@@ -182,7 +182,7 @@ very effect you are studying.</p>
 <h3>
 <span class="header-section-number">11.37.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-time-varying-covariates-and-immortal-time-bias-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb834"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb840"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pharmaverse/ggsurvfit">ggsurvfit</a></span><span class="op">)</span></span>
@@ -202,7 +202,7 @@ protective effect.</p>
 <h3>
 <span class="header-section-number">11.37.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-time-varying-covariates-and-immortal-time-bias-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb835"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb841"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">500</span></span>
 <span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>,</span>
@@ -232,11 +232,11 @@ is deliberately biased by construction.</p>
 <h3>
 <span class="header-section-number">11.37.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-time-varying-covariates-and-immortal-time-bias-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb836"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb842"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Naive (biased) analysis</span></span>
 <span><span class="va">fit_naive</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">t_obs</span>, <span class="va">event</span><span class="op">)</span> <span class="op">~</span> <span class="va">ever_drug</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_naive</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb837"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb843"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Landmark at time 20: only include patients still at risk at 20,</span></span>
 <span><span class="co"># classify by drug status as of 20.</span></span>
 <span><span class="va">landmark</span> <span class="op">&lt;-</span> <span class="fl">20</span></span>
@@ -247,7 +247,7 @@ is deliberately biased by construction.</p>
 <span></span>
 <span><span class="va">fit_lm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">t_obs_lm</span>, <span class="va">event</span><span class="op">)</span> <span class="op">~</span> <span class="va">drug_lm</span>, data <span class="op">=</span> <span class="va">dat_lm</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_lm</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb838"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb844"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Time-dependent Cox: counting-process format</span></span>
 <span><span class="va">td</span> <span class="op">&lt;-</span> <span class="va">dat</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">transmute</span><span class="op">(</span></span>
@@ -316,7 +316,7 @@ point</em>.</li>
 <h3>
 <span class="header-section-number">11.37.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-time-varying-covariates-and-immortal-time-bias-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb839"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb845"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -526,7 +526,7 @@ point</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

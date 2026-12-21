@@ -176,24 +176,24 @@
 <h3>
 <span class="header-section-number">10.34.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-stan-introduction-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb762"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb762-1"><a href="sec-ch-10-bayesian.html#cb762-1" tabindex="-1"></a><span class="sc">/</span><span class="er">/</span> Stan model<span class="sc">:</span> linear regression</span>
-<span id="cb762-2"><a href="sec-ch-10-bayesian.html#cb762-2" tabindex="-1"></a>data {</span>
-<span id="cb762-3"><a href="sec-ch-10-bayesian.html#cb762-3" tabindex="-1"></a>  int<span class="sc">&lt;</span>lower<span class="ot">=</span><span class="dv">1</span><span class="sc">&gt;</span> N;</span>
-<span id="cb762-4"><a href="sec-ch-10-bayesian.html#cb762-4" tabindex="-1"></a>  vector[N] x;</span>
-<span id="cb762-5"><a href="sec-ch-10-bayesian.html#cb762-5" tabindex="-1"></a>  vector[N] y;</span>
-<span id="cb762-6"><a href="sec-ch-10-bayesian.html#cb762-6" tabindex="-1"></a>}</span>
-<span id="cb762-7"><a href="sec-ch-10-bayesian.html#cb762-7" tabindex="-1"></a>parameters {</span>
-<span id="cb762-8"><a href="sec-ch-10-bayesian.html#cb762-8" tabindex="-1"></a>  real alpha;</span>
-<span id="cb762-9"><a href="sec-ch-10-bayesian.html#cb762-9" tabindex="-1"></a>  real beta;</span>
-<span id="cb762-10"><a href="sec-ch-10-bayesian.html#cb762-10" tabindex="-1"></a>  real<span class="sc">&lt;</span>lower<span class="ot">=</span><span class="dv">0</span><span class="sc">&gt;</span> sigma;</span>
-<span id="cb762-11"><a href="sec-ch-10-bayesian.html#cb762-11" tabindex="-1"></a>}</span>
-<span id="cb762-12"><a href="sec-ch-10-bayesian.html#cb762-12" tabindex="-1"></a>model {</span>
-<span id="cb762-13"><a href="sec-ch-10-bayesian.html#cb762-13" tabindex="-1"></a>  alpha <span class="sc">~</span> <span class="fu">normal</span>(<span class="dv">0</span>, <span class="dv">10</span>);</span>
-<span id="cb762-14"><a href="sec-ch-10-bayesian.html#cb762-14" tabindex="-1"></a>  beta  <span class="sc">~</span> <span class="fu">normal</span>(<span class="dv">0</span>, <span class="fl">2.5</span>);</span>
-<span id="cb762-15"><a href="sec-ch-10-bayesian.html#cb762-15" tabindex="-1"></a>  sigma <span class="sc">~</span> <span class="fu">exponential</span>(<span class="dv">1</span>);</span>
-<span id="cb762-16"><a href="sec-ch-10-bayesian.html#cb762-16" tabindex="-1"></a>  y <span class="sc">~</span> <span class="fu">normal</span>(alpha <span class="sc">+</span> beta <span class="sc">*</span> x, sigma);</span>
-<span id="cb762-17"><a href="sec-ch-10-bayesian.html#cb762-17" tabindex="-1"></a>}</span></code></pre></div>
-<div class="sourceCode" id="cb763"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb768"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb768-1"><a href="sec-ch-10-bayesian.html#cb768-1" tabindex="-1"></a><span class="sc">/</span><span class="er">/</span> Stan model<span class="sc">:</span> linear regression</span>
+<span id="cb768-2"><a href="sec-ch-10-bayesian.html#cb768-2" tabindex="-1"></a>data {</span>
+<span id="cb768-3"><a href="sec-ch-10-bayesian.html#cb768-3" tabindex="-1"></a>  int<span class="sc">&lt;</span>lower<span class="ot">=</span><span class="dv">1</span><span class="sc">&gt;</span> N;</span>
+<span id="cb768-4"><a href="sec-ch-10-bayesian.html#cb768-4" tabindex="-1"></a>  vector[N] x;</span>
+<span id="cb768-5"><a href="sec-ch-10-bayesian.html#cb768-5" tabindex="-1"></a>  vector[N] y;</span>
+<span id="cb768-6"><a href="sec-ch-10-bayesian.html#cb768-6" tabindex="-1"></a>}</span>
+<span id="cb768-7"><a href="sec-ch-10-bayesian.html#cb768-7" tabindex="-1"></a>parameters {</span>
+<span id="cb768-8"><a href="sec-ch-10-bayesian.html#cb768-8" tabindex="-1"></a>  real alpha;</span>
+<span id="cb768-9"><a href="sec-ch-10-bayesian.html#cb768-9" tabindex="-1"></a>  real beta;</span>
+<span id="cb768-10"><a href="sec-ch-10-bayesian.html#cb768-10" tabindex="-1"></a>  real<span class="sc">&lt;</span>lower<span class="ot">=</span><span class="dv">0</span><span class="sc">&gt;</span> sigma;</span>
+<span id="cb768-11"><a href="sec-ch-10-bayesian.html#cb768-11" tabindex="-1"></a>}</span>
+<span id="cb768-12"><a href="sec-ch-10-bayesian.html#cb768-12" tabindex="-1"></a>model {</span>
+<span id="cb768-13"><a href="sec-ch-10-bayesian.html#cb768-13" tabindex="-1"></a>  alpha <span class="sc">~</span> <span class="fu">normal</span>(<span class="dv">0</span>, <span class="dv">10</span>);</span>
+<span id="cb768-14"><a href="sec-ch-10-bayesian.html#cb768-14" tabindex="-1"></a>  beta  <span class="sc">~</span> <span class="fu">normal</span>(<span class="dv">0</span>, <span class="fl">2.5</span>);</span>
+<span id="cb768-15"><a href="sec-ch-10-bayesian.html#cb768-15" tabindex="-1"></a>  sigma <span class="sc">~</span> <span class="fu">exponential</span>(<span class="dv">1</span>);</span>
+<span id="cb768-16"><a href="sec-ch-10-bayesian.html#cb768-16" tabindex="-1"></a>  y <span class="sc">~</span> <span class="fu">normal</span>(alpha <span class="sc">+</span> beta <span class="sc">*</span> x, sigma);</span>
+<span id="cb768-17"><a href="sec-ch-10-bayesian.html#cb768-17" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb769"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://mc-stan.org/rstan/">rstan</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -452,7 +452,7 @@ the application of the method in a manuscript.</p>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

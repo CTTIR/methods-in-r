@@ -184,7 +184,7 @@ treatment is never seen — cannot be fixed statistically.</p>
 <h3>
 <span class="header-section-number">16.43.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-propensity-scores-and-iptw-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1210"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1222"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://kosukeimai.github.io/MatchIt/">MatchIt</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ngreifer.github.io/cobalt/">cobalt</a></span><span class="op">)</span></span>
@@ -203,7 +203,7 @@ with the simulated truth.</p>
 <h3>
 <span class="header-section-number">16.43.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-propensity-scores-and-iptw-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1211"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1223"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1000</span></span>
 <span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
 <span>  age  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">60</span>, <span class="fl">10</span><span class="op">)</span>,</span>
@@ -231,11 +231,11 @@ specification of the propensity model.</p>
 <h3>
 <span class="header-section-number">16.43.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-propensity-scores-and-iptw-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1212"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1224"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Naive regression</span></span>
 <span><span class="va">fit_naive</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">trt</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="va">sev</span> <span class="op">+</span> <span class="va">sex</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit_naive</span><span class="op">)</span><span class="op">[</span><span class="st">"trt"</span><span class="op">]</span></span></code></pre></div>
-<div class="sourceCode" id="cb1213"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1225"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Nearest-neighbour matching</span></span>
 <span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu">matchit</span><span class="op">(</span><span class="va">trt</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">sev</span> <span class="op">+</span> <span class="va">sex</span>, data <span class="op">=</span> <span class="va">dat</span>,</span>
 <span>             method <span class="op">=</span> <span class="st">"nearest"</span>, ratio <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
@@ -245,13 +245,13 @@ specification of the propensity model.</p>
 <span><span class="va">fit_match</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">trt</span>, data <span class="op">=</span> <span class="va">matched</span>,</span>
 <span>                weights <span class="op">=</span> <span class="va">matched</span><span class="op">$</span><span class="va">weights</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit_match</span><span class="op">)</span><span class="op">[</span><span class="st">"trt"</span><span class="op">]</span></span></code></pre></div>
-<div class="sourceCode" id="cb1214"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1226"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># IPTW</span></span>
 <span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="va">dat</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>w <span class="op">=</span> <span class="fu">if_else</span><span class="op">(</span><span class="va">trt</span> <span class="op">==</span> <span class="fl">1</span>, <span class="fl">1</span> <span class="op">/</span> <span class="va">ps</span>, <span class="fl">1</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">ps</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">fit_iptw</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">trt</span>, data <span class="op">=</span> <span class="va">dat</span>, weights <span class="op">=</span> <span class="va">w</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit_iptw</span><span class="op">)</span><span class="op">[</span><span class="st">"trt"</span><span class="op">]</span></span></code></pre></div>
-<div class="sourceCode" id="cb1215"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1227"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">love.plot</span><span class="op">(</span><span class="va">m</span>, thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>m <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span>, abs <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3" id="sec-chapters-16-design-labs-lab-propensity-scores-and-iptw-5-concluding-statement" number="16.43.9">
@@ -295,7 +295,7 @@ studies</em>.</li>
 <h3>
 <span class="header-section-number">16.43.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-propensity-scores-and-iptw-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1216"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1228"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -505,7 +505,7 @@ studies</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

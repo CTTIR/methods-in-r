@@ -182,7 +182,7 @@ model-building.</p>
 <h3>
 <span class="header-section-number">10.38.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-labs-lab-bayesian-thinking-control-vs-decision-error-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb767"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb773"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -200,7 +200,7 @@ above 0.2?</p>
 <span class="header-section-number">10.38.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-labs-lab-bayesian-thinking-control-vs-decision-error-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
 <p>Prior vs posterior for three priors.</p>
-<div class="sourceCode" id="cb768"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb774"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">k</span> <span class="op">&lt;-</span> <span class="fl">7</span>; <span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">20</span></span>
 <span><span class="va">theta</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, length.out <span class="op">=</span> <span class="fl">400</span><span class="op">)</span></span>
 <span><span class="va">priors</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="op">(</span></span>
@@ -235,7 +235,7 @@ priors through and compare decisions.</p>
 <span class="header-section-number">10.38.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-labs-lab-bayesian-thinking-control-vs-decision-error-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
 <p>Posterior summaries.</p>
-<div class="sourceCode" id="cb769"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb775"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">summ</span> <span class="op">&lt;-</span> <span class="va">priors</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">rowwise</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span></span>
@@ -247,7 +247,7 @@ priors through and compare decisions.</p>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">select</span><span class="op">(</span><span class="va">name</span>, <span class="va">post_mean</span>, <span class="va">ci_lo</span>, <span class="va">ci_hi</span>, <span class="va">p_gt_0_2</span><span class="op">)</span></span>
 <span><span class="va">summ</span></span></code></pre></div>
 <p>A frequentist analogue for comparison.</p>
-<div class="sourceCode" id="cb770"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb776"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/binom.test.html">binom.test</a></span><span class="op">(</span><span class="va">k</span>, <span class="va">n</span>, p <span class="op">=</span> <span class="fl">0.2</span>, alternative <span class="op">=</span> <span class="st">"greater"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>estimate <span class="op">=</span> <span class="va">bt</span><span class="op">$</span><span class="va">estimate</span>, p_value <span class="op">=</span> <span class="va">bt</span><span class="op">$</span><span class="va">p.value</span>,</span>
 <span>  ci_lo <span class="op">=</span> <span class="va">bt</span><span class="op">$</span><span class="va">conf.int</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, ci_hi <span class="op">=</span> <span class="va">bt</span><span class="op">$</span><span class="va">conf.int</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
@@ -296,7 +296,7 @@ Clinical Trials and Health-Care Evaluation</em>.</li>
 <h3>
 <span class="header-section-number">10.38.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-10-bayesian-labs-lab-bayesian-thinking-control-vs-decision-error-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb771"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb777"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -506,7 +506,7 @@ Clinical Trials and Health-Care Evaluation</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

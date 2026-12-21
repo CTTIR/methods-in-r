@@ -458,7 +458,7 @@
 <h3>
 <span class="header-section-number">7.3.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-added-variable-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb496"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb502"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bprice2652/car_repo">car</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="va">hp</span> <span class="op">+</span> <span class="va">disp</span> <span class="op">+</span> <span class="va">drat</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
@@ -583,7 +583,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.4.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-best-subset-selection-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb497"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb503"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">leaps</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">mtcars</span></span>
@@ -709,7 +709,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.5.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-beta-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb498"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb504"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://zeileis.codeberg.page/betareg/">betareg</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -829,7 +829,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.6.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-centered-scaled-predictors-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb499"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb505"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">mtcars</span></span>
 <span></span>
 <span><span class="co"># Centred predictors</span></span>
@@ -961,7 +961,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.7.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-contrasts-in-r-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb500"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb506"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">mtcars</span></span>
 <span><span class="va">d</span><span class="op">$</span><span class="va">cyl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">cyl</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"4"</span>, <span class="st">"6"</span>, <span class="st">"8"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -1088,7 +1088,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.8.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-cooks-distance-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb501"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb507"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">cooks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/influence.measures.html">cooks.distance</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
@@ -1206,7 +1206,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.9.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dirichlet-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb502"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb508"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/maiermarco/DirichletReg">DirichletReg</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -1331,7 +1331,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.10.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-dummy-coding-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb503"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb509"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Default: treatment contrasts with first level as reference</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
@@ -1448,7 +1448,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.11.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-effect-coding-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb504"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb510"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">mtcars</span></span>
 <span><span class="va">d</span><span class="op">$</span><span class="va">cyl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">cyl</span><span class="op">)</span></span>
 <span></span>
@@ -1570,7 +1570,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.12.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-elastic-net-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb505"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb511"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://glmnet.stanford.edu">glmnet</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">[</span>, <span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
@@ -1694,7 +1694,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.13.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-gam-introduction-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb506"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb512"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">mgcv</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -1817,7 +1817,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.14.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-gamm-additive-mixed-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb507"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb513"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">mgcv</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -1949,7 +1949,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.15.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-generalized-estimating-equations-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb508"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb514"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">geepack</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">respiratory</span>, package <span class="op">=</span> <span class="st">"geepack"</span><span class="op">)</span></span>
@@ -2069,7 +2069,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.16.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-glmer-generalized-mixed-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb509"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb515"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/lme4/lme4/">lme4</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/glmmTMB/glmmTMB">glmmTMB</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -2192,7 +2192,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.17.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-hurdle-models-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb510"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb516"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/atahk/pscl">pscl</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -2313,7 +2313,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.18.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-interactions-in-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb511"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb517"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://rvlenth.github.io/emmeans/">emmeans</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://strengejacke.github.io/ggeffects/">ggeffects</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">mtcars</span></span>
@@ -2434,7 +2434,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.19.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-lasso-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb512"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb518"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://glmnet.stanford.edu">glmnet</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">[</span>, <span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
@@ -2553,7 +2553,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.20.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-leverage-influence-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb513"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb519"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bprice2652/car_repo">car</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
@@ -2690,7 +2690,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.21.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-lme4-lmer-examples-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb514"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb520"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/lme4/lme4/">lme4</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/runehaubo/lmerTestR">lmerTest</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">sleepstudy</span>, package <span class="op">=</span> <span class="st">"lme4"</span><span class="op">)</span></span>
@@ -2838,7 +2838,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.22.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-logistic-regression-diagnostics-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb515"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb521"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/psolymos/ResourceSelection">ResourceSelection</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/performance/">performance</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">mtcars</span></span>
@@ -2958,7 +2958,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.23.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-logistic-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb516"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb522"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://xrobin.github.io/pROC/">pROC</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/performance/">performance</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">mtcars</span></span>
@@ -3083,7 +3083,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.24.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-mixed-models-intro-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb517"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb523"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/lme4/lme4/">lme4</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/runehaubo/lmerTestR">lmerTest</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">sleepstudy</span>, package <span class="op">=</span> <span class="st">"lme4"</span><span class="op">)</span></span>
@@ -3197,7 +3197,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.25.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-model-selection-aic-bic-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb518"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb524"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="va">fit2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="va">fit3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="va">hp</span> <span class="op">+</span> <span class="va">cyl</span> <span class="op">+</span> <span class="va">disp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
@@ -3315,7 +3315,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.26.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-multicollinearity-vif-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb519"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb525"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bprice2652/car_repo">car</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="va">hp</span> <span class="op">+</span> <span class="va">cyl</span> <span class="op">+</span> <span class="va">disp</span> <span class="op">+</span> <span class="va">drat</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
@@ -3434,7 +3434,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.27.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-multinomial-logistic-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb520"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb526"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/">nnet</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/ddsjoberg/gtsummary">gtsummary</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">iris</span><span class="op">)</span></span>
@@ -3558,7 +3558,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.28.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-multiple-linear-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb521"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb527"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bprice2652/car_repo">car</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/performance/">performance</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">)</span></span>
@@ -3668,7 +3668,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.29.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-negative-binomial-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb522"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb528"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/">MASS</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -3784,7 +3784,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.30.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-nested-crossed-random-effects-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb523"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb529"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/lme4/lme4/">lme4</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Nested example (simulated)</span></span>
@@ -3908,7 +3908,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.31.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-offsets-in-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb524"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb530"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">200</span><span class="op">)</span>,</span>
@@ -4031,7 +4031,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.32.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-ordinal-logistic-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb525"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb531"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/">MASS</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://benjaminschlegel.ch/r/brant/">brant</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
@@ -4156,7 +4156,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.33.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-partial-correlation-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb526"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb532"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">ppcor</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Partial correlation of wt and mpg given hp</span></span>
@@ -4275,7 +4275,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.34.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-poisson-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb527"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb533"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Simulated: event counts per patient-year</span></span>
@@ -4408,7 +4408,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.35.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-polynomial-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb528"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb534"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Simulated quadratic relationship</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span></span>
@@ -4532,7 +4532,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.36.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-probit-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb529"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb535"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">mtcars</span></span>
 <span><span class="va">d</span><span class="op">$</span><span class="va">am</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">am</span><span class="op">)</span></span>
 <span></span>
@@ -4652,7 +4652,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.37.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-quantile-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb530"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb536"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://www.r-project.org">quantreg</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fit_median</span> <span class="op">&lt;-</span> <span class="fu">rq</span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span>, tau <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
@@ -4772,7 +4772,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.38.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-quasi-poisson-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb531"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb537"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">200</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">d</span><span class="op">$</span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/NegBinomial.html">rnbinom</a></span><span class="op">(</span><span class="fl">200</span>, mu <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="va">d</span><span class="op">$</span><span class="va">x</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>   <span class="co"># overdispersed</span></span>
@@ -4893,7 +4893,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.39.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-r-squared-adjusted-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb532"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb538"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="va">hp</span> <span class="op">+</span> <span class="va">disp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>R2 <span class="op">=</span> <span class="va">s</span><span class="op">$</span><span class="va">r.squared</span>, R2_adj <span class="op">=</span> <span class="va">s</span><span class="op">$</span><span class="va">adj.r.squared</span><span class="op">)</span></span>
@@ -5012,7 +5012,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.40.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-random-intercepts-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb533"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb539"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/lme4/lme4/">lme4</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/runehaubo/lmerTestR">lmerTest</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">sleepstudy</span>, package <span class="op">=</span> <span class="st">"lme4"</span><span class="op">)</span></span>
@@ -5129,7 +5129,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.41.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-random-slopes-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb534"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb540"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/lme4/lme4/">lme4</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">sleepstudy</span>, package <span class="op">=</span> <span class="st">"lme4"</span><span class="op">)</span></span>
@@ -5257,7 +5257,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.42.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-regression-assumptions-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb535"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb541"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bprice2652/car_repo">car</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/performance/">performance</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">lmtest</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
@@ -5390,7 +5390,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.43.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-residual-diagnostics-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb536"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb542"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bprice2652/car_repo">car</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/performance/">performance</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
@@ -5513,7 +5513,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.44.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-ridge-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb537"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb543"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://glmnet.stanford.edu">glmnet</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">[</span>, <span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
@@ -5629,7 +5629,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.45.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-robust-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb538"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb544"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/">MASS</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://robustbase.R-forge.R-project.org/">robustbase</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Simulated data with 10% outliers</span></span>
@@ -5749,7 +5749,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.46.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-roc-auc-for-logistic-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb539"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb545"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://xrobin.github.io/pROC/">pROC</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">mtcars</span></span>
@@ -5883,7 +5883,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.47.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-simple-linear-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb540"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb546"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/performance/">performance</a></span><span class="op">)</span></span>
@@ -6044,7 +6044,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.48.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-spline-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb541"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb547"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">splines</span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://hbiostat.org/R/rms/">rms</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -6181,7 +6181,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.49.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-stepwise-regression-pitfalls-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb542"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb548"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/">MASS</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Stepwise (for illustration; not recommended in practice)</span></span>
@@ -6301,7 +6301,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.50.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-survival-regression-cox-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb543"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb549"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">lung</span><span class="op">)</span></span>
@@ -6415,7 +6415,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.51.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-tobit-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb544"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb550"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">AER</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -6533,7 +6533,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.52.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-truncated-regression-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb545"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb551"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://zeileis.codeberg.page/truncreg/">truncreg</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -6653,7 +6653,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">7.53.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-zero-inflated-models-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb546"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb552"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/atahk/pscl">pscl</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/glmmTMB/glmmTMB">glmmTMB</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -6796,7 +6796,7 @@ pattern, change-score analysis pretends it does not exist.</p>
 <h3>
 <span class="header-section-number">7.54.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-ancova-in-rcts-baseline-adjustment-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb547"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb553"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
@@ -6813,7 +6813,7 @@ then compare the three analyses.</p>
 <h3>
 <span class="header-section-number">7.54.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-ancova-in-rcts-baseline-adjustment-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb548"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb554"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">200</span></span>
 <span><span class="va">baseline</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">140</span>, <span class="fl">15</span><span class="op">)</span></span>
 <span><span class="va">arm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"placebo"</span>, <span class="st">"active"</span><span class="op">)</span>, each <span class="op">=</span> <span class="va">n</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span></span>
@@ -6835,7 +6835,7 @@ then compare the three analyses.</p>
 </h3>
 <p>Randomisation; linear relationship between baseline and follow-up;
 equal slopes across arms (tested with an interaction term).</p>
-<div class="sourceCode" id="cb549"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb555"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_int</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">followup</span> <span class="op">~</span> <span class="va">arm</span> <span class="op">*</span> <span class="va">baseline</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="fu">tidy</span><span class="op">(</span><span class="va">fit_int</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">term</span> <span class="op">==</span> <span class="st">"armactive:baseline"</span><span class="op">)</span></span></code></pre></div>
 <p>If the interaction is small, pool the slopes in the ANCOVA.</p>
@@ -6844,7 +6844,7 @@ equal slopes across arms (tested with an interaction term).</p>
 <h3>
 <span class="header-section-number">7.54.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-ancova-in-rcts-baseline-adjustment-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb550"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb556"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_post</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">followup</span> <span class="op">~</span> <span class="va">arm</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="va">fit_change</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">change</span> <span class="op">~</span> <span class="va">arm</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="va">fit_ancova</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">followup</span> <span class="op">~</span> <span class="va">arm</span> <span class="op">+</span> <span class="va">baseline</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
@@ -6903,7 +6903,7 @@ prespecifying a policy.</li>
 <h3>
 <span class="header-section-number">7.54.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-ancova-in-rcts-baseline-adjustment-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb551"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb557"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -6973,7 +6973,7 @@ probability. A 45° reference line is perfect calibration. Smoothed
 <h3>
 <span class="header-section-number">7.55.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-calibration-discrimination-roc-auc-brier-score-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb552"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb558"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/">MASS</a></span><span class="op">)</span></span>
@@ -6993,7 +6993,7 @@ Brier score.</p>
 <h3>
 <span class="header-section-number">7.55.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-calibration-discrimination-roc-auc-brier-score-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb553"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb559"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">train</span> <span class="op">&lt;-</span> <span class="fu">as_tibble</span><span class="op">(</span><span class="va">Pima.tr</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">mutate</span><span class="op">(</span>y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="va">type</span> <span class="op">==</span> <span class="st">"Yes"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">test</span>  <span class="op">&lt;-</span> <span class="fu">as_tibble</span><span class="op">(</span><span class="va">Pima.te</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">mutate</span><span class="op">(</span>y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="va">type</span> <span class="op">==</span> <span class="st">"Yes"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -7016,14 +7016,14 @@ evaluation is on held-out data.</p>
 <span class="header-section-number">7.55.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-calibration-discrimination-roc-auc-brier-score-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
 <p>Discrimination:</p>
-<div class="sourceCode" id="cb554"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb560"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">roc_obj</span> <span class="op">&lt;-</span> <span class="fu">roc</span><span class="op">(</span><span class="va">test</span><span class="op">$</span><span class="va">y</span>, <span class="va">test</span><span class="op">$</span><span class="va">p</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu">auc</span><span class="op">(</span><span class="va">roc_obj</span><span class="op">)</span></span>
 <span><span class="fu">ci.auc</span><span class="op">(</span><span class="va">roc_obj</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">roc_obj</span>, main <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"ROC — AUC = %.2f"</span>, <span class="fu">auc</span><span class="op">(</span><span class="va">roc_obj</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>Calibration (decile binning):</p>
-<div class="sourceCode" id="cb555"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb561"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cal</span> <span class="op">&lt;-</span> <span class="va">test</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>bin <span class="op">=</span> <span class="fu">ntile</span><span class="op">(</span><span class="va">p</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">bin</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -7037,7 +7037,7 @@ evaluation is on held-out data.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Predicted probability (bin mean)"</span>,</span>
 <span>       y <span class="op">=</span> <span class="st">"Observed event rate"</span><span class="op">)</span></span></code></pre></div>
 <p>Brier score:</p>
-<div class="sourceCode" id="cb556"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb562"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">brier</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">test</span><span class="op">$</span><span class="va">p</span> <span class="op">-</span> <span class="va">test</span><span class="op">$</span><span class="va">y</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">brier</span></span></code></pre></div>
 </div>
@@ -7079,7 +7079,7 @@ logistic model achieved AUC =
 <h3>
 <span class="header-section-number">7.55.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-calibration-discrimination-roc-auc-brier-score-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb557"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb563"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -7152,7 +7152,7 @@ under reasonable assumptions. The choice should follow the science:
 <h3>
 <span class="header-section-number">7.56.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-correlation-vs-regression-model-i-ii-regression-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb558"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb564"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
@@ -7173,7 +7173,7 @@ Working alternative: they are positively associated, with a slope near
 <h3>
 <span class="header-section-number">7.56.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-correlation-vs-regression-model-i-ii-regression-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb559"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb565"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">200</span></span>
 <span><span class="va">true_size</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span>, mean <span class="op">=</span> <span class="fl">50</span>, sd <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">true_size</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span></span>
@@ -7193,7 +7193,7 @@ instruments carry error, so neither deserves to be called the truth.</p>
 <p>OLS assumes X is measured without error and residuals in Y are
 approximately normal with constant variance. SMA assumes errors in both
 variables are comparable in scale. Both assume linearity.</p>
-<div class="sourceCode" id="cb560"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb566"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_ols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">fit_ols</span>, which <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
@@ -7206,14 +7206,14 @@ also noisy.</p>
 <h3>
 <span class="header-section-number">7.56.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-correlation-vs-regression-model-i-ii-regression-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb561"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb567"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/cor.test.html">cor.test</a></span><span class="op">(</span><span class="va">dat</span><span class="op">$</span><span class="va">x</span>, <span class="va">dat</span><span class="op">$</span><span class="va">y</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fit_ols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="fu">tidy</span><span class="op">(</span><span class="va">fit_ols</span>, conf.int <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>Now a hand-coded SMA slope. The SMA slope is the ratio of standard
 deviations, signed by the correlation:</p>
-<div class="sourceCode" id="cb562"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb568"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sma_slope</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sign.html">sign</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="va">sma_intercept</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">-</span> <span class="fu">sma_slope</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
@@ -7222,7 +7222,7 @@ deviations, signed by the correlation:</p>
 <span><span class="va">b_ols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit_ols</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>ols_slope <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html">unname</a></span><span class="op">(</span><span class="va">b_ols</span><span class="op">)</span>, sma_slope <span class="op">=</span> <span class="va">b_sma</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb563"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb569"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">dat</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.5</span>, colour <span class="op">=</span> <span class="st">"grey40"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_abline</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit_ols</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, slope <span class="op">=</span> <span class="va">b_ols</span>,</span>
@@ -7272,7 +7272,7 @@ an effect size on the measurement scale.</li>
 <h3>
 <span class="header-section-number">7.56.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-correlation-vs-regression-model-i-ii-regression-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb564"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb570"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -7336,7 +7336,7 @@ decision curve.</p>
 <h3>
 <span class="header-section-number">7.57.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-decision-curves-nri-idi-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb565"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb571"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
@@ -7353,7 +7353,7 @@ using decision curves, NRI, and IDI.</p>
 <h3>
 <span class="header-section-number">7.57.6</span> 2. Approach<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-decision-curves-nri-idi-2-approach"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb566"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb572"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">800</span></span>
 <span><span class="va">x1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
 <span><span class="va">x2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.3</span> <span class="op">*</span> <span class="va">x1</span></span>
@@ -7371,7 +7371,7 @@ using decision curves, NRI, and IDI.</p>
 <h3>
 <span class="header-section-number">7.57.7</span> 3. Execution — decision curve (hand-coded)<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-decision-curves-nri-idi-3-execution-decision-curve-hand-coded"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb567"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb573"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">net_benefit</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">p</span>, <span class="va">thr</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span></span>
 <span>  <span class="va">pred_pos</span> <span class="op">&lt;-</span> <span class="va">p</span> <span class="op">&gt;=</span> <span class="va">thr</span></span>
@@ -7390,7 +7390,7 @@ using decision curves, NRI, and IDI.</p>
 <span>  treat_none   <span class="op">=</span> <span class="fl">0</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">pivot_longer</span><span class="op">(</span><span class="op">-</span><span class="va">threshold</span>, names_to <span class="op">=</span> <span class="st">"strategy"</span>, values_to <span class="op">=</span> <span class="st">"net_benefit"</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb568"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb574"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">dc</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">threshold</span>, <span class="va">net_benefit</span>, colour <span class="op">=</span> <span class="va">strategy</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.05</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">dc</span><span class="op">$</span><span class="va">net_benefit</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -7401,7 +7401,7 @@ using decision curves, NRI, and IDI.</p>
 <h3>
 <span class="header-section-number">7.57.8</span> 4. Check — NRI and IDI<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-decision-curves-nri-idi-4-check-nri-and-idi"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb569"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb575"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">nri</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">p_old</span>, <span class="va">p_new</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">up</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">p_new</span> <span class="op">&gt;</span> <span class="va">p_old</span><span class="op">)</span><span class="op">[</span><span class="va">y</span> <span class="op">==</span> <span class="fl">1</span><span class="op">]</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">p_new</span> <span class="op">&lt;</span> <span class="va">p_old</span><span class="op">)</span><span class="op">[</span><span class="va">y</span> <span class="op">==</span> <span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
 <span>  <span class="va">down</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">p_new</span> <span class="op">&lt;</span> <span class="va">p_old</span><span class="op">)</span><span class="op">[</span><span class="va">y</span> <span class="op">==</span> <span class="fl">0</span><span class="op">]</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">p_new</span> <span class="op">&gt;</span> <span class="va">p_old</span><span class="op">)</span><span class="op">[</span><span class="va">y</span> <span class="op">==</span> <span class="fl">0</span><span class="op">]</span><span class="op">)</span></span>
@@ -7456,7 +7456,7 @@ of a new marker.</em>
 <h3>
 <span class="header-section-number">7.57.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-decision-curves-nri-idi-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb570"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb576"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -7522,7 +7522,7 @@ predictors are truly redundant.</p>
 <h3>
 <span class="header-section-number">7.58.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-diagnostics-residuals-qq-leverage-cook-s-distance-vif-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb571"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb577"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bprice2652/car_repo">car</a></span><span class="op">)</span></span>
@@ -7542,7 +7542,7 @@ problem.</p>
 <h3>
 <span class="header-section-number">7.58.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-diagnostics-residuals-qq-leverage-cook-s-distance-vif-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb572"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb578"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">150</span></span>
 <span><span class="va">x1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">x2</span> <span class="op">&lt;-</span> <span class="va">x1</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">0</span>, <span class="fl">0.3</span><span class="op">)</span>      <span class="co"># x1 and x2 correlated</span></span>
@@ -7560,7 +7560,7 @@ problem.</p>
 <h3>
 <span class="header-section-number">7.58.7</span> 3. Assumptions<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-diagnostics-residuals-qq-leverage-cook-s-distance-vif-3-assumptions"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb573"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb579"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x1</span> <span class="op">+</span> <span class="va">x2</span> <span class="op">+</span> <span class="va">x3</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
@@ -7574,15 +7574,15 @@ should have no points outside the Cook’s-distance contours.</p>
 <span class="header-section-number">7.58.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-diagnostics-residuals-qq-leverage-cook-s-distance-vif-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
 <p>Influence diagnostics:</p>
-<div class="sourceCode" id="cb574"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb580"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">infl</span> <span class="op">&lt;-</span> <span class="fu">augment</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">mutate</span><span class="op">(</span>row <span class="op">=</span> <span class="fu">row_number</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">infl</span> <span class="op">|&gt;</span> <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">.cooksd</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/MASS/man/lm.ridge.html">select</a></span><span class="op">(</span><span class="va">row</span>, <span class="va">.fitted</span>, <span class="va">.resid</span>, <span class="va">.hat</span>, <span class="va">.cooksd</span><span class="op">)</span></span></code></pre></div>
 <p>VIF:</p>
-<div class="sourceCode" id="cb575"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb581"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">vif</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
 <p>Performance summary:</p>
-<div class="sourceCode" id="cb576"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb582"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">check_model</span><span class="op">(</span><span class="va">fit</span>, check <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"vif"</span>, <span class="st">"qq"</span>, <span class="st">"outliers"</span>, <span class="st">"linearity"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>VIF for x1 and x2 should be high; x3 should be fine. The first row
 (the injected leverage point) should dominate Cook’s distance.</p>
@@ -7626,7 +7626,7 @@ underlying issue is that two predictors measure the same thing.</li>
 <h3>
 <span class="header-section-number">7.58.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-diagnostics-residuals-qq-leverage-cook-s-distance-vif-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb577"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb583"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -7695,7 +7695,7 @@ guarantees RTM.</p>
 <h3>
 <span class="header-section-number">7.59.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-dichotomisation-change-scores-regression-to-the-mean-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb578"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb584"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
@@ -7717,7 +7717,7 @@ in the high-baseline group.</li>
 <h3>
 <span class="header-section-number">7.59.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-dichotomisation-change-scores-regression-to-the-mean-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb579"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb585"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">200</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
 <span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fl">0.3</span> <span class="op">*</span> <span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span></span>
@@ -7739,13 +7739,13 @@ in the high-baseline group.</li>
 <span class="header-section-number">7.59.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-dichotomisation-change-scores-regression-to-the-mean-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
 <p>Power loss from dichotomisation:</p>
-<div class="sourceCode" id="cb580"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb586"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">tidy</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">dat1</span><span class="op">)</span><span class="op">)</span>     <span class="co"># continuous</span></span>
 <span><span class="fu">tidy</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x_bin</span>, data <span class="op">=</span> <span class="va">dat1</span><span class="op">)</span><span class="op">)</span> <span class="co"># median split</span></span></code></pre></div>
 <p>The <em>p</em>-value for x_bin should be larger than for x; the standard
 error is larger and the estimate is attenuated.</p>
 <p>Regression to the mean:</p>
-<div class="sourceCode" id="cb581"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb587"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n2</span> <span class="op">&lt;-</span> <span class="fl">1000</span></span>
 <span><span class="va">pre</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n2</span>, <span class="fl">100</span>, <span class="fl">15</span><span class="op">)</span></span>
 <span><span class="va">post</span> <span class="op">&lt;-</span> <span class="fl">0.7</span> <span class="op">*</span> <span class="op">(</span><span class="va">pre</span> <span class="op">-</span> <span class="fl">100</span><span class="op">)</span> <span class="op">+</span> <span class="fl">100</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n2</span>, <span class="fl">0</span>, <span class="fl">11</span><span class="op">)</span></span>
@@ -7758,7 +7758,7 @@ error is larger and the estimate is attenuated.</p>
 <span>            change <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">post</span> <span class="op">-</span> <span class="va">pre</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>The “high baseline” group shows a large negative mean change; the rest
 of the sample shows a small positive change. No intervention occurred.</p>
-<div class="sourceCode" id="cb582"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb588"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">dat2</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">pre</span>, <span class="va">post</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_abline</a></span><span class="op">(</span>slope <span class="op">=</span> <span class="fl">1</span>, intercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="fl">2</span>, colour <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -7808,7 +7808,7 @@ decline an effect.</li>
 <h3>
 <span class="header-section-number">7.59.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-dichotomisation-change-scores-regression-to-the-mean-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb583"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb589"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -7873,7 +7873,7 @@ plots of smooths, partial effects, and derivatives.</p>
 <h3>
 <span class="header-section-number">7.60.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-gams-with-mgcv-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb584"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb590"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">mgcv</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://gavinsimpson.github.io/gratia/">gratia</a></span><span class="op">)</span></span>
@@ -7892,7 +7892,7 @@ recovers it while a linear model misses it.</p>
 <h3>
 <span class="header-section-number">7.60.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-gams-with-mgcv-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb585"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb591"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">300</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">0</span>, <span class="fl">4</span> <span class="op">*</span> <span class="va">pi</span><span class="op">)</span></span>
 <span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html">sin</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">0</span>, <span class="fl">0.4</span><span class="op">)</span></span>
@@ -7910,7 +7910,7 @@ recovers it while a linear model misses it.</p>
 response distribution. The smooth flexibility is chosen automatically;
 the user chooses the basis and, if relevant, the upper limit on
 flexibility via <code>k</code>.</p>
-<div class="sourceCode" id="cb586"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb592"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_lm</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="va">fit_gam</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/gam.html">gam</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/s.html">s</a></span><span class="op">(</span><span class="va">x</span>, bs <span class="op">=</span> <span class="st">"cr"</span>, k <span class="op">=</span> <span class="fl">20</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">dat</span>, method <span class="op">=</span> <span class="st">"REML"</span><span class="op">)</span></span>
 <span></span>
@@ -7923,10 +7923,10 @@ whether <code>k</code> is large enough.</p>
 <h3>
 <span class="header-section-number">7.60.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-gams-with-mgcv-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb587"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb593"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_gam</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/AIC.html">AIC</a></span><span class="op">(</span><span class="va">fit_lm</span>, <span class="va">fit_gam</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb588"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb594"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">draw</span><span class="op">(</span><span class="va">fit_gam</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3" id="sec-chapters-07-regression-labs-lab-gams-with-mgcv-5-concluding-statement" number="7.60.9">
@@ -7965,7 +7965,7 @@ the shape, not a scalar slope, is the scientific object.</p>
 <h3>
 <span class="header-section-number">7.60.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-gams-with-mgcv-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb589"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb595"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -8031,7 +8031,7 @@ give a threshold-free view of the same model.</p>
 <h3>
 <span class="header-section-number">7.61.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-logistic-regression-binomial-glm-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb590"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb596"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/">MASS</a></span><span class="op">)</span></span>
@@ -8049,7 +8049,7 @@ status (<code>type</code>)?</p>
 <h3>
 <span class="header-section-number">7.61.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-logistic-regression-binomial-glm-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb591"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb597"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pima</span> <span class="op">&lt;-</span> <span class="fu">as_tibble</span><span class="op">(</span><span class="va">Pima.tr</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">type</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"No"</span>, <span class="st">"Yes"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -8064,7 +8064,7 @@ status (<code>type</code>)?</p>
 </h3>
 <p>Binary outcome, independent observations, log-odds linear in the
 predictors (or handled explicitly with a smooth/transformation).</p>
-<div class="sourceCode" id="cb592"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb598"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">type</span> <span class="op">~</span> <span class="va">glu</span>, data <span class="op">=</span> <span class="va">pima</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
 <span><span class="co"># residuals are less informative in GLMs; check for linearity on the logit scale</span></span>
 <span><span class="va">pima</span> <span class="op">|&gt;</span></span>
@@ -8079,10 +8079,10 @@ predictors (or handled explicitly with a smooth/transformation).</p>
 <h3>
 <span class="header-section-number">7.61.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-logistic-regression-binomial-glm-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb593"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb599"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">tidy</span><span class="op">(</span><span class="va">fit</span>, conf.int <span class="op">=</span> <span class="cn">TRUE</span>, exponentiate <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu">glance</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb594"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb600"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pred_prob</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">fit</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
 <span><span class="va">pred_class</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">pred_prob</span> <span class="op">&gt;</span> <span class="fl">0.5</span>, <span class="st">"Yes"</span>, <span class="st">"No"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">pred_class</span>, truth <span class="op">=</span> <span class="va">pima</span><span class="op">$</span><span class="va">type</span><span class="op">)</span></span></code></pre></div>
@@ -8126,7 +8126,7 @@ threshold-free assessment appears in a later lab.</p>
 <h3>
 <span class="header-section-number">7.61.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-logistic-regression-binomial-glm-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb595"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb601"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -8193,7 +8193,7 @@ coefficients hard to interpret and inflates their standard errors.</p>
 <h3>
 <span class="header-section-number">7.62.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-multiple-regression-confounding-interaction-centring-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb596"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb602"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
@@ -8210,7 +8210,7 @@ then add an interaction to show effect modification.</p>
 <h3>
 <span class="header-section-number">7.62.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-multiple-regression-confounding-interaction-centring-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb597"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb603"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">300</span></span>
 <span><span class="va">age</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">55</span>, <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="co"># smoker more common among older people in this simulation (confounding)</span></span>
@@ -8233,7 +8233,7 @@ more steeply.</p>
 </h3>
 <p>The usual linear-model assumptions, plus an implicit assumption that
 all relevant confounders are in the model.</p>
-<div class="sourceCode" id="cb598"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb604"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_full</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">age</span> <span class="op">*</span> <span class="va">smoker</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">fit_full</span><span class="op">)</span></span>
@@ -8244,7 +8244,7 @@ all relevant confounders are in the model.</p>
 <span class="header-section-number">7.62.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-multiple-regression-confounding-interaction-centring-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
 <p>Crude smoker effect, then adjusted for age, then with interaction:</p>
-<div class="sourceCode" id="cb599"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb605"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">crude</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">smoker</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="va">adjusted</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">smoker</span> <span class="op">+</span> <span class="va">age</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="va">inter</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">smoker</span> <span class="op">*</span> <span class="va">age</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
@@ -8258,7 +8258,7 @@ all relevant confounders are in the model.</p>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/MASS/man/lm.ridge.html">select</a></span><span class="op">(</span><span class="va">model</span>, <span class="va">term</span>, <span class="va">estimate</span>, <span class="va">conf.low</span>, <span class="va">conf.high</span>, <span class="va">p.value</span><span class="op">)</span></span></code></pre></div>
 <p>Now with centred age, which makes the <code>smokeryes</code> coefficient the
 smoker effect <em>at mean age</em>:</p>
-<div class="sourceCode" id="cb600"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb606"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dat_c</span> <span class="op">&lt;-</span> <span class="va">dat</span> <span class="op">|&gt;</span> <span class="fu">mutate</span><span class="op">(</span>age_c <span class="op">=</span> <span class="va">age</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">inter_c</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">smoker</span> <span class="op">*</span> <span class="va">age_c</span>, data <span class="op">=</span> <span class="va">dat_c</span><span class="op">)</span></span>
 <span><span class="fu">tidy</span><span class="op">(</span><span class="va">inter_c</span>, conf.int <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
@@ -8303,7 +8303,7 @@ the main effects.</li>
 <h3>
 <span class="header-section-number">7.62.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-multiple-regression-confounding-interaction-centring-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb601"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb607"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -8368,7 +8368,7 @@ intervals (<code>confint(fit)</code> uses profiles) are more honest.</p>
 <h3>
 <span class="header-section-number">7.63.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-non-linear-regression-with-nls-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb602"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb608"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
@@ -8384,7 +8384,7 @@ intervals (<code>confint(fit)</code> uses profiles) are more honest.</p>
 <h3>
 <span class="header-section-number">7.63.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-non-linear-regression-with-nls-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb603"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb609"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">60</span></span>
 <span><span class="va">dose</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.3</span>, <span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">10</span>, <span class="fl">30</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="co"># true params: asym = 100, xmid = log(3), scal = 0.7 (log-scale)</span></span>
@@ -8403,7 +8403,7 @@ intervals (<code>confint(fit)</code> uses profiles) are more honest.</p>
 </h3>
 <p>Correct model form, independent normal errors with constant variance
 on the response scale, and informative starting values.</p>
-<div class="sourceCode" id="cb604"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb610"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/nls.html">nls</a></span><span class="op">(</span><span class="va">resp</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/SSlogis.html">SSlogis</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">dose</span><span class="op">)</span>, <span class="va">Asym</span>, <span class="va">xmid</span>, <span class="va">scal</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="va">resid_plot</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="op">(</span>fitted <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span>, resid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">resid</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">resid_plot</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">fitted</span>, <span class="va">resid</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -8415,7 +8415,7 @@ on the response scale, and informative starting values.</p>
 <h3>
 <span class="header-section-number">7.63.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-non-linear-regression-with-nls-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb605"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb611"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html">confint</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span></span>
@@ -8464,7 +8464,7 @@ asymmetric; prefer <code>confint</code>.</li>
 <h3>
 <span class="header-section-number">7.63.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-non-linear-regression-with-nls-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb606"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb612"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -8528,7 +8528,7 @@ differ and by how much.</p>
 <h3>
 <span class="header-section-number">7.64.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-one-way-anova-and-contrasts-emmeans-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb607"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb613"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://rvlenth.github.io/emmeans/">emmeans</a></span><span class="op">)</span></span>
@@ -8548,7 +8548,7 @@ Alternative: at least one dose differs.</p>
 <h3>
 <span class="header-section-number">7.64.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-one-way-anova-and-contrasts-emmeans-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb608"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb614"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tg</span> <span class="op">&lt;-</span> <span class="va">ToothGrowth</span> <span class="op">|&gt;</span> <span class="fu">mutate</span><span class="op">(</span>dose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">dose</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">tg</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">dose</span>, <span class="va">len</span>, fill <span class="op">=</span> <span class="va">dose</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.6</span>, colour <span class="op">=</span> <span class="st">"grey30"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -8560,7 +8560,7 @@ Alternative: at least one dose differs.</p>
 <span class="header-section-number">7.64.7</span> 3. Assumptions<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-one-way-anova-and-contrasts-emmeans-3-assumptions"><i class="fas fa-link"></i></a>
 </h3>
 <p>Approximate normality within groups and equal variances.</p>
-<div class="sourceCode" id="cb609"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb615"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aov.html">aov</a></span><span class="op">(</span><span class="va">len</span> <span class="op">~</span> <span class="va">dose</span>, data <span class="op">=</span> <span class="va">tg</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
@@ -8571,7 +8571,7 @@ Alternative: at least one dose differs.</p>
 <h3>
 <span class="header-section-number">7.64.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-one-way-anova-and-contrasts-emmeans-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb610"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb616"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">emm</span> <span class="op">&lt;-</span> <span class="fu">emmeans</span><span class="op">(</span><span class="va">fit</span>, <span class="op">~</span> <span class="va">dose</span><span class="op">)</span></span>
@@ -8615,7 +8615,7 @@ it.</li>
 <h3>
 <span class="header-section-number">7.64.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-one-way-anova-and-contrasts-emmeans-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb611"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb617"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -8682,7 +8682,7 @@ than a single <em>p</em>-value.</p>
 <h3>
 <span class="header-section-number">7.65.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-ordinal-and-multinomial-regression-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb612"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb618"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/">MASS</a></span><span class="op">)</span></span>
@@ -8702,7 +8702,7 @@ multinomial analyses.</p>
 <h3>
 <span class="header-section-number">7.65.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-ordinal-and-multinomial-regression-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb613"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb619"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">400</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
 <span><span class="va">eta</span> <span class="op">&lt;-</span> <span class="fl">1.2</span> <span class="op">*</span> <span class="va">x</span></span>
@@ -8728,7 +8728,7 @@ multinomial analyses.</p>
 </h3>
 <p>Proportional-odds (same β across cumulative splits) for <code>polr</code>;
 independent observations for both models.</p>
-<div class="sourceCode" id="cb614"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb620"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># quick graphical check: fit logistic at each cumulative split and compare slopes</span></span>
 <span><span class="va">splits</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="op">(</span>cut <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"mild vs rest"</span>, <span class="st">"mild+mod vs severe"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>coef <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
@@ -8742,7 +8742,7 @@ independent observations for both models.</p>
 <h3>
 <span class="header-section-number">7.65.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-ordinal-and-multinomial-regression-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb615"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb621"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_polr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/MASS/man/polr.html">polr</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">dat</span>, Hess <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_polr</span><span class="op">)</span></span>
 <span><span class="co"># approximate p-values</span></span>
@@ -8751,7 +8751,7 @@ independent observations for both models.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">coef_summary</span>, <span class="st">"p value"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">p</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit_polr</span><span class="op">)</span><span class="op">)</span>  <span class="co"># cumulative odds ratio</span></span></code></pre></div>
 <p>Multinomial:</p>
-<div class="sourceCode" id="cb616"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb622"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_multi</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/nnet/man/multinom.html">multinom</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">dat</span>, trace <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_multi</span><span class="op">)</span></span>
 <span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_multi</span><span class="op">)</span><span class="op">$</span><span class="va">coefficients</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_multi</span><span class="op">)</span><span class="op">$</span><span class="va">standard.errors</span></span>
@@ -8796,7 +8796,7 @@ holds.</li>
 <h3>
 <span class="header-section-number">7.65.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-ordinal-and-multinomial-regression-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb617"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb623"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -8861,7 +8861,7 @@ the interpretation of the log-rate ratio.</p>
 <h3>
 <span class="header-section-number">7.66.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-poisson-and-negative-binomial-regression-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb618"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb624"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/">MASS</a></span><span class="op">)</span></span>
@@ -8879,7 +8879,7 @@ the interpretation of the log-rate ratio.</p>
 <h3>
 <span class="header-section-number">7.66.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-poisson-and-negative-binomial-regression-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb619"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb625"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">300</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
 <span><span class="va">exposure</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">0.5</span>, <span class="fl">2</span><span class="op">)</span></span>
@@ -8897,7 +8897,7 @@ the interpretation of the log-rate ratio.</p>
 <span class="header-section-number">7.66.7</span> 3. Assumptions<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-poisson-and-negative-binomial-regression-3-assumptions"><i class="fas fa-link"></i></a>
 </h3>
 <p>Independent counts; correct mean structure; for Poisson, variance = mean.</p>
-<div class="sourceCode" id="cb620"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb626"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/offset.html">offset</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">exposure</span><span class="op">)</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">dat</span>, family <span class="op">=</span> <span class="va">poisson</span><span class="op">)</span></span>
 <span><span class="co"># dispersion</span></span>
 <span><span class="va">dev_over_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/deviance.html">deviance</a></span><span class="op">(</span><span class="va">fit_p</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/stats/df.residual.html">df.residual</a></span><span class="op">(</span><span class="va">fit_p</span><span class="op">)</span></span>
@@ -8908,7 +8908,7 @@ the interpretation of the log-rate ratio.</p>
 <h3>
 <span class="header-section-number">7.66.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-poisson-and-negative-binomial-regression-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb621"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb627"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_nb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/MASS/man/glm.nb.html">glm.nb</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/offset.html">offset</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">exposure</span><span class="op">)</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">bind_rows</span><span class="op">(</span></span>
@@ -8957,7 +8957,7 @@ negative-binomial fit as primary.</p>
 <h3>
 <span class="header-section-number">7.66.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-poisson-and-negative-binomial-regression-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb622"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb628"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -9026,7 +9026,7 @@ machinery and more honest diagnostics.</p>
 <h3>
 <span class="header-section-number">7.67.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-rcbd-and-repeated-measures-mixed-models-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb623"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb629"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bbolker/broom.mixed">broom.mixed</a></span><span class="op">)</span></span>
@@ -9045,7 +9045,7 @@ after accounting for the within-subject pairing?</p>
 <h3>
 <span class="header-section-number">7.67.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-rcbd-and-repeated-measures-mixed-models-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb624"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb630"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">sleep</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">group</span>, <span class="va">extra</span>, group <span class="op">=</span> <span class="va">ID</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"grey70"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="va">group</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
@@ -9057,11 +9057,11 @@ right, suggesting drug 2 adds more sleep than drug 1.</p>
 <h3>
 <span class="header-section-number">7.67.7</span> 3. Assumptions<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-rcbd-and-repeated-measures-mixed-models-3-assumptions"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb625"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb631"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_rcbd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aov.html">aov</a></span><span class="op">(</span><span class="va">extra</span> <span class="op">~</span> <span class="va">group</span> <span class="op">+</span> <span class="fu">Error</span><span class="op">(</span><span class="va">ID</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">sleep</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_rcbd</span><span class="op">)</span></span></code></pre></div>
 <p>Residual diagnostics for the mixed version:</p>
-<div class="sourceCode" id="cb626"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb632"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_lmm</span> <span class="op">&lt;-</span> <span class="fu">lmer</span><span class="op">(</span><span class="va">extra</span> <span class="op">~</span> <span class="va">group</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="va">ID</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">sleep</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/qqnorm.html">qqnorm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">resid</a></span><span class="op">(</span><span class="va">fit_lmm</span><span class="op">)</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/stats/qqnorm.html">qqline</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">resid</a></span><span class="op">(</span><span class="va">fit_lmm</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html">fitted</a></span><span class="op">(</span><span class="va">fit_lmm</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">resid</a></span><span class="op">(</span><span class="va">fit_lmm</span><span class="op">)</span>,</span>
@@ -9071,7 +9071,7 @@ right, suggesting drug 2 adds more sleep than drug 1.</p>
 <h3>
 <span class="header-section-number">7.67.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-rcbd-and-repeated-measures-mixed-models-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb627"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb633"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_lmm</span><span class="op">)</span></span>
 <span><span class="fu">tidy</span><span class="op">(</span><span class="va">fit_lmm</span>, conf.int <span class="op">=</span> <span class="cn">TRUE</span>, effects <span class="op">=</span> <span class="st">"fixed"</span><span class="op">)</span></span></code></pre></div>
 <p>The random intercept variance captures between-subject differences in
@@ -9116,7 +9116,7 @@ components.</li>
 <h3>
 <span class="header-section-number">7.67.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-rcbd-and-repeated-measures-mixed-models-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb628"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb634"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -9185,7 +9185,7 @@ samples; HC0 is classical but liberal.</p>
 <h3>
 <span class="header-section-number">7.68.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-robust-regression-weighted-ls-hc-sandwich-standard-errors-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb629"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb635"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/">MASS</a></span><span class="op">)</span>        <span class="co"># rlm; load before tidyverse dplyr::select is not needed here</span></span>
@@ -9205,7 +9205,7 @@ compare. Then repeat the OLS with sandwich standard errors.</p>
 <h3>
 <span class="header-section-number">7.68.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-robust-regression-weighted-ls-hc-sandwich-standard-errors-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb630"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb636"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">200</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="va">eps</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">0</span>, <span class="fl">0.3</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">*</span> <span class="va">x</span><span class="op">)</span>     <span class="co"># heteroscedastic</span></span>
@@ -9223,7 +9223,7 @@ compare. Then repeat the OLS with sandwich standard errors.</p>
 <h3>
 <span class="header-section-number">7.68.7</span> 3. Assumptions<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-robust-regression-weighted-ls-hc-sandwich-standard-errors-3-assumptions"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb631"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb637"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_ols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">fit_ols</span><span class="op">)</span></span>
@@ -9236,7 +9236,7 @@ sandwich treatment.</p>
 <span class="header-section-number">7.68.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-robust-regression-weighted-ls-hc-sandwich-standard-errors-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
 <p>OLS, robust, and weighted fits:</p>
-<div class="sourceCode" id="cb632"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb638"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_rlm</span> <span class="op">&lt;-</span> <span class="fu">MASS</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/MASS/man/rlm.html">rlm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="co"># variance grows roughly with x; weight by 1 / (fitted variance proxy)</span></span>
 <span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">/</span> <span class="op">(</span><span class="fl">0.3</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">*</span> <span class="va">dat</span><span class="op">$</span><span class="va">x</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span></span>
@@ -9253,7 +9253,7 @@ sandwich treatment.</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">term</span> <span class="op">==</span> <span class="st">"x"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu">select</span><span class="op">(</span><span class="va">model</span>, <span class="va">estimate</span>, <span class="va">std.error</span><span class="op">)</span></span></code></pre></div>
 <p>Sandwich SEs on the OLS fit:</p>
-<div class="sourceCode" id="cb633"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb639"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">coeftest</span><span class="op">(</span><span class="va">fit_ols</span>, vcov. <span class="op">=</span> <span class="fu">vcovHC</span><span class="op">(</span><span class="va">fit_ols</span>, type <span class="op">=</span> <span class="st">"HC3"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3" id="sec-chapters-07-regression-labs-lab-robust-regression-weighted-ls-hc-sandwich-standard-errors-5-concluding-statement" number="7.68.9">
@@ -9297,7 +9297,7 @@ acknowledging the circularity.</li>
 <h3>
 <span class="header-section-number">7.68.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-robust-regression-weighted-ls-hc-sandwich-standard-errors-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb634"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb640"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -9361,7 +9361,7 @@ standard error, and then plot the line on the data to sanity-check.</p>
 <h3>
 <span class="header-section-number">7.69.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-simple-linear-regression-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb635"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb641"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://allisonhorst.github.io/palmerpenguins/">palmerpenguins</a></span><span class="op">)</span></span>
@@ -9380,7 +9380,7 @@ Alternative: slope is non-zero.</p>
 <h3>
 <span class="header-section-number">7.69.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-simple-linear-regression-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb636"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb642"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ad</span> <span class="op">&lt;-</span> <span class="va">penguins</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">species</span> <span class="op">==</span> <span class="st">"Adelie"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">drop_na</span><span class="op">(</span><span class="va">bill_length_mm</span>, <span class="va">body_mass_g</span><span class="op">)</span></span>
@@ -9398,7 +9398,7 @@ honest guess at the conditional mean.</p>
 </h3>
 <p>Linearity, independence, homoscedasticity, and approximate normality of
 residuals.</p>
-<div class="sourceCode" id="cb637"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb643"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">body_mass_g</span> <span class="op">~</span> <span class="va">bill_length_mm</span>, data <span class="op">=</span> <span class="va">ad</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
@@ -9410,10 +9410,10 @@ point dominates.</p>
 <h3>
 <span class="header-section-number">7.69.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-simple-linear-regression-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb638"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb644"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">tidy</span><span class="op">(</span><span class="va">fit</span>, conf.int <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu">glance</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/pkg/MASS/man/lm.ridge.html">select</a></span><span class="op">(</span><span class="va">r.squared</span>, <span class="va">adj.r.squared</span>, <span class="va">sigma</span>, <span class="va">p.value</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb639"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb645"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">slope</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span>
 <span><span class="va">ci</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/confint.html">confint</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span>, <span class="op">]</span></span></code></pre></div>
 </div>
@@ -9455,7 +9455,7 @@ mass.</p>
 <h3>
 <span class="header-section-number">7.69.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-simple-linear-regression-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb640"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb646"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -9522,7 +9522,7 @@ different slopes signal a quantitative interaction.</p>
 <h3>
 <span class="header-section-number">7.70.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-two-way-factorial-anova-with-interaction-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb641"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb647"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/">broom</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bprice2652/car_repo">car</a></span><span class="op">)</span></span>
@@ -9542,7 +9542,7 @@ Alternative: the dose effect differs by supp.</p>
 <h3>
 <span class="header-section-number">7.70.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-two-way-factorial-anova-with-interaction-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb642"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb648"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tg</span> <span class="op">&lt;-</span> <span class="va">ToothGrowth</span> <span class="op">|&gt;</span> <span class="fu">mutate</span><span class="op">(</span>dose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">dose</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">tg</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">dose</span>, <span class="va">len</span>, colour <span class="op">=</span> <span class="va">supp</span>, group <span class="op">=</span> <span class="va">supp</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -9555,7 +9555,7 @@ Alternative: the dose effect differs by supp.</p>
 <h3>
 <span class="header-section-number">7.70.7</span> 3. Assumptions<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-two-way-factorial-anova-with-interaction-3-assumptions"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb643"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb649"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aov.html">aov</a></span><span class="op">(</span><span class="va">len</span> <span class="op">~</span> <span class="va">supp</span> <span class="op">*</span> <span class="va">dose</span>, data <span class="op">=</span> <span class="va">tg</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
@@ -9565,7 +9565,7 @@ Alternative: the dose effect differs by supp.</p>
 <h3>
 <span class="header-section-number">7.70.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-two-way-factorial-anova-with-interaction-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb644"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb650"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Type-II sums of squares for a balanced design</span></span>
 <span><span class="fu">Anova</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">len</span> <span class="op">~</span> <span class="va">supp</span> <span class="op">*</span> <span class="va">dose</span>, data <span class="op">=</span> <span class="va">tg</span><span class="op">)</span>, type <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span></span>
@@ -9611,7 +9611,7 @@ unbalanced designs; the output depends on the contrast coding.</li>
 <h3>
 <span class="header-section-number">7.70.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-07-regression-labs-lab-two-way-factorial-anova-with-interaction-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb645"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb651"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -10876,7 +10876,7 @@ unbalanced designs; the output depends on the contrast coding.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

@@ -240,7 +240,7 @@
 <h2>
 <span class="header-section-number">27.5</span> <code>dplyr</code> verbs<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-dplyr-verbs"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1236"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1248"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">age</span> <span class="op">&gt;=</span> <span class="fl">18</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/MASS/man/lm.ridge.html">select</a></span><span class="op">(</span><span class="va">id</span>, <span class="va">age</span>, <span class="va">sbp</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -254,7 +254,7 @@
 <h2>
 <span class="header-section-number">27.6</span> <code>ggplot2</code> grammar<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-ggplot2-grammar"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1237"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1249"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">data</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, colour <span class="op">=</span> <span class="va">group</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span> <span class="va">factor</span><span class="op">)</span> <span class="op">+</span></span>
@@ -342,7 +342,7 @@
 <h2>
 <span class="header-section-number">27.11</span> Contingency tables<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-contingency-tables"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1238"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1250"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">x</span>, <span class="va">df</span><span class="op">$</span><span class="va">y</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/proportions.html">prop.table</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">x</span>, <span class="va">df</span><span class="op">$</span><span class="va">y</span><span class="op">)</span>, margin <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -472,7 +472,7 @@
 <h2>
 <span class="header-section-number">27.16</span> Q-Q plot<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-q-q-plot"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1239"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1251"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>sample <span class="op">=</span> <span class="va">x</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_qq.html">stat_qq</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_qq.html">stat_qq_line</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>S-shape → heavy tails. U-shape → skew. Plot before the test.</p>
 </div>
@@ -541,7 +541,7 @@
 <h2>
 <span class="header-section-number">27.22</span> Bootstrap<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-bootstrap"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1240"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1252"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">B</span> <span class="op">&lt;-</span> <span class="fl">2000</span></span>
 <span><span class="va">boot_mean</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span><span class="va">B</span>, <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="va">x</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">boot_mean</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.025</span>, <span class="fl">0.975</span><span class="op">)</span><span class="op">)</span>   <span class="co"># 95% percentile CI</span></span>
@@ -551,7 +551,7 @@
 <h2>
 <span class="header-section-number">27.23</span> Permutation test<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-permutation-test"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1241"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1253"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">obs</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">b</span><span class="op">)</span></span>
 <span><span class="va">pool</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">a</span>, <span class="va">b</span><span class="op">)</span></span>
 <span><span class="va">null</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span><span class="fl">5000</span>, <span class="op">{</span></span>
@@ -731,14 +731,14 @@
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb1242"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1254"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">effectsize</span><span class="fu">::</span><span class="fu">cohens_d</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">g</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2" id="sec-appendices-e-cheatsheets-two-proportions" number="27.31">
 <h2>
 <span class="header-section-number">27.31</span> Two proportions<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-two-proportions"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1243"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1255"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/prop.test.html">prop.test</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">tA</span>, <span class="va">tB</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">nA</span>, <span class="va">nB</span><span class="op">)</span><span class="op">)</span>         <span class="co"># asymptotic</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/fisher.test.html">fisher.test</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">tA</span>, <span class="va">nA</span> <span class="op">-</span> <span class="va">tA</span>,</span>
 <span>                     <span class="va">tB</span>, <span class="va">nB</span> <span class="op">-</span> <span class="va">tB</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span>  <span class="co"># exact, small cells</span></span></code></pre></div>
@@ -777,7 +777,7 @@
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb1244"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1256"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/cor.test.html">cor.test</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, method <span class="op">=</span> <span class="st">"spearman"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2" id="sec-appendices-e-cheatsheets-non-parametric-tests" number="27.33">
@@ -815,7 +815,7 @@
 <h2>
 <span class="header-section-number">27.34</span> Power and sample size<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-power-and-sample-size"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1245"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1257"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pwr</span><span class="fu">::</span><span class="fu">pwr.t.test</span><span class="op">(</span>d <span class="op">=</span> <span class="fl">0.5</span>, power <span class="op">=</span> <span class="fl">0.80</span>, sig.level <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>                type <span class="op">=</span> <span class="st">"two.sample"</span><span class="op">)</span></span></code></pre></div>
 <div class="inline-table"><table class="table table-sm">
@@ -851,7 +851,7 @@
 <h2>
 <span class="header-section-number">27.35</span> Reporting with <code>gtsummary</code><a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-reporting-with-gtsummary"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1246"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1258"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/ddsjoberg/gtsummary">gtsummary</a></span><span class="op">)</span></span>
 <span><span class="va">trial</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">tbl_summary</span><span class="op">(</span>by <span class="op">=</span> <span class="va">arm</span>, statistic <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="fu">all_continuous</span><span class="op">(</span><span class="op">)</span> <span class="op">~</span> <span class="st">"{mean} ({sd})"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -914,7 +914,7 @@
 <span class="header-section-number">27.40</span> Simple linear regression<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-simple-linear-regression"><i class="fas fa-link"></i></a>
 </h2>
 <p><span class="math inline">\(y_i = \beta_0 + \beta_1 x_i + \varepsilon_i, \quad \varepsilon_i \sim N(0, \sigma^2)\)</span></p>
-<div class="sourceCode" id="cb1247"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1259"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span>
 <span><span class="fu">broom</span><span class="fu">::</span><span class="fu">tidy</span><span class="op">(</span><span class="va">fit</span>, conf.int <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu">broom</span><span class="fu">::</span><span class="fu">glance</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
@@ -923,7 +923,7 @@
 <h2>
 <span class="header-section-number">27.41</span> Multiple regression<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-multiple-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1248"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1260"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x1</span> <span class="op">+</span> <span class="va">x2</span> <span class="op">+</span> <span class="va">x1</span><span class="op">:</span><span class="va">x2</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span></code></pre></div>
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
@@ -956,7 +956,7 @@
 <h2>
 <span class="header-section-number">27.42</span> Diagnostics<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-diagnostics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1249"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1261"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span>                   <span class="co"># base: 4 diagnostic plots</span></span>
 <span><span class="fu">performance</span><span class="fu">::</span><span class="fu">check_model</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span>   <span class="co"># tidy overview</span></span>
 <span><span class="fu">car</span><span class="fu">::</span><span class="fu">vif</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span>               <span class="co"># multicollinearity</span></span></code></pre></div>
@@ -990,7 +990,7 @@
 <h2>
 <span class="header-section-number">27.43</span> Robust / weighted<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-robust-weighted"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1250"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1262"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">MASS</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/MASS/man/rlm.html">rlm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span>          <span class="co"># robust to outliers</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, weights <span class="op">=</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">var_i</span><span class="op">)</span>        <span class="co"># weighted LS</span></span>
 <span></span>
@@ -1036,7 +1036,7 @@
 <h4>
 <span class="header-section-number">27.46.1.1</span> One-way ANOVA<a aria-label="anchor" class="anchor" href="#one-way-anova"><i class="fas fa-link"></i></a>
 </h4>
-<div class="sourceCode" id="cb1251"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1263"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/aov.html">aov</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">group</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>ANOVA is a linear model with a categorical predictor. The F-test
 compares between-group to within-group variance.</p>
@@ -1047,7 +1047,7 @@ compares between-group to within-group variance.</p>
 <h2>
 <span class="header-section-number">27.47</span> Contrasts with <code>emmeans</code><a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-contrasts-with-emmeans"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1252"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1264"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://rvlenth.github.io/emmeans/">emmeans</a></span><span class="op">)</span></span>
 <span><span class="va">emm</span> <span class="op">&lt;-</span> <span class="fu">emmeans</span><span class="op">(</span><span class="va">fit</span>, <span class="op">~</span> <span class="va">group</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/pairs.html">pairs</a></span><span class="op">(</span><span class="va">emm</span>, adjust <span class="op">=</span> <span class="st">"tukey"</span><span class="op">)</span>   <span class="co"># all pairwise</span></span>
@@ -1059,7 +1059,7 @@ multiplicity.</p>
 <h2>
 <span class="header-section-number">27.48</span> Two-way / factorial ANOVA<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-two-way-factorial-anova"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1253"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1265"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/aov.html">aov</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">A</span> <span class="op">*</span> <span class="va">B</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">emmip</span><span class="op">(</span><span class="va">fit</span>, <span class="va">A</span> <span class="op">~</span> <span class="va">B</span><span class="op">)</span>   <span class="co"># interaction plot</span></span></code></pre></div>
 <p>Interaction means “effect of A differs by level of B”. Report the
@@ -1073,7 +1073,7 @@ interaction first; main effects are conditional.</p>
 <li>RCBD: <code>aov(y ~ treatment + Error(block))</code>.</li>
 <li>Repeated measures: move to a mixed model.</li>
 </ul>
-<div class="sourceCode" id="cb1254"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1266"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/lme4/lme4/">lme4</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/runehaubo/lmerTestR">lmerTest</a></span><span class="op">)</span></span>
 <span><span class="fu">lmer</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">treatment</span> <span class="op">+</span> <span class="va">time</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="va">subject</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -1081,7 +1081,7 @@ interaction first; main effects are conditional.</p>
 <h2>
 <span class="header-section-number">27.50</span> GAMs — smooth non-linear terms<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-gams-smooth-non-linear-terms"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1255"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1267"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">mgcv</span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://gavinsimpson.github.io/gratia/">gratia</a></span><span class="op">)</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/gam.html">gam</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/mgcv/man/s.html">s</a></span><span class="op">(</span><span class="va">x</span>, k <span class="op">=</span> <span class="fl">10</span><span class="op">)</span> <span class="op">+</span> <span class="va">z</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span>      <span class="co"># edf tells you how "wiggly"</span></span>
@@ -1092,7 +1092,7 @@ interaction first; main effects are conditional.</p>
 <h2>
 <span class="header-section-number">27.51</span> Non-linear regression (<code>nls</code>)<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-non-linear-regression-nls"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1256"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1268"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Michaelis-Menten: y = Vmax * x / (K + x)</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/nls.html">nls</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">Vmax</span> <span class="op">*</span> <span class="va">x</span> <span class="op">/</span> <span class="op">(</span><span class="va">K</span> <span class="op">+</span> <span class="va">x</span><span class="op">)</span>,</span>
 <span>           data <span class="op">=</span> <span class="va">df</span>, start <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Vmax <span class="op">=</span> <span class="fl">1</span>, K <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -1196,7 +1196,7 @@ interaction first; main effects are conditional.</p>
 <h2>
 <span class="header-section-number">27.55</span> Logistic regression<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-logistic-regression"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1257"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1269"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x1</span> <span class="op">+</span> <span class="va">x2</span>, data <span class="op">=</span> <span class="va">df</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span>                        <span class="co"># odds ratios</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html">confint</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span>                     <span class="co"># 95% CI on OR</span></span>
@@ -1211,7 +1211,7 @@ interaction first; main effects are conditional.</p>
 <span class="header-section-number">27.56</span> ANCOVA in an RCT<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-ancova-in-an-rct"><i class="fas fa-link"></i></a>
 </h2>
 <p>Adjust for baseline; <strong>do not</strong> analyse the change score.</p>
-<div class="sourceCode" id="cb1258"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1270"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y_followup</span> <span class="op">~</span> <span class="va">arm</span> <span class="op">+</span> <span class="va">y_baseline</span>, data <span class="op">=</span> <span class="va">trial</span><span class="op">)</span></span></code></pre></div>
 <p>More efficient than simple t-test on change scores when baseline and
 follow-up are correlated.</p>
@@ -1220,7 +1220,7 @@ follow-up are correlated.</p>
 <h2>
 <span class="header-section-number">27.57</span> Poisson / negative binomial<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-poisson-negative-binomial"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1259"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1271"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">cases</span> <span class="op">~</span> <span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/offset.html">offset</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">person_years</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    family <span class="op">=</span> <span class="va">poisson</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span>
 <span><span class="fu">MASS</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/MASS/man/glm.nb.html">glm.nb</a></span><span class="op">(</span><span class="va">cases</span> <span class="op">~</span> <span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/offset.html">offset</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">person_years</span><span class="op">)</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span></code></pre></div>
@@ -1266,7 +1266,7 @@ If &gt; 1.5, switch to NB.</p>
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb1260"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1272"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://xrobin.github.io/pROC/">pROC</a></span><span class="op">)</span></span>
 <span><span class="va">roc_obj</span> <span class="op">&lt;-</span> <span class="fu">roc</span><span class="op">(</span><span class="va">y</span>, <span class="va">phat</span><span class="op">)</span></span>
 <span><span class="fu">auc</span><span class="op">(</span><span class="va">roc_obj</span><span class="op">)</span>; <span class="fu">ci.auc</span><span class="op">(</span><span class="va">roc_obj</span><span class="op">)</span></span>
@@ -1367,7 +1367,7 @@ answer subtly different questions — state which.</li>
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb1261"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1273"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mean_diff</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">y</span> <span class="op">-</span> <span class="va">x</span><span class="op">)</span></span>
 <span><span class="va">loa</span> <span class="op">&lt;-</span> <span class="va">mean_diff</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1.96</span>, <span class="fl">1.96</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">y</span> <span class="op">-</span> <span class="va">x</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="op">(</span><span class="va">x</span> <span class="op">+</span> <span class="va">y</span><span class="op">)</span><span class="op">/</span><span class="fl">2</span>, <span class="va">y</span> <span class="op">-</span> <span class="va">x</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -1642,7 +1642,7 @@ answer subtly different questions — state which.</li>
 <h2>
 <span class="header-section-number">27.74</span> Power — closed form<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-power-closed-form"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1262"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1274"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/heliosdrm/pwr">pwr</a></span><span class="op">)</span></span>
 <span><span class="fu">pwr.t.test</span><span class="op">(</span>d <span class="op">=</span> <span class="fl">0.5</span>, power <span class="op">=</span> <span class="fl">0.80</span>, sig.level <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>           type <span class="op">=</span> <span class="st">"two.sample"</span><span class="op">)</span></span>
@@ -1655,7 +1655,7 @@ answer subtly different questions — state which.</li>
 <h2>
 <span class="header-section-number">27.75</span> Power — simulation<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-power-simulation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1263"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1275"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pitakakariki/simr">simr</a></span><span class="op">)</span></span>
 <span><span class="co"># Build a pilot model, increase N, or tweak fixef, then:</span></span>
 <span><span class="va">ps</span> <span class="op">&lt;-</span> <span class="fu">powerSim</span><span class="op">(</span><span class="va">model</span>, nsim <span class="op">=</span> <span class="fl">500</span>, test <span class="op">=</span> <span class="fu">fixed</span><span class="op">(</span><span class="st">"arm"</span><span class="op">)</span><span class="op">)</span></span>
@@ -1738,7 +1738,7 @@ adaptive rules, non-standard outcomes.</p>
 <h2>
 <span class="header-section-number">27.79</span> Multiple imputation with <code>mice</code><a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-multiple-imputation-with-mice"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1264"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1276"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/amices/mice">mice</a></span><span class="op">)</span></span>
 <span><span class="va">imp</span> <span class="op">&lt;-</span> <span class="fu">mice</span><span class="op">(</span><span class="va">df</span>, m <span class="op">=</span> <span class="fl">20</span>, seed <span class="op">=</span> <span class="fl">42</span>, printFlag <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">imp</span>, <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x1</span> <span class="op">+</span> <span class="va">x2</span><span class="op">)</span><span class="op">)</span></span>
@@ -1751,7 +1751,7 @@ fine starting point.</p>
 <h2>
 <span class="header-section-number">27.80</span> Linear mixed models<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-linear-mixed-models"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1265"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1277"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/lme4/lme4/">lme4</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/runehaubo/lmerTestR">lmerTest</a></span><span class="op">)</span></span>
 <span><span class="fu">lmer</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">treatment</span> <span class="op">*</span> <span class="va">time</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="va">subject</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span>
 <span><span class="fu">lmer</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">treatment</span> <span class="op">*</span> <span class="va">time</span> <span class="op">+</span> <span class="op">(</span><span class="va">time</span> <span class="op">|</span> <span class="va">subject</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span>  <span class="co"># random slope</span></span></code></pre></div>
@@ -1767,7 +1767,7 @@ fixed effects.</p>
 <h2>
 <span class="header-section-number">27.81</span> GLMMs &amp; GEE<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-glmms-gee"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1266"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1278"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/lme4/lme4/">lme4</a></span><span class="op">)</span></span>
 <span><span class="fu">glmer</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="va">cluster</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">df</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
 <span></span>
@@ -1784,7 +1784,7 @@ misspecification (when combined with robust SEs).</li>
 <h2>
 <span class="header-section-number">27.82</span> Time series basics<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-time-series-basics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1267"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1279"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://pkg.robjhyndman.com/forecast/">forecast</a></span><span class="op">)</span></span>
 <span><span class="va">ts_obj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/ts.html">ts</a></span><span class="op">(</span><span class="va">x</span>, frequency <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/decompose.html">decompose</a></span><span class="op">(</span><span class="va">ts_obj</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -1838,7 +1838,7 @@ of freedom correction).</li>
 <li>Landmark analysis: define a landmark time <span class="math inline">\(t^*\)</span>, condition on
 surviving to <span class="math inline">\(t^*\)</span>, classify by status at <span class="math inline">\(t^*\)</span>.</li>
 </ul>
-<div class="sourceCode" id="cb1268"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1280"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">tstart</span>, <span class="va">tstop</span>, <span class="va">event</span><span class="op">)</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">long</span><span class="op">)</span></span></code></pre></div>
 <ul>
@@ -1852,7 +1852,7 @@ long enough to be exposed → spurious survival benefit.</li>
 <h2>
 <span class="header-section-number">27.86</span> Competing risks<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-competing-risks"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1269"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1281"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://mskcc-epi-bio.github.io/tidycmprsk/">tidycmprsk</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pharmaverse/ggsurvfit">ggsurvfit</a></span><span class="op">)</span></span>
 <span><span class="va">cif</span> <span class="op">&lt;-</span> <span class="fu">cuminc</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">event_f</span><span class="op">)</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span>
 <span><span class="fu">ggsurvfit</span><span class="fu">::</span><span class="fu">ggcuminc</span><span class="op">(</span><span class="va">cif</span>, outcome <span class="op">=</span> <span class="st">"event1"</span><span class="op">)</span></span>
@@ -1870,7 +1870,7 @@ whole cohort, treating competing events as obstacles?”</li>
 <h2>
 <span class="header-section-number">27.87</span> DAGs<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-dags"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1270"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1282"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://www.dagitty.net">dagitty</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/r-causal/ggdag">ggdag</a></span><span class="op">)</span></span>
 <span><span class="va">dag</span> <span class="op">&lt;-</span> <span class="fu">dagitty</span><span class="op">(</span><span class="st">"dag { X -&gt; Y ; C -&gt; X ; C -&gt; Y }"</span><span class="op">)</span></span>
 <span><span class="fu">adjustmentSets</span><span class="op">(</span><span class="va">dag</span>, exposure <span class="op">=</span> <span class="st">"X"</span>, outcome <span class="op">=</span> <span class="st">"Y"</span><span class="op">)</span></span>
@@ -1884,7 +1884,7 @@ whole cohort, treating competing events as obstacles?”</li>
 <h2>
 <span class="header-section-number">27.88</span> Propensity scores / IPTW<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-propensity-scores-iptw"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1271"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1283"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://kosukeimai.github.io/MatchIt/">MatchIt</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ngreifer.github.io/cobalt/">cobalt</a></span><span class="op">)</span></span>
 <span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu">matchit</span><span class="op">(</span><span class="va">treat</span> <span class="op">~</span> <span class="va">x1</span> <span class="op">+</span> <span class="va">x2</span>, data <span class="op">=</span> <span class="va">df</span>, method <span class="op">=</span> <span class="st">"nearest"</span><span class="op">)</span></span>
 <span><span class="fu">love.plot</span><span class="op">(</span><span class="va">m</span><span class="op">)</span>   <span class="co"># check balance: SMD &lt; 0.1 is the goal</span></span>
@@ -1985,7 +1985,7 @@ strategy second.</li>
 <h2>
 <span class="header-section-number">27.94</span> Meta-analysis<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-meta-analysis"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1272"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1284"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://www.metafor-project.org">metafor</a></span><span class="op">)</span></span>
 <span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu">escalc</span><span class="op">(</span>measure <span class="op">=</span> <span class="st">"RR"</span>,</span>
 <span>              ai <span class="op">=</span> <span class="va">tpos</span>, bi <span class="op">=</span> <span class="va">tneg</span>, ci <span class="op">=</span> <span class="va">cpos</span>, di <span class="op">=</span> <span class="va">cneg</span>,</span>
@@ -2021,7 +2021,7 @@ random effects.</p>
 <h2>
 <span class="header-section-number">27.95</span> Network meta-analysis<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-network-meta-analysis"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1273"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1285"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/guido-s/netmeta">netmeta</a></span><span class="op">)</span></span>
 <span><span class="va">net</span> <span class="op">&lt;-</span> <span class="fu">netmeta</span><span class="op">(</span><span class="va">TE</span>, <span class="va">seTE</span>, <span class="va">treat1</span>, <span class="va">treat2</span>, <span class="va">studlab</span>,</span>
 <span>               data <span class="op">=</span> <span class="va">dat</span>, sm <span class="op">=</span> <span class="st">"MD"</span>, random <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -2034,7 +2034,7 @@ random effects.</p>
 <h2>
 <span class="header-section-number">27.96</span> Infectious disease — SIR / SEIR<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-infectious-disease-sir-seir"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1274"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1286"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/tpetzoldt/deSolve/">deSolve</a></span><span class="op">)</span></span>
 <span><span class="va">sir</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">t</span>, <span class="va">y</span>, <span class="va">p</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">as.list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">p</span><span class="op">)</span><span class="op">)</span>, <span class="op">{</span></span>
 <span>  <span class="va">N</span> <span class="op">&lt;-</span> <span class="va">S</span> <span class="op">+</span> <span class="va">I</span> <span class="op">+</span> <span class="va">R</span></span>
@@ -2148,7 +2148,7 @@ when you are also tuning hyperparameters.</p>
 <h2>
 <span class="header-section-number">27.102</span> Regularisation<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-regularisation"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1275"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1287"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://glmnet.stanford.edu">glmnet</a></span><span class="op">)</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html">model.matrix</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">.</span> <span class="op">-</span> <span class="fl">1</span>, <span class="va">df</span><span class="op">)</span>; <span class="va">y</span> <span class="op">&lt;-</span> <span class="va">df</span><span class="op">$</span><span class="va">y</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">cv.glmnet</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, alpha <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>     <span class="co"># alpha = 1 = lasso; 0 = ridge</span></span>
@@ -2193,7 +2193,7 @@ when you are also tuning hyperparameters.</p>
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb1276"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1288"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/prcomp.html">prcomp</a></span><span class="op">(</span><span class="va">x</span>, scale. <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">pc</span><span class="op">)</span>   <span class="co"># proportion of variance per PC</span></span></code></pre></div>
 <p>Scale before PCA when variables are on different units.</p>
@@ -2202,7 +2202,7 @@ when you are also tuning hyperparameters.</p>
 <h2>
 <span class="header-section-number">27.104</span> Clustering<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-clustering"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1277"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1289"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">km</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/kmeans.html">kmeans</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html">scale</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, centers <span class="op">=</span> <span class="fl">4</span>, nstart <span class="op">=</span> <span class="fl">25</span><span class="op">)</span></span>
 <span><span class="va">hc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/hclust.html">hclust</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html">dist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html">scale</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span>, method <span class="op">=</span> <span class="st">"ward.D2"</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://mclust-org.github.io/mclust/">mclust</a></span><span class="op">)</span>; <span class="va">bic</span> <span class="op">&lt;-</span> <span class="fu">mclustBIC</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>      <span class="co"># model-based, BIC-selected</span></span></code></pre></div>
@@ -2215,7 +2215,7 @@ when you are also tuning hyperparameters.</p>
 <h2>
 <span class="header-section-number">27.105</span> Non-linear embeddings<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-non-linear-embeddings"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1278"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1290"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/jlmelville/uwot">uwot</a></span><span class="op">)</span></span>
 <span><span class="va">umap_xy</span> <span class="op">&lt;-</span> <span class="fu">umap</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html">scale</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, n_neighbors <span class="op">=</span> <span class="fl">15</span>, min_dist <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
 <span></span>
@@ -2296,7 +2296,7 @@ downstream stats. Global geometry is often distorted.</p>
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb1279"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1291"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://imbs-hl.github.io/ranger/">ranger</a></span><span class="op">)</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">ranger</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">.</span>, data <span class="op">=</span> <span class="va">df</span>, importance <span class="op">=</span> <span class="st">"permutation"</span>,</span>
 <span>              num.trees <span class="op">=</span> <span class="fl">500</span>, mtry <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">floor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -2308,7 +2308,7 @@ downstream stats. Global geometry is often distorted.</p>
 <h2>
 <span class="header-section-number">27.109</span> Interpretability<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-interpretability"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1280"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1292"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://modeloriented.github.io/DALEX/">DALEX</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://giuseppec.github.io/iml/">iml</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">ex</span>  <span class="op">&lt;-</span> <span class="fu">explain</span><span class="op">(</span><span class="va">fit</span>, data <span class="op">=</span> <span class="va">df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/pkg/MASS/man/lm.ridge.html">select</a></span><span class="op">(</span><span class="op">-</span><span class="va">y</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">df</span><span class="op">$</span><span class="va">y</span><span class="op">)</span></span>
@@ -2323,7 +2323,7 @@ plots.</p>
 <h2>
 <span class="header-section-number">27.110</span> Tabular neural networks with <code>torch</code><a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-tabular-neural-networks-with-torch"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1281"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1293"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># sketch only — typically in a loop on GPU</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://torch.mlverse.org/docs">torch</a></span><span class="op">)</span></span>
 <span><span class="va">nn</span> <span class="op">&lt;-</span> <span class="fu">nn_sequential</span><span class="op">(</span></span>
@@ -2338,7 +2338,7 @@ NN when you need end-to-end training with images, sequences, or text.</p>
 <h2>
 <span class="header-section-number">27.111</span> tidymodels pipeline<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-tidymodels-pipeline"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1282"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1294"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidymodels.tidymodels.org">tidymodels</a></span><span class="op">)</span></span>
 <span><span class="va">rec</span>  <span class="op">&lt;-</span> <span class="fu">recipe</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">.</span>, data <span class="op">=</span> <span class="va">df</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">step_normalize</span><span class="op">(</span><span class="fu">all_numeric_predictors</span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -2406,7 +2406,7 @@ Bayes factors, or LOO.</li>
 <h2>
 <span class="header-section-number">27.115</span> <code>brms</code> / Stan<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-brms-stan"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1283"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1295"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/paul-buerkner/brms">brms</a></span><span class="op">)</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">brm</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="va">group</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">df</span>,</span>
 <span>           prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu">prior</span><span class="op">(</span><span class="fu">normal</span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, class <span class="op">=</span> <span class="st">"b"</span><span class="op">)</span>,</span>
@@ -2451,7 +2451,7 @@ confirm the implications are plausible.</p>
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb1284"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1296"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pROC</span><span class="fu">::</span><span class="fu">roc</span><span class="op">(</span><span class="va">y</span>, <span class="va">biomarker</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">pROC</span><span class="fu">::</span><span class="fu">coords</span><span class="op">(</span><span class="st">"best"</span>, best.method <span class="op">=</span> <span class="st">"youden"</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -2488,7 +2488,7 @@ confirm the implications are plausible.</p>
 </table></div>
 <p>Evaluate with <strong>time-dependent AUC</strong>, <strong>integrated Brier score</strong>, and
 <strong>IPA</strong> (index of prediction accuracy = 1 − Brier(model) / Brier(null)).</p>
-<div class="sourceCode" id="cb1285"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1297"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">timeROC</span><span class="op">)</span></span>
 <span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu">timeROC</span><span class="op">(</span>T <span class="op">=</span> <span class="va">df</span><span class="op">$</span><span class="va">time</span>, delta <span class="op">=</span> <span class="va">df</span><span class="op">$</span><span class="va">event</span>,</span>
 <span>             marker <span class="op">=</span> <span class="va">pred</span>, cause <span class="op">=</span> <span class="fl">1</span>, times <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">365</span>, <span class="fl">730</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -2544,12 +2544,12 @@ to evaluate sensitivity / specificity.</li>
 <h4>
 <span class="header-section-number">27.121.1.1</span> Bulk RNA-seq<a aria-label="anchor" class="anchor" href="#bulk-rna-seq"><i class="fas fa-link"></i></a>
 </h4>
-<div class="sourceCode" id="cb1286"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1298"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">DESeq2</span><span class="op">)</span></span>
 <span><span class="va">dds</span> <span class="op">&lt;-</span> <span class="fu">DESeqDataSetFromMatrix</span><span class="op">(</span><span class="va">counts</span>, <span class="va">coldata</span>, <span class="op">~</span> <span class="va">condition</span><span class="op">)</span></span>
 <span><span class="va">dds</span> <span class="op">&lt;-</span> <span class="fu">DESeq</span><span class="op">(</span><span class="va">dds</span><span class="op">)</span></span>
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">results</span><span class="op">(</span><span class="va">dds</span>, contrast <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"condition"</span>, <span class="st">"B"</span>, <span class="st">"A"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb1287"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1299"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">edgeR</span><span class="op">)</span></span>
 <span><span class="va">dge</span> <span class="op">&lt;-</span> <span class="fu">DGEList</span><span class="op">(</span><span class="va">counts</span>, group <span class="op">=</span> <span class="va">coldata</span><span class="op">$</span><span class="va">condition</span><span class="op">)</span></span>
 <span><span class="va">dge</span> <span class="op">&lt;-</span> <span class="fu">calcNormFactors</span><span class="op">(</span><span class="va">dge</span><span class="op">)</span></span>
@@ -2593,7 +2593,7 @@ to evaluate sensitivity / specificity.</li>
 <h2>
 <span class="header-section-number">27.122</span> Enrichment<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-enrichment"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1288"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1300"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">fgsea</span><span class="op">)</span></span>
 <span><span class="fu">fgsea</span><span class="op">(</span><span class="va">pathways</span>, stats <span class="op">=</span> <span class="va">stat_vector</span>, nperm <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">arrange</span><span class="op">(</span><span class="va">padj</span><span class="op">)</span></span>
@@ -2607,7 +2607,7 @@ raw p alone.</p>
 <h2>
 <span class="header-section-number">27.123</span> Single-cell RNA-seq (Seurat pattern)<a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-single-cell-rna-seq-seurat-pattern"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1289"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1301"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://satijalab.org/seurat">Seurat</a></span><span class="op">)</span></span>
 <span><span class="va">so</span> <span class="op">&lt;-</span> <span class="fu">CreateSeuratObject</span><span class="op">(</span><span class="va">counts</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">NormalizeData</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -2651,7 +2651,7 @@ raw p alone.</p>
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb1290"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1302"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/p.adjust.html">p.adjust</a></span><span class="op">(</span><span class="va">pvals</span>, method <span class="op">=</span> <span class="st">"BH"</span><span class="op">)</span></span></code></pre></div>
 <p>Replication crisis shorthand: pre-register + report effect sizes +
 share data. Power, not p-values.</p>
@@ -2672,7 +2672,7 @@ Disparities in calibration are often larger than in AUC.</li>
 <h2>
 <span class="header-section-number">27.126</span> Reproducibility at scale with <code>targets</code><a aria-label="anchor" class="anchor" href="#sec-appendices-e-cheatsheets-reproducibility-at-scale-with-targets"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb1291"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1303"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># _targets.R</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://docs.ropensci.org/targets/">targets</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://docs.ropensci.org/targets/reference/tar_option_set.html">tar_option_set</a></span><span class="op">(</span>packages <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"tidyverse"</span><span class="op">)</span><span class="op">)</span></span>
@@ -2682,7 +2682,7 @@ Disparities in calibration are often larger than in AUC.</li>
 <span>  <span class="fu"><a href="https://docs.ropensci.org/targets/reference/tar_target.html">tar_target</a></span><span class="op">(</span><span class="va">fit</span>, <span class="fu">fit_model</span><span class="op">(</span><span class="va">clean</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://docs.ropensci.org/targets/reference/tar_target.html">tar_target</a></span><span class="op">(</span><span class="va">report</span>, <span class="fu">quarto</span><span class="fu">::</span><span class="fu">quarto_render</span><span class="op">(</span><span class="st">"report.qmd"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb1292"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1292-1"><a href="sec-appendices-e-cheatsheets.html#cb1292-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'targets::tar_make()'</span></span></code></pre></div>
+<div class="sourceCode" id="cb1304"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1304-1"><a href="sec-appendices-e-cheatsheets.html#cb1304-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'targets::tar_make()'</span></span></code></pre></div>
 </div>
 <div class="section level2" id="sec-appendices-e-cheatsheets-decision-rule-16" number="27.127">
 <h2>
@@ -3078,7 +3078,7 @@ annotation.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

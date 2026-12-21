@@ -183,7 +183,7 @@ This is why “adjust for everything” is bad advice.</p>
 <h3>
 <span class="header-section-number">16.35.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-dags-with-dagitty-and-ggdag-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1162"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1174"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://www.dagitty.net">dagitty</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/r-causal/ggdag">ggdag</a></span><span class="op">)</span></span>
@@ -201,7 +201,7 @@ This is why “adjust for everything” is bad advice.</p>
 <h3>
 <span class="header-section-number">16.35.6</span> 2. Approach<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-dags-with-dagitty-and-ggdag-2-approach"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1163"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1175"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dag1</span> <span class="op">&lt;-</span> <span class="fu">dagitty</span><span class="op">(</span><span class="st">'dag {</span></span>
 <span><span class="st">  X -&gt; Y</span></span>
 <span><span class="st">  C -&gt; X</span></span>
@@ -233,16 +233,16 @@ This is why “adjust for everything” is bad advice.</p>
 <h3>
 <span class="header-section-number">16.35.7</span> 3. Execution<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-dags-with-dagitty-and-ggdag-3-execution"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1164"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1176"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">adjustmentSets</span><span class="op">(</span><span class="va">dag1</span>, exposure <span class="op">=</span> <span class="st">"X"</span>, outcome <span class="op">=</span> <span class="st">"Y"</span>,</span>
 <span>               effect <span class="op">=</span> <span class="st">"total"</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb1165"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1177"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Total vs direct effect when a mediator exists</span></span>
 <span><span class="fu">adjustmentSets</span><span class="op">(</span><span class="va">dag2</span>, exposure <span class="op">=</span> <span class="st">"X"</span>, outcome <span class="op">=</span> <span class="st">"Y"</span>,</span>
 <span>               effect <span class="op">=</span> <span class="st">"total"</span><span class="op">)</span></span>
 <span><span class="fu">adjustmentSets</span><span class="op">(</span><span class="va">dag2</span>, exposure <span class="op">=</span> <span class="st">"X"</span>, outcome <span class="op">=</span> <span class="st">"Y"</span>,</span>
 <span>               effect <span class="op">=</span> <span class="st">"direct"</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb1166"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1178"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Collider: do not adjust for Z</span></span>
 <span><span class="fu">adjustmentSets</span><span class="op">(</span><span class="va">dag3</span>, exposure <span class="op">=</span> <span class="st">"X"</span>, outcome <span class="op">=</span> <span class="st">"Y"</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -252,7 +252,7 @@ This is why “adjust for everything” is bad advice.</p>
 </h3>
 <p>Simulate dag1 and verify that adjusting for C recovers the true
 effect while failing to adjust biases it.</p>
-<div class="sourceCode" id="cb1167"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1179"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span>  <span class="op">&lt;-</span> <span class="fl">2000</span></span>
 <span><span class="va">c_</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
 <span><span class="va">x</span>  <span class="op">&lt;-</span> <span class="fl">0.6</span> <span class="op">*</span> <span class="va">c_</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
@@ -304,7 +304,7 @@ epidemiologic research</em>.</li>
 <h3>
 <span class="header-section-number">16.35.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-dags-with-dagitty-and-ggdag-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1168"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1180"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -514,7 +514,7 @@ epidemiologic research</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

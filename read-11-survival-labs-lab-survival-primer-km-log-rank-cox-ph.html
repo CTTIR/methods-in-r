@@ -177,7 +177,7 @@ the right fix.</p>
 <h3>
 <span class="header-section-number">11.35.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb823"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb829"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pharmaverse/ggsurvfit">ggsurvfit</a></span><span class="op">)</span></span>
@@ -196,7 +196,7 @@ patients. H₀: hazard ratio = 1. H₁: hazard ratio ≠ 1. α = 0.05.</p>
 <h3>
 <span class="header-section-number">11.35.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb824"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb830"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lung2</span> <span class="op">&lt;-</span> <span class="va">lung</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>sex <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">sex</span>, levels <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"male"</span>, <span class="st">"female"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -215,7 +215,7 @@ patients. H₀: hazard ratio = 1. H₁: hazard ratio ≠ 1. α = 0.05.</p>
 <p>Two assumptions are worth checking: non-informative censoring (patients
 censored at a given time are representative of those still at risk) and
 proportional hazards.</p>
-<div class="sourceCode" id="cb825"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb831"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cox_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">status</span><span class="op">)</span> <span class="op">~</span> <span class="va">sex</span> <span class="op">+</span> <span class="va">age</span>, data <span class="op">=</span> <span class="va">lung2</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/cox.zph.html">cox.zph</a></span><span class="op">(</span><span class="va">cox_fit</span><span class="op">)</span></span></code></pre></div>
 <p>A large <em>p</em>-value on each row and a non-systematic Schoenfeld residual
@@ -226,7 +226,7 @@ coefficient or stratification.</p>
 <h3>
 <span class="header-section-number">11.35.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb826"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb832"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/survdiff.html">survdiff</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">status</span><span class="op">)</span> <span class="op">~</span> <span class="va">sex</span>, data <span class="op">=</span> <span class="va">lung2</span><span class="op">)</span></span>
 <span><span class="va">lr</span></span>
 <span></span>
@@ -236,7 +236,7 @@ coefficient or stratification.</p>
 <h3>
 <span class="header-section-number">11.35.9</span> 5. Concluding statement<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph-5-concluding-statement"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb827"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb833"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">hr_row</span> <span class="op">&lt;-</span> <span class="fu">tidy</span><span class="op">(</span><span class="va">cox_fit</span>, exponentiate <span class="op">=</span> <span class="cn">TRUE</span>, conf.int <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">term</span> <span class="op">==</span> <span class="st">"sexfemale"</span><span class="op">)</span></span></code></pre></div>
 <blockquote>
@@ -276,7 +276,7 @@ censoring without justification.</li>
 <h3>
 <span class="header-section-number">11.35.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-survival-primer-km-log-rank-cox-ph-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb828"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb834"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -486,7 +486,7 @@ censoring without justification.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

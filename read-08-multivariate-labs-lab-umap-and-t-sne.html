@@ -181,7 +181,7 @@ not claim a trajectory unless you used a trajectory method.</p>
 <h3>
 <span class="header-section-number">8.35.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-08-multivariate-labs-lab-umap-and-t-sne-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb688"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb694"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/jlmelville/uwot">uwot</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/jkrijthe/Rtsne">Rtsne</a></span><span class="op">)</span></span>
@@ -199,7 +199,7 @@ dimensions using UMAP and t-SNE, and compare against PCA.</p>
 <h3>
 <span class="header-section-number">8.35.6</span> 2. Approach<a aria-label="anchor" class="anchor" href="#sec-chapters-08-multivariate-labs-lab-umap-and-t-sne-2-approach"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb689"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb695"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">make_blob</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">n</span>, <span class="va">mu</span>, <span class="va">sd</span> <span class="op">=</span> <span class="fl">1</span>, <span class="va">d</span> <span class="op">=</span> <span class="fl">20</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span> <span class="op">*</span> <span class="va">d</span>, <span class="fl">0</span>, <span class="va">sd</span><span class="op">)</span>, <span class="va">n</span>, <span class="va">d</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="va">mu</span>, each <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span>
 <span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span></span>
@@ -213,7 +213,7 @@ dimensions using UMAP and t-SNE, and compare against PCA.</p>
 <h3>
 <span class="header-section-number">8.35.7</span> 3. Execution<a aria-label="anchor" class="anchor" href="#sec-chapters-08-multivariate-labs-lab-umap-and-t-sne-3-execution"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb690"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb696"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">emb_pca</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/prcomp.html">prcomp</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span><span class="op">$</span><span class="va">x</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span></span>
 <span><span class="va">emb_umap</span> <span class="op">&lt;-</span> <span class="fu">umap</span><span class="op">(</span><span class="va">X</span>, n_neighbors <span class="op">=</span> <span class="fl">15</span>, min_dist <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
 <span><span class="va">emb_tsne</span> <span class="op">&lt;-</span> <span class="fu">Rtsne</span><span class="op">(</span><span class="va">X</span>, perplexity <span class="op">=</span> <span class="fl">30</span>, check_duplicates <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">$</span><span class="va">Y</span></span>
@@ -233,7 +233,7 @@ dimensions using UMAP and t-SNE, and compare against PCA.</p>
 <span class="header-section-number">8.35.8</span> 4. Check<a aria-label="anchor" class="anchor" href="#sec-chapters-08-multivariate-labs-lab-umap-and-t-sne-4-check"><i class="fas fa-link"></i></a>
 </h3>
 <p>Sensitivity to <code>n_neighbors</code>.</p>
-<div class="sourceCode" id="cb691"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb697"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">do_umap</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">e</span> <span class="op">&lt;-</span> <span class="fu">umap</span><span class="op">(</span><span class="va">X</span>, n_neighbors <span class="op">=</span> <span class="va">k</span>, min_dist <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
 <span>  <span class="fu">tibble</span><span class="op">(</span>x <span class="op">=</span> <span class="va">e</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>, y <span class="op">=</span> <span class="va">e</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>, lbl <span class="op">=</span> <span class="va">lbl</span>, k <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"nn="</span>, <span class="va">k</span><span class="op">)</span><span class="op">)</span></span>
@@ -284,7 +284,7 @@ transcriptomics</em>.</li>
 <h3>
 <span class="header-section-number">8.35.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-08-multivariate-labs-lab-umap-and-t-sne-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb692"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb698"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -494,7 +494,7 @@ transcriptomics</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

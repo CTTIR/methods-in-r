@@ -175,7 +175,7 @@ missing are all part of the routine.</p>
 <h3>
 <span class="header-section-number">15.28.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-15-metaanalysis-labs-lab-meta-analysis-basics-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1100"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1112"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://www.metafor-project.org">metafor</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
@@ -192,11 +192,11 @@ missing are all part of the routine.</p>
 <h3>
 <span class="header-section-number">15.28.6</span> 2. Visualise — use a built-in dataset<a aria-label="anchor" class="anchor" href="#sec-chapters-15-metaanalysis-labs-lab-meta-analysis-basics-2-visualise-use-a-built-in-dataset"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1101"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1113"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu">escalc</span><span class="op">(</span>measure <span class="op">=</span> <span class="st">"RR"</span>,</span>
 <span>              ai <span class="op">=</span> <span class="va">tpos</span>, bi <span class="op">=</span> <span class="va">tneg</span>, ci <span class="op">=</span> <span class="va">cpos</span>, di <span class="op">=</span> <span class="va">cneg</span>,</span>
 <span>              data <span class="op">=</span> <span class="va">dat.bcg</span>, slab <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">author</span>, <span class="va">year</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb1102"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1114"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">forest</span><span class="op">(</span><span class="fu">rma</span><span class="op">(</span><span class="va">yi</span>, <span class="va">vi</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span>, header <span class="op">=</span> <span class="cn">TRUE</span>, cex <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3" id="sec-chapters-15-metaanalysis-labs-lab-meta-analysis-basics-3-assumptions" number="15.28.7">
@@ -215,10 +215,10 @@ consistent with several mechanisms.</li>
 <h3>
 <span class="header-section-number">15.28.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-15-metaanalysis-labs-lab-meta-analysis-basics-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1103"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1115"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">rma</span><span class="op">(</span><span class="va">yi</span>, <span class="va">vi</span>, data <span class="op">=</span> <span class="va">dat</span>, method <span class="op">=</span> <span class="st">"REML"</span><span class="op">)</span></span>
 <span><span class="va">fit</span></span></code></pre></div>
-<div class="sourceCode" id="cb1104"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1116"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">funnel</span><span class="op">(</span><span class="va">fit</span>, main <span class="op">=</span> <span class="st">"Funnel plot — BCG vaccine dataset"</span><span class="op">)</span></span>
 <span><span class="fu">regtest</span><span class="op">(</span><span class="va">fit</span>, model <span class="op">=</span> <span class="st">"lm"</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -226,7 +226,7 @@ consistent with several mechanisms.</li>
 <h3>
 <span class="header-section-number">15.28.9</span> 5. Concluding statement<a aria-label="anchor" class="anchor" href="#sec-chapters-15-metaanalysis-labs-lab-meta-analysis-basics-5-concluding-statement"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1105"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1117"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rr</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">b</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">lo</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">ci.lb</span><span class="op">)</span></span>
 <span><span class="va">hi</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">ci.ub</span><span class="op">)</span></span></code></pre></div>
@@ -265,7 +265,7 @@ package.</em> J Stat Softw.</li>
 <h3>
 <span class="header-section-number">15.28.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-15-metaanalysis-labs-lab-meta-analysis-basics-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1106"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1118"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -475,7 +475,7 @@ package.</em> J Stat Softw.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

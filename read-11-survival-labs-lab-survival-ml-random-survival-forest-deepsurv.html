@@ -180,7 +180,7 @@ a single test set is weak evidence.</p>
 <h3>
 <span class="header-section-number">11.34.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-survival-ml-random-survival-forest-deepsurv-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb816"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb822"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://www.randomforestsrc.org/">randomForestSRC</a></span><span class="op">)</span></span>
@@ -198,7 +198,7 @@ Harrell’s concordance.</p>
 <h3>
 <span class="header-section-number">11.34.6</span> 2. Approach<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-survival-ml-random-survival-forest-deepsurv-2-approach"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb817"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb823"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu">survival</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survival/man/pbc.html">pbc</a></span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">as_tibble</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">drop_na</span><span class="op">(</span><span class="va">bili</span>, <span class="va">albumin</span>, <span class="va">age</span>, <span class="va">edema</span>, <span class="va">protime</span>, <span class="va">stage</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -212,7 +212,7 @@ Harrell’s concordance.</p>
 <h3>
 <span class="header-section-number">11.34.7</span> 3. Execution<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-survival-ml-random-survival-forest-deepsurv-3-execution"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb818"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb824"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_cox</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">status</span><span class="op">)</span> <span class="op">~</span> <span class="va">bili</span> <span class="op">+</span> <span class="va">albumin</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="va">edema</span> <span class="op">+</span></span>
 <span>                   <span class="va">protime</span> <span class="op">+</span> <span class="va">stage</span>, data <span class="op">=</span> <span class="va">d</span><span class="op">)</span></span>
 <span><span class="va">fit_rsf</span> <span class="op">&lt;-</span> <span class="fu">rfsrc</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">status</span><span class="op">)</span> <span class="op">~</span> <span class="va">bili</span> <span class="op">+</span> <span class="va">albumin</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="va">edema</span> <span class="op">+</span></span>
@@ -220,7 +220,7 @@ Harrell’s concordance.</p>
 <span>                 data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span>, ntree <span class="op">=</span> <span class="fl">500</span>,</span>
 <span>                 importance <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">fit_rsf</span></span></code></pre></div>
-<div class="sourceCode" id="cb819"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb825"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">tibble</span><span class="op">(</span>var <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">fit_rsf</span><span class="op">$</span><span class="va">importance</span><span class="op">)</span>,</span>
 <span>       imp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">fit_rsf</span><span class="op">$</span><span class="va">importance</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">imp</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -232,7 +232,7 @@ Harrell’s concordance.</p>
 <span class="header-section-number">11.34.8</span> 4. Check<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-survival-ml-random-survival-forest-deepsurv-4-check"><i class="fas fa-link"></i></a>
 </h3>
 <p>Compare concordance on held-out data.</p>
-<div class="sourceCode" id="cb820"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb826"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">idx</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span>, <span class="fl">0.7</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">tr</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">[</span><span class="va">idx</span>, <span class="op">]</span>; <span class="va">te</span> <span class="op">&lt;-</span> <span class="va">d</span><span class="op">[</span><span class="op">-</span><span class="va">idx</span>, <span class="op">]</span></span>
 <span><span class="va">cox2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">status</span><span class="op">)</span> <span class="op">~</span> <span class="va">bili</span> <span class="op">+</span> <span class="va">albumin</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="va">edema</span> <span class="op">+</span></span>
@@ -246,7 +246,7 @@ Harrell’s concordance.</p>
 <span>                               reverse <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">concordance</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>cox <span class="op">=</span> <span class="va">c_cox</span>, rsf <span class="op">=</span> <span class="va">c_rsf</span><span class="op">)</span></span></code></pre></div>
 <p>DeepSurv conceptual sketch.</p>
-<div class="sourceCode" id="cb821"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb827"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://torch.mlverse.org/docs">torch</a></span><span class="op">)</span></span>
 <span><span class="co"># A DeepSurv-style loss computes the partial log-likelihood on the</span></span>
 <span><span class="co"># sorted risk set. The network output h(x) replaces the Cox linear</span></span>
@@ -301,7 +301,7 @@ network</em>.</li>
 <h3>
 <span class="header-section-number">11.34.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-survival-ml-random-survival-forest-deepsurv-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb822"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb828"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -511,7 +511,7 @@ network</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

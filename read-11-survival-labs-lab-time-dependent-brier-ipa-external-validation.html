@@ -182,7 +182,7 @@ has no basis for deploying the model.</p>
 <h3>
 <span class="header-section-number">11.36.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-time-dependent-brier-ipa-external-validation-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb829"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb835"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://xrobin.github.io/pROC/">pROC</a></span><span class="op">)</span></span>
@@ -201,7 +201,7 @@ distribution.</p>
 <h3>
 <span class="header-section-number">11.36.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-time-dependent-brier-ipa-external-validation-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb830"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb836"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">make_cohort</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">n</span>, <span class="va">mu_x</span> <span class="op">=</span> <span class="fl">0</span>, <span class="va">beta</span> <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">mu_x</span><span class="op">)</span></span>
 <span>  <span class="va">lp</span> <span class="op">&lt;-</span> <span class="va">beta</span> <span class="op">*</span> <span class="va">x</span></span>
@@ -230,7 +230,7 @@ development cohort; no time-varying covariates.</p>
 <span class="header-section-number">11.36.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-time-dependent-brier-ipa-external-validation-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
 <p>Fit on dev; predict survival at a fixed horizon on both cohorts.</p>
-<div class="sourceCode" id="cb831"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb837"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">event</span><span class="op">)</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">dev</span><span class="op">)</span></span>
 <span><span class="va">horizon</span> <span class="op">&lt;-</span> <span class="fl">3</span></span>
 <span></span>
@@ -263,7 +263,7 @@ development cohort; no time-varying covariates.</p>
 <span>       brier <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">b_dev</span>, <span class="va">b_ext</span><span class="op">)</span>,</span>
 <span>       ipa  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">ipa_dev</span>, <span class="va">ipa_ext</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>A calibration plot at the horizon.</p>
-<div class="sourceCode" id="cb832"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb838"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mk_cal</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">p</span>, <span class="va">y</span>, <span class="va">lab</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu">tibble</span><span class="op">(</span>p <span class="op">=</span> <span class="va">p</span>, y <span class="op">=</span> <span class="va">y</span>, cohort <span class="op">=</span> <span class="va">lab</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu">mutate</span><span class="op">(</span>bin <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html">cut</a></span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, by <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -322,7 +322,7 @@ intuitive measure useful for evaluating risk prediction models</em>.</li>
 <h3>
 <span class="header-section-number">11.36.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-time-dependent-brier-ipa-external-validation-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb833"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb839"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -532,7 +532,7 @@ intuitive measure useful for evaluating risk prediction models</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

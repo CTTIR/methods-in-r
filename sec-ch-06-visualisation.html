@@ -327,7 +327,7 @@
 <span class="header-section-number">6.3.3</span> Theory<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-aesthetics-and-geoms-theory"><i class="fas fa-link"></i></a>
 </h3>
 <p>An <strong>aesthetic mapping</strong> lives inside <code><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes()</a></code> and binds a column to a visual property:</p>
-<div class="sourceCode" id="cb453"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb459"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">flipper_length_mm</span>, y <span class="op">=</span> <span class="va">body_mass_g</span>, colour <span class="op">=</span> <span class="va">species</span><span class="op">)</span></span></code></pre></div>
 <p>The mapping triggers automatic scale construction, legend generation, and axis labelling — <code>ggplot2</code> knows that a continuous numeric column needs a continuous scale and a categorical column needs a discrete one.</p>
 <p>A <strong>geom</strong> consumes the aesthetics and draws the corresponding marks. Common geoms include <code><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point()</a></code> for scatter, <code><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line()</a></code> for lines, <code><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_bar()</a></code> and <code><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col()</a></code> for bars, <code><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram()</a></code> and <code><a href="https://ggplot2.tidyverse.org/reference/geom_density.html">geom_density()</a></code> for distributions, <code><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth()</a></code> for trend lines.</p>
@@ -344,7 +344,7 @@
 <h3>
 <span class="header-section-number">6.3.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-aesthetics-and-geoms-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb454"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb460"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://allisonhorst.github.io/palmerpenguins/">palmerpenguins</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">penguins</span>, package <span class="op">=</span> <span class="st">"palmerpenguins"</span><span class="op">)</span></span>
 <span></span>
@@ -464,7 +464,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.4.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-annotations-and-labels-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb455"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb461"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggrepel.slowkow.com/">ggrepel</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://wilkelab.org/ggtext/">ggtext</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -575,7 +575,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.5.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-bar-charts-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb456"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb462"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org">dplyr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Counts</span></span>
@@ -693,7 +693,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.6.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-bland-altman-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb457"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb463"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/deepankardatta/blandr/">blandr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -816,7 +816,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.7.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-boxplots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb458"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb464"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Standard</span></span>
@@ -923,7 +923,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.8.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-bubble-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb459"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb465"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span>, size <span class="op">=</span> <span class="va">hp</span>, colour <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -1027,7 +1027,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.9.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-colour-blind-safe-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb460"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb466"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://sjmgarnier.github.io/viridis/">viridis</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">colorBlindness</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Unsafe: default red-green</span></span>
@@ -1139,7 +1139,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.10.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-colour-palettes-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb461"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb467"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://sjmgarnier.github.io/viridis/">viridis</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">RColorBrewer</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Continuous: viridis</span></span>
@@ -1256,7 +1256,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.11.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-contour-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb462"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb468"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://eliocamp.github.io/metR/">metR</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Contour of 2D density</span></span>
@@ -1372,7 +1372,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.12.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-correlation-heatmaps-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb463"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb469"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/taiyun/corrplot">corrplot</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://rpkgs.datanovia.com/ggcorrplot/">ggcorrplot</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">corr_mat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">)</span></span>
@@ -1475,7 +1475,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.13.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-density-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb464"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb470"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Basic density</span></span>
@@ -1589,7 +1589,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.14.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-dot-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb465"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb471"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Cleveland dot plot: mean mpg by car class</span></span>
@@ -1703,7 +1703,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.15.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-facets-and-panels-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb466"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb472"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://allisonhorst.github.io/palmerpenguins/">palmerpenguins</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">penguins</span><span class="op">)</span></span>
 <span></span>
@@ -1818,7 +1818,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.16.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-forest-plots-viz-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb467"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb473"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">studies</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
@@ -1932,7 +1932,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.17.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-funnel-plots-viz-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb468"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb474"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://www.metafor-project.org">metafor</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Meta-analysis of 10 hypothetical studies</span></span>
@@ -2034,7 +2034,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.18.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-ggplot-themes-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb469"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb475"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://jrnold.github.io/ggthemes/">ggthemes</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span>, colour <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -2159,7 +2159,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.19.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-ggsave-and-export-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb470"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb476"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -2276,7 +2276,7 @@ the application of the method in a manuscript.</p>
 <span class="header-section-number">6.20.4</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-grammar-of-graphics-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
 <p>The <code>palmerpenguins</code> package provides a tidy biological dataset for demonstration:</p>
-<div class="sourceCode" id="cb471"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb477"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://allisonhorst.github.io/palmerpenguins/">palmerpenguins</a></span><span class="op">)</span></span>
 <span></span>
@@ -2391,7 +2391,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.21.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-heatmaps-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb472"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb478"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># ggplot tile heatmap</span></span>
@@ -2496,7 +2496,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.22.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-hexbin-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb473"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb479"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/edzer/hexbin">hexbin</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Diamonds dataset: 54 000 observations</span></span>
@@ -2609,7 +2609,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.23.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-histograms-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb474"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb480"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Basic histogram</span></span>
@@ -2725,7 +2725,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.24.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-interactive-ggiraph-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb475"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb481"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://davidgohel.github.io/ggiraph/">ggiraph</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span>,</span>
@@ -2823,7 +2823,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.25.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-interactive-plotly-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb476"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb482"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://plotly-r.com">plotly</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span>, colour <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span>,</span>
@@ -2933,7 +2933,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.26.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-line-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb477"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb483"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Single time series</span></span>
@@ -3048,7 +3048,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.27.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-pairs-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb478"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb484"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggobi.github.io/ggally/">GGally</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Basic pairs plot</span></span>
@@ -3160,7 +3160,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.28.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-patchwork-composition-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb479"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb485"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com">patchwork</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span><span class="op">)</span><span class="op">)</span>       <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -3275,7 +3275,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.29.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-raincloud-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb480"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb486"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://mjskay.github.io/ggdist/">ggdist</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">iris</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">Species</span>, <span class="va">Sepal.Length</span>, fill <span class="op">=</span> <span class="va">Species</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -3373,7 +3373,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.30.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-ridge-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb481"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb487"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://wilkelab.org/ggridges/">ggridges</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Classic ridge plot</span></span>
@@ -3477,7 +3477,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.31.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-roc-curves-plot-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb482"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb488"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://xrobin.github.io/pROC/">pROC</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://sachsmc.github.io/plotROC/">plotROC</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
@@ -3606,7 +3606,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.32.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-scales-and-coordinates-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb483"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb489"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://scales.r-lib.org">scales</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Log-scale y with sensible breaks</span></span>
@@ -3734,7 +3734,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.33.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-scatter-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb484"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb490"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/LKremer/ggpointdensity">ggpointdensity</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Simple scatter</span></span>
@@ -3848,7 +3848,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.34.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-stacked-dodged-bars-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb485"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb491"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
@@ -3964,7 +3964,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.35.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-survival-curves-plot-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb486"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb492"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://rpkgs.datanovia.com/survminer/index.html">survminer</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/survfit.html">survfit</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">status</span><span class="op">)</span> <span class="op">~</span> <span class="va">sex</span>, data <span class="op">=</span> <span class="va">lung</span><span class="op">)</span></span>
@@ -4076,7 +4076,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.36.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-time-series-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb487"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb493"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://pkg.robjhyndman.com/forecast/">forecast</a></span><span class="op">)</span>; <span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sinhrks/ggfortify">ggfortify</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Standard time series plot</span></span>
@@ -4181,7 +4181,7 @@ the application of the method in a manuscript.</p>
 <h3>
 <span class="header-section-number">6.37.5</span> R Implementation<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-violin-plots-r-implementation"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb488"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb494"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Basic violin</span></span>
@@ -4311,7 +4311,7 @@ data is then a substitution, not a rewrite.</p>
 <h3>
 <span class="header-section-number">6.38.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-labs-lab-ggplot2-grammar-and-multi-panel-layouts-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb489"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb495"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://allisonhorst.github.io/palmerpenguins/">palmerpenguins</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com">patchwork</a></span><span class="op">)</span></span>
@@ -4330,11 +4330,11 @@ a faceted scatter plot, assembled with patchwork.</p>
 <h3>
 <span class="header-section-number">6.38.6</span> 2. Approach<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-labs-lab-ggplot2-grammar-and-multi-panel-layouts-2-approach"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb490"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb496"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="va">penguins</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">drop_na</span><span class="op">(</span><span class="va">bill_length_mm</span>, <span class="va">bill_depth_mm</span>, <span class="va">body_mass_g</span>, <span class="va">species</span>, <span class="va">sex</span><span class="op">)</span></span></code></pre></div>
 <p>The plot object is built in three lines: data, aesthetics, geom.</p>
-<div class="sourceCode" id="cb491"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb497"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="va">p</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">bill_length_mm</span>, <span class="va">bill_depth_mm</span>, colour <span class="op">=</span> <span class="va">species</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">+</span></span>
@@ -4347,14 +4347,14 @@ a faceted scatter plot, assembled with patchwork.</p>
 <h3>
 <span class="header-section-number">6.38.7</span> 3. Execution<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-labs-lab-ggplot2-grammar-and-multi-panel-layouts-3-execution"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb492"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb498"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="va">p</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">species</span>, <span class="va">body_mass_g</span>, fill <span class="op">=</span> <span class="va">species</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.6</span>, colour <span class="op">=</span> <span class="st">"grey30"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Body mass (g)"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
 <span><span class="va">p2</span></span></code></pre></div>
-<div class="sourceCode" id="cb493"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb499"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p3</span> <span class="op">&lt;-</span> <span class="va">p</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">bill_length_mm</span>, <span class="va">body_mass_g</span>, colour <span class="op">=</span> <span class="va">sex</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
@@ -4372,7 +4372,7 @@ between-species differences.</p>
 <span class="header-section-number">6.38.8</span> 4. Check<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-labs-lab-ggplot2-grammar-and-multi-panel-layouts-4-check"><i class="fas fa-link"></i></a>
 </h3>
 <p>Assemble the three panels with patchwork.</p>
-<div class="sourceCode" id="cb494"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb500"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="op">(</span><span class="va">p1</span> <span class="op">|</span> <span class="va">p2</span><span class="op">)</span> <span class="op">/</span> <span class="va">p3</span> <span class="op">+</span></span>
 <span>  <span class="fu">plot_annotation</span><span class="op">(</span></span>
 <span>    title <span class="op">=</span> <span class="st">"Palmer penguins: bill morphology and body mass"</span>,</span>
@@ -4426,7 +4426,7 @@ on the grammar and on faceting.</li>
 <h3>
 <span class="header-section-number">6.38.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-06-visualisation-labs-lab-ggplot2-grammar-and-multi-panel-layouts-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb495"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb501"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -5180,7 +5180,7 @@ on the grammar and on faceting.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

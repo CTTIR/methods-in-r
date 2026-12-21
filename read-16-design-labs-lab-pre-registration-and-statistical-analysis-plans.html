@@ -177,7 +177,7 @@ each to be labelled when reported.</p>
 <h3>
 <span class="header-section-number">16.42.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-pre-registration-and-statistical-analysis-plans-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1207"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1219"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -223,34 +223,34 @@ will be quoted as the headline result.</li>
 <h3>
 <span class="header-section-number">16.42.7</span> 3. Execution — template<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-pre-registration-and-statistical-analysis-plans-3-execution-template"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1208"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1208-1"><a href="sec-ch-16-design.html#cb1208-1" tabindex="-1"></a><span class="fu"># Pre-registration — Trial X</span></span>
-<span id="cb1208-2"><a href="sec-ch-16-design.html#cb1208-2" tabindex="-1"></a></span>
-<span id="cb1208-3"><a href="sec-ch-16-design.html#cb1208-3" tabindex="-1"></a>Protocol version 1.0 | Date 2026-04-18 | PI <span class="co">[</span><span class="ot">NAME</span><span class="co">]</span></span>
-<span id="cb1208-4"><a href="sec-ch-16-design.html#cb1208-4" tabindex="-1"></a></span>
-<span id="cb1208-5"><a href="sec-ch-16-design.html#cb1208-5" tabindex="-1"></a><span class="fu">## 1. Research question</span></span>
-<span id="cb1208-6"><a href="sec-ch-16-design.html#cb1208-6" tabindex="-1"></a>Primary: Does <span class="co">[</span><span class="ot">intervention</span><span class="co">]</span> reduce <span class="co">[</span><span class="ot">outcome</span><span class="co">]</span> relative to <span class="co">[</span><span class="ot">control</span><span class="co">]</span></span>
-<span id="cb1208-7"><a href="sec-ch-16-design.html#cb1208-7" tabindex="-1"></a>in <span class="co">[</span><span class="ot">population</span><span class="co">]</span> over <span class="co">[</span><span class="ot">time frame</span><span class="co">]</span>?</span>
-<span id="cb1208-8"><a href="sec-ch-16-design.html#cb1208-8" tabindex="-1"></a></span>
-<span id="cb1208-9"><a href="sec-ch-16-design.html#cb1208-9" tabindex="-1"></a><span class="fu">## 2. Hypotheses</span></span>
-<span id="cb1208-10"><a href="sec-ch-16-design.html#cb1208-10" tabindex="-1"></a>H0: difference in <span class="co">[</span><span class="ot">outcome</span><span class="co">]</span> = 0.</span>
-<span id="cb1208-11"><a href="sec-ch-16-design.html#cb1208-11" tabindex="-1"></a>H1: difference in <span class="co">[</span><span class="ot">outcome</span><span class="co">]</span> != 0. Two-sided, alpha = 0.05.</span>
-<span id="cb1208-12"><a href="sec-ch-16-design.html#cb1208-12" tabindex="-1"></a></span>
-<span id="cb1208-13"><a href="sec-ch-16-design.html#cb1208-13" tabindex="-1"></a><span class="fu">## 3. Design</span></span>
-<span id="cb1208-14"><a href="sec-ch-16-design.html#cb1208-14" tabindex="-1"></a>Two-arm, parallel-group, double-blind, placebo-controlled trial.</span>
-<span id="cb1208-15"><a href="sec-ch-16-design.html#cb1208-15" tabindex="-1"></a>1:1 allocation, block randomisation (block size 4), stratified by site.</span>
-<span id="cb1208-16"><a href="sec-ch-16-design.html#cb1208-16" tabindex="-1"></a></span>
-<span id="cb1208-17"><a href="sec-ch-16-design.html#cb1208-17" tabindex="-1"></a><span class="fu">## 4. Primary analysis</span></span>
-<span id="cb1208-18"><a href="sec-ch-16-design.html#cb1208-18" tabindex="-1"></a>ITT. Linear regression of outcome at follow-up on arm, adjusted for</span>
-<span id="cb1208-19"><a href="sec-ch-16-design.html#cb1208-19" tabindex="-1"></a>baseline value and stratification factors. Primary estimand:</span>
-<span id="cb1208-20"><a href="sec-ch-16-design.html#cb1208-20" tabindex="-1"></a>adjusted mean difference with 95% CI.</span>
-<span id="cb1208-21"><a href="sec-ch-16-design.html#cb1208-21" tabindex="-1"></a></span>
-<span id="cb1208-22"><a href="sec-ch-16-design.html#cb1208-22" tabindex="-1"></a><span class="fu">## 5. Sample size</span></span>
-<span id="cb1208-23"><a href="sec-ch-16-design.html#cb1208-23" tabindex="-1"></a>Target n = 200 per arm; power = 0.80 for d = 0.3, alpha = 0.05.</span>
-<span id="cb1208-24"><a href="sec-ch-16-design.html#cb1208-24" tabindex="-1"></a></span>
-<span id="cb1208-25"><a href="sec-ch-16-design.html#cb1208-25" tabindex="-1"></a><span class="fu">## 6. Data handling</span></span>
-<span id="cb1208-26"><a href="sec-ch-16-design.html#cb1208-26" tabindex="-1"></a><span class="ss">- </span>Missing data: multiple imputation under MAR (m = 20).</span>
-<span id="cb1208-27"><a href="sec-ch-16-design.html#cb1208-27" tabindex="-1"></a><span class="ss">- </span>Outliers: retained in primary analysis.</span>
-<span id="cb1208-28"><a href="sec-ch-16-design.html#cb1208-28" tabindex="-1"></a><span class="ss">- </span>Adherence: per-protocol analysis as sensitivity.</span></code></pre></div>
+<div class="sourceCode" id="cb1220"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1220-1"><a href="sec-ch-16-design.html#cb1220-1" tabindex="-1"></a><span class="fu"># Pre-registration — Trial X</span></span>
+<span id="cb1220-2"><a href="sec-ch-16-design.html#cb1220-2" tabindex="-1"></a></span>
+<span id="cb1220-3"><a href="sec-ch-16-design.html#cb1220-3" tabindex="-1"></a>Protocol version 1.0 | Date 2026-04-18 | PI <span class="co">[</span><span class="ot">NAME</span><span class="co">]</span></span>
+<span id="cb1220-4"><a href="sec-ch-16-design.html#cb1220-4" tabindex="-1"></a></span>
+<span id="cb1220-5"><a href="sec-ch-16-design.html#cb1220-5" tabindex="-1"></a><span class="fu">## 1. Research question</span></span>
+<span id="cb1220-6"><a href="sec-ch-16-design.html#cb1220-6" tabindex="-1"></a>Primary: Does <span class="co">[</span><span class="ot">intervention</span><span class="co">]</span> reduce <span class="co">[</span><span class="ot">outcome</span><span class="co">]</span> relative to <span class="co">[</span><span class="ot">control</span><span class="co">]</span></span>
+<span id="cb1220-7"><a href="sec-ch-16-design.html#cb1220-7" tabindex="-1"></a>in <span class="co">[</span><span class="ot">population</span><span class="co">]</span> over <span class="co">[</span><span class="ot">time frame</span><span class="co">]</span>?</span>
+<span id="cb1220-8"><a href="sec-ch-16-design.html#cb1220-8" tabindex="-1"></a></span>
+<span id="cb1220-9"><a href="sec-ch-16-design.html#cb1220-9" tabindex="-1"></a><span class="fu">## 2. Hypotheses</span></span>
+<span id="cb1220-10"><a href="sec-ch-16-design.html#cb1220-10" tabindex="-1"></a>H0: difference in <span class="co">[</span><span class="ot">outcome</span><span class="co">]</span> = 0.</span>
+<span id="cb1220-11"><a href="sec-ch-16-design.html#cb1220-11" tabindex="-1"></a>H1: difference in <span class="co">[</span><span class="ot">outcome</span><span class="co">]</span> != 0. Two-sided, alpha = 0.05.</span>
+<span id="cb1220-12"><a href="sec-ch-16-design.html#cb1220-12" tabindex="-1"></a></span>
+<span id="cb1220-13"><a href="sec-ch-16-design.html#cb1220-13" tabindex="-1"></a><span class="fu">## 3. Design</span></span>
+<span id="cb1220-14"><a href="sec-ch-16-design.html#cb1220-14" tabindex="-1"></a>Two-arm, parallel-group, double-blind, placebo-controlled trial.</span>
+<span id="cb1220-15"><a href="sec-ch-16-design.html#cb1220-15" tabindex="-1"></a>1:1 allocation, block randomisation (block size 4), stratified by site.</span>
+<span id="cb1220-16"><a href="sec-ch-16-design.html#cb1220-16" tabindex="-1"></a></span>
+<span id="cb1220-17"><a href="sec-ch-16-design.html#cb1220-17" tabindex="-1"></a><span class="fu">## 4. Primary analysis</span></span>
+<span id="cb1220-18"><a href="sec-ch-16-design.html#cb1220-18" tabindex="-1"></a>ITT. Linear regression of outcome at follow-up on arm, adjusted for</span>
+<span id="cb1220-19"><a href="sec-ch-16-design.html#cb1220-19" tabindex="-1"></a>baseline value and stratification factors. Primary estimand:</span>
+<span id="cb1220-20"><a href="sec-ch-16-design.html#cb1220-20" tabindex="-1"></a>adjusted mean difference with 95% CI.</span>
+<span id="cb1220-21"><a href="sec-ch-16-design.html#cb1220-21" tabindex="-1"></a></span>
+<span id="cb1220-22"><a href="sec-ch-16-design.html#cb1220-22" tabindex="-1"></a><span class="fu">## 5. Sample size</span></span>
+<span id="cb1220-23"><a href="sec-ch-16-design.html#cb1220-23" tabindex="-1"></a>Target n = 200 per arm; power = 0.80 for d = 0.3, alpha = 0.05.</span>
+<span id="cb1220-24"><a href="sec-ch-16-design.html#cb1220-24" tabindex="-1"></a></span>
+<span id="cb1220-25"><a href="sec-ch-16-design.html#cb1220-25" tabindex="-1"></a><span class="fu">## 6. Data handling</span></span>
+<span id="cb1220-26"><a href="sec-ch-16-design.html#cb1220-26" tabindex="-1"></a><span class="ss">- </span>Missing data: multiple imputation under MAR (m = 20).</span>
+<span id="cb1220-27"><a href="sec-ch-16-design.html#cb1220-27" tabindex="-1"></a><span class="ss">- </span>Outliers: retained in primary analysis.</span>
+<span id="cb1220-28"><a href="sec-ch-16-design.html#cb1220-28" tabindex="-1"></a><span class="ss">- </span>Adherence: per-protocol analysis as sensitivity.</span></code></pre></div>
 </div>
 <div class="section level3" id="sec-chapters-16-design-labs-lab-pre-registration-and-statistical-analysis-plans-4-check" number="16.42.8">
 <h3>
@@ -301,7 +301,7 @@ plan.</li>
 <h3>
 <span class="header-section-number">16.42.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-16-design-labs-lab-pre-registration-and-statistical-analysis-plans-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1209"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1221"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -511,7 +511,7 @@ plan.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

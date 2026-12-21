@@ -181,7 +181,7 @@ genes actually tested in the upstream analysis.</p>
 <h3>
 <span class="header-section-number">12.53.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-labs-lab-enrichment-analysis-gsea-ora-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb895"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb901"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -199,7 +199,7 @@ call pattern for a running-sum GSEA.</p>
 </h3>
 <p>Simulate a universe of 5 000 genes; a pathway of 80 members is
 enriched for differentially expressed (DE) genes.</p>
-<div class="sourceCode" id="cb896"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb902"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">N</span> <span class="op">&lt;-</span> <span class="fl">5000</span></span>
 <span><span class="va">pathway</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span>, <span class="fl">80</span><span class="op">)</span></span>
 <span><span class="va">true_de</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="va">pathway</span>, <span class="fl">40</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sets.html">setdiff</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span>, <span class="va">pathway</span><span class="op">)</span>, <span class="fl">60</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -216,13 +216,13 @@ enriched for differentially expressed (DE) genes.</p>
 <span class="header-section-number">12.53.7</span> 3. Execution<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-labs-lab-enrichment-analysis-gsea-ora-3-execution"><i class="fas fa-link"></i></a>
 </h3>
 <p>Hypergeometric test by hand.</p>
-<div class="sourceCode" id="cb897"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb903"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n_de</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">true_de</span><span class="op">)</span></span>
 <span><span class="va">k_in</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">true_de</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="va">pathway</span><span class="op">)</span></span>
 <span><span class="va">p_hyper</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Hypergeometric.html">phyper</a></span><span class="op">(</span><span class="va">k_in</span> <span class="op">-</span> <span class="fl">1</span>, <span class="fl">80</span>, <span class="va">N</span> <span class="op">-</span> <span class="fl">80</span>, <span class="va">n_de</span>, lower.tail <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>overlap <span class="op">=</span> <span class="va">k_in</span>, expected <span class="op">=</span> <span class="va">n_de</span> <span class="op">*</span> <span class="fl">80</span> <span class="op">/</span> <span class="va">N</span>, p <span class="op">=</span> <span class="va">p_hyper</span><span class="op">)</span></span></code></pre></div>
 <p>Make a ranked gene list (as if from DE) and sketch <code>fgsea</code>.</p>
-<div class="sourceCode" id="cb898"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb904"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">stat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span></span>
 <span><span class="va">stat</span><span class="op">[</span><span class="va">pathway</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">stat</span><span class="op">[</span><span class="va">pathway</span><span class="op">]</span> <span class="op">+</span> <span class="fl">1.2</span>    <span class="co"># shift pathway genes up</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">stat</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"g"</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span><span class="op">)</span></span>
@@ -239,7 +239,7 @@ enriched for differentially expressed (DE) genes.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"rank"</span>, y <span class="op">=</span> <span class="st">"running enrichment score"</span><span class="op">)</span></span></code></pre></div>
 <p><code>fgsea</code> sketch.</p>
-<div class="sourceCode" id="cb899"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb905"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">fgsea</span><span class="op">)</span></span>
 <span><span class="va">gene_sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>pathway <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"g"</span>, <span class="va">pathway</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">fgsea_res</span> <span class="op">&lt;-</span> <span class="fu">fgsea</span><span class="op">(</span>pathways <span class="op">=</span> <span class="va">gene_sets</span>, stats <span class="op">=</span> <span class="va">stat</span>,</span>
@@ -250,7 +250,7 @@ enriched for differentially expressed (DE) genes.</p>
 <span class="header-section-number">12.53.8</span> 4. Check<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-labs-lab-enrichment-analysis-gsea-ora-4-check"><i class="fas fa-link"></i></a>
 </h3>
 <p>Compare the ORA result for different shortlist sizes.</p>
-<div class="sourceCode" id="cb900"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb906"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sweep_ora</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">100</span>, <span class="fl">200</span>, <span class="fl">500</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">top</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">short</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">stat</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">top</span><span class="op">)</span><span class="op">]</span></span>
 <span>  <span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">short</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"g"</span>, <span class="va">pathway</span><span class="op">)</span><span class="op">)</span></span>
@@ -301,7 +301,7 @@ gene lists</em>.</li>
 <h3>
 <span class="header-section-number">12.53.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-12-bioinformatics-labs-lab-enrichment-analysis-gsea-ora-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb901"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb907"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -511,7 +511,7 @@ gene lists</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

@@ -185,7 +185,7 @@ cumulative incidence.</p>
 <h3>
 <span class="header-section-number">11.33.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-competing-risks-and-multistate-models-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb809"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb815"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://mskcc-epi-bio.github.io/tidycmprsk/">tidycmprsk</a></span><span class="op">)</span></span>
@@ -206,7 +206,7 @@ cumulative incidence of each.</p>
 <h3>
 <span class="header-section-number">11.33.6</span> 2. Visualise<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-competing-risks-and-multistate-models-2-visualise"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb810"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb816"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">colon</span>, package <span class="op">=</span> <span class="st">"survival"</span><span class="op">)</span></span>
 <span><span class="co"># Keep death records (etype == 2) + recurrence merged; for teaching</span></span>
 <span><span class="co"># we build a two-event dataset:</span></span>
@@ -248,18 +248,18 @@ on current state).</p>
 <h3>
 <span class="header-section-number">11.33.8</span> 4. Conduct<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-competing-risks-and-multistate-models-4-conduct"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb811"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb817"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cif</span> <span class="op">&lt;-</span> <span class="fu">cuminc</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">etime</span>, <span class="va">etype_f</span><span class="op">)</span> <span class="op">~</span> <span class="va">rx</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
 <span><span class="va">cif</span></span></code></pre></div>
-<div class="sourceCode" id="cb812"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb818"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggsurvfit</span><span class="fu">::</span><span class="fu">ggcuminc</span><span class="op">(</span><span class="va">cif</span>, outcome <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"recurrence"</span>, <span class="st">"death"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Days"</span>, y <span class="op">=</span> <span class="st">"Cumulative incidence"</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb813"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb819"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Fine-Gray subdistribution hazard for recurrence</span></span>
 <span><span class="va">fg</span> <span class="op">&lt;-</span> <span class="fu">crr</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">etime</span>, <span class="va">etype_f</span><span class="op">)</span> <span class="op">~</span> <span class="va">rx</span> <span class="op">+</span> <span class="va">age</span> <span class="op">+</span> <span class="va">sex</span>, data <span class="op">=</span> <span class="va">dat</span>,</span>
 <span>          failcode <span class="op">=</span> <span class="st">"recurrence"</span><span class="op">)</span></span>
 <span><span class="va">fg</span></span></code></pre></div>
-<div class="sourceCode" id="cb814"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb820"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Multistate: illness-death using mstate on a simple simulated dataset</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">300</span></span>
 <span><span class="va">sim</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="op">(</span></span>
@@ -321,7 +321,7 @@ reporting Fine-Gray model analyses</em>.</li>
 <h3>
 <span class="header-section-number">11.33.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-11-survival-labs-lab-competing-risks-and-multistate-models-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb815"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb821"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -531,7 +531,7 @@ reporting Fine-Gray model analyses</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

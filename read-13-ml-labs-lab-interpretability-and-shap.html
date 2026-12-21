@@ -128,7 +128,7 @@
 <h1>13.52 Week 2, Session 2 — Interpretability and SHAP</h1><nav aria-label="Book and chapter downloads" class="book-downloads book-downloads--unified"><div class="book-download-group"><span class="book-download-label">Entire book</span><a aria-label="Download entire book as PDF" download="" href="methods-in-r.pdf" title="Download entire book as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download entire book as EPUB" download="" href="methods-in-r.epub" title="Download entire book as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a aria-label="Download this chapter as PDF" download="" href="downloads/chapters/sec-ch-13-ml.pdf" title="Download this chapter as PDF"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M14 2H5v20h14V7z"></path><path d="M14 2v6h5M8 13h8M8 17h6"></path></svg><span>PDF</span></a><a aria-label="Download this chapter as EPUB" download="" href="downloads/chapters/sec-ch-13-ml.epub" title="Download this chapter as EPUB"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"></path></svg><span>EPUB</span></a></div></nav>
 <nav aria-label="Article navigation"><a href="sec-ch-13-ml.html">13 Machine Learning</a> · <a href="read-13-ml-labs-lab-imaging-and-sequence-models-intro.html">Previous article</a> · <a href="read-13-ml-labs-lab-regularisation-ridge-lasso-elastic-net.html">Next article</a></nav><!-- page-provenance:start -->
 <div class="page-provenance">
-<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-12-19</em></p>
+<p><em>R. Heller · Date: 2026-05-11 · Last changed: 2026-12-21</em></p>
 </div>
 <!-- page-provenance:end -->
 <div data-editorial-body="" class="article-reading"><div class="section level2" id="sec-chapters-13-ml-labs-lab-interpretability-and-shap" number="13.52">
@@ -184,7 +184,7 @@ is what the world uses is a separate, harder question.</p>
 <h3>
 <span class="header-section-number">13.52.4</span> Setup<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-interpretability-and-shap-setup"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb981"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb987"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://imbs-hl.github.io/ranger/">ranger</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://modeloriented.github.io/DALEX/">DALEX</a></span><span class="op">)</span></span>
@@ -203,7 +203,7 @@ complementary interpretability artefacts.</p>
 <h3>
 <span class="header-section-number">13.52.6</span> 2. Approach<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-interpretability-and-shap-2-approach"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb982"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb988"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu">palmerpenguins</span><span class="fu">::</span><span class="va">penguins</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu">drop_na</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>species <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">species</span><span class="op">)</span><span class="op">)</span></span>
@@ -214,7 +214,7 @@ complementary interpretability artefacts.</p>
 <h3>
 <span class="header-section-number">13.52.7</span> 3. Execution<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-interpretability-and-shap-3-execution"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb983"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb989"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rf</span> <span class="op">&lt;-</span> <span class="fu">ranger</span><span class="op">(</span><span class="va">species</span> <span class="op">~</span> <span class="va">bill_length_mm</span> <span class="op">+</span> <span class="va">bill_depth_mm</span> <span class="op">+</span></span>
 <span>               <span class="va">flipper_length_mm</span> <span class="op">+</span> <span class="va">body_mass_g</span>,</span>
 <span>             data <span class="op">=</span> <span class="va">d</span>, probability <span class="op">=</span> <span class="cn">TRUE</span>, num.trees <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span>
@@ -230,7 +230,7 @@ complementary interpretability artefacts.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">vi</span> <span class="op">&lt;-</span> <span class="fu">DALEX</span><span class="fu">::</span><span class="fu">model_parts</span><span class="op">(</span><span class="va">explainer</span>, type <span class="op">=</span> <span class="st">"variable_importance"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">vi</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb984"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb990"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pdp</span> <span class="op">&lt;-</span> <span class="fu">DALEX</span><span class="fu">::</span><span class="fu">model_profile</span><span class="op">(</span><span class="va">explainer</span>, variables <span class="op">=</span> <span class="st">"bill_length_mm"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">pdp</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -239,7 +239,7 @@ complementary interpretability artefacts.</p>
 <span class="header-section-number">13.52.8</span> 4. Check<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-interpretability-and-shap-4-check"><i class="fas fa-link"></i></a>
 </h3>
 <p>A Shapley value for one instance.</p>
-<div class="sourceCode" id="cb985"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb991"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pred_fun</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">model</span>, <span class="va">newdata</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">model</span>, <span class="va">newdata</span><span class="op">)</span><span class="op">$</span><span class="va">predictions</span><span class="op">[</span>, <span class="st">"Adelie"</span><span class="op">]</span></span>
 <span><span class="va">predictor</span> <span class="op">&lt;-</span> <span class="fu">iml</span><span class="fu">::</span><span class="va">Predictor</span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">rf</span>, data <span class="op">=</span> <span class="va">d</span><span class="op">[</span>, <span class="fl">3</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>,</span>
 <span>                                y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">species</span> <span class="op">==</span> <span class="st">"Adelie"</span><span class="op">)</span>,</span>
@@ -287,7 +287,7 @@ model predictions</em>.</li>
 <h3>
 <span class="header-section-number">13.52.12</span> Session info<a aria-label="anchor" class="anchor" href="#sec-chapters-13-ml-labs-lab-interpretability-and-shap-session-info"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb986"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb992"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <!-- BEGIN see-also (auto-injected) -->
 </div>
@@ -497,7 +497,7 @@ model predictions</em>.</li>
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-19.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
