@@ -197,7 +197,21 @@
 <h3>
 <span class="header-section-number">3.21.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-hypergeometric-distribution-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>     mean       var   emp_mean    emp_var
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>The variance under sampling without replacement is 5.38191, compared with 6.3 for the binomial model. Both have mean 9.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>mean      var emp_mean  emp_var
+ 9.00000  5.38191  9.00000  5.38191
+binom_var
+      6.3
+
+	Fisher's Exact Test for Count Data
+
+data:  tab
+p-value = 0.201
+alternative hypothesis: true odds ratio is not equal to 1
+95 percent confidence interval:
+ 0.686813 4.038326
+sample estimates:
+odds ratio
+   1.68959</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>     mean       var   emp_mean    emp_var
       9.0     5.487       9.00      5.487
 
 binom_var
@@ -254,7 +268,8 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>How the first draw changes the next</h2><p>The box contains three red and seven blue tokens. After a red token is removed, only two of nine remaining tokens are red. The probability of drawing two red tokens is therefore 3/10 times 2/9, about 0.067. Returning the first token would raise the probability to 0.09.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Hypergeometric.html">R · The Hypergeometric Distribution</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>How the first draw changes the next</h2><p>The box contains three red and seven blue tokens. After a red token is removed, only two of nine remaining tokens are red. The probability of drawing two red tokens is therefore 3/10 times 2/9, about 0.067. Returning the first token would raise the probability to 0.09.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Hypergeometric.html">R · The Hypergeometric Distribution</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>When a binomial approximation misses precision</h3><p>A sample of 40 is drawn without replacement from 50 records, exactly half of which are flagged. How variable is the flagged count?</p><p>The binomial model gives variance ten. Sampling four fifths of a fixed register multiplies it by 10/49, leaving a variance near 2.04. Thinking about the ten records left behind explains the change. Every extra flag in the sample is one fewer in the remainder.</p><details><summary>Check the calculation in R</summary><pre><code>x &lt;- 0:40
+sum((x-20)^2*dhyper(x,25,25,40))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -605,7 +620,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

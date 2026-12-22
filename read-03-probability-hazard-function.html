@@ -256,7 +256,8 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A hazard can exceed one</h2><p>A constant hazard of two per hour corresponds to a probability of about 0.181 of an event over the next tenth of an hour, conditional on survival so far. The conversion uses 1 − exp(−0.2). Expressing the rate itself as a probability removes the unit of time and yields an impossible value.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Weibull.html">R · The Weibull Distribution</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A hazard can exceed one</h2><p>A constant hazard of two per hour corresponds to a probability of about 0.181 of an event over the next tenth of an hour, conditional on survival so far. The conversion uses 1 − exp(−0.2). Expressing the rate itself as a probability removes the unit of time and yields an impossible value.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Weibull.html">R · The Weibull Distribution</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>From two rates to one probability</h3><p>A component has hazard 0.1 per hour for two hours and 0.4 per hour for the next hour. What is the probability of failure during the third hour given survival to its start?</p><p>Only the last hour enters the conditional probability, which is about 0.330. The unconditional probability of a failure in that hour also includes the chance of surviving the first two hours. Multiply by exp(−0.2) to obtain about 0.270.</p><details><summary>Check the calculation in R</summary><pre><code>q &lt;- 1-exp(-.4)
+c(q,exp(-.2)*q)</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -607,7 +608,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

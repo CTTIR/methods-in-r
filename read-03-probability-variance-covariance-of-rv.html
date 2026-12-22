@@ -206,7 +206,18 @@
 <h3>
 <span class="header-section-number">3.41.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-variance-covariance-of-rv-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>theoretical   empirical
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>The estimated covariance is 1.77838. Dividing it by the product of the population standard deviations gives 0.296397, close to the model correlation of 0.3.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>theoretical   empirical
+     9.0000      9.0606
+        [,1]    [,2]
+[1,] 3.97259 1.77838
+[2,] 1.77838 9.00658
+         [,1]     [,2]
+[1,] 0.662099 0.296397
+[2,] 0.296397 1.501097
+var_sum formula
+16.5359 16.5359
+        cov correlation
+ -0.0173413  -0.0123298</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>theoretical   empirical
       9.0         9.04
 
           [,1]      [,2]
@@ -268,7 +279,8 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>When subtraction reduces noise</h2><p>Each of the two measurements has a variance of nine, and their covariance is seven. The variance of their difference is four. If the same measurements came from independent units, it would be eighteen. Preserve identifiers when estimating the uncertainty of a change, since the covariance can dominate the result.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php">Covariance</a><small> · Online note updated 18 December 2026</small></p></section><section class="further-study" data-exclude-editorial="true"><h3>Which rows contribute to each covariance?</h3><p>A sensor records temperature throughout a run, pressure only early and humidity only late. Pairwise deletion can estimate two covariances from disjoint periods while leaving the third undefined. Print a matrix of joint observation counts alongside the covariance matrix. Even when every pair has a value, a matrix assembled from different row sets need not be positive semidefinite.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html">Missing values in covariance estimates</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A dispatch office wants a probability model for the time a parcel spends in transit. Each parcel has a route, a dispatch date and a promised delivery time. A scanner records arrival to the nearest hour. In a small teaching sample you can work with an imaginary set of ten parcels and make the route totals deliberately unequal. Keep the underlying elapsed time separate from the recorded time and from the binary indicator of late delivery.</p><p>Break total delivery time into sorting and travel. Compute the variance of the total directly and compare it with the sum of the two component variances. The remaining term is twice their covariance. Explain how a late departure combined with faster driving could reduce variability in the total even when both components vary substantially.</p><p><a href="read-03-probability-bayes-theorem.html#example-data">See the shared data and worked check</a></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>When subtraction reduces noise</h2><p>Each of the two measurements has a variance of nine, and their covariance is seven. The variance of their difference is four. If the same measurements came from independent units, it would be eighteen. Preserve identifiers when estimating the uncertainty of a change, since the covariance can dominate the result.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php">Covariance</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>A shared calibration offset</h3><p>Two readings each contain an independent error of variance one and the same offset of variance four. What happens if the readings are averaged?</p><p>Averaging halves the independent part while leaving the common offset intact. The variance of the average is 4.5. Treating the readings as unrelated would give only 2.5. Repeating measurements on a single calibration cannot by itself remove the shared uncertainty.</p><details><summary>Check the calculation in R</summary><pre><code>v &lt;- matrix(c(5,4,4,5),2)
+sum(v)/4</code></pre></details></section></section><section class="further-study" data-exclude-editorial="true"><h3>Which rows contribute to each covariance?</h3><p>A sensor records temperature throughout a run, pressure only early and humidity only late. Pairwise deletion can estimate two covariances from disjoint periods while leaving the third undefined. Print a matrix of joint observation counts alongside the covariance matrix. Even when every pair has a value, a matrix assembled from different row sets need not be positive semidefinite.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html">Missing values in covariance estimates</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A dispatch office wants a probability model for the time a parcel spends in transit. Each parcel has a route, a dispatch date and a promised delivery time. A scanner records arrival to the nearest hour. In a small teaching sample you can work with an imaginary set of ten parcels and make the route totals deliberately unequal. Keep the underlying elapsed time separate from the recorded time and from the binary indicator of late delivery.</p><p>Break total delivery time into sorting and travel. Compute the variance of the total directly and compare it with the sum of the two component variances. The remaining term is twice their covariance. Explain how a late departure combined with faster driving could reduce variability in the total even when both components vary substantially.</p><p><a href="read-03-probability-bayes-theorem.html#example-data">See the shared data and worked check</a></p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -619,7 +631,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

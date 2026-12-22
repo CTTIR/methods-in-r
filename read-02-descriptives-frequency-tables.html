@@ -205,7 +205,19 @@
 <h3>
 <span class="header-section-number">2.8.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-frequency-tables-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>  I  II III  IV
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>The first three stages account for 37 + 101 + 75 = 213 of the 250 records. The cumulative proportion through stage III is 85.2%.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>I  II III  IV
+ 37 101  75  37
+
+    I    II   III    IV
+0.148 0.404 0.300 0.148
+    I    II   III    IV
+0.148 0.552 0.852 1.000
+ stage   n percent
+     I  37   14.8%
+    II 101   40.4%
+   III  75   30.0%
+    IV  37   14.8%
+ Total 250       -</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>  I  II III  IV
  53  87  77  33
 
     I    II   III    IV
@@ -256,7 +268,9 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Who owns a boundary value?</h2><p>A score of exactly 50 is assigned to a different group if the intervals include the left endpoint in place of the right. Test the classification with scores just below, exactly on and just above each boundary. Count any unassigned values explicitly before publishing percentages.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/cut.html">R · Convert Numeric to Factor</a><small> · Online note updated 18 December 2026</small></p></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A bicycle hire service records the duration of every completed trip at two stations. One station serves commuters and the other serves visitors. The commuter station has many more trips. The file contains a handful of very long bookings, a few zero durations and several gaps where the return time was lost. Keep a copy of the original values and create a second column with any exclusions documented. Decide whether the observation is a trip, a rider or a station day before calculating the summary.</p><p>Make one set of duration intervals closed on the left and another closed on the right. Put bookings exactly at each boundary into the test file. Reconcile the sum of the frequencies with the number of nonmissing bookings, including the lowest and highest values. Keep a frequency table of exact values beside the grouped display to show which observations moved.</p><p><a href="read-02-descriptives-weighted-mean.html#example-data">See the shared data and worked check</a></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Who owns a boundary value?</h2><p>A score of exactly 50 is assigned to a different group if the intervals include the left endpoint in place of the right. Test the classification with scores just below, exactly on and just above each boundary. Count any unassigned values explicitly before publishing percentages.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/cut.html">R · Convert Numeric to Factor</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Count records or people?</h3><p>One person attends three sessions and a second attends one. The first person chose course A throughout, and the second chose course B. What should the frequency table show?</p><p>A row for every attendance gives A a share of 75%. Keeping one record per person reduces it to 50%. Both tables describe the same register. For room capacity the first table is useful, while recruitment across people calls for the second.</p><details><summary>Check the calculation in R</summary><pre><code>id &lt;- c(1,1,1,2)
+x &lt;- c('A','A','A','B')
+c(mean(x=='A'),mean(x[!duplicated(id)]=='A'))</code></pre></details></section></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A bicycle hire service records the duration of every completed trip at two stations. One station serves commuters and the other serves visitors. The commuter station has many more trips. The file contains a handful of very long bookings, a few zero durations and several gaps where the return time was lost. Keep a copy of the original values and create a second column with any exclusions documented. Decide whether the observation is a trip, a rider or a station day before calculating the summary.</p><p>Make one set of duration intervals closed on the left and another closed on the right. Put bookings exactly at each boundary into the test file. Reconcile the sum of the frequencies with the number of nonmissing bookings, including the lowest and highest values. Keep a frequency table of exact values beside the grouped display to show which observations moved.</p><p><a href="read-02-descriptives-weighted-mean.html#example-data">See the shared data and worked check</a></p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -607,7 +621,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

@@ -206,7 +206,12 @@ f_{X,Y}(x, y) &amp;= \frac{1}{2\pi \sigma_X \sigma_Y \sqrt{1 - \rho^2}} \\
 <h3>
 <span class="header-section-number">3.23.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-joint-distributions-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>[1] 0.1989       # density at (0,0)
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>At the origin the density is 0.198944. Integrating over the square from −1 to 1 in both coordinates gives probability 0.513868.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>[1] 0.198944
+[1] 0.513868
+attr(,"error")
+[1] 1e-15
+attr(,"msg")
+[1] "Normal Completion"</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>[1] 0.1989       # density at (0,0)
 [1] 0.6372       # P(-1 &lt;= X &lt;= 1, -1 &lt;= Y &lt;= 1)</code></pre>
 <p>The rectangle has probability 0.64 under the bivariate normal with correlation 0.6 – higher than the product of the marginal rectangle probabilities (0.68 x 0.68 = 0.47) because the variables are positively correlated.</p>
 </div>
@@ -253,7 +258,8 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A cell probability from the margins?</h2><p>Each of the two binary variables takes the value one in half of the cases. The probability that both equal one may be anywhere from zero to one half. Independence would fix it at one quarter. Fill in the other three cells for each endpoint to see which information the margins leave open.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_1_1_joint_pmf.php">Joint Probability Mass Function</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A cell probability from the margins?</h2><p>Each of the two binary variables takes the value one in half of the cases. The probability that both equal one may be anywhere from zero to one half. Independence would fix it at one quarter. Fill in the other three cells for each endpoint to see which information the margins leave open.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_1_1_joint_pmf.php">Joint Probability Mass Function</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Distance to independence</h3><p>A two-by-two probability table contains rows (0.4, 0.1) and (0.2, 0.3). What pattern appears after subtracting the independent table with the same margins?</p><p>Both row totals are one half and the first column has mass 0.6. Each expected row is therefore (0.3, 0.2). The excess in the top-left cell reappears in the opposite corner and both off-diagonal cells have a deficit of 0.1. The residual rows and columns each sum to zero.</p><details><summary>Check the calculation in R</summary><pre><code>p &lt;- matrix(c(.4,.1,.2,.3),2,byrow=TRUE)
+p-outer(rowSums(p),colSums(p))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -604,7 +610,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

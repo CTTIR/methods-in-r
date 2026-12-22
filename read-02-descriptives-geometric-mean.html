@@ -194,7 +194,11 @@
 <h3>
 <span class="header-section-number">2.9.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-geometric-mean-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>[1] 1157         # arithmetic mean
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>The arithmetic mean is 1,092.48 and the median is 256. Exponentiating the mean log value gives a geometric mean of 290.018.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>[1] 1092.48
+[1] 256
+[1] 290.018
+[1] 290.018
+[1] 170.619 492.973</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>[1] 1157         # arithmetic mean
 [1] 512          # median
 [1] 588          # geometric mean
 [1] 588          # (equivalent computation)
@@ -243,7 +247,8 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Why opposite percentage changes do not cancel</h2><p>An initial value of 100 increases by 50% and subsequently decreases by 50%. It ends at 75. The geometric mean of the growth factors is √0.75, about 0.866. Applying that factor twice reproduces the final balance. The arithmetic mean of the two percentages would suggest no change.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html">R · Arithmetic Mean</a><small> · Online note updated 18 December 2026</small></p></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A bicycle hire service records the duration of every completed trip at two stations. One station serves commuters and the other serves visitors. The commuter station has many more trips. The file contains a handful of very long bookings, a few zero durations and several gaps where the return time was lost. Keep a copy of the original values and create a second column with any exclusions documented. Decide whether the observation is a trip, a rider or a station day before calculating the summary.</p><p>Compare the ratio of this month's duration to last month's duration for a small panel of riders. Doubling a duration and halving it give a product of one. Use the logarithms to verify why the geometric average of those two ratios equals one. Decide how an apparent zero duration arose before applying a logarithm. Adding one minute would change every ratio and the answer would depend on the unit chosen.</p><p><a href="read-02-descriptives-weighted-mean.html#example-data">See the shared data and worked check</a></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Why opposite percentage changes do not cancel</h2><p>An initial value of 100 increases by 50% and subsequently decreases by 50%. It ends at 75. The geometric mean of the growth factors is √0.75, about 0.866. Applying that factor twice reproduces the final balance. The arithmetic mean of the two percentages would suggest no change.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html">R · Arithmetic Mean</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>A zero in the product</h3><p>Three growth factors are 2, 0 and 8. What would dropping the zero do to the conclusion?</p><p>The product of all three factors is zero. Removing the middle observation reports a geometric mean of four over the two positive factors. That describes a conditional subset. Distinguish a genuine collapse from a missing measurement before deciding what belongs in a log-scale analysis.</p><details><summary>Check the calculation in R</summary><pre><code>x &lt;- c(2,0,8)
+c(prod(x)^(1/3),exp(mean(log(x[x&gt;0]))))</code></pre></details></section></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A bicycle hire service records the duration of every completed trip at two stations. One station serves commuters and the other serves visitors. The commuter station has many more trips. The file contains a handful of very long bookings, a few zero durations and several gaps where the return time was lost. Keep a copy of the original values and create a second column with any exclusions documented. Decide whether the observation is a trip, a rider or a station day before calculating the summary.</p><p>Compare the ratio of this month's duration to last month's duration for a small panel of riders. Doubling a duration and halving it give a product of one. Use the logarithms to verify why the geometric average of those two ratios equals one. Decide how an apparent zero duration arose before applying a logarithm. Adding one minute would change every ratio and the answer would depend on the unit chosen.</p><p><a href="read-02-descriptives-weighted-mean.html#example-data">See the shared data and worked check</a></p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -594,7 +599,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

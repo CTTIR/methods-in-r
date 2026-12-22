@@ -234,7 +234,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Trimming and replacing give different weights</h2><p>Sort the five values 0, 2, 3, 7 and 40. Trimming one value from each tail gives a mean of four. Replacing the extremes by their nearest retained neighbours gives 2, 2, 3, 7 and 7, with mean 4.2. Each boundary value now has twice the weight assigned to the middle value.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html">R · Arithmetic Mean</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Trimming and replacing give different weights</h2><p>Sort the five values 0, 2, 3, 7 and 40. Trimming one value from each tail gives a mean of four. Replacing the extremes by their nearest retained neighbours gives 2, 2, 3, 7 and 7, with mean 4.2. Each boundary value now has twice the weight assigned to the middle value.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html">R · Arithmetic Mean</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>When trimming does nothing</h3><p>An analyst requests ten percent trimming in each tail of a nine-observation sample. How many values does R discard?</p><p>The count per tail is the integer part of 0.1 times the sample size. Nine observations leave zero eligible for removal. A tenth observation raises the count to one at each end. In a grouped analysis the same proportion can therefore produce an ordinary mean in one group and a trimmed mean in another.</p><details><summary>Check the calculation in R</summary><pre><code>sapply(9:10,function(n) mean(c(rep(0,n-1),100),trim=.1))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -585,7 +585,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

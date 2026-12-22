@@ -215,7 +215,8 @@
 <h3>
 <span class="header-section-number">3.39.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-transformations-of-rv-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>    mean  theoretical
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>The inverse exponential CDF transforms the uniforms into a sample with mean 1.00038. The target mean for rate one is exactly one.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>mean theoretical
+    1.00038     1.00000</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>    mean  theoretical
    0.999        1.000</code></pre>
 <p>Empirical histograms match the theoretical transformed densities. The inverse-CDF method recovers the exponential mean.</p>
 </div>
@@ -262,7 +263,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Why squaring introduces two branches</h2><p>Draw X uniformly from −1 to 1. For X squared to be at most 0.25, X must lie between −0.5 and 0.5. The interval contains half of the probability mass. Inverting the square with only its positive root would omit the negative half of the admissible inputs.</p><p><a href="https://www.probabilitycourse.com/chapter4/4_1_1_pdf.php">Probability Density Function</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Why squaring introduces two branches</h2><p>Draw X uniformly from −1 to 1. For X squared to be at most 0.25, X must lie between −0.5 and 0.5. The interval contains half of the probability mass. Inverting the square with only its positive root would omit the negative half of the admissible inputs.</p><p><a href="https://www.probabilitycourse.com/chapter4/4_1_1_pdf.php">Probability Density Function</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>The reciprocal of a positive variable</h3><p>A speed is uniform from one to two distance units per hour. What is the median time to cover one distance unit?</p><p>Taking the reciprocal reverses the order. The median time is two thirds of an hour, whereas the mean is the integral of 1/x from one to two, about 0.693 hours. Inverting the mean speed gives the median here only because the original uniform distribution is symmetric.</p><details><summary>Check the calculation in R</summary><pre><code>c(1/1.5,integrate(function(x) 1/x,1,2)$value)</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -613,7 +614,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

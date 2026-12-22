@@ -207,7 +207,14 @@
 <h3>
 <span class="header-section-number">1.7.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-characteristic-functions-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>       t  theoretical  Re_empir    Im_empir
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>At zero the empirical real part is exactly one and the imaginary part vanishes. At −3 the real part is 0.054336, close to the theoretical 0.0497871.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>t theoretical Re_empir     Im_empir
+1  -3   0.0497871 0.054336  0.002236553
+11 -2   0.1353353 0.136145  0.000558220
+21 -1   0.3678794 0.370581 -0.000175385
+31  0   1.0000000 1.000000  0.000000000
+41  1   0.3678794 0.370581  0.000175385
+51  2   0.1353353 0.136145 -0.000558220
+61  3   0.0497871 0.054336 -0.002236553</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>       t  theoretical  Re_empir    Im_empir
 1   -3.0    0.0498     0.0512     -0.0006
 11  -2.0    0.1353     0.1358     -0.0017
 21  -1.0    0.3679     0.3689      0.0023
@@ -261,7 +268,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Recover a lattice from the peaks</h2><p>For a variable taking the values −1 and 1 with equal probability, the characteristic function is cos(t). Its magnitude returns to one at π because both outcomes then have the same complex phase. Add zero as a third equally probable outcome. At π the average becomes −1/3 and the peak disappears.</p><p><a href="https://www.probabilitycourse.com/chapter6/6_1_4_characteristic_functions.php">Characteristic Functions</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Recover a lattice from the peaks</h2><p>For a variable taking the values −1 and 1 with equal probability, the characteristic function is cos(t). Its magnitude returns to one at π because both outcomes then have the same complex phase. Add zero as a third equally probable outcome. At π the average becomes −1/3 and the peak disappears.</p><p><a href="https://www.probabilitycourse.com/chapter6/6_1_4_characteristic_functions.php">Characteristic Functions</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Detecting a random shift</h3><p>A fair coin adds either zero or two units to an independent measurement. Which frequency disappears from its characteristic function?</p><p>The extra factor averages two complex numbers on the unit circle. At π/2 they face opposite ways, so their average vanishes for any distribution of the original measurement. A zero there cannot recover the original characteristic function by division, even with exact population values.</p><details><summary>Check the calculation in R</summary><pre><code>Mod((1 + exp(2i * pi/2)) / 2)</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -612,7 +619,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

@@ -259,7 +259,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A rate is the reciprocal of a scale</h2><p>With a shape of three and a rate of two per hour, the mean time is 1.5 hours. Entering two as a scale instead gives six hours. Both calls can run successfully. Check the implied mean and its units before using a gamma model to generate waiting times.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/GammaDist.html">R · The Gamma Distribution</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A rate is the reciprocal of a scale</h2><p>With a shape of three and a rate of two per hour, the mean time is 1.5 hours. Entering two as a scale instead gives six hours. Both calls can run successfully. Check the implied mean and its units before using a gamma model to generate waiting times.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/GammaDist.html">R · The Gamma Distribution</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Two stages with one rate</h3><p>Two independent service stages each have an exponential duration with rate two per hour. How often will the total exceed one hour?</p><p>Their sum has a gamma distribution with shape two. The upper tail at one hour is about 0.406. An independent check counts completions in a rate-two Poisson process. Finishing the second stage after the deadline means having at most one completion by that time.</p><details><summary>Check the calculation in R</summary><pre><code>c(pgamma(1,shape=2,rate=2,lower.tail=FALSE),ppois(1,2))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -610,7 +610,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

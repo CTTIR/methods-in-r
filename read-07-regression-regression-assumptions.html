@@ -265,7 +265,9 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Which residual pattern matters?</h2><p>Curvature in the mean of the residuals suggests that the fitted relationship does not capture all of the structure. A fan centred on zero suggests that variability changes with the fitted value. A change to the variance estimator can address uncertainty from the second pattern while leaving the first prediction problem intact.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.influence.html">R · Regression Diagnostics</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Which residual pattern matters?</h2><p>Curvature in the mean of the residuals suggests that the fitted relationship does not capture all of the structure. A fan centred on zero suggests that variability changes with the fitted value. A change to the variance estimator can address uncertainty from the second pattern while leaving the first prediction problem intact.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.influence.html">R · Regression Diagnostics</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>A residual check that passes automatically</h3><p>A fitted least-squares model contains an intercept. The mean residual is essentially zero. Does this support the assumed linear shape?</p><p>The normal equations make the sum of residuals zero in ordinary unweighted least squares with an intercept. Fitting a straight line to a symmetric quadratic curve still passes that check. Inspect the signs in order of the predictor. Positive errors at both ends and negative ones in the middle expose the curvature.</p><details><summary>Check the calculation in R</summary><pre><code>x &lt;- -2:2
+e &lt;- residuals(lm(I(x^2)~x))
+c(mean(e),e)</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -616,7 +618,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

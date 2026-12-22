@@ -194,7 +194,32 @@
 <h3>
 <span class="header-section-number">2.4.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-contingency-tables-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>        Response
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>Pearson’s chi-squared statistic is 5.579 on four degrees of freedom. At p = 0.233 the table gives insufficient evidence against independence at the 5% level.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>Response
+Stage CR PR SD
+  I   24 18 36
+  II  32 18 42
+  III 16 24 40
+
+	Pearson's Chi-squared test
+
+data:  cohort
+X-squared = 5.579, df = 4, p-value = 0.233
+
+     Response
+Stage     CR    PR     SD
+  I   22.464 18.72 36.816
+  II  26.496 22.08 43.424
+  III 23.040 19.20 37.760
+     Response
+Stage        CR        PR        SD
+  I    0.324077 -0.166410 -0.134484
+  II   1.069272 -0.868282 -0.216095
+  III -1.466667  1.095445  0.364529
+     Response
+Stage        CR        PR        SD
+  I    0.463035 -0.230133 -0.223131
+  II   1.594005 -1.252839 -0.374084
+  III -2.107837  1.523805  0.608360</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>        Response
 Stage    CR PR SD
   I      24 18 36
   II     32 18 42
@@ -256,7 +281,8 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A zero count needs a reason</h2><p>An online order can have a postal address or a collection point. Suppose one region never offered collection. For this option, the empty cell is structural. A test that redistributes orders into that cell imagines a choice the customers never had. Define the common set of options before constructing the table.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/fisher.test.html">R · Fisher's Exact Test for Count Data</a><small> · Online note updated 18 December 2026</small></p></section><section class="further-study" data-exclude-editorial="true"><h3>Where does the discrepancy sit?</h3><p>Suppose 12 of 20 people in group A and 18 of 80 in group B choose the same option. Independence predicts 20 × 30 / 100 = 6 choices in A. The observed excess of six must reappear as a deficit elsewhere because the margins are fixed. Inspect the signs in the residual table before interpreting the overall test. The four cells tell one connected story.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/chisq.test.html">Pearson residuals in R</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A bicycle hire service records the duration of every completed trip at two stations. One station serves commuters and the other serves visitors. The commuter station has many more trips. The file contains a handful of very long bookings, a few zero durations and several gaps where the return time was lost. Keep a copy of the original values and create a second column with any exclusions documented. Decide whether the observation is a trip, a rider or a station day before calculating the summary.</p><p>Choose two duration bands before inspecting station differences. Put station in rows and band in columns. Compute the margins by adding the cells and reconcile the grand total with the number of eligible trips. Give missing durations their own category and check whether the apparent station difference depends on how these trips enter the denominator.</p><p><a href="read-02-descriptives-weighted-mean.html#example-data">See the shared data and worked check</a></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A zero count needs a reason</h2><p>An online order can have a postal address or a collection point. Suppose one region never offered collection. For this option, the empty cell is structural. A test that redistributes orders into that cell imagines a choice the customers never had. Define the common set of options before constructing the table.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/fisher.test.html">R · Fisher's Exact Test for Count Data</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Keep the margins fixed</h3><p>A table has first row 8, 2 and second row 4, 6. Which other cells must change if the top left rises to nine with all margins held fixed?</p><p>Both adjacent cells lose one count and the opposite corner gains one. Only the top-left entry can vary freely once the margins are known. With these margins its possible values run from 2 through 10, which is also the support used for an exact conditional calculation.</p><details><summary>Check the calculation in R</summary><pre><code>x &lt;- 2:10
+sum(dhyper(x,12,8,10))</code></pre></details></section></section><section class="further-study" data-exclude-editorial="true"><h3>Where does the discrepancy sit?</h3><p>Suppose 12 of 20 people in group A and 18 of 80 in group B choose the same option. Independence predicts 20 × 30 / 100 = 6 choices in A. The observed excess of six must reappear as a deficit elsewhere because the margins are fixed. Inspect the signs in the residual table before interpreting the overall test. The four cells tell one connected story.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/chisq.test.html">Pearson residuals in R</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A bicycle hire service records the duration of every completed trip at two stations. One station serves commuters and the other serves visitors. The commuter station has many more trips. The file contains a handful of very long bookings, a few zero durations and several gaps where the return time was lost. Keep a copy of the original values and create a second column with any exclusions documented. Decide whether the observation is a trip, a rider or a station day before calculating the summary.</p><p>Choose two duration bands before inspecting station differences. Put station in rows and band in columns. Compute the margins by adding the cells and reconcile the grand total with the number of eligible trips. Give missing durations their own category and check whether the apparent station difference depends on how these trips enter the denominator.</p><p><a href="read-02-descriptives-weighted-mean.html#example-data">See the shared data and worked check</a></p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -607,7 +633,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

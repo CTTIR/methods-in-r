@@ -192,7 +192,10 @@
 <h3>
 <span class="header-section-number">3.25.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-law-of-total-probability-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>[1] 0.061         # P(event) = 0.02*0.6 + 0.08*0.3 + 0.25*0.1 = 0.061
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>The weighted event probability is 0.061 and the simulation gives 0.06084. Among events the model assigns about 19.67% to the low stratum.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>[1] 0.061
+[1] 0.06084
+     low
+0.196721</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>[1] 0.061         # P(event) = 0.02*0.6 + 0.08*0.3 + 0.25*0.1 = 0.061
 [1] 0.0608        # empirical verification
 
       low
@@ -242,7 +245,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>The weights follow the population</h2><p>The shares of output attributable to the two machines are 90% and 10%, respectively. Their defect fractions are 1% and 11%. A randomly selected product is defective with probability 2%. Averaging the two defect fractions without weights gives 6%, appropriate to choosing a machine uniformly before sampling its output.</p><p><a href="https://www.probabilitycourse.com/chapter1/1_4_3_bayes_rule.php">Bayes' Rule</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>The weights follow the population</h2><p>The shares of output attributable to the two machines are 90% and 10%, respectively. Their defect fractions are 1% and 11%. A randomly selected product is defective with probability 2%. Averaging the two defect fractions without weights gives 6%, appropriate to choosing a machine uniformly before sampling its output.</p><p><a href="https://www.probabilitycourse.com/chapter1/1_4_3_bayes_rule.php">Bayes' Rule</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Checking a mixture against its components</h3><p>Two lines have defect rates of 2% and 8%. A dashboard reports 5% overall. What production mix is consistent with that number?</p><p>With two exhaustive lines and exact rates, the weighted mean equals 5% only when both produce equal shares. A reported 9% would fall outside the possible range. Before attributing such a discrepancy to the process, compare time windows and look for a third source of items.</p><details><summary>Check the calculation in R</summary><pre><code>(c(.05,.09)-.02)/(.08-.02)</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -593,7 +596,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

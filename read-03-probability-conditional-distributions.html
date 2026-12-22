@@ -205,7 +205,12 @@
 <h3>
 <span class="header-section-number">3.8.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-conditional-distributions-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>n_window   emp_mean theor_mean     emp_sd   theor_sd
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>Only the 1,191 observations in the window contribute to the conditional estimate. Their mean of 0.708478 is close to the target of 0.7.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>n_window    emp_mean  theor_mean      emp_sd    theor_sd
+1191.000000    0.708478    0.700000    0.707368    0.714143
+        E_X       tower
+0.001923427 0.000566701
+       total sum_of_parts
+     1.01152      1.00000</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>n_window   emp_mean theor_mean     emp_sd   theor_sd
   4094        0.693      0.700      0.708      0.714
 
        E_X       tower
@@ -259,7 +264,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A conditional distribution needs a nonempty row</h2><p>The table contains 30 observations in the morning and none at night. Dividing the morning counts by 30 produces a valid distribution. Dividing the all-zero night row by its total is undefined. Reporting zeros there would imply that even the union of all possible outcomes has probability zero.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_1_1_joint_pmf.php">Joint Probability Mass Function</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A conditional distribution needs a nonempty row</h2><p>The table contains 30 observations in the morning and none at night. Dividing the morning counts by 30 produces a valid distribution. Dividing the all-zero night row by its total is undefined. Reporting zeros there would imply that even the union of all possible outcomes has probability zero.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_1_1_joint_pmf.php">Joint Probability Mass Function</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Selection within a triangle</h3><p>Choose a point uniformly from the triangle where both coordinates are positive and their sum is below one. What is the conditional mean of the second coordinate when the first is 0.8?</p><p>The available vertical line runs from zero to 0.2. The constant joint density gives a uniform conditional distribution on that line with mean 0.1. At a first coordinate of 0.2 the available length is four times as great, and the conditional mean rises to 0.4.</p><details><summary>Check the calculation in R</summary><pre><code>(1-c(.8,.2))/2</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -610,7 +615,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

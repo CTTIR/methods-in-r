@@ -203,7 +203,17 @@
 <h3>
 <span class="header-section-number">3.35.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-random-variables-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>X_discrete       0       1       2       3       4
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>The discrete sample assigns relative frequency 0.2710 to the value 3. The continuous sample has median 0.00237, close to zero.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>[1] 0 1 2 3 4 5
+X_discrete
+     0      1      2      3      4
+0.0286 0.1199 0.2365 0.2710 0.1905
+       2.5%         50%       97.5%
+-1.93428103  0.00237232  1.98555102
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
+  0.000   0.102   0.459   1.012   1.334  19.757
+[1] 2.10855
+[1] 0.4884
+[1] 0.415956</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>X_discrete       0       1       2       3       4
 empirical  0.0306  0.1195  0.2314  0.2643  0.2059
 
          2.5%          50%         97.5%
@@ -260,7 +270,9 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Several outcomes can produce one observation</h2><p>Record the number of heads in three coin tosses. Each of the sequences HHT, HTH and THH maps to two. With fair independent tosses, the probability of recording two is three eighths. Reconstructing the order from the recorded count is impossible because the mapping has discarded it.</p><p><a href="https://www.probabilitycourse.com/chapter3/3_1_1_random_variables.php">Random Variables</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Several outcomes can produce one observation</h2><p>Record the number of heads in three coin tosses. Each of the sequences HHT, HTH and THH maps to two. With fair independent tosses, the probability of recording two is three eighths. Reconstructing the order from the recorded count is impossible because the mapping has discarded it.</p><p><a href="https://www.probabilitycourse.com/chapter3/3_1_1_random_variables.php">Random Variables</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>A transformation changes the target</h3><p>A signed error takes the values −2, 0 and 1 with probabilities 0.2, 0.4 and 0.4. What is lost when errors are averaged before scoring?</p><p>The signed mean is zero, yet the mean absolute error is 0.8 and the mean squared error is 1.2. Cancellation is appropriate when estimating bias. It hides the magnitude of individual mistakes when scoring prediction accuracy. Define the loss on each outcome before averaging it.</p><details><summary>Check the calculation in R</summary><pre><code>x &lt;- c(-2,0,1)
+p &lt;- c(.2,.4,.4)
+c(sum(p*x),sum(p*abs(x)),sum(p*x^2))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -611,7 +623,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

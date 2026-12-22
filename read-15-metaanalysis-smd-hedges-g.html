@@ -241,7 +241,9 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Check the direction before standardising</h2><p>One trial reports improvement as a decrease in symptoms and the other as an increase in function. Align the direction of benefit before combining standardised differences. Reversing the sign changes the effect direction while preserving its standard error. Keep the original scale and sign decision in the extraction record.</p><p><a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06">Cochrane Handbook · Effect measures</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Check the direction before standardising</h2><p>One trial reports improvement as a decrease in symptoms and the other as an increase in function. Align the direction of benefit before combining standardised differences. Reversing the sign changes the effect direction while preserving its standard error. Keep the original scale and sign decision in the extraction record.</p><p><a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06">Cochrane Handbook · Effect measures</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Why the same standardised difference can shrink by different amounts</h3><p>Two trials report an uncorrected standardised difference of 0.6. Their pooled standard deviations have 4 and 40 degrees of freedom. How large is the approximate small sample correction in each?</p><p>Multiply the degrees of freedom by four and subtract one. Dividing three by that result gives the fraction to remove from the estimate. The remaining multipliers are 0.8 and about 0.9811. The corrected differences are 0.48 and about 0.5887. The smaller trial receives the stronger correction because its estimated spread is based on fewer degrees of freedom.</p><details><summary>Check the calculation in R</summary><pre><code>df &lt;- c(4, 40)
+multiplier &lt;- 1 - 3/(4*df - 1)
+round(cbind(multiplier, g = .6*multiplier), 4)</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -592,7 +594,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

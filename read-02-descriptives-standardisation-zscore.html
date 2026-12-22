@@ -192,7 +192,12 @@
 <h3>
 <span class="header-section-number">2.22.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-standardisation-zscore-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>range(z_classical): -1.69   6.11
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>The largest conventional score is 5.46742. The robust score reaches 16.21508 because the extreme observation has less influence on its scale estimate.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>[1] -1.13299  5.46742
+[1] -2.86238 16.21508
+         age          sbp          crp
+ 2.01054e-17 -2.46921e-16 -9.15934e-18
+age sbp crp
+  1   1   1</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>range(z_classical): -1.69   6.11
 range(z_robust):    -2.02  15.04</code></pre>
 <p>The robust z flags the outlier at 250 as &gt; 15 SDs from the median, while the classical z only gives 6. Classical z understates the deviation because the extreme point has inflated the sample SD.</p>
 </div>
@@ -238,7 +243,8 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A test score depends on the reference class</h2><p>A score of 80 corresponds to z = 2 in a class with a mean of 70 and a standard deviation of five. In a class with mean 75 and standard deviation ten the same score has z = 0.5. Store the reference mean and standard deviation when standardised values will be compared over time.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/scale.html">R · Scaling and Centering of Matrix-like Objects</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A test score depends on the reference class</h2><p>A score of 80 corresponds to z = 2 in a class with a mean of 70 and a standard deviation of five. In a class with mean 75 and standard deviation ten the same score has z = 0.5. Store the reference mean and standard deviation when standardised values will be compared over time.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/scale.html">R · Scaling and Centering of Matrix-like Objects</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>A new observation beyond the training range</h3><p>The training measurements are 10, 12 and 14. How should a later observation of 18 enter a model trained on standardised values?</p><p>The stored centre is 12 and the sample standard deviation is two, giving a new score of three. Recomputing both quantities after appending 18 substantially reduces its apparent distance and changes the inputs for the earlier observations. A deployed transformation needs the two training constants.</p><details><summary>Check the calculation in R</summary><pre><code>x &lt;- c(10,12,14)
+c((18-mean(x))/sd(x),tail(scale(c(x,18)),1))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -589,7 +595,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

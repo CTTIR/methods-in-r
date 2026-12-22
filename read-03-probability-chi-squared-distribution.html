@@ -201,7 +201,11 @@
 <h3>
 <span class="header-section-number">3.7.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-chi-squared-distribution-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>theoretical_mean  theoretical_var  empirical_mean  empirical_var
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>The 95% confidence interval for the variance runs from 3.04532 to 8.67692. It covers the generating variance of 4 on this draw.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>theoretical_mean  theoretical_var   empirical_mean    empirical_var
+         5.00000         10.00000          5.00460          9.91701
+      mean_direct mean_from_normals
+          4.98663           4.99689
+[1] 3.04532 8.67692</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>theoretical_mean  theoretical_var  empirical_mean  empirical_var
             5.0             10.0           5.003           9.98
 
 mean_direct mean_from_normals
@@ -253,7 +257,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Why centring costs a degree of freedom</h2><p>When the sample mean is subtracted from five normal observations, the resulting five residuals necessarily sum to zero. Four residuals determine the fifth. Under independent sampling with a common variance, dividing their sum of squares by the population variance gives a chi-squared variable with four degrees of freedom.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">R · The (non-central) Chi-Squared Distribution</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Why centring costs a degree of freedom</h2><p>When the sample mean is subtracted from five normal observations, the resulting five residuals necessarily sum to zero. Four residuals determine the fifth. Under independent sampling with a common variance, dividing their sum of squares by the population variance gives a chi-squared variable with four degrees of freedom.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">R · The (non-central) Chi-Squared Distribution</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Combining independent pieces of evidence</h3><p>Two independent calibrated squared-error sums have chi-squared distributions with three and five degrees of freedom. If their total is 16, what is the upper-tail probability?</p><p>The independent sums add to a chi-squared variable with eight degrees of freedom. Its upper tail at 16 is about 0.042. Reusing the same residuals in both sums could destroy independence. Check the construction of the two error components before adding their degrees of freedom.</p><details><summary>Check the calculation in R</summary><pre><code>pchisq(16,8,lower.tail=FALSE)</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -604,7 +608,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

@@ -199,7 +199,12 @@
 <h3>
 <span class="header-section-number">1.5.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-cauchy-schwarz-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>     cov_xy   sd_x   sd_y     rho  product
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>With no added noise, the covariance equals the product of the two standard deviations at 2.09547. In the last row the ratio falls to 0.380228.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>cov_xy    sd_x    sd_y      rho product   bound
+[1,] 2.09547 1.02359 2.04718 1.000000 2.09547 2.09547
+[2,] 2.08448 1.02359 2.09175 0.973558 2.14109 2.14109
+[3,] 2.10952 1.02359 2.29541 0.897837 2.34956 2.34956
+[4,] 2.14946 1.02359 2.79507 0.751297 2.86100 2.86100
+[5,] 2.07779 1.02359 5.33865 0.380228 5.46459 5.46459</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>     cov_xy   sd_x   sd_y     rho  product
 [1,] 2.010   1.005  2.010   1.000    2.020
 [2,] 2.002   1.005  2.066   0.964    2.075
 [3,] 1.998   1.005  2.237   0.889    2.247
@@ -251,7 +256,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>When does the bound become tight?</h2><p>Take centred vectors (−1, 0, 1) and (−2, 0, 2). Their inner product equals the product of their lengths, four. Add a perpendicular component to the second vector. Its length increases while the inner product stays fixed. The extent of the departure from collinearity is quantified by the resulting gap.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php">Covariance</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>When does the bound become tight?</h2><p>Take centred vectors (−1, 0, 1) and (−2, 0, 2). Their inner product equals the product of their lengths, four. Add a perpendicular component to the second vector. Its length increases while the inner product stays fixed. The extent of the departure from collinearity is quantified by the resulting gap.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php">Covariance</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Recovering a best fit</h3><p>For two centred vectors with sums of squares 9 and 16 and cross-product 10, how much variation remains after projecting the second onto the first?</p><p>The fitted slope is 10/9. Projection takes up 100/9 of the second vector’s squared length, leaving 44/9. Repeating the calculation with a cross-product of 13 would give a negative residual sum of squares. That impossibility is a useful diagnostic when combining rounded covariance summaries from different tables.</p><details><summary>Check the calculation in R</summary><pre><code>16 - c(10,13)^2 / 9</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -602,7 +607,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

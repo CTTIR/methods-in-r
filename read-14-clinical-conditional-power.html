@@ -244,7 +244,9 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>The same interim result can give different forecasts</h2><p>Hold the observed interim statistic fixed. Calculate the probability of crossing the final boundary once under the original target effect and again under a smaller future effect. The difference quantifies sensitivity to the assumption regarding the remaining observations. Name that assumption beside the conditional power.</p><p><a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9 · Statistical principles for clinical trials</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>The same interim result can give different forecasts</h2><p>Hold the observed interim statistic fixed. Calculate the probability of crossing the final boundary once under the original target effect and again under a smaller future effect. The difference quantifies sensitivity to the assumption regarding the remaining observations. Name that assumption beside the conditional power.</p><p><a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9 · Statistical principles for clinical trials</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Recover the final chance from interim branches</h3><p>In a teaching simulation, 30% of trials enter a promising interim state with conditional power 0.9. The rest enter a second state with conditional power 0.2. What is the overall chance of success under this model?</p><p>The branches contribute 0.27 and 0.14 to the final probability, giving 0.41. An unweighted average would give 0.55 and implicitly make the branches equally common. The weighted calculation works because the two states exhaust the possible interim histories and both forecasts use the same model for future outcomes.</p><details><summary>Check the calculation in R</summary><pre><code>p &lt;- c(.9, .2)
+parts &lt;- c(.3, .7) * p
+c(parts, sum(parts), mean(p))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -595,7 +597,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

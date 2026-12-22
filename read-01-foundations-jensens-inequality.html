@@ -205,7 +205,9 @@
 <h3>
 <span class="header-section-number">1.18.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-jensens-inequality-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>log_of_mean  mean_of_log         gap
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>Subtract the mean of the logs from the log of the mean. The observed gap of 0.512854 is close to the population gap of 0.5.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>log_of_mean mean_of_log         gap
+ 0.51652863  0.00367449  0.51285414
+[1] 0.5</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>log_of_mean  mean_of_log         gap
      0.499       -0.002        0.501
 
 [1] 0.5</code></pre>
@@ -255,7 +257,8 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>What is lost by averaging first?</h2><p>Two parcels arrive in one and five days. If the cost of a delay is the square of its duration, the mean cost is 13. Applying the cost rule to the mean time gives nine. For this quadratic rule the difference of four is exactly the variance with equal probability on each parcel.</p><p><a href="https://www.probabilitycourse.com/chapter6/6_2_5_jensen%27s_inequality.php">Jensen's Inequality</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>What is lost by averaging first?</h2><p>Two parcels arrive in one and five days. If the cost of a delay is the square of its duration, the mean cost is 13. Applying the cost rule to the mean time gives nine. For this quadratic rule the difference of four is exactly the variance with equal probability on each parcel.</p><p><a href="https://www.probabilitycourse.com/chapter6/6_2_5_jensen%27s_inequality.php">Jensen's Inequality</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>The cost of a variable wait</h3><p>A task takes two minutes on one run and six on another. Does the square of the typical wait capture a charge proportional to squared duration?</p><p>The mean wait is four minutes, giving a charge of 16 units if squared first. The two actual charges average 20. The difference of four is the variance with equal probability on the two runs. For a quadratic tariff the entire gap has this direct interpretation.</p><details><summary>Check the calculation in R</summary><pre><code>x &lt;- c(2,6)
+mean(x^2)-mean(x)^2</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -606,7 +609,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

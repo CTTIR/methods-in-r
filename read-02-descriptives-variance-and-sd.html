@@ -190,7 +190,11 @@
 <h3>
 <span class="header-section-number">2.26.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-variance-and-sd-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>[1] 210.5       # s^2 with divisor n-1
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>The sample variance is 199.731 and its square root is 14.1326. Changing the divisor to the sample size reduces the variance to 196.402.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>[1] 199.731
+[1] 14.1326
+[1] 196.402
+[1] 14.0144
+[1] 14.1926</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>[1] 210.5       # s^2 with divisor n-1
 [1]  14.5       # s
 [1] 207.0       # MLE variance
 [1]  14.4       # MLE SD (biased)
@@ -238,7 +242,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Which divisor matches the question?</h2><p>For observations 1, 2 and 3, the sum of the squared deviations is two. The variance of an equally weighted draw from these three values is two thirds. Estimating the variance of a larger population from an independent sample gives one with the usual sample correction.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html">R · Standard Deviation</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Which divisor matches the question?</h2><p>For observations 1, 2 and 3, the sum of the squared deviations is two. The variance of an equally weighted draw from these three values is two thirds. Estimating the variance of a larger population from an independent sample gives one with the usual sample correction.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html">R · Standard Deviation</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Pooling two constant groups</h3><p>One group contains three fours and the other three tens. Both sample variances vanish. What is the combined variance?</p><p>The common mean is seven. All six observations then sit three units from that centre, giving a sum of squares of 54 and a sample variance of 10.8. The entire pooled spread comes from the distance between the group means. A weighted average of the two within-group variances loses that component.</p><details><summary>Check the calculation in R</summary><pre><code>var(rep(c(4,10),each=3))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -589,7 +593,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

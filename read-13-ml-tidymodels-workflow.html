@@ -271,7 +271,10 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A saved workflow needs a raw-row test</h2><p>Set aside a single raw record containing a missing value and a categorical field. Predict before saving the fitted workflow, reload it in a clean session and predict again from that same raw record. Comparing the complete probability vector can reveal a missing transformation even when the predicted class agrees.</p><p><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn · Common pitfalls</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A saved workflow needs a raw-row test</h2><p>Set aside a single raw record containing a missing value and a categorical field. Predict before saving the fitted workflow, reload it in a clean session and predict again from that same raw record. Comparing the complete probability vector can reveal a missing transformation even when the predicted class agrees.</p><p><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn · Common pitfalls</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Checking the training recipe inside each fold</h3><p>Could a preprocessing summary have seen the held-out rows?</p><p>A four-row training fold contains values 2, 4, 6 and 8. Two held-out rows contain 20 and 26. The training mean is 5, while the mean over all six rows is 11. The first held-out value should therefore become 15 after centring on the training fold. An output of 9 is a clue that preprocessing used the combined data. Check the stored centre in that fold.</p><details><summary>Check the calculation in R</summary><pre><code>train &lt;- c(2,4,6,8)
+test &lt;- c(20,26)
+m &lt;- c(mean(train), mean(c(train,test)))
+c(centres = m, first_centred = test[1] - m)</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -622,7 +625,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

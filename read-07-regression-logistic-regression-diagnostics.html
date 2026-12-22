@@ -258,7 +258,9 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A surprising response with little leverage</h2><p>An observation with predicted probability 0.01 and outcome one has a large prediction error. Its influence on the slope also depends on the pattern of covariates. Refit without that row as a diagnostic and compare predictions at meaningful profiles before deciding whether the model is unstable.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.influence.html">R · Regression Diagnostics</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A surprising response with little leverage</h2><p>An observation with predicted probability 0.01 and outcome one has a large prediction error. Its influence on the slope also depends on the pattern of covariates. Refit without that row as a diagnostic and compare predictions at meaningful profiles before deciding whether the model is unstable.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.influence.html">R · Regression Diagnostics</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>A calibration discrepancy hidden by totals</h3><p>A model assigns 100 observations a probability of 0.2 and 100 a probability of 0.8. The observed numbers of events are 30 and 70. Does the total diagnose the problem?</p><p>The overall prediction of 100 events matches the observed count exactly. Within the low group the model underpredicts by ten, while in the high group it overpredicts by ten. Grouping by predicted risk reveals a spread that is too wide for these observations, even though the average is correct.</p><details><summary>Check the calculation in R</summary><pre><code>observed &lt;- c(30,70)
+expected &lt;- 100*c(.2,.8)
+c(observed-expected,sum(observed-expected))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -609,7 +611,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

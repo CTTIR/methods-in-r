@@ -228,7 +228,9 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A margin depends on the historical comparison</h2><p>A historical estimate suggests a benefit of eight units over the earlier comparator, whereas a conservative bound supports only five. Retaining half of five leaves 2.5 units of possible loss under a simple additive argument. Check whether populations, endpoints and background care support the comparison and justify an acceptable loss independently.</p><p><a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9 · Statistical principles for clinical trials</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A margin depends on the historical comparison</h2><p>A historical estimate suggests a benefit of eight units over the earlier comparator, whereas a conservative bound supports only five. Retaining half of five leaves 2.5 units of possible loss under a simple additive argument. Check whether populations, endpoints and background care support the comparison and justify an acceptable loss independently.</p><p><a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9 · Statistical principles for clinical trials</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Reverse the endpoint without reversing the conclusion</h3><p>Higher scores are preferred and the allowed loss is four points. A confidence interval for new minus reference runs from minus three to two. How does the comparison change if the endpoint becomes 100 minus the score?</p><p>Reversing the score changes the interval to minus two through three, with lower values now preferred. The upper endpoint of three lies one point below the loss boundary of four. On the original scale, the lower endpoint of minus three lay one point above minus four. Both intervals clear their respective boundaries by the same amount.</p><details><summary>Check the calculation in R</summary><pre><code>ci &lt;- c(-3, 2)
+reversed &lt;- -rev(ci)
+c(reversed, ci[1] - (-4), 4 - reversed[2])</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -579,7 +581,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

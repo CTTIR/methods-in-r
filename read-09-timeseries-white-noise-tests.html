@@ -238,7 +238,10 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Why fitted residuals cost degrees of freedom</h2><p>At lag twelve an ARMA model with two autoregressive and one moving-average term has used three dynamic parameters. The usual adjusted portmanteau approximation is based on nine degrees of freedom. Check that the selected lag exceeds the adjustment and inspect individual autocorrelations alongside the joint statistic.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/box.test.html">R · Box-Pierce and Ljung-Box Tests</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Why fitted residuals cost degrees of freedom</h2><p>At lag twelve an ARMA model with two autoregressive and one moving-average term has used three dynamic parameters. The usual adjusted portmanteau approximation is based on nine degrees of freedom. Check that the selected lag exceeds the adjustment and inspect individual autocorrelations alongside the joint statistic.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/box.test.html">R · Box-Pierce and Ljung-Box Tests</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Dependence hidden in the squared series</h3><p>Let a time series consist of products of consecutive independent standard normal shocks. Why can a correlation plot of the raw values look quiet?</p><p>Adjacent products share one shock, but the other two factors each have mean zero. The lag-one covariance vanishes. Squaring both products makes the shared shock enter to the fourth power, creating positive covariance. Comparing the two sample correlations illustrates what a check for linear dependence can miss.</p><details><summary>Check the calculation in R</summary><pre><code>set.seed(91)
+z &lt;- rnorm(20001)
+x &lt;- head(z,-1)*tail(z,-1)
+sapply(list(x,x^2),function(y) cor(head(y,-1),tail(y,-1)))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -589,7 +592,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

@@ -203,7 +203,12 @@
 <h3>
 <span class="header-section-number">3.22.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-independence-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>  joint  product
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>In the first comparison the joint frequency is 0.181910 and the product is 0.180981. In the second, the much larger gap between 0.272230 and 0.123901 points to dependence.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>joint  product
+0.181910 0.180981
+   joint  product
+0.272230 0.123901
+     correlation joint_factorises
+      0.01297315       0.00165848</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>  joint  product
  0.1801   0.1800
 
   joint  product
@@ -256,7 +261,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Pairwise independence can miss a constraint</h2><p>Toss two fair coins. Let the third indicator record whether their faces differ. Each indicator is independent of either other indicator taken alone. Once both original faces are known, the third is determined. Tabulating all three variables reveals the constraint that is not apparent from the pairwise margins.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_1_1_joint_pmf.php">Joint Probability Mass Function</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Pairwise independence can miss a constraint</h2><p>Toss two fair coins. Let the third indicator record whether their faces differ. Each indicator is independent of either other indicator taken alone. Once both original faces are known, the third is determined. Tabulating all three variables reveals the constraint that is not apparent from the pairwise margins.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_1_1_joint_pmf.php">Joint Probability Mass Function</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>A selection rule creates dependence</h3><p>Two fair coins are tossed independently. Only tosses with at least one head are retained. Among retained tosses, how often are both heads?</p><p>Three equally likely outcomes remain and one contains two heads. Each individual coin now has a head probability of two thirds. Multiplying these conditional margins gives four ninths, which differs from one third. The dependence arises from the inclusion criterion.</p><details><summary>Check the calculation in R</summary><pre><code>c(1/3,(2/3)^2)</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -607,7 +612,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

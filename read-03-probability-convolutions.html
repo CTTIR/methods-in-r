@@ -211,7 +211,12 @@
 <h3>
 <span class="header-section-number">3.10.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-convolutions-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code> emp_mean    emp_sd  theoretical_mean  theoretical_sd
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>For the sum of the two normal draws the simulated standard deviation is 1.41571. The theoretical value is the square root of two, about 1.41421.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>emp_mean           emp_sd theoretical_mean   theoretical_sd
+      0.00306078       1.41570849       0.00000000       1.41421356
+        emp_mean          emp_var theoretical_mean  theoretical_var
+         5.01823          4.99721          5.00000          5.00000
+[1] 0.393469
+[1] 0.3834</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code> emp_mean    emp_sd  theoretical_mean  theoretical_sd
    0.006     1.414             0.000          1.414
 
   emp_mean   emp_var  theoretical_mean  theoretical_var
@@ -264,7 +269,8 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Why the middle of a sum is common</h2><p>Two independent delays are equally likely to be zero, one or two minutes. A total of two can arise from (0, 2), (1, 1) or (2, 0). A total of four has only one route. The probabilities are therefore one third and one ninth. A common cause of delay would alter the weights assigned to the pairs.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_1_1_joint_pmf.php">Joint Probability Mass Function</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Why the middle of a sum is common</h2><p>Two independent delays are equally likely to be zero, one or two minutes. A total of two can arise from (0, 2), (1, 1) or (2, 0). A total of four has only one route. The probabilities are therefore one third and one ninth. A common cause of delay would alter the weights assigned to the pairs.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_1_1_joint_pmf.php">Joint Probability Mass Function</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Recovering a distribution from a sum</h3><p>Two independent switches turn on with probabilities 0.2 and 0.7. Which value of their sum is most likely?</p><p>The coefficients of the product of the two probability polynomials give the three probabilities. A total of one can occur in two ways and has mass 0.62. The expected number on is 0.9, which also follows from weighting the three totals by their masses.</p><details><summary>Check the calculation in R</summary><pre><code>p &lt;- c(.8*.3,.2*.3+.8*.7,.2*.7)
+c(p,sum((0:2)*p))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -615,7 +621,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

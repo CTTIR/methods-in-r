@@ -243,7 +243,9 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>How much of the sample is invisible?</h2><p>Compare the sorted samples (0, 1, 2, 3, 4, 5, 6, 7, 8) and (0, 0, 2, 2, 4, 6, 6, 8, 8). Both give the five-number summary 0, 2, 4, 6, 8. Four pairs of observations are tied in the second sample. Add a dot plot when repeated readings may reflect rounding.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/fivenum.html">R · Tukey Five-Number Summaries</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>How much of the sample is invisible?</h2><p>Compare the sorted samples (0, 1, 2, 3, 4, 5, 6, 7, 8) and (0, 0, 2, 2, 4, 6, 6, 8, 8). Both give the five-number summary 0, 2, 4, 6, 8. Four pairs of observations are tied in the second sample. Add a dot plot when repeated readings may reflect rounding.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/fivenum.html">R · Tukey Five-Number Summaries</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Combining two summaries</h3><p>One sample contains 1, 2 and 100. Another contains 3, 4 and 5. Is the middle of the two reported medians the pooled median?</p><p>The subgroup medians are 2 and 4. Their midpoint is 3, while the central observations of the pooled sample are 3 and 4, giving 3.5. Even equal group sizes cannot justify averaging medians. To recover a pooled quantile, keep information about the order across groups.</p><details><summary>Check the calculation in R</summary><pre><code>a &lt;- c(1,2,100)
+b &lt;- 3:5
+c(mean(c(median(a),median(b))),median(c(a,b)))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -594,7 +596,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

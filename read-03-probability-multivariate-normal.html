@@ -209,7 +209,14 @@
 <h3>
 <span class="header-section-number">3.29.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-multivariate-normal-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code> [1]  0.003 1.012
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>Conditioning on a second coordinate of 2 gives a first-coordinate mean of 0.30 and variance of 0.82. The empirical covariance between the two coordinates is 0.610577.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>[1] -0.00955782  0.98251270
+         [,1]     [,2]
+[1,] 1.020721 0.610577
+[2,] 0.610577 1.907521
+mean  var
+0.30 0.82
+mean_md2 expected
+ 1.96034  2.00000</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code> [1]  0.003 1.012
 
          [,1]      [,2]
 [1,]    1.002    0.605
@@ -265,7 +272,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>An ellipse that collapses to a line</h2><p>Consider two centred normal coordinates, each with variance one and jointly normal. At correlation 0.99 their difference has variance 0.02 and their sum has variance 3.98. The difference vanishes when the correlation equals one. Algorithms requiring an invertible covariance matrix will fail at that boundary.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php">Covariance</a><small> · Online note updated 18 December 2026</small></p></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A dispatch office wants a probability model for the time a parcel spends in transit. Each parcel has a route, a dispatch date and a promised delivery time. A scanner records arrival to the nearest hour. In a small teaching sample you can work with an imaginary set of ten parcels and make the route totals deliberately unequal. Keep the underlying elapsed time separate from the recorded time and from the binary indicator of late delivery.</p><p>Consider a joint normal model for two centred measurement errors recorded by the dispatch system. Draw contours for zero correlation and for a strong positive correlation. Compare the distribution of their difference in the two cases. Equal marginal variances can coexist with very different precision for the difference between two readings.</p><p><a href="read-03-probability-bayes-theorem.html#example-data">See the shared data and worked check</a></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>An ellipse that collapses to a line</h2><p>Consider two centred normal coordinates, each with variance one and jointly normal. At correlation 0.99 their difference has variance 0.02 and their sum has variance 3.98. The difference vanishes when the correlation equals one. Algorithms requiring an invertible covariance matrix will fail at that boundary.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php">Covariance</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Predicting one coordinate from another</h3><p>Two standard normal coordinates are jointly normal with correlation 0.6. What remains uncertain about the second after observing the first at two?</p><p>The conditional mean moves to 1.2. Subtracting 0.6 times the first coordinate leaves a residual of variance 0.64 and standard deviation 0.8. Joint normality makes this residual independent of the first coordinate, so the conditional spread is the same at other observed values.</p><details><summary>Check the calculation in R</summary><pre><code>c(mean=.6*2,sd=sqrt(1-.6^2))</code></pre></details></section></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A dispatch office wants a probability model for the time a parcel spends in transit. Each parcel has a route, a dispatch date and a promised delivery time. A scanner records arrival to the nearest hour. In a small teaching sample you can work with an imaginary set of ten parcels and make the route totals deliberately unequal. Keep the underlying elapsed time separate from the recorded time and from the binary indicator of late delivery.</p><p>Consider a joint normal model for two centred measurement errors recorded by the dispatch system. Draw contours for zero correlation and for a strong positive correlation. Compare the distribution of their difference in the two cases. Equal marginal variances can coexist with very different precision for the difference between two readings.</p><p><a href="read-03-probability-bayes-theorem.html#example-data">See the shared data and worked check</a></p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -616,7 +623,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

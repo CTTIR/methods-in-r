@@ -216,7 +216,13 @@
 <h3>
 <span class="header-section-number">2.14.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-02-descriptives-measures-of-dispersion-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<p>Typical output:</p>
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>In the skewed sample the standard deviation is 34.4 and the scaled median absolute deviation is 28.3. In the symmetric sample they are much closer at 9.84 and 10.2.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code># A tibble: 2 × 8
+  variable         n range variance    sd   iqr   mad mad_raw
+  &lt;chr&gt;        &lt;int&gt; &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;
+1 right_skewed   200 172.    1181.  34.4   38.6  28.3   19.1
+2 symmetric      200  51.9     96.9  9.84  13.4  10.2    6.87
+     Qn      Sn
+28.1908 28.5003</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><p>Typical output:</p>
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
 <th>variable</th>
@@ -298,7 +304,8 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>The same range can hide very different spreads</h2><p>Compare 0, 5, 5, 5, 10 with 0, 0, 5, 10, 10. Both have mean five and range ten. Their sums of squared deviations are 50 and 100. The standard deviation of the second sample is √2 times that of the first, as more observations occur at the extremes.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html">R · Standard Deviation</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>The same range can hide very different spreads</h2><p>Compare 0, 5, 5, 5, 10 with 0, 0, 5, 10, 10. Both have mean five and range ten. Their sums of squared deviations are 50 and 100. The standard deviation of the second sample is √2 times that of the first, as more observations occur at the extremes.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html">R · Standard Deviation</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>A consistent conversion</h3><p>A report converts every length from metres to centimetres. Which columns of its spread table need a multiplier of ten thousand?</p><p>Standard deviation, range and interquartile range inherit the units of the observations and therefore scale by 100. Variance uses squared distances and scales by 10,000. A mixed-unit export can be checked by comparing each variance with the square of the corresponding standard deviation.</p><details><summary>Check the calculation in R</summary><pre><code>x &lt;- c(1,1.5,4)
+c(sd(100*x)/sd(x),var(100*x)/var(x))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -649,7 +656,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

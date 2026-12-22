@@ -196,7 +196,22 @@
 <h3>
 <span class="header-section-number">4.43.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-two-sample-t-test-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<p>Typical output:</p>
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>Welch’s test gives t(60.94) = −1.652 and p = 0.104. The 95% interval for A minus B runs from −16.89 to 1.61 and includes zero. Cohen’s d is −0.41. The significant difference in the older report does not apply to these data.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>Welch Two Sample t-test
+
+data:  score by group
+t = -1.652, df = 60.94, p-value = 0.104
+alternative hypothesis: true difference in means between group A and group B is not equal to 0
+95 percent confidence interval:
+ -16.89318   1.60963
+sample estimates:
+mean in group A mean in group B
+        101.029         108.671
+
+Cohen's d |        95% CI
+-------------------------
+-0.41     | [-0.90, 0.08]
+
+- Estimated using pooled SD.</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><p>Typical output:</p>
 <pre><code>        Welch Two Sample t-test
 
 data:  score by group
@@ -213,7 +228,7 @@ mean in group A mean in group B
 <h3>
 <span class="header-section-number">4.43.7</span> Interpretation<a aria-label="anchor" class="anchor" href="#sec-chapters-04-inferential-two-sample-t-test-interpretation"><i class="fas fa-link"></i></a>
 </h3>
-<p>The conventional report is: “group B had a mean score of 110.6 (SD 18.2), which was significantly higher than group A’s mean of 100.5 (SD 14.5); Welch’s <span class="math inline">\(t(61.8) = -2.34\)</span>, <span class="math inline">\(p = 0.022\)</span>, mean difference <span class="math inline">\(= 10.2\)</span> (95% CI 1.5 to 18.9), Cohen’s <span class="math inline">\(d = -0.59\)</span>.” The effect-size reporting is essential: a p-value alone does not tell the reader how large the difference is.</p>
+<p data-exclude-editorial="true">The report below illustrates the earlier figures. For the current example, <a href="#checked-output">see the reproduced results.</a></p><p>The conventional report is: “group B had a mean score of 110.6 (SD 18.2), which was significantly higher than group A’s mean of 100.5 (SD 14.5); Welch’s <span class="math inline">\(t(61.8) = -2.34\)</span>, <span class="math inline">\(p = 0.022\)</span>, mean difference <span class="math inline">\(= 10.2\)</span> (95% CI 1.5 to 18.9), Cohen’s <span class="math inline">\(d = -0.59\)</span>.” The effect-size reporting is essential: a p-value alone does not tell the reader how large the difference is.</p>
 </div>
 <div class="section level3" id="sec-chapters-04-inferential-two-sample-t-test-practical-tips" number="4.43.8">
 <h3>
@@ -258,7 +273,8 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>How much does the equal-variance choice matter?</h2><p>A small group of ten has standard deviation eight and a group of forty has standard deviation two. Under unequal variances, the standard error is √6.5, or approximately 2.55. Pooling spreads the smaller variance across both groups and gives about 1.38. The pairing of sample size and spread drives the discrepancy.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html">R · Student's t-Test</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>How much does the equal-variance choice matter?</h2><p>A small group of ten has standard deviation eight and a group of forty has standard deviation two. Under unequal variances, the standard error is √6.5, or approximately 2.55. Pooling spreads the smaller variance across both groups and gives about 1.38. The pairing of sample size and spread drives the discrepancy.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html">R · Student's t-Test</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>A unit check for Welch’s statistic</h3><p>Group means are 101.029 and 108.671. The two-sided 95% interval for the first mean minus the second runs from −16.893 to 1.610. What standard error is implicit in this interval?</p><p>The half-width is about 9.25. Dividing by the t multiplier for 60.94 degrees of freedom gives a standard error near 4.63. The estimated difference of −7.642 is therefore about −1.65 standard errors from zero. The two-sided probability is approximately 0.104. The limits allow effects in either direction.</p><details><summary>Check the calculation in R</summary><pre><code>se &lt;- (1.610+16.893)/(2*qt(.975,60.94))
+c(se,2*pt(-abs((101.029-108.671)/se),60.94))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -609,7 +625,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

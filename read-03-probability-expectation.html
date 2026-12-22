@@ -207,7 +207,14 @@
 <h3>
 <span class="header-section-number">3.15.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-expectation-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>   formula  closed_form
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>The direct average and the sum of the separate contributions both equal 20.5234. The integral of 1.61593 and simulation estimate of 1.6169 agree to about three significant figures.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>formula closed_form
+          3           3
+6 with absolute error &lt; 3.4e-05
+[1] 6
+1.61593 with absolute error &lt; 6.1e-05
+[1] 1.6169
+      direct sum_of_parts
+     20.5234      20.5234</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>   formula  closed_form
        3.0          3.0
 
 6 with absolute error &lt; 8.5e-05
@@ -262,7 +269,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A fair average can conceal an unlikely outcome</h2><p>An entry costs one unit and pays 100 with probability 0.01. The expected net gain is zero. In 50 independent entries the probability of receiving no prize is 0.99 raised to 50, about 0.605. The expected value and the most likely short-term experience address different questions.</p><p><a href="https://www.probabilitycourse.com/chapter3/3_1_1_random_variables.php">Random Variables</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A fair average can conceal an unlikely outcome</h2><p>An entry costs one unit and pays 100 with probability 0.01. The expected net gain is zero. In 50 independent entries the probability of receiving no prize is 0.99 raised to 50, about 0.605. The expected value and the most likely short-term experience address different questions.</p><p><a href="https://www.probabilitycourse.com/chapter3/3_1_1_random_variables.php">Random Variables</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Stopping at the first return</h3><p>A machine returns two credits with probability 0.4 and nothing otherwise. What is the expected return from a maximum of two plays if the second play occurs only after a loss?</p><p>The first play contributes 0.8 credits in expectation. The chance of reaching the second is 0.6, so its contribution is another 0.48. Multiplying the mean per play by two would value a policy that also plays after an initial win. The stopping rule belongs in the definition of the payoff.</p><details><summary>Check the calculation in R</summary><pre><code>2*.4*(1+.6)</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -613,7 +620,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

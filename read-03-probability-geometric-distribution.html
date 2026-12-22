@@ -255,7 +255,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Does the successful trial count?</h2><p>With success probability one quarter, the expected number of failures before the first success is three. The expected number of the trial on which this success occurs is four. R places probability one quarter at zero failures, making the convention easy to verify before translating a simulation into a waiting time.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Geometric.html">R · The Geometric Distribution</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Does the successful trial count?</h2><p>With success probability one quarter, the expected number of failures before the first success is three. The expected number of the trial on which this success occurs is four. R places probability one quarter at zero failures, making the convention easy to verify before translating a simulation into a waiting time.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Geometric.html">R · The Geometric Distribution</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Planning a retry limit</h3><p>Each independent attempt succeeds with probability 0.3. How many attempts give at least a 95% chance of success?</p><p>After eight attempts the failure probability is about 0.058. After nine it falls to about 0.040. The smallest acceptable budget is nine attempts. R returns eight for the corresponding geometric quantile because it counts the failures before the first success.</p><details><summary>Check the calculation in R</summary><pre><code>c(.7^c(8,9),qgeom(.95,.3)+1)</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -606,7 +606,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

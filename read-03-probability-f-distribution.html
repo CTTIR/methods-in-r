@@ -209,7 +209,16 @@
 <h3>
 <span class="header-section-number">3.17.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-f-distribution-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>emp_mean theoretical
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>For the simulated groups, F(2, 87) = 2.703 and p = 0.0726. At the 5% level we cannot reject equal means. The significant result in the older illustration does not describe this run.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>emp_mean theoretical
+     1.2552      1.2500
+Analysis of Variance Table
+
+Response: y
+          Df Sum Sq Mean Sq F value Pr(&gt;F)
+g          2    345  172.34   2.703 0.0726 .
+Residuals 87   5547   63.75
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>emp_mean theoretical
     1.252      1.250
 
 Analysis of Variance Table
@@ -224,7 +233,7 @@ Residuals 87 4811.2    55.3</code></pre>
 <h3>
 <span class="header-section-number">3.17.7</span> Interpretation<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-f-distribution-interpretation"><i class="fas fa-link"></i></a>
 </h3>
-<p>Almost every ANOVA and linear-model-comparison result in applied statistics is reported as an F-statistic with numerator and denominator df. Reporting “F(2, 87) = 3.57, p = 0.032” is a standard form.</p>
+<p data-exclude-editorial="true">The report below illustrates the earlier figures. For the current example, <a href="#checked-output">see the reproduced results.</a></p><p>Almost every ANOVA and linear-model-comparison result in applied statistics is reported as an F-statistic with numerator and denominator df. Reporting “F(2, 87) = 3.57, p = 0.032” is a standard form.</p>
 </div>
 <div class="section level3" id="sec-chapters-03-probability-f-distribution-practical-tips" number="3.17.8">
 <h3>
@@ -264,7 +273,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Why the centre can sit above one</h2><p>Take two independent normal samples from populations with the same variance. With six denominator degrees of freedom, the expected variance ratio is 6 divided by 4, or 1.5. Small denominator estimates occasionally send the ratio far into the right tail.</p><p>Simulate many such ratios and compare their mean with their median. A single observed ratio exceeding one provides only weak evidence in isolation. Its position in the reference distribution carries the information.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">R · The F Distribution</a><small> · Online note updated 18 December 2026</small></p></section><section class="further-study" data-exclude-editorial="true"><h3>Why the order of the samples matters</h3><p>Variances of 16 and 4 give a ratio of four in one direction and one quarter in the other. If they came from samples of 10 and 25 independent normal observations, the first ratio uses 9 numerator and 24 denominator degrees of freedom under equal variances. Inverting the ratio also swaps those degrees of freedom and reverses the tail. Check all three changes when reconciling two analyses.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">The F distribution in R</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A dispatch office wants a probability model for the time a parcel spends in transit. Each parcel has a route, a dispatch date and a promised delivery time. A scanner records arrival to the nearest hour. In a small teaching sample you can work with an imaginary set of ten parcels and make the route totals deliberately unequal. Keep the underlying elapsed time separate from the recorded time and from the binary indicator of late delivery.</p><p>For two independent samples of normally distributed measurements with the same variance, form the ratio of the two sample variances in a fixed order. Record the two degrees of freedom. Exchange the numerator and denominator and invert the observed ratio. Check which tail now describes the same departure and why choosing the larger variance first changes the reference calculation.</p><p><a href="read-03-probability-bayes-theorem.html#example-data">See the shared data and worked check</a></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>Why the centre can sit above one</h2><p>Take two independent normal samples from populations with the same variance. With six denominator degrees of freedom, the expected variance ratio is 6 divided by 4, or 1.5. Small denominator estimates occasionally send the ratio far into the right tail.</p><p>Simulate many such ratios and compare their mean with their median. A single observed ratio exceeding one provides only weak evidence in isolation. Its position in the reference distribution carries the information.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">R · The F Distribution</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Reversing the ratio</h3><p>A variance ratio has numerator and denominator degrees of freedom 5 and 12. How can its lower tail at 0.4 be checked with an upper-tail call?</p><p>Taking the reciprocal reverses the inequality and exchanges the two degrees of freedom. The lower tail at 0.4 must match the upper tail at 2.5 in the reversed distribution. Leaving the degrees of freedom in the original order is an easy error to detect with this identity.</p><details><summary>Check the calculation in R</summary><pre><code>c(pf(.4,5,12),pf(2.5,12,5,lower.tail=FALSE))</code></pre></details></section></section><section class="further-study" data-exclude-editorial="true"><h3>Why the order of the samples matters</h3><p>Variances of 16 and 4 give a ratio of four in one direction and one quarter in the other. If they came from samples of 10 and 25 independent normal observations, the first ratio uses 9 numerator and 24 denominator degrees of freedom under equal variances. Inverting the ratio also swaps those degrees of freedom and reverses the tail. Check all three changes when reconciling two analyses.</p><p><a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">The F distribution in R</a></p></section><section class="further-study" data-exclude-editorial="true"><h2>Practice</h2><p>A dispatch office wants a probability model for the time a parcel spends in transit. Each parcel has a route, a dispatch date and a promised delivery time. A scanner records arrival to the nearest hour. In a small teaching sample you can work with an imaginary set of ten parcels and make the route totals deliberately unequal. Keep the underlying elapsed time separate from the recorded time and from the binary indicator of late delivery.</p><p>For two independent samples of normally distributed measurements with the same variance, form the ratio of the two sample variances in a fixed order. Record the two degrees of freedom. Exchange the numerator and denominator and invert the observed ratio. Check which tail now describes the same departure and why choosing the larger variance first changes the reference calculation.</p><p><a href="read-03-probability-bayes-theorem.html#example-data">See the shared data and worked check</a></p></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -615,7 +624,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

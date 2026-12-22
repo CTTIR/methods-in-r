@@ -212,7 +212,10 @@
 <h3>
 <span class="header-section-number">3.11.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-03-probability-copulas-introduction-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>[1] 0.7036       # MLE of copula correlation recovers the true 0.7
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>The fitted Gaussian correlation is 0.727405. The Gaussian copula has the lowest AIC at −742.875, ahead of Gumbel at −671.587 and Clayton at −459.825.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>rho.1
+0.727405
+gaussian  clayton   gumbel
+-742.875 -459.825 -671.587</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>[1] 0.7036       # MLE of copula correlation recovers the true 0.7
 
 gaussian  clayton  gumbel
   -822.1   -551.0  -683.8</code></pre>
@@ -261,7 +264,9 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>The same margins can hide opposite dependence</h2><p>Let U be uniform on the unit interval. The pairs (U, U) and (U, 1 − U) have the same uniform marginal distributions. Both coordinates exceed 0.9 with probability 0.1 in the first pair and zero in the second. Joint tail events reveal information that separate histograms cannot contain.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php">Covariance</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>The same margins can hide opposite dependence</h2><p>Let U be uniform on the unit interval. The pairs (U, U) and (U, 1 − U) have the same uniform marginal distributions. Both coordinates exceed 0.9 with probability 0.1 in the first pair and zero in the second. Joint tail events reveal information that separate histograms cannot contain.</p><p><a href="https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php">Covariance</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Changing units without changing ranks</h3><p>The ordered relationship between two positive series is of interest. How does taking logs of one margin affect the rank comparison?</p><p>Strictly increasing transformations preserve every pairwise ordering. The empirical rank pairs and their Spearman coefficient stay fixed, even when the ordinary correlation changes considerably. Rounding after the transformation can introduce ties, so retain full precision when constructing the ranks.</p><details><summary>Check the calculation in R</summary><pre><code>x &lt;- c(1,2,3,100)
+y &lt;- 1:4
+c(cor(x,y),cor(log(x),y),cor(rank(x),rank(y)),cor(rank(log(x)),rank(y)))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -612,7 +617,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>

@@ -202,7 +202,9 @@
 <h3>
 <span class="header-section-number">1.13.6</span> Output &amp; Results<a aria-label="anchor" class="anchor" href="#sec-chapters-01-foundations-delta-method-output-results"><i class="fas fa-link"></i></a>
 </h3>
-<pre><code>estimate       se
+<section id="checked-output" data-exclude-editorial="true"><h4>Results from the code above</h4><p>Squaring the estimated mean gives 25.2351. Both the derivative calculation and deltamethod return a standard error of 1.39871.</p><details><summary>Inspect the R 4.6.2 output</summary><p>Run the example in a fresh session with options(width = 90, digits = 6) and set.seed(2026) before the first line. Keep any later seed changes in the code. Selected console output follows.</p><pre><code>estimate       se
+25.23510  1.39871
+[1] 1.39871</code></pre></details><h4>Earlier illustration</h4><p>The figures below are from an earlier illustration. Use the results above for this run.</p></section><pre><code>estimate       se
  24.84     1.408
 
 [1] 1.408</code></pre>
@@ -253,7 +255,7 @@ the application of the method in a manuscript.</p>
 <!-- END see-also -->
 </div>
 </div>
-<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A flat tangent misses real uncertainty</h2><p>Square a measurement with mean zero and symmetric error. As the derivative vanishes at zero, the first-order approximation yields a variance of zero. Yet a draw of two produces four while a draw near zero produces almost zero. Examine the quadratic term or propagate the entire distribution through the transformation.</p><p><a href="https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty">NIST · Propagation of uncertainty</a><small> · Online note updated 18 December 2026</small></p></section></div></div>
+<section id="field-note" class="further-study" data-exclude-editorial="true"><h2>A flat tangent misses real uncertainty</h2><p>Square a measurement with mean zero and symmetric error. As the derivative vanishes at zero, the first-order approximation yields a variance of zero. Yet a draw of two produces four while a draw near zero produces almost zero. Examine the quadratic term or propagate the entire distribution through the transformation.</p><p><a href="https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty">NIST · Propagation of uncertainty</a><small> · Online note updated 22 December 2026</small></p><section id="worked-application"><h3>Estimating a ratio</h3><p>Two estimates have means 8 and 4, standard errors 0.4 and 0.2 and covariance 0.06. How much does that covariance change uncertainty in their ratio?</p><p>The ratio increases with its numerator and decreases with its denominator. A shared upward fluctuation therefore offsets part of the change. The local gradient is (0.25, −0.5). The resulting standard error is about 0.071, half the 0.141 obtained by assuming independence. A denominator near zero would undermine this linear approximation.</p><details><summary>Check the calculation in R</summary><pre><code>sqrt(.25^2*.4^2 + .5^2*.2^2 - .25*c(.06,0))</code></pre></details></section></section></div></div>
 <button aria-label="Colour mode" hidden="" id="mode-switch" type="button"></button>
 <style>
 .cttir-mode-button,.cttir-mode-panel button {
@@ -604,7 +606,7 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
 </div> <!-- .container -->
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 <div class="col-12 col-md-6 mt-3">
-<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-21.</p>
+<p>"<strong>Methods in R</strong>: A topic reference for biomedical research and peer review" was written by R. Heller. It was last built on 2026-12-22.</p>
 </div>
 <div class="col-12 col-md-6 mt-3">
 <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
